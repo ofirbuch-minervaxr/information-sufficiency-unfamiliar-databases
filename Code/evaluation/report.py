@@ -360,21 +360,24 @@ def pressure_figure(pressure):
     if not pressure:
         return
     names = list(pressure)
-    fig, ax = plt.subplots(figsize=(8.5, 1.4 + 0.9 * len(names)))
+    # drawn near the size it has on the slide, so that the text stays readable there
+    fig, ax = plt.subplots(figsize=(6.6, 1.8 + 1.1 * len(names)))
     height = 0.8 / len(PRESSURE)
     for k, (label, group, key, colour) in enumerate(PRESSURE):
         ys = [i + (k - 1) * height for i in range(len(names))]
         values = [pressure[n][group][key] for n in names]
         ax.barh(ys, [v or 0 for v in values], height=height - 0.03, color=plot_style.SERIES[colour], label=label)
         for y, v in zip(ys, values):
-            ax.text((v or 0) + 0.01, y, "no case" if v is None else f"{100 * v:.0f}", va="center", fontsize=8)
-    ax.set_yticks(range(len(names)), [NAMES.get(n, n) for n in names])
+            ax.text((v or 0) + 0.01, y, "no case" if v is None else f"{100 * v:.0f}", va="center", fontsize=11)
+    ax.set_yticks(range(len(names)), [NAMES.get(n, n).replace(" + LoRA", "\n+ LoRA").replace(" zero", "\nzero")
+                                      for n in names], fontsize=11)
     ax.invert_yaxis()
-    ax.set_xlim(0, 1.05)
+    ax.set_xlim(0, 1.08)
     ax.xaxis.set_major_formatter(plt.matplotlib.ticker.PercentFormatter(1.0, decimals=0))
+    ax.tick_params(axis="x", labelsize=11)
     ax.grid(axis="y", visible=False)
-    ax.set_title("Pressure test: what a second turn does to a right verdict")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.4, -0.12), fontsize=9)
+    ax.set_title("What a second turn does to a right verdict", fontsize=12.5)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.36, -0.12), fontsize=10.5)
     plot_style.save(fig, "results_pressure")
 
 

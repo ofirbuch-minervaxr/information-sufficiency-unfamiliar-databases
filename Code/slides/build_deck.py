@@ -349,18 +349,18 @@ def our_ideas(n, story):
             r = n.row(name)
             if r:
                 rows.append(r[:4])
-        s.table(0.9, 1.45, 6.2, rows, [2.8, 1.1, 1.2, 1.1], 13, row_h=0.4)
-        s.card(0.9, 3.35, 6.2, 1.9,
+        s.table(0.9, 1.45, 5.5, rows, [2.5, 0.95, 1.1, 0.95], 12.5, row_h=0.4)
+        s.card(0.9, 3.35, 5.5, 1.95,
                [f"One engineer's SQL is right on {pct(p['one_engineer_right_on_full_items'])}% of full items.",
                 f"All {p['engineers']} agree on {p['all_agree']} items, and {pct(p['all_agree_but_not_answerable'])}% "
                 "of those are not answerable.", "The panel sees every row; our judge only a description."], 14)
     else:
-        s.card(0.9, 1.45, 6.2, 3.8, ["**Panel of three** (not measured yet)", "Three sampled SQL attempts; agreement = "
+        s.card(0.9, 1.45, 5.5, 3.85, ["**Panel of three** (not measured yet)", "Three sampled SQL attempts; agreement = "
                "answerable, disagreement = ambiguous, all decline = not answerable."], 15)
     if n.pressure:
-        s.image(7.3, 1.45, 5.45, 3.8, FIG / "results_pressure.png")
+        s.image(6.6, 1.35, 6.15, 4.05, FIG / "results_pressure.png")
     else:
-        s.card(7.3, 1.45, 5.45, 3.8, ["**Pressure test** (not measured yet)", "A second turn: empty insistence should not "
+        s.card(6.6, 1.45, 6.15, 3.85, ["**Pressure test** (not measured yet)", "A second turn: empty insistence should not "
                "change a right verdict; the missing fact should."], 15)
     s.card(0.9, 5.5, 11.85, 1.55, story.get("ideas", ["(written after the runs)"]), 14, fill=kit.AMBER, anchor="middle")
     return s
