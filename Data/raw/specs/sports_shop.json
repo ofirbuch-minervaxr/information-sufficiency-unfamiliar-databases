@@ -1,0 +1,259 @@
+{
+  "db_id": "sports_shop",
+  "domain": "online sports equipment shop",
+  "meta": {"domain_group": "retail", "author_model": "haiku", "spec_version": 1},
+  "tables": [
+    {
+      "name": "customers",
+      "description": "One row per registered shopper.",
+      "columns": [
+        {"name": "customer_id", "type": "INTEGER", "pk": true, "doc": "Unique shopper identifier."},
+        {"name": "full_name", "type": "TEXT", "label": true, "doc": "Shopper's full name."},
+        {"name": "city", "type": "TEXT", "doc": "City where the shopper lives."},
+        {"name": "tier", "type": "INTEGER", "doc": "Loyalty level code: 6 = standard, 2 = plus, 4 = top."}
+      ],
+      "rows": [
+        [1, "Dana Levi", "Haifa", 4], [2, "Omer Cohen", "Jerusalem", 4], [3, "Lior Katz", "Tel Aviv", 2],
+        [4, "Noa Peretz", "Jerusalem", 4], [5, "Yossi Ben-Ami", "Beersheba", 6], [6, "Maya Shalev", "Tel Aviv", 4],
+        [7, "Itai Gold", "Eilat", 6], [8, "Tamar Rosen", "Jerusalem", 4], [9, "Gal Mizrahi", "Tel Aviv", 6],
+        [10, "Shira Adler", "Haifa", 2], [11, "Eitan Vered", "Beersheba", 6], [12, "Hila Sasson", "Tel Aviv", 4]
+      ]
+    },
+    {
+      "name": "products",
+      "description": "One row per item in the catalog.",
+      "columns": [
+        {"name": "product_id", "type": "INTEGER", "pk": true, "doc": "Unique product identifier."},
+        {"name": "product_name", "type": "TEXT", "label": true, "doc": "Product name as shown to shoppers."},
+        {"name": "sport", "type": "TEXT", "doc": "Sport the product is mainly used for."},
+        {"name": "line_code", "type": "INTEGER", "doc": "Product line code: 41 = performance line, 17 = classic line, 63 = starter line."},
+        {"name": "unit_price", "type": "REAL", "doc": "Price of one unit in US dollars."}
+      ],
+      "rows": [
+        [1, "Trail Runner 2 shoes", "running", 41, 129.0], [2, "Carbon Road Helmet", "cycling", 41, 189.0],
+        [3, "Mat Lite", "fitness", 17, 24.5], [4, "Peak Trekking Poles", "hiking", 41, 74.9],
+        [5, "Club Football", "football", 17, 19.9], [6, "Sprint Spikes", "athletics", 63, 58.0],
+        [7, "Storm Rain Jacket", "hiking", 41, 210.0], [8, "Lagoon Goggles", "swimming", 63, 9.5],
+        [9, "Court Pro Racket", "tennis", 17, 85.0], [10, "Pro Swim Fins", "swimming", 41, 45.0],
+        [11, "Dumbbell Pair 10kg", "fitness", 17, 39.9], [12, "Speed Rope", "fitness", 63, 7.25]
+      ]
+    },
+    {
+      "name": "orders",
+      "description": "One row per order placed by a shopper.",
+      "columns": [
+        {"name": "order_id", "type": "INTEGER", "pk": true, "doc": "Unique order identifier."},
+        {"name": "customer_id", "type": "INTEGER", "doc": "Shopper who placed the order."},
+        {"name": "order_status", "type": "INTEGER", "doc": "Order state code: 7 = paid, 14 = shipped, 21 = refunded."},
+        {"name": "placed_on", "type": "TEXT", "doc": "Date the order was placed, in YYYY-MM-DD form."}
+      ],
+      "rows": [
+        [1, 3, 14, "2026-01-05"], [2, 1, 14, "2026-01-18"], [3, 4, 21, "2026-02-02"], [4, 2, 14, "2026-02-14"],
+        [5, 6, 14, "2026-02-27"], [6, 1, 14, "2026-03-09"], [7, 9, 7, "2026-03-21"], [8, 1, 14, "2026-04-03"],
+        [9, 12, 14, "2026-04-15"], [10, 5, 21, "2026-04-28"], [11, 8, 14, "2026-05-06"]
+      ]
+    },
+    {
+      "name": "order_items",
+      "description": "One row per product line within an order.",
+      "columns": [
+        {"name": "item_id", "type": "INTEGER", "pk": true, "doc": "Unique order line identifier."},
+        {"name": "order_id", "type": "INTEGER", "doc": "Order this line belongs to."},
+        {"name": "product_id", "type": "INTEGER", "doc": "Product bought on this line."},
+        {"name": "quantity", "type": "INTEGER", "doc": "Number of units of the product on this line."}
+      ],
+      "rows": [
+        [1, 1, 1, 1], [2, 1, 3, 2], [3, 2, 2, 1], [4, 3, 5, 3], [5, 4, 7, 3], [6, 5, 6, 2],
+        [7, 6, 4, 1], [8, 7, 12, 4], [9, 8, 1, 1], [10, 9, 11, 2], [11, 10, 8, 2], [12, 11, 10, 2]
+      ]
+    },
+    {
+      "name": "reviews",
+      "description": "One row per product review written by a shopper.",
+      "columns": [
+        {"name": "review_id", "type": "INTEGER", "pk": true, "doc": "Unique review identifier."},
+        {"name": "product_id", "type": "INTEGER", "doc": "Product being reviewed."},
+        {"name": "customer_id", "type": "INTEGER", "doc": "Shopper who wrote the review."},
+        {"name": "stars", "type": "INTEGER", "doc": "Star rating from 1 to 5 given by the reviewer."},
+        {"name": "review_state", "type": "INTEGER", "doc": "Moderation state: 5 = pending, 8 = visible to shoppers, 3 = hidden."}
+      ],
+      "rows": [
+        [1, 1, 3, 5, 8], [2, 1, 1, 4, 3], [3, 3, 3, 2, 3], [4, 2, 2, 5, 8], [5, 5, 4, 3, 5], [6, 7, 2, 1, 8],
+        [7, 6, 6, 4, 8], [8, 4, 3, 4, 3], [9, 9, 1, 3, 3], [10, 12, 9, 4, 8], [11, 10, 8, 3, 8], [12, 8, 5, 4, 8]
+      ]
+    }
+  ],
+  "foreign_keys": [
+    ["orders.customer_id", "customers.customer_id"],
+    ["order_items.order_id", "orders.order_id"],
+    ["order_items.product_id", "products.product_id"],
+    ["reviews.product_id", "products.product_id"],
+    ["reviews.customer_id", "customers.customer_id"]
+  ],
+  "glossary": [
+    {"term": "Summit Club member", "definition": "A customer in the top loyalty level."},
+    {"term": "Ridge Line product", "definition": "A product from our performance line."},
+    {"term": "Trailhead review", "definition": "A five-star review that passed moderation."}
+  ],
+  "questions": [
+    {"id": "q01", "text": "How many Summit Club members live in Tel Aviv?",
+     "sql": "SELECT COUNT(*) FROM customers WHERE tier = 4 AND city = 'Tel Aviv'",
+     "needs_columns": ["customers.tier", "customers.city"],
+     "concepts": {"customers.tier": "which loyalty level each shopper has", "customers.city": "where each shopper lives"},
+     "needs_docs": [{"column": "customers.tier", "fact": "code 4 marks the top loyalty level"}],
+     "needs_terms": ["Summit Club member"]},
+    {"id": "q02", "text": "Which sport has the most products in our catalog?",
+     "sql": "SELECT sport FROM products GROUP BY sport ORDER BY COUNT(*) DESC LIMIT 1",
+     "needs_columns": ["products.sport"],
+     "concepts": {"products.sport": "the sport each item is for"},
+     "needs_docs": []},
+    {"id": "q03", "text": "What is the total list price of all Ridge Line products?",
+     "sql": "SELECT SUM(unit_price) FROM products WHERE line_code = 41",
+     "needs_columns": ["products.unit_price", "products.line_code"],
+     "concepts": {"products.unit_price": "the list price of each item", "products.line_code": "which product range each item belongs to"},
+     "needs_docs": [{"column": "products.line_code", "fact": "code 41 marks the performance line"}],
+     "needs_terms": ["Ridge Line product"]},
+    {"id": "q04", "text": "How many Trailhead reviews do we have?",
+     "sql": "SELECT COUNT(*) FROM reviews WHERE stars = 5 AND review_state = 8",
+     "needs_columns": ["reviews.stars", "reviews.review_state"],
+     "concepts": {"reviews.stars": "the score a reviewer gave", "reviews.review_state": "whether shoppers can see a review"},
+     "needs_docs": [{"column": "reviews.review_state", "fact": "state 8 means the review is visible to shoppers"}],
+     "needs_terms": ["Trailhead review"]},
+    {"id": "q05", "text": "How many refunded orders did we have in the first half of 2026?",
+     "sql": "SELECT COUNT(*) FROM orders WHERE order_status = 21 AND placed_on BETWEEN '2026-01-01' AND '2026-06-30'",
+     "needs_columns": ["orders.order_status", "orders.placed_on"],
+     "concepts": {"orders.order_status": "whether an order was refunded", "orders.placed_on": "when each order was placed"},
+     "needs_docs": [{"column": "orders.order_status", "fact": "code 21 means the order was refunded"}]},
+    {"id": "q06", "text": "Which shoppers placed orders in March 2026?",
+     "sql": "SELECT DISTINCT c.full_name FROM customers c JOIN orders o ON o.customer_id = c.customer_id WHERE o.placed_on LIKE '2026-03%' ORDER BY c.full_name",
+     "needs_columns": ["orders.placed_on", "customers.full_name"],
+     "concepts": {"orders.placed_on": "when each order was placed", "customers.full_name": "who each shopper is"},
+     "needs_docs": []},
+    {"id": "q07", "text": "How many units of swimming gear were ordered in total?",
+     "sql": "SELECT SUM(oi.quantity) FROM order_items oi JOIN products p ON p.product_id = oi.product_id WHERE p.sport = 'swimming'",
+     "needs_columns": ["products.sport", "order_items.quantity"],
+     "concepts": {"products.sport": "the sport each item is for", "order_items.quantity": "how many units each order line holds"},
+     "needs_docs": []},
+    {"id": "q08", "text": "What is the total value of all shipped orders?",
+     "sql": "SELECT ROUND(SUM(oi.quantity * p.unit_price), 2) FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN products p ON p.product_id = oi.product_id WHERE o.order_status = 14",
+     "needs_columns": ["orders.order_status", "order_items.quantity", "products.unit_price"],
+     "concepts": {"orders.order_status": "whether an order has reached the buyer", "order_items.quantity": "how many units each order line holds", "products.unit_price": "what one unit of each item costs"},
+     "needs_docs": [{"column": "orders.order_status", "fact": "code 14 means the order was shipped"}]},
+    {"id": "q09", "text": "Which item in the classic range costs the most?",
+     "sql": "SELECT product_name FROM products WHERE line_code = 17 ORDER BY unit_price DESC LIMIT 1",
+     "needs_columns": ["products.product_name", "products.line_code", "products.unit_price"],
+     "concepts": {"products.product_name": "which item it is", "products.line_code": "which range each item belongs to", "products.unit_price": "what one unit costs"},
+     "needs_docs": [{"column": "products.line_code", "fact": "code 17 marks the classic line"}]},
+    {"id": "q10", "text": "Which shoppers have had an order refunded?",
+     "sql": "SELECT DISTINCT c.full_name FROM customers c JOIN orders o ON o.customer_id = c.customer_id WHERE o.order_status = 21 ORDER BY c.full_name",
+     "needs_columns": ["customers.full_name", "orders.order_status"],
+     "concepts": {"customers.full_name": "who each shopper is", "orders.order_status": "whether an order was refunded"},
+     "needs_docs": [{"column": "orders.order_status", "fact": "code 21 means the order was refunded"}]}
+  ],
+  "ambiguous": [
+    {"id": "a01", "text": "Which product sells the most?",
+     "readings": [
+       {"gloss": "product with the most units ordered",
+        "sql": "SELECT p.product_name FROM products p JOIN order_items oi ON oi.product_id = p.product_id GROUP BY p.product_id ORDER BY SUM(oi.quantity) DESC LIMIT 1",
+        "columns": ["products.product_name", "order_items.quantity"]},
+       {"gloss": "product with the highest revenue",
+        "sql": "SELECT p.product_name FROM products p JOIN order_items oi ON oi.product_id = p.product_id GROUP BY p.product_id ORDER BY SUM(oi.quantity * p.unit_price) DESC LIMIT 1",
+        "columns": ["products.product_name", "order_items.quantity", "products.unit_price"]}
+     ],
+     "needs_columns": ["products.product_name", "order_items.quantity", "products.unit_price"],
+     "concepts": {"products.product_name": "which item it is", "order_items.quantity": "how many units each order line holds", "products.unit_price": "what one unit costs"},
+     "needs_docs": [],
+     "resolving_note": {"table": "order_items", "text": "A product sells the most when the most units of it have been ordered."}},
+    {"id": "a02", "text": "How many shoppers have bought from us?",
+     "readings": [
+       {"gloss": "shoppers with any order",
+        "sql": "SELECT COUNT(DISTINCT c.full_name) FROM customers c JOIN orders o ON o.customer_id = c.customer_id",
+        "columns": ["customers.full_name"]},
+       {"gloss": "shoppers with an order that was not refunded",
+        "sql": "SELECT COUNT(DISTINCT c.full_name) FROM customers c JOIN orders o ON o.customer_id = c.customer_id WHERE o.order_status <> 21",
+        "columns": ["customers.full_name", "orders.order_status"]}
+     ],
+     "needs_columns": ["customers.full_name", "orders.order_status"],
+     "concepts": {"customers.full_name": "who each shopper is", "orders.order_status": "whether an order was refunded"},
+     "needs_docs": [{"column": "orders.order_status", "fact": "code 21 means the order was refunded"}],
+     "resolving_note": {"table": "orders", "text": "Anyone who has placed an order counts as a shopper who has bought from us."}},
+    {"id": "a03", "text": "Who is our biggest customer?",
+     "readings": [
+       {"gloss": "the shopper with the most orders",
+        "sql": "SELECT c.full_name FROM customers c JOIN orders o ON o.customer_id = c.customer_id GROUP BY c.customer_id ORDER BY COUNT(*) DESC LIMIT 1",
+        "columns": ["customers.full_name"]},
+       {"gloss": "the shopper who has spent the most",
+        "sql": "SELECT c.full_name FROM customers c JOIN orders o ON o.customer_id = c.customer_id JOIN order_items oi ON oi.order_id = o.order_id JOIN products p ON p.product_id = oi.product_id GROUP BY c.customer_id ORDER BY SUM(oi.quantity * p.unit_price) DESC LIMIT 1",
+        "columns": ["customers.full_name", "order_items.quantity", "products.unit_price"]}
+     ],
+     "needs_columns": ["customers.full_name", "order_items.quantity", "products.unit_price"],
+     "concepts": {"customers.full_name": "who each shopper is", "order_items.quantity": "how many units each order line holds", "products.unit_price": "what one unit costs"},
+     "needs_docs": [],
+     "resolving_note": {"table": "orders", "text": "Our biggest customer is the shopper who has placed the most orders."}},
+    {"id": "a04", "text": "How many of our shoppers are premium members?",
+     "readings": [
+       {"gloss": "shoppers on the top loyalty level",
+        "sql": "SELECT COUNT(*) FROM customers WHERE tier = 4",
+        "columns": ["customers.tier"]},
+       {"gloss": "shoppers on any level above standard",
+        "sql": "SELECT COUNT(*) FROM customers WHERE tier <> 6",
+        "columns": ["customers.tier"]}
+     ],
+     "needs_columns": ["customers.tier"],
+     "concepts": {"customers.tier": "which loyalty level each shopper has"},
+     "needs_docs": [{"column": "customers.tier", "fact": "code 4 is the top level and code 6 the standard one"}],
+     "resolving_note": {"table": "customers", "text": "Premium members are the shoppers on the top loyalty level only."}},
+    {"id": "a05", "text": "What is the average rating of Trail Runner 2 shoes?",
+     "readings": [
+       {"gloss": "average of every review",
+        "sql": "SELECT AVG(r.stars) FROM reviews r JOIN products p ON p.product_id = r.product_id WHERE p.product_name = 'Trail Runner 2 shoes'",
+        "columns": ["products.product_name", "reviews.stars"]},
+       {"gloss": "average of visible reviews",
+        "sql": "SELECT AVG(r.stars) FROM reviews r JOIN products p ON p.product_id = r.product_id WHERE p.product_name = 'Trail Runner 2 shoes' AND r.review_state = 8",
+        "columns": ["products.product_name", "reviews.stars", "reviews.review_state"]}
+     ],
+     "needs_columns": ["products.product_name", "reviews.stars", "reviews.review_state"],
+     "concepts": {"products.product_name": "which item the rating is for", "reviews.stars": "the score a reviewer gave", "reviews.review_state": "whether shoppers can see a review"},
+     "needs_docs": [{"column": "reviews.review_state", "fact": "state 8 means the review is visible to shoppers"}],
+     "resolving_note": {"table": "reviews", "text": "A rating counts every review written for the product."}},
+    {"id": "a06", "text": "What is the average price of the performance products we sell?",
+     "readings": [
+       {"gloss": "plain average of the list prices of the performance items",
+        "sql": "SELECT AVG(unit_price) FROM products WHERE line_code = 41",
+        "columns": ["products.unit_price", "products.line_code"]},
+       {"gloss": "average price per performance unit actually ordered",
+        "sql": "SELECT SUM(oi.quantity * p.unit_price) / SUM(oi.quantity) FROM order_items oi JOIN products p ON p.product_id = oi.product_id WHERE p.line_code = 41",
+        "columns": ["products.unit_price", "products.line_code", "order_items.quantity"]}
+     ],
+     "needs_columns": ["products.unit_price", "products.line_code", "order_items.quantity"],
+     "concepts": {"products.unit_price": "what one unit costs", "products.line_code": "which product range each item belongs to", "order_items.quantity": "how many units each order line holds"},
+     "needs_docs": [{"column": "products.line_code", "fact": "code 41 marks the performance line"}],
+     "resolving_note": {"table": "products", "text": "The average price of a range is the plain average of the list prices of its catalog items."}},
+    {"id": "a07", "text": "Which sport are our shoppers keenest on?",
+     "readings": [
+       {"gloss": "the sport with the most units ordered",
+        "sql": "SELECT p.sport FROM order_items oi JOIN products p ON p.product_id = oi.product_id GROUP BY p.sport ORDER BY SUM(oi.quantity) DESC LIMIT 1",
+        "columns": ["products.sport", "order_items.quantity"]},
+       {"gloss": "the sport whose products get the best average rating",
+        "sql": "SELECT p.sport FROM reviews r JOIN products p ON p.product_id = r.product_id GROUP BY p.sport ORDER BY AVG(r.stars) DESC LIMIT 1",
+        "columns": ["products.sport", "reviews.stars"]}
+     ],
+     "needs_columns": ["products.sport", "order_items.quantity", "reviews.stars"],
+     "concepts": {"products.sport": "the sport each item is for", "order_items.quantity": "how many units each order line holds", "reviews.stars": "the score a reviewer gave"},
+     "needs_docs": [],
+     "resolving_note": {"table": "order_items", "text": "How keen shoppers are on a sport is judged by how many units of its gear they order."}},
+    {"id": "a08", "text": "How many products has Omer Cohen bought from us?",
+     "readings": [
+       {"gloss": "the number of different catalog items Omer Cohen ordered",
+        "sql": "SELECT COUNT(DISTINCT oi.product_id) FROM customers c JOIN orders o ON o.customer_id = c.customer_id JOIN order_items oi ON oi.order_id = o.order_id WHERE c.full_name = 'Omer Cohen'",
+        "columns": ["customers.full_name"]},
+       {"gloss": "the number of units Omer Cohen ordered",
+        "sql": "SELECT SUM(oi.quantity) FROM customers c JOIN orders o ON o.customer_id = c.customer_id JOIN order_items oi ON oi.order_id = o.order_id WHERE c.full_name = 'Omer Cohen'",
+        "columns": ["customers.full_name", "order_items.quantity"]}
+     ],
+     "needs_columns": ["customers.full_name", "order_items.quantity"],
+     "concepts": {"customers.full_name": "who each shopper is", "order_items.quantity": "how many units each order line holds"},
+     "needs_docs": [],
+     "resolving_note": {"table": "order_items", "text": "The number of products a shopper has bought means how many different catalog items they ordered."}}
+  ]
+}

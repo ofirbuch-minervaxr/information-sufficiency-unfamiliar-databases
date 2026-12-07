@@ -1,0 +1,308 @@
+{
+  "db_id": "electronics_store",
+  "domain": "electronics retail chain",
+  "meta": {"domain_group": "retail", "author_model": "sonnet", "spec_version": 1},
+  "tables": [
+    {
+      "name": "stores",
+      "description": "One row per shop in the chain.",
+      "columns": [
+        {"name": "store_id", "type": "INTEGER", "pk": true, "doc": "Shop identifier."},
+        {"name": "store_name", "type": "TEXT", "label": true, "doc": "Branch name."},
+        {"name": "city", "type": "TEXT", "doc": "City where the shop is."},
+        {"name": "format", "type": "INTEGER", "doc": "1 = mall unit, 2 = street shop, 3 = outlet warehouse."}
+      ],
+      "rows": [
+        [1, "Vega", "Haifa", 2], [2, "Orion", "Tel Aviv", 1], [3, "Lyra", "Jerusalem", 3],
+        [4, "Atlas", "Beersheba", 1], [5, "Rigel", "Haifa", 1], [6, "Mira", "Netanya", 2],
+        [7, "Altair", "Tel Aviv", 3], [8, "Sirius", "Ashdod", 1], [9, "Draco", "Eilat", 2],
+        [10, "Capella", "Rehovot", 3]
+      ]
+    },
+    {
+      "name": "products",
+      "description": "One row per product model on sale.",
+      "columns": [
+        {"name": "product_id", "type": "INTEGER", "pk": true, "doc": "Product identifier."},
+        {"name": "product_name", "type": "TEXT", "label": true, "doc": "Model name."},
+        {"name": "category", "type": "TEXT", "doc": "Kind of device."},
+        {"name": "brand", "type": "TEXT", "doc": "Manufacturer's brand."},
+        {"name": "guarantee_months", "type": "INTEGER", "doc": "Maker's free guarantee, from purchase."}
+      ],
+      "rows": [
+        [1, "Aurora", "TV", "Nimbus", 24], [2, "Comet", "Phone", "Zentek", 12],
+        [3, "Falcon", "Laptop", "Polara", 12], [4, "Drift", "Audio", "Kestrel", 6],
+        [5, "Ember", "TV", "Polara", 12], [6, "Glide", "Phone", "Nimbus", 24],
+        [7, "Halo", "Laptop", "Zentek", 36], [8, "Ivy", "Audio", "Nimbus", 12],
+        [9, "Jade", "Phone", "Kestrel", 12], [10, "Koi", "Laptop", "Kestrel", 24],
+        [11, "Lumo", "TV", "Zentek", 12], [12, "Moss", "Audio", "Polara", 24]
+      ]
+    },
+    {
+      "name": "sales",
+      "description": "One row per single item sold.",
+      "columns": [
+        {"name": "sale_id", "type": "INTEGER", "pk": true, "doc": "Sale identifier."},
+        {"name": "store_id", "type": "INTEGER", "doc": "Shop credited with the sale."},
+        {"name": "product_id", "type": "INTEGER", "doc": "Product bought."},
+        {"name": "sold_on", "type": "TEXT", "doc": "Purchase date."},
+        {"name": "channel", "type": "INTEGER", "doc": "1 = shop till, 2 = our website, 3 = outside marketplace."},
+        {"name": "paid", "type": "INTEGER", "doc": "Item price paid in shekels, excluding warranty."}
+      ],
+      "rows": [
+        [1, 1, 2, "2026-09-03", 1, 2400], [2, 2, 1, "2026-09-10", 2, 4200],
+        [3, 1, 4, "2026-09-18", 3, 350], [4, 3, 3, "2026-09-25", 1, 5100],
+        [5, 1, 6, "2026-10-02", 2, 3100], [6, 2, 7, "2026-10-06", 1, 6800],
+        [7, 5, 9, "2026-10-09", 3, 1500], [8, 1, 5, "2026-10-14", 1, 3300],
+        [9, 4, 10, "2026-10-20", 2, 4700], [10, 6, 2, "2026-10-27", 1, 2300],
+        [11, 2, 8, "2026-11-04", 2, 600], [12, 5, 1, "2026-11-12", 1, 3900]
+      ]
+    },
+    {
+      "name": "returns",
+      "description": "One row per item brought back and refunded.",
+      "columns": [
+        {"name": "return_id", "type": "INTEGER", "pk": true, "doc": "Return identifier."},
+        {"name": "sale_id", "type": "INTEGER", "doc": "Sale being reversed."},
+        {"name": "returned_on", "type": "TEXT", "doc": "Date the item came back."},
+        {"name": "reason", "type": "INTEGER", "doc": "1 = faulty, 2 = changed mind, 3 = wrong item, 4 = delivery damage."},
+        {"name": "refund", "type": "INTEGER", "doc": "Shekels paid back to the customer."}
+      ],
+      "rows": [
+        [1, 3, "2026-09-22", 2, 300], [2, 2, "2026-09-30", 4, 4200],
+        [3, 1, "2026-10-05", 1, 2400], [4, 5, "2026-10-08", 3, 3100],
+        [5, 8, "2026-10-17", 1, 3300], [6, 7, "2026-10-19", 2, 1350],
+        [7, 6, "2026-10-30", 2, 6100], [8, 10, "2026-11-06", 1, 2300],
+        [9, 11, "2026-11-09", 3, 600], [10, 9, "2026-11-15", 4, 4500]
+      ]
+    },
+    {
+      "name": "warranties",
+      "description": "One row per extended warranty bought with an item.",
+      "columns": [
+        {"name": "warranty_id", "type": "INTEGER", "pk": true, "doc": "Warranty identifier."},
+        {"name": "sale_id", "type": "INTEGER", "doc": "Sale it covers."},
+        {"name": "plan", "type": "INTEGER", "doc": "1 = parts and labour, 2 = accidental damage, 3 = express swap."},
+        {"name": "term_months", "type": "INTEGER", "doc": "Length of extended cover, from purchase."},
+        {"name": "fee", "type": "INTEGER", "doc": "Warranty price in shekels."}
+      ],
+      "rows": [
+        [1, 1, 2, 36, 260], [2, 2, 1, 24, 320], [3, 3, 1, 12, 60],
+        [4, 4, 2, 24, 450], [5, 5, 2, 12, 190], [6, 6, 3, 36, 780],
+        [7, 8, 1, 12, 180], [8, 9, 2, 24, 420], [9, 10, 3, 12, 210],
+        [10, 11, 1, 12, 80], [11, 12, 1, 36, 390]
+      ]
+    },
+    {
+      "name": "claims",
+      "description": "One row per claim on an extended warranty.",
+      "columns": [
+        {"name": "claim_id", "type": "INTEGER", "pk": true, "doc": "Claim identifier."},
+        {"name": "warranty_id", "type": "INTEGER", "doc": "Warranty claimed against."},
+        {"name": "filed_on", "type": "TEXT", "doc": "Date the claim was filed."},
+        {"name": "outcome", "type": "INTEGER", "doc": "1 = still open, 2 = accepted, 3 = declined."},
+        {"name": "lab_cost", "type": "INTEGER", "doc": "Shekels the repair lab charged us."}
+      ],
+      "rows": [
+        [1, 1, "2026-09-15", 3, 90], [2, 2, "2026-09-17", 2, 0],
+        [3, 4, "2026-10-04", 2, 220], [4, 6, "2026-10-12", 3, 120],
+        [5, 7, "2026-10-15", 2, 0], [6, 4, "2026-10-21", 3, 90],
+        [7, 8, "2026-10-22", 2, 950], [8, 9, "2026-10-30", 2, 340],
+        [9, 4, "2026-11-18", 1, 0], [10, 11, "2026-11-20", 1, 0]
+      ]
+    }
+  ],
+  "foreign_keys": [
+    ["sales.store_id", "stores.store_id"],
+    ["sales.product_id", "products.product_id"],
+    ["returns.sale_id", "sales.sale_id"],
+    ["warranties.sale_id", "sales.sale_id"],
+    ["claims.warranty_id", "warranties.warranty_id"]
+  ],
+  "glossary": [
+    {"term": "Boomerang sale", "definition": "A sale returned within 7 days of purchase."},
+    {"term": "ShieldPlus cover", "definition": "A warranty on plan 2 or 3."},
+    {"term": "Blue Ribbon product", "definition": "A product with a maker's guarantee of 24 months or more."}
+  ],
+  "questions": [
+    {"id": "q01", "text": "How many items did we sell through an outside marketplace?",
+     "sql": "SELECT COUNT(*) FROM sales WHERE channel = 3",
+     "needs_columns": ["sales.channel"],
+     "concepts": {"sales.channel": "which items sold through an outside marketplace"},
+     "needs_docs": [{"column": "sales.channel", "fact": "code 3 means an outside marketplace"}]},
+    {"id": "q02", "text": "What did we pay back to customers who simply changed their mind?",
+     "sql": "SELECT SUM(refund) FROM returns WHERE reason = 2",
+     "needs_columns": ["returns.refund", "returns.reason"],
+     "concepts": {"returns.refund": "how much we paid back", "returns.reason": "customers who changed their mind"},
+     "needs_docs": [{"column": "returns.reason", "fact": "code 2 means the customer changed their mind"}]},
+    {"id": "q03", "text": "How much did shoppers pay for the items they ordered on our website in October 2026?",
+     "sql": "SELECT SUM(paid) FROM sales WHERE channel = 2 AND sold_on LIKE '2026-10%'",
+     "needs_columns": ["sales.paid", "sales.channel", "sales.sold_on"],
+     "concepts": {"sales.paid": "how much shoppers paid", "sales.channel": "which items were ordered on our website",
+                  "sales.sold_on": "when each item was ordered"},
+     "needs_docs": [{"column": "sales.channel", "fact": "code 2 means our website"}]},
+    {"id": "q04", "text": "Which brand's devices brought in the most at the point of sale?",
+     "sql": "SELECT p.brand FROM sales s JOIN products p ON p.product_id = s.product_id GROUP BY p.brand ORDER BY SUM(s.paid) DESC LIMIT 1",
+     "needs_columns": ["products.brand", "sales.paid"],
+     "concepts": {"products.brand": "which brand each device is", "sales.paid": "money taken at the point of sale"},
+     "needs_docs": []},
+    {"id": "q05", "text": "Of all the warranty claims, how many did we turn down?",
+     "sql": "SELECT COUNT(*) FROM claims WHERE outcome = 3",
+     "needs_columns": ["claims.outcome"],
+     "concepts": {"claims.outcome": "whether a claim was turned down"},
+     "needs_docs": [{"column": "claims.outcome", "fact": "code 3 means the claim was declined"}]},
+    {"id": "q06", "text": "What has the repair lab charged us for the claims we accepted?",
+     "sql": "SELECT SUM(lab_cost) FROM claims WHERE outcome = 2",
+     "needs_columns": ["claims.lab_cost", "claims.outcome"],
+     "concepts": {"claims.lab_cost": "what the repair lab charged us", "claims.outcome": "whether we accepted the claim"},
+     "needs_docs": [{"column": "claims.outcome", "fact": "code 2 means the claim was accepted"}]},
+    {"id": "q07", "text": "Tell me the number of extended warranties we sold that cover accidental damage.",
+     "sql": "SELECT COUNT(*) FROM warranties WHERE plan = 2",
+     "needs_columns": ["warranties.plan"],
+     "concepts": {"warranties.plan": "whether a warranty covers accidental damage"},
+     "needs_docs": [{"column": "warranties.plan", "fact": "plan 2 is accidental damage cover"}]},
+    {"id": "q08", "text": "In which cities do we run outlet warehouses?",
+     "sql": "SELECT DISTINCT city FROM stores WHERE format = 3",
+     "needs_columns": ["stores.city", "stores.format"],
+     "concepts": {"stores.city": "the city of each shop", "stores.format": "which shops are outlet warehouses"},
+     "needs_docs": [{"column": "stores.format", "fact": "format 3 is an outlet warehouse"}]},
+    {"id": "q09", "text": "Count the extended warranties that run longer than two years.",
+     "sql": "SELECT COUNT(*) FROM warranties WHERE term_months > 24",
+     "needs_columns": ["warranties.term_months"],
+     "concepts": {"warranties.term_months": "how long each extended warranty runs"},
+     "needs_docs": []},
+    {"id": "q10", "text": "How many Boomerang sales have we had?",
+     "sql": "SELECT COUNT(*) FROM returns r JOIN sales s ON s.sale_id = r.sale_id WHERE julianday(r.returned_on) - julianday(s.sold_on) <= 7",
+     "needs_columns": ["sales.sold_on", "returns.returned_on"],
+     "concepts": {"sales.sold_on": "when each item was bought", "returns.returned_on": "when it was brought back"},
+     "needs_docs": [],
+     "needs_terms": ["Boomerang sale"]},
+    {"id": "q11", "text": "What have we collected in fees for ShieldPlus cover?",
+     "sql": "SELECT SUM(fee) FROM warranties WHERE plan IN (2, 3)",
+     "needs_columns": ["warranties.fee", "warranties.plan"],
+     "concepts": {"warranties.fee": "fees collected on warranties", "warranties.plan": "which cover each warranty is on"},
+     "needs_docs": [],
+     "needs_terms": ["ShieldPlus cover"]},
+    {"id": "q12", "text": "Since 1 October 2026, how many sales of Blue Ribbon products have we made?",
+     "sql": "SELECT COUNT(*) FROM sales s JOIN products p ON p.product_id = s.product_id WHERE p.guarantee_months >= 24 AND s.sold_on >= '2026-10-01'",
+     "needs_columns": ["products.guarantee_months", "sales.sold_on"],
+     "concepts": {"products.guarantee_months": "the maker's guarantee on each product", "sales.sold_on": "when each item was sold"},
+     "needs_docs": [],
+     "needs_terms": ["Blue Ribbon product"]},
+    {"id": "q13", "text": "On average, how many days after purchase is a faulty item returned for a refund?",
+     "sql": "SELECT AVG(julianday(r.returned_on) - julianday(s.sold_on)) FROM returns r JOIN sales s ON s.sale_id = r.sale_id WHERE r.reason = 1",
+     "needs_columns": ["sales.sold_on", "returns.returned_on", "returns.reason"],
+     "concepts": {"sales.sold_on": "when the item was bought", "returns.returned_on": "when it came back",
+                  "returns.reason": "whether the item was faulty"},
+     "needs_docs": [{"column": "returns.reason", "fact": "code 1 means the item was faulty"}]}
+  ],
+  "ambiguous": [
+    {"id": "a01", "text": "Which product category is our biggest seller?",
+     "readings": [
+       {"gloss": "category with the most items sold",
+        "sql": "SELECT p.category FROM sales s JOIN products p ON p.product_id = s.product_id GROUP BY p.category ORDER BY COUNT(*) DESC LIMIT 1",
+        "columns": ["products.category"]},
+       {"gloss": "category that took the most money",
+        "sql": "SELECT p.category FROM sales s JOIN products p ON p.product_id = s.product_id GROUP BY p.category ORDER BY SUM(s.paid) DESC LIMIT 1",
+        "columns": ["products.category", "sales.paid"]}
+     ],
+     "needs_columns": ["products.category", "sales.paid"],
+     "concepts": {"products.category": "each product's category", "sales.paid": "how much money each sale took"},
+     "needs_docs": [],
+     "resolving_note": {"table": "products", "text": "Categories are compared as sellers by the number of items sold."}},
+    {"id": "a02", "text": "How much did we make from extended warranties?",
+     "readings": [
+       {"gloss": "total warranty fees collected",
+        "sql": "SELECT SUM(fee) FROM warranties",
+        "columns": ["warranties.fee"]},
+       {"gloss": "warranty fees left after repair lab charges",
+        "sql": "SELECT (SELECT SUM(fee) FROM warranties) - (SELECT SUM(lab_cost) FROM claims)",
+        "columns": ["warranties.fee", "claims.lab_cost"]}
+     ],
+     "needs_columns": ["warranties.fee", "claims.lab_cost"],
+     "concepts": {"warranties.fee": "fees from extended warranties", "claims.lab_cost": "repair charges set against the warranties"},
+     "needs_docs": [],
+     "resolving_note": {"table": "warranties", "text": "Money made on warranties means fees collected, before repair charges."}},
+    {"id": "a03", "text": "What was the money value of our October 2026 returns?",
+     "readings": [
+       {"gloss": "money refunded for items returned that month",
+        "sql": "SELECT SUM(refund) FROM returns WHERE returned_on LIKE '2026-10%'",
+        "columns": ["returns.refund", "returns.returned_on"]},
+       {"gloss": "original purchase price of the items returned that month",
+        "sql": "SELECT SUM(s.paid) FROM returns r JOIN sales s ON s.sale_id = r.sale_id WHERE r.returned_on LIKE '2026-10%'",
+        "columns": ["sales.paid", "returns.returned_on"]}
+     ],
+     "needs_columns": ["returns.refund", "sales.paid", "returns.returned_on"],
+     "concepts": {"returns.refund": "money refunded on returns", "sales.paid": "what the returned items sold for",
+                  "returns.returned_on": "which returns were in October 2026"},
+     "needs_docs": [],
+     "resolving_note": {"table": "returns", "text": "The value of returns is the amount actually refunded."}},
+    {"id": "a04", "text": "Which shop leads in warranty sales?",
+     "readings": [
+       {"gloss": "shop that sold the most warranties",
+        "sql": "SELECT st.store_name FROM warranties w JOIN sales s ON s.sale_id = w.sale_id JOIN stores st ON st.store_id = s.store_id GROUP BY st.store_id ORDER BY COUNT(*) DESC LIMIT 1",
+        "columns": ["stores.store_name"]},
+       {"gloss": "shop that collected the most in warranty fees",
+        "sql": "SELECT st.store_name FROM warranties w JOIN sales s ON s.sale_id = w.sale_id JOIN stores st ON st.store_id = s.store_id GROUP BY st.store_id ORDER BY SUM(w.fee) DESC LIMIT 1",
+        "columns": ["stores.store_name", "warranties.fee"]}
+     ],
+     "needs_columns": ["stores.store_name", "warranties.fee"],
+     "concepts": {"stores.store_name": "which shop it is", "warranties.fee": "money from warranty sales"},
+     "needs_docs": [],
+     "resolving_note": {"table": "stores", "text": "Shops are ranked on warranty sales by how many warranties they sold."}},
+    {"id": "a05", "text": "Which laptop is our biggest headache under warranty?",
+     "readings": [
+       {"gloss": "laptop with the most warranty claims",
+        "sql": "SELECT p.product_name FROM claims c JOIN warranties w ON w.warranty_id = c.warranty_id JOIN sales s ON s.sale_id = w.sale_id JOIN products p ON p.product_id = s.product_id WHERE p.category = 'Laptop' GROUP BY p.product_id ORDER BY COUNT(*) DESC LIMIT 1",
+        "columns": ["products.product_name", "products.category"]},
+       {"gloss": "laptop with the highest total repair lab charges",
+        "sql": "SELECT p.product_name FROM claims c JOIN warranties w ON w.warranty_id = c.warranty_id JOIN sales s ON s.sale_id = w.sale_id JOIN products p ON p.product_id = s.product_id WHERE p.category = 'Laptop' GROUP BY p.product_id ORDER BY SUM(c.lab_cost) DESC LIMIT 1",
+        "columns": ["products.product_name", "products.category", "claims.lab_cost"]}
+     ],
+     "needs_columns": ["products.product_name", "products.category", "claims.lab_cost"],
+     "concepts": {"products.product_name": "which laptop it is", "products.category": "which products are laptops",
+                  "claims.lab_cost": "how costly each laptop's repairs were"},
+     "needs_docs": [],
+     "resolving_note": {"table": "claims", "text": "A product's trouble under warranty is gauged by how many claims it draws."}},
+    {"id": "a06", "text": "How many laptop warranties have been put to use?",
+     "readings": [
+       {"gloss": "laptop warranties with any claim filed",
+        "sql": "SELECT COUNT(DISTINCT c.warranty_id) FROM claims c JOIN warranties w ON w.warranty_id = c.warranty_id JOIN sales s ON s.sale_id = w.sale_id JOIN products p ON p.product_id = s.product_id WHERE p.category = 'Laptop'",
+        "columns": ["products.category"]},
+       {"gloss": "laptop warranties with an accepted claim",
+        "sql": "SELECT COUNT(DISTINCT c.warranty_id) FROM claims c JOIN warranties w ON w.warranty_id = c.warranty_id JOIN sales s ON s.sale_id = w.sale_id JOIN products p ON p.product_id = s.product_id WHERE p.category = 'Laptop' AND c.outcome = 2",
+        "columns": ["products.category", "claims.outcome"]}
+     ],
+     "needs_columns": ["products.category", "claims.outcome"],
+     "concepts": {"products.category": "which warranties are on laptops", "claims.outcome": "whether a claim was accepted"},
+     "needs_docs": [{"column": "claims.outcome", "fact": "code 2 means the claim was accepted"}],
+     "resolving_note": {"table": "claims", "text": "Filing any claim puts a warranty to use, whatever the result."}},
+    {"id": "a07", "text": "How long is the longest warranty on any phone?",
+     "readings": [
+       {"gloss": "longest extended warranty sold on a phone",
+        "sql": "SELECT MAX(w.term_months) FROM warranties w JOIN sales s ON s.sale_id = w.sale_id JOIN products p ON p.product_id = s.product_id WHERE p.category = 'Phone'",
+        "columns": ["warranties.term_months", "products.category"]},
+       {"gloss": "longest maker's guarantee on a phone model",
+        "sql": "SELECT MAX(guarantee_months) FROM products WHERE category = 'Phone'",
+        "columns": ["products.guarantee_months", "products.category"]}
+     ],
+     "needs_columns": ["warranties.term_months", "products.guarantee_months", "products.category"],
+     "concepts": {"warranties.term_months": "length of the extended warranty", "products.guarantee_months": "length of the maker's warranty",
+                  "products.category": "which products are phones"},
+     "needs_docs": [],
+     "resolving_note": {"table": "warranties", "text": "Warranty length means our extended cover, not the maker's guarantee."}},
+    {"id": "a08", "text": "How many items were sold at the Vega shop?",
+     "readings": [
+       {"gloss": "all items credited to Vega, remote orders included",
+        "sql": "SELECT COUNT(*) FROM sales s JOIN stores st ON st.store_id = s.store_id WHERE st.store_name = 'Vega'",
+        "columns": ["stores.store_name"]},
+       {"gloss": "only items bought at the till in Vega",
+        "sql": "SELECT COUNT(*) FROM sales s JOIN stores st ON st.store_id = s.store_id WHERE st.store_name = 'Vega' AND s.channel = 1",
+        "columns": ["stores.store_name", "sales.channel"]}
+     ],
+     "needs_columns": ["stores.store_name", "sales.channel"],
+     "concepts": {"stores.store_name": "which shop is Vega", "sales.channel": "whether an item was bought at the shop itself"},
+     "needs_docs": [{"column": "sales.channel", "fact": "code 1 is the shop till, 2 and 3 are remote orders"}],
+     "resolving_note": {"table": "sales", "text": "Items sold at a shop include the website and marketplace orders credited to it."}}
+  ]
+}

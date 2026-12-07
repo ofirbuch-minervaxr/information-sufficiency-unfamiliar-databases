@@ -1,0 +1,250 @@
+{
+  "db_id": "newspaper_publisher",
+  "domain": "regional newspaper publisher",
+  "meta": {"domain_group": "media_library", "author_model": "haiku", "spec_version": 1},
+  "tables": [
+    {
+      "name": "subscribers",
+      "description": "One row per newspaper subscriber.",
+      "columns": [
+        {"name": "subscriber_id", "type": "INTEGER", "pk": true, "doc": "Unique subscriber identifier."},
+        {"name": "full_name", "type": "TEXT", "label": true, "doc": "Subscriber's full name."},
+        {"name": "town", "type": "TEXT", "doc": "Town where the subscriber lives."},
+        {"name": "route_id", "type": "INTEGER", "doc": "Delivery route that serves the subscriber."},
+        {"name": "plan_code", "type": "INTEGER", "doc": "Plan code: 7 = premium, 3 = standard, 5 = weekend only."}
+      ],
+      "rows": [
+        [1, "Dana Levi", "Haifa", 1, 7], [2, "Omer Cohen", "Haifa", 2, 3], [3, "Lior Ben-David", "Acre", 3, 7],
+        [4, "Noa Peretz", "Nazareth", 4, 5], [5, "Yossi Katz", "Karmiel", 5, 3], [6, "Maya Stern", "Haifa", 1, 5],
+        [7, "Eitan Gold", "Acre", 7, 7], [8, "Tamar Rosen", "Nazareth", 8, 3], [9, "Ido Mizrahi", "Karmiel", 9, 3],
+        [10, "Shira Dror", "Haifa", 10, 5], [11, "Amit Halevi", "Acre", 11, 3], [12, "Gal Ohana", "Nazareth", 1, 7]
+      ]
+    },
+    {
+      "name": "routes",
+      "description": "One row per delivery route.",
+      "columns": [
+        {"name": "route_id", "type": "INTEGER", "pk": true, "doc": "Unique route identifier."},
+        {"name": "route_name", "type": "TEXT", "label": true, "doc": "Name of the delivery route."},
+        {"name": "zone_code", "type": "TEXT", "doc": "Area code: A = urban core, B = suburban, C = rural."},
+        {"name": "start_time", "type": "TEXT", "doc": "Time the route leaves, 24-hour HH:MM."}
+      ],
+      "rows": [
+        [1, "Carmel North", "A", "04:30"], [2, "Carmel South", "B", "05:15"], [3, "Upper Galilee", "C", "04:45"],
+        [4, "Western Fields", "C", "06:00"], [5, "Ridge Road", "B", "05:30"], [6, "Valley Loop", "C", "06:15"],
+        [7, "Coastal Strip", "A", "04:20"], [8, "Industrial Park", "B", "05:40"], [9, "Hillside", "B", "04:55"],
+        [10, "Market Square", "A", "05:05"], [11, "Lakeside", "C", "06:30"], [12, "University Row", "B", "05:50"]
+      ]
+    },
+    {
+      "name": "editions",
+      "description": "One row per printed edition.",
+      "columns": [
+        {"name": "edition_id", "type": "INTEGER", "pk": true, "doc": "Unique edition identifier."},
+        {"name": "edition_title", "type": "TEXT", "label": true, "doc": "Issue number printed on the edition."},
+        {"name": "publish_date", "type": "TEXT", "doc": "Date the edition was published, YYYY-MM-DD."},
+        {"name": "edition_type", "type": "INTEGER", "doc": "Edition kind: 3 = daily, 8 = weekend, 5 = special."},
+        {"name": "page_count", "type": "INTEGER", "doc": "Number of printed pages in the edition."}
+      ],
+      "rows": [
+        [1, "Issue 101", "2026-01-05", 3, 24], [2, "Issue 102", "2026-01-10", 8, 30],
+        [3, "Issue 103", "2026-01-12", 3, 28], [4, "Issue 104", "2026-01-20", 5, 36],
+        [5, "Issue 105", "2026-02-02", 3, 24], [6, "Issue 106", "2026-02-07", 8, 52],
+        [7, "Issue 107", "2026-02-16", 3, 26], [8, "Issue 108", "2026-03-01", 5, 40],
+        [9, "Issue 109", "2026-03-09", 3, 24], [10, "Issue 110", "2026-03-14", 8, 56]
+      ]
+    },
+    {
+      "name": "deliveries",
+      "description": "One row per copy assigned to a subscriber.",
+      "columns": [
+        {"name": "delivery_id", "type": "INTEGER", "pk": true, "doc": "Unique delivery identifier."},
+        {"name": "subscriber_id", "type": "INTEGER", "doc": "Subscriber who should receive the copy."},
+        {"name": "edition_id", "type": "INTEGER", "doc": "Edition that was delivered."},
+        {"name": "status", "type": "INTEGER", "doc": "Outcome: 1 = delivered, 2 = missed, 3 = redelivered."},
+        {"name": "delay_minutes", "type": "INTEGER", "doc": "Minutes the delivery ran late, 0 when on time."}
+      ],
+      "rows": [
+        [1, 1, 1, 2, 0], [2, 2, 1, 2, 0], [3, 3, 2, 1, 25], [4, 6, 1, 2, 0],
+        [5, 7, 2, 3, 60], [6, 9, 3, 1, 5], [7, 1, 3, 2, 0], [8, 4, 4, 1, 0],
+        [9, 10, 5, 3, 45], [10, 9, 5, 1, 15], [11, 3, 6, 2, 0], [12, 11, 7, 1, 30]
+      ]
+    },
+    {
+      "name": "advertisements",
+      "description": "One row per advertisement placed in an edition.",
+      "columns": [
+        {"name": "ad_id", "type": "INTEGER", "pk": true, "doc": "Unique advertisement identifier."},
+        {"name": "advertiser", "type": "TEXT", "label": true, "doc": "Company that placed the ad."},
+        {"name": "edition_id", "type": "INTEGER", "doc": "Edition in which the ad runs."},
+        {"name": "ad_size", "type": "INTEGER", "doc": "Ad format: 6 = full page, 2 = half page, 9 = quarter page."},
+        {"name": "booked_usd", "type": "REAL", "doc": "Agreed price in US dollars for the ad."}
+      ],
+      "rows": [
+        [1, "Carmel Motors", 1, 6, 400.0], [2, "Bayside Bakery", 1, 9, 300.0],
+        [3, "Northern Bank", 3, 2, 700.0], [4, "Carmel Motors", 4, 6, 150.0],
+        [5, "City Pharmacy", 5, 9, 200.0], [6, "Valley Furniture", 6, 2, 600.0],
+        [7, "Northern Bank", 8, 6, 1100.0], [8, "Bayside Bakery", 7, 9, 250.0],
+        [9, "Harbor Insurance", 9, 2, 650.0], [10, "Carmel Motors", 10, 9, 100.0]
+      ]
+    }
+  ],
+  "foreign_keys": [
+    ["subscribers.route_id", "routes.route_id"],
+    ["deliveries.subscriber_id", "subscribers.subscriber_id"],
+    ["deliveries.edition_id", "editions.edition_id"],
+    ["advertisements.edition_id", "editions.edition_id"]
+  ],
+  "glossary": [
+    {"term": "Dawn Circuit", "definition": "A delivery route whose start time is before 05:00."},
+    {"term": "Harbor Sponsor", "definition": "An advertiser whose total booked amount is above 600 US dollars."},
+    {"term": "Blue Ribbon Edition", "definition": "An edition with more than 30 printed pages."}
+  ],
+  "questions": [
+    {"id": "q01", "text": "How many subscribers live in Haifa?",
+     "sql": "SELECT COUNT(*) FROM subscribers WHERE town = 'Haifa'",
+     "needs_columns": ["subscribers.town"],
+     "concepts": {"subscribers.town": "where subscribers live"},
+     "needs_docs": []},
+    {"id": "q02", "text": "How many deliveries were missed?",
+     "sql": "SELECT COUNT(*) FROM deliveries WHERE status = 2",
+     "needs_columns": ["deliveries.status"],
+     "concepts": {"deliveries.status": "whether a copy was missed"},
+     "needs_docs": [{"column": "deliveries.status", "fact": "code 2 means the copy was missed"}]},
+    {"id": "q03", "text": "How many copies had to be sent out again?",
+     "sql": "SELECT COUNT(*) FROM deliveries WHERE status = 3",
+     "needs_columns": ["deliveries.status"],
+     "concepts": {"deliveries.status": "whether a copy had to be sent again"},
+     "needs_docs": [{"column": "deliveries.status", "fact": "code 3 means the copy was redelivered"}]},
+    {"id": "q04", "text": "What is the total booked amount for ads in Special editions?",
+     "sql": "SELECT SUM(a.booked_usd) FROM advertisements a JOIN editions e ON a.edition_id = e.edition_id WHERE e.edition_type = 5",
+     "needs_columns": ["advertisements.booked_usd", "editions.edition_type"],
+     "concepts": {"advertisements.booked_usd": "agreed price of each ad", "editions.edition_type": "which kind of issue an edition is"},
+     "needs_docs": [{"column": "editions.edition_type", "fact": "code 5 means a special edition"}]},
+    {"id": "q05", "text": "When did the weekend edition with the most pages come out?",
+     "sql": "SELECT publish_date FROM editions WHERE edition_type = 8 ORDER BY page_count DESC LIMIT 1",
+     "needs_columns": ["editions.publish_date", "editions.edition_type", "editions.page_count"],
+     "concepts": {"editions.publish_date": "when an edition came out", "editions.edition_type": "whether it is a weekend issue", "editions.page_count": "how many pages an edition has"},
+     "needs_docs": [{"column": "editions.edition_type", "fact": "code 8 means a weekend edition"}]},
+    {"id": "q06", "text": "Which route serves the most subscribers?",
+     "sql": "SELECT r.route_name FROM routes r JOIN subscribers s ON s.route_id = r.route_id GROUP BY r.route_id ORDER BY COUNT(*) DESC, r.route_name LIMIT 1",
+     "needs_columns": ["routes.route_name"],
+     "concepts": {"routes.route_name": "name of each delivery route"},
+     "needs_docs": []},
+    {"id": "q07", "text": "What is the total booked amount of full-page ads?",
+     "sql": "SELECT SUM(booked_usd) FROM advertisements WHERE ad_size = 6",
+     "needs_columns": ["advertisements.booked_usd", "advertisements.ad_size"],
+     "concepts": {"advertisements.booked_usd": "agreed price of each ad", "advertisements.ad_size": "the format of each ad"},
+     "needs_docs": [{"column": "advertisements.ad_size", "fact": "code 6 means a full-page ad"}]},
+    {"id": "q08", "text": "How many different advertisers bought a quarter-page ad?",
+     "sql": "SELECT COUNT(DISTINCT advertiser) FROM advertisements WHERE ad_size = 9",
+     "needs_columns": ["advertisements.advertiser", "advertisements.ad_size"],
+     "concepts": {"advertisements.advertiser": "which company placed each ad", "advertisements.ad_size": "the format of each ad"},
+     "needs_docs": [{"column": "advertisements.ad_size", "fact": "code 9 means a quarter-page ad"}]},
+    {"id": "q09", "text": "Which premium subscribers in Acre are on our books?",
+     "sql": "SELECT full_name FROM subscribers WHERE plan_code = 7 AND town = 'Acre' ORDER BY full_name",
+     "needs_columns": ["subscribers.full_name", "subscribers.plan_code", "subscribers.town"],
+     "concepts": {"subscribers.full_name": "names of subscribers", "subscribers.plan_code": "which plan each subscriber holds", "subscribers.town": "where subscribers live"},
+     "needs_docs": [{"column": "subscribers.plan_code", "fact": "code 7 means the premium plan"}]},
+    {"id": "q10", "text": "How many subscribers are served by a Dawn Circuit route?",
+     "sql": "SELECT COUNT(*) FROM subscribers s JOIN routes r ON s.route_id = r.route_id WHERE r.start_time < '05:00'",
+     "needs_columns": ["routes.start_time"],
+     "concepts": {"routes.start_time": "when each route leaves"},
+     "needs_docs": [],
+     "needs_terms": ["Dawn Circuit"]},
+    {"id": "q11", "text": "How many Harbor Sponsors did we have?",
+     "sql": "SELECT COUNT(*) FROM (SELECT advertiser FROM advertisements GROUP BY advertiser HAVING SUM(booked_usd) > 600)",
+     "needs_columns": ["advertisements.advertiser", "advertisements.booked_usd"],
+     "concepts": {"advertisements.advertiser": "which company placed the ads", "advertisements.booked_usd": "agreed price of each ad"},
+     "needs_docs": [],
+     "needs_terms": ["Harbor Sponsor"]},
+    {"id": "q12", "text": "How many Blue Ribbon Editions did we publish?",
+     "sql": "SELECT COUNT(*) FROM editions WHERE page_count > 30",
+     "needs_columns": ["editions.page_count"],
+     "concepts": {"editions.page_count": "how many pages an edition has"},
+     "needs_docs": [],
+     "needs_terms": ["Blue Ribbon Edition"]}
+  ],
+  "ambiguous": [
+    {"id": "a01", "text": "Which advertiser is our top account?",
+     "readings": [
+       {"gloss": "advertiser with the most ads", "sql": "SELECT advertiser FROM advertisements GROUP BY advertiser ORDER BY COUNT(*) DESC, advertiser LIMIT 1", "columns": ["advertisements.advertiser"]},
+       {"gloss": "advertiser with the largest total booked amount", "sql": "SELECT advertiser FROM advertisements GROUP BY advertiser ORDER BY SUM(booked_usd) DESC LIMIT 1", "columns": ["advertisements.advertiser", "advertisements.booked_usd"]}
+     ],
+     "needs_columns": ["advertisements.advertiser", "advertisements.booked_usd"],
+     "concepts": {"advertisements.advertiser": "which company placed the ads", "advertisements.booked_usd": "agreed price of each ad"},
+     "needs_docs": [],
+     "resolving_note": {"table": "advertisements", "text": "A top account is the advertiser that places the most ads."}},
+    {"id": "a02", "text": "Which route is in the most trouble?",
+     "readings": [
+       {"gloss": "route with the most missed deliveries", "sql": "SELECT r.route_name FROM deliveries d JOIN subscribers s ON d.subscriber_id = s.subscriber_id JOIN routes r ON s.route_id = r.route_id WHERE d.status = 2 GROUP BY r.route_id ORDER BY COUNT(*) DESC, r.route_name LIMIT 1", "columns": ["routes.route_name", "deliveries.status"]},
+       {"gloss": "route with the most minutes of lateness", "sql": "SELECT r.route_name FROM deliveries d JOIN subscribers s ON d.subscriber_id = s.subscriber_id JOIN routes r ON s.route_id = r.route_id WHERE d.status <> 2 GROUP BY r.route_id ORDER BY SUM(d.delay_minutes) DESC LIMIT 1", "columns": ["routes.route_name", "deliveries.status", "deliveries.delay_minutes"]}
+     ],
+     "needs_columns": ["routes.route_name", "deliveries.status", "deliveries.delay_minutes"],
+     "concepts": {"routes.route_name": "name of each delivery route", "deliveries.status": "whether a copy was missed", "deliveries.delay_minutes": "how late each delivery ran"},
+     "needs_docs": [{"column": "deliveries.status", "fact": "code 2 means the copy was missed"}],
+     "resolving_note": {"table": "deliveries", "text": "Trouble means copies that were missed, not minutes of lateness."}},
+    {"id": "a03", "text": "Which zone is our biggest?",
+     "readings": [
+       {"gloss": "zone with the most routes", "sql": "SELECT zone_code FROM routes GROUP BY zone_code ORDER BY COUNT(*) DESC, zone_code LIMIT 1", "columns": ["routes.zone_code"]},
+       {"gloss": "zone with the most subscribers", "sql": "SELECT r.zone_code FROM subscribers s JOIN routes r ON s.route_id = r.route_id GROUP BY r.zone_code ORDER BY COUNT(*) DESC, r.zone_code LIMIT 1", "columns": ["routes.zone_code"]}
+     ],
+     "needs_columns": ["routes.zone_code"],
+     "concepts": {"routes.zone_code": "which area a route covers"},
+     "needs_docs": [{"column": "routes.zone_code", "fact": "code A is urban core, B suburban, C rural"}],
+     "resolving_note": {"table": "routes", "text": "Biggest zone means the zone with the most routes."}},
+    {"id": "a04", "text": "Which edition is our biggest?",
+     "readings": [
+       {"gloss": "edition sent to the most households", "sql": "SELECT e.edition_title FROM editions e JOIN deliveries d ON d.edition_id = e.edition_id GROUP BY e.edition_id ORDER BY COUNT(*) DESC, e.edition_title LIMIT 1", "columns": ["editions.edition_title"]},
+       {"gloss": "edition with the most pages", "sql": "SELECT edition_title FROM editions ORDER BY page_count DESC LIMIT 1", "columns": ["editions.edition_title", "editions.page_count"]}
+     ],
+     "needs_columns": ["editions.edition_title", "editions.page_count"],
+     "concepts": {"editions.edition_title": "name of each edition", "editions.page_count": "how many pages an edition has"},
+     "needs_docs": [],
+     "resolving_note": {"table": "deliveries", "text": "Biggest means the edition sent to the most households."}},
+    {"id": "a05", "text": "How many copies went out to our Haifa subscribers?",
+     "readings": [
+       {"gloss": "every copy sent out to them, missed ones included",
+        "sql": "SELECT COUNT(*) FROM deliveries d JOIN subscribers s ON s.subscriber_id = d.subscriber_id WHERE s.town = 'Haifa'",
+        "columns": ["subscribers.town"]},
+       {"gloss": "only the copies that reached them",
+        "sql": "SELECT COUNT(*) FROM deliveries d JOIN subscribers s ON s.subscriber_id = d.subscriber_id WHERE s.town = 'Haifa' AND d.status <> 2",
+        "columns": ["subscribers.town", "deliveries.status"]}
+     ],
+     "needs_columns": ["subscribers.town", "deliveries.status"],
+     "concepts": {"subscribers.town": "which subscribers are in Haifa", "deliveries.status": "whether a copy reached its subscriber"},
+     "needs_docs": [{"column": "deliveries.status", "fact": "code 2 means missed"}],
+     "resolving_note": {"table": "deliveries", "text": "A copy counts as gone out once it leaves the depot, whether or not it arrives."}},
+    {"id": "a06", "text": "Which ad format is our biggest seller?",
+     "readings": [
+       {"gloss": "format used in the most ads", "sql": "SELECT ad_size FROM advertisements GROUP BY ad_size ORDER BY COUNT(*) DESC, ad_size LIMIT 1", "columns": ["advertisements.ad_size"]},
+       {"gloss": "format with the largest total booked amount", "sql": "SELECT ad_size FROM advertisements GROUP BY ad_size ORDER BY SUM(booked_usd) DESC LIMIT 1", "columns": ["advertisements.ad_size", "advertisements.booked_usd"]}
+     ],
+     "needs_columns": ["advertisements.ad_size", "advertisements.booked_usd"],
+     "concepts": {"advertisements.ad_size": "the format of each ad", "advertisements.booked_usd": "agreed price of each ad"},
+     "needs_docs": [{"column": "advertisements.ad_size", "fact": "codes 6, 2 and 9 mean full, half and quarter page"}],
+     "resolving_note": {"table": "advertisements", "text": "Biggest seller means the format that appears in the most ads."}},
+    {"id": "a07", "text": "Which month was our busiest for printing?",
+     "readings": [
+       {"gloss": "month with the most editions", "sql": "SELECT substr(publish_date, 1, 7) FROM editions GROUP BY substr(publish_date, 1, 7) ORDER BY COUNT(*) DESC LIMIT 1", "columns": ["editions.publish_date"]},
+       {"gloss": "month with the most printed pages", "sql": "SELECT substr(publish_date, 1, 7) FROM editions GROUP BY substr(publish_date, 1, 7) ORDER BY SUM(page_count) DESC LIMIT 1", "columns": ["editions.publish_date", "editions.page_count"]}
+     ],
+     "needs_columns": ["editions.publish_date", "editions.page_count"],
+     "concepts": {"editions.publish_date": "when each edition was published", "editions.page_count": "how many pages an edition has"},
+     "needs_docs": [],
+     "resolving_note": {"table": "editions", "text": "Busiest month means the month with the most editions published."}},
+    {"id": "a08", "text": "How many subscribers have had delivery problems?",
+     "readings": [
+       {"gloss": "subscribers who had a copy missed",
+        "sql": "SELECT COUNT(DISTINCT subscriber_id) FROM deliveries WHERE status = 2",
+        "columns": ["deliveries.status"]},
+       {"gloss": "subscribers who had a copy missed or late",
+        "sql": "SELECT COUNT(DISTINCT subscriber_id) FROM deliveries WHERE status = 2 OR delay_minutes > 0",
+        "columns": ["deliveries.status", "deliveries.delay_minutes"]}
+     ],
+     "needs_columns": ["deliveries.status", "deliveries.delay_minutes"],
+     "concepts": {"deliveries.status": "whether a copy was missed", "deliveries.delay_minutes": "how late each delivery ran"},
+     "needs_docs": [{"column": "deliveries.status", "fact": "code 2 means missed"}],
+     "resolving_note": {"table": "deliveries", "text": "A delivery problem means a missed copy; running late is not counted as one."}}
+  ]
+}

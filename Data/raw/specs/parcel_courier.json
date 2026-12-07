@@ -1,0 +1,278 @@
+{
+  "db_id": "parcel_courier",
+  "domain": "parcel courier network",
+  "meta": {"domain_group": "logistics", "author_model": "opus", "spec_version": 1},
+  "tables": [
+    {
+      "name": "depots",
+      "description": "One row per sorting depot in the network.",
+      "columns": [
+        {"name": "depot_id", "type": "INTEGER", "pk": true, "doc": "Unique depot identifier."},
+        {"name": "depot_name", "type": "TEXT", "label": true, "doc": "Operating name of the depot."},
+        {"name": "city", "type": "TEXT", "doc": "City where the depot stands."},
+        {"name": "sort_capacity", "type": "INTEGER", "doc": "Sorting throughput in parcels per hour at full staffing."}
+      ],
+      "rows": [
+        [1, "North Gate", "Haifa", 900], [2, "Bayside", "Ashdod", 650], [3, "Central Yard", "Tel Aviv", 1200],
+        [4, "Hill Point", "Jerusalem", 1300], [5, "Desert Link", "Beersheba", 400], [6, "Valley Stop", "Afula", 300],
+        [7, "Coast Line", "Netanya", 550], [8, "Lake Post", "Tiberias", 250], [9, "Park Side", "Rishon", 700],
+        [10, "East Ridge", "Modiin", 450]
+      ]
+    },
+    {
+      "name": "drivers",
+      "description": "One row per courier driver.",
+      "columns": [
+        {"name": "driver_id", "type": "INTEGER", "pk": true, "doc": "Unique driver identifier."},
+        {"name": "driver_name", "type": "TEXT", "label": true, "doc": "Full name of the driver."},
+        {"name": "depot_id", "type": "INTEGER", "doc": "Home depot the driver works from."},
+        {"name": "vehicle_type", "type": "INTEGER", "doc": "Vehicle code: 1 = cargo bike, 2 = van, 3 = box truck."},
+        {"name": "hired_on", "type": "TEXT", "doc": "Hiring date in YYYY-MM-DD format."}
+      ],
+      "rows": [
+        [1, "Avi Cohen", 1, 2, "2019-03-10"], [2, "Rina Levi", 3, 1, "2022-06-01"], [3, "Tal Mizrahi", 3, 2, "2020-11-15"],
+        [4, "Dan Peretz", 2, 3, "2018-01-20"], [5, "Shira Katz", 4, 2, "2023-02-05"], [6, "Eli Biton", 3, 3, "2021-09-12"],
+        [7, "Noam Azulay", 1, 1, "2024-04-30"], [8, "Yael Friedman", 5, 2, "2017-08-08"], [9, "Gil Amar", 2, 1, "2022-12-01"],
+        [10, "Maya Ohana", 4, 3, "2020-05-19"], [11, "Omri Dahan", 3, 2, "2025-01-07"]
+      ]
+    },
+    {
+      "name": "customers",
+      "description": "One row per sender with a courier account.",
+      "columns": [
+        {"name": "customer_id", "type": "INTEGER", "pk": true, "doc": "Unique customer identifier."},
+        {"name": "customer_name", "type": "TEXT", "label": true, "doc": "Business or personal name of the sender."},
+        {"name": "account_tier", "type": "INTEGER", "doc": "Account code: 1 = pay-as-you-go, 2 = business contract, 3 = enterprise."},
+        {"name": "city", "type": "TEXT", "doc": "City of the sender's pickup address."}
+      ],
+      "rows": [
+        [1, "Olive Press Ltd", 2, "Haifa"], [2, "Daniel Shapiro", 1, "Tel Aviv"], [3, "Bright Books", 3, "Tel Aviv"],
+        [4, "Gadget Hub", 3, "Jerusalem"], [5, "Miri Golan", 1, "Ashdod"], [6, "Sun Pharm", 2, "Beersheba"],
+        [7, "Leaf and Co", 2, "Haifa"], [8, "Ron Bar", 1, "Jerusalem"], [9, "Nova Prints", 3, "Netanya"],
+        [10, "Ella Stern", 1, "Tel Aviv"]
+      ]
+    },
+    {
+      "name": "parcels",
+      "description": "One row per parcel booked for delivery.",
+      "columns": [
+        {"name": "parcel_id", "type": "INTEGER", "pk": true, "doc": "Unique parcel identifier."},
+        {"name": "customer_id", "type": "INTEGER", "doc": "Customer who sent the parcel."},
+        {"name": "depot_id", "type": "INTEGER", "doc": "Depot where the parcel was first sorted."},
+        {"name": "service_level", "type": "INTEGER", "doc": "Service code: 1 = economy, 2 = standard, 3 = next-day."},
+        {"name": "weight", "type": "REAL", "doc": "Parcel weight in pounds."},
+        {"name": "declared_value", "type": "REAL", "doc": "Value declared by the sender, in euros."},
+        {"name": "booked_on", "type": "TEXT", "doc": "Booking date in YYYY-MM-DD format."}
+      ],
+      "rows": [
+        [1, 1, 1, 2, 4.5, 120.0, "2026-09-02"], [2, 3, 3, 3, 1.2, 45.0, "2026-09-03"], [3, 2, 3, 1, 12.0, 300.0, "2026-09-03"],
+        [4, 4, 4, 3, 2.0, 650.0, "2026-09-05"], [5, 5, 2, 2, 30.0, 80.0, "2026-09-06"], [6, 6, 5, 1, 8.5, 210.0, "2026-09-08"],
+        [7, 3, 3, 2, 3.3, 95.0, "2026-09-10"], [8, 7, 1, 3, 15.0, 560.0, "2026-09-11"], [9, 9, 2, 2, 6.0, 150.0, "2026-09-12"],
+        [10, 4, 4, 1, 22.0, 400.0, "2026-09-14"], [11, 10, 3, 3, 0.8, 60.0, "2026-09-15"], [12, 8, 2, 2, 9.4, 340.0, "2026-09-16"]
+      ]
+    },
+    {
+      "name": "delivery_attempts",
+      "description": "One row per doorstep delivery attempt by a driver.",
+      "columns": [
+        {"name": "attempt_id", "type": "INTEGER", "pk": true, "doc": "Unique attempt identifier."},
+        {"name": "parcel_id", "type": "INTEGER", "doc": "Parcel the driver tried to deliver."},
+        {"name": "driver_id", "type": "INTEGER", "doc": "Driver who made the attempt."},
+        {"name": "attempted_on", "type": "TEXT", "doc": "Attempt date in YYYY-MM-DD format."},
+        {"name": "outcome", "type": "INTEGER", "doc": "Result code: 1 = delivered, 2 = nobody home, 3 = refused, 4 = address not found."}
+      ],
+      "rows": [
+        [1, 1, 1, "2026-09-03", 1], [2, 2, 2, "2026-09-05", 2], [3, 2, 3, "2026-09-05", 1],
+        [4, 3, 6, "2026-09-05", 3], [5, 4, 5, "2026-09-06", 1], [6, 5, 4, "2026-09-08", 2],
+        [7, 5, 9, "2026-09-09", 4], [8, 6, 8, "2026-09-10", 1], [9, 7, 2, "2026-09-11", 1],
+        [10, 8, 7, "2026-09-12", 2], [11, 8, 1, "2026-09-13", 1], [12, 9, 9, "2026-09-13", 1]
+      ]
+    }
+  ],
+  "foreign_keys": [
+    ["drivers.depot_id", "depots.depot_id"],
+    ["parcels.customer_id", "customers.customer_id"],
+    ["parcels.depot_id", "depots.depot_id"],
+    ["delivery_attempts.parcel_id", "parcels.parcel_id"],
+    ["delivery_attempts.driver_id", "drivers.driver_id"]
+  ],
+  "glossary": [
+    {"term": "Harbor Hub", "definition": "Our depot in the city of Ashdod."},
+    {"term": "Night Owl driver", "definition": "A driver hired before 2021."},
+    {"term": "Red Card parcel", "definition": "A parcel with a declared value above 300."}
+  ],
+  "questions": [
+    {"id": "q01", "text": "What is the combined hourly sorting throughput of our Haifa and Tel Aviv depots?",
+     "sql": "SELECT SUM(sort_capacity) FROM depots WHERE city IN ('Haifa', 'Tel Aviv')",
+     "needs_columns": ["depots.sort_capacity", "depots.city"],
+     "concepts": {"depots.sort_capacity": "each depot's hourly sorting throughput", "depots.city": "which city each depot is in"},
+     "needs_docs": [{"column": "depots.sort_capacity", "fact": "capacity is measured in parcels per hour"}]},
+    {"id": "q02", "text": "In total, how many delivery attempts ended with the parcel handed over?",
+     "sql": "SELECT COUNT(*) FROM delivery_attempts WHERE outcome = 1",
+     "needs_columns": ["delivery_attempts.outcome"],
+     "concepts": {"delivery_attempts.outcome": "whether an attempt ended with the parcel handed over"},
+     "needs_docs": [{"column": "delivery_attempts.outcome", "fact": "code 1 means the parcel was delivered"}]},
+    {"id": "q03", "text": "Which of our drivers ride cargo bikes?",
+     "sql": "SELECT driver_name FROM drivers WHERE vehicle_type = 1 ORDER BY driver_name",
+     "needs_columns": ["drivers.vehicle_type", "drivers.driver_name"],
+     "concepts": {"drivers.vehicle_type": "what each driver rides", "drivers.driver_name": "who the drivers are"},
+     "needs_docs": [{"column": "drivers.vehicle_type", "fact": "code 1 means cargo bike"}]},
+    {"id": "q04", "text": "What is the total declared value in euros of next-day parcels?",
+     "sql": "SELECT SUM(declared_value) FROM parcels WHERE service_level = 3",
+     "needs_columns": ["parcels.declared_value", "parcels.service_level"],
+     "concepts": {"parcels.declared_value": "the declared value of each parcel", "parcels.service_level": "whether a parcel was sent next-day"},
+     "needs_docs": [{"column": "parcels.service_level", "fact": "code 3 means next-day service"},
+                    {"column": "parcels.declared_value", "fact": "declared value is in euros"}]},
+    {"id": "q05", "text": "Count the parcels heavier than 10 pounds.",
+     "sql": "SELECT COUNT(*) FROM parcels WHERE weight > 10",
+     "needs_columns": ["parcels.weight"],
+     "concepts": {"parcels.weight": "how heavy each parcel is"},
+     "needs_docs": [{"column": "parcels.weight", "fact": "weight is recorded in pounds"}]},
+    {"id": "q06", "text": "For our enterprise accounts, how many parcels did they book altogether?",
+     "sql": "SELECT COUNT(*) FROM parcels p JOIN customers c ON c.customer_id = p.customer_id WHERE c.account_tier = 3",
+     "needs_columns": ["customers.account_tier"],
+     "concepts": {"customers.account_tier": "whether a sender holds an enterprise account"},
+     "needs_docs": [{"column": "customers.account_tier", "fact": "code 3 means enterprise"}]},
+    {"id": "q07", "text": "Harbor Hub was the first sort point for how many parcels?",
+     "sql": "SELECT COUNT(*) FROM parcels p JOIN depots d ON d.depot_id = p.depot_id WHERE d.city = 'Ashdod'",
+     "needs_columns": ["depots.city"],
+     "concepts": {"depots.city": "where each depot is located"},
+     "needs_docs": [],
+     "needs_terms": ["Harbor Hub"]},
+    {"id": "q08", "text": "Which Night Owl driver names show up on at least one delivery attempt?",
+     "sql": "SELECT DISTINCT d.driver_name FROM drivers d JOIN delivery_attempts a ON a.driver_id = d.driver_id WHERE d.hired_on < '2021-01-01' ORDER BY d.driver_name",
+     "needs_columns": ["drivers.hired_on", "drivers.driver_name"],
+     "concepts": {"drivers.hired_on": "when each driver joined", "drivers.driver_name": "the drivers' names"},
+     "needs_docs": [],
+     "needs_terms": ["Night Owl driver"]},
+    {"id": "q09", "text": "Of every Red Card parcel we carry, how many have reached the recipient?",
+     "sql": "SELECT COUNT(DISTINCT p.parcel_id) FROM parcels p JOIN delivery_attempts a ON a.parcel_id = p.parcel_id WHERE p.declared_value > 300 AND a.outcome = 1",
+     "needs_columns": ["parcels.declared_value", "delivery_attempts.outcome"],
+     "concepts": {"parcels.declared_value": "the declared value of each parcel", "delivery_attempts.outcome": "whether a parcel reached the recipient"},
+     "needs_docs": [{"column": "delivery_attempts.outcome", "fact": "code 1 means the parcel was delivered"}],
+     "needs_terms": ["Red Card parcel"]},
+    {"id": "q10", "text": "Who sent the single heaviest parcel?",
+     "sql": "SELECT c.customer_name FROM customers c JOIN parcels p ON p.customer_id = c.customer_id ORDER BY p.weight DESC LIMIT 1",
+     "needs_columns": ["parcels.weight", "customers.customer_name"],
+     "concepts": {"parcels.weight": "how heavy each parcel is", "customers.customer_name": "who the senders are"},
+     "needs_docs": []},
+    {"id": "q11", "text": "List the senders who booked a parcel between 8 and 14 September 2026.",
+     "sql": "SELECT DISTINCT c.customer_name FROM customers c JOIN parcels p ON p.customer_id = c.customer_id WHERE p.booked_on BETWEEN '2026-09-08' AND '2026-09-14' ORDER BY c.customer_name",
+     "needs_columns": ["parcels.booked_on", "customers.customer_name"],
+     "concepts": {"parcels.booked_on": "when each parcel was booked", "customers.customer_name": "the senders' names"},
+     "needs_docs": []},
+    {"id": "q12", "text": "Name the drivers who had a parcel refused at the door.",
+     "sql": "SELECT DISTINCT d.driver_name FROM drivers d JOIN delivery_attempts a ON a.driver_id = d.driver_id WHERE a.outcome = 3 ORDER BY d.driver_name",
+     "needs_columns": ["delivery_attempts.outcome", "drivers.driver_name"],
+     "concepts": {"delivery_attempts.outcome": "whether the recipient refused the parcel", "drivers.driver_name": "the drivers' names"},
+     "needs_docs": [{"column": "delivery_attempts.outcome", "fact": "code 3 means the parcel was refused"}]}
+  ],
+  "ambiguous": [
+    {"id": "a01", "text": "How many parcels came from Jerusalem?",
+     "readings": [
+       {"gloss": "parcels whose sender is based in Jerusalem",
+        "sql": "SELECT COUNT(*) FROM parcels p JOIN customers c ON c.customer_id = p.customer_id WHERE c.city = 'Jerusalem'",
+        "columns": ["customers.city"]},
+       {"gloss": "parcels first sorted at a Jerusalem depot",
+        "sql": "SELECT COUNT(*) FROM parcels p JOIN depots d ON d.depot_id = p.depot_id WHERE d.city = 'Jerusalem'",
+        "columns": ["depots.city"]}
+     ],
+     "needs_columns": ["customers.city", "depots.city"],
+     "concepts": {"customers.city": "where a sender is based", "depots.city": "where a parcel entered our network"},
+     "needs_docs": [],
+     "resolving_note": {"table": "parcels", "text": "A parcel comes from its sender's city, whichever depot sorted it first."}},
+    {"id": "a02", "text": "How many stops did Rina Levi complete?",
+     "readings": [
+       {"gloss": "every doorstep visit she made",
+        "sql": "SELECT COUNT(*) FROM delivery_attempts a JOIN drivers d ON d.driver_id = a.driver_id WHERE d.driver_name = 'Rina Levi'",
+        "columns": ["drivers.driver_name"]},
+       {"gloss": "only the visits that ended in a handover",
+        "sql": "SELECT COUNT(*) FROM delivery_attempts a JOIN drivers d ON d.driver_id = a.driver_id WHERE d.driver_name = 'Rina Levi' AND a.outcome = 1",
+        "columns": ["drivers.driver_name", "delivery_attempts.outcome"]}
+     ],
+     "needs_columns": ["drivers.driver_name", "delivery_attempts.outcome"],
+     "concepts": {"drivers.driver_name": "which driver Rina Levi is", "delivery_attempts.outcome": "whether a visit ended in a handover"},
+     "needs_docs": [{"column": "delivery_attempts.outcome", "fact": "code 1 means the parcel was delivered"}],
+     "resolving_note": {"table": "drivers", "text": "A driver's completed stops include every doorstep visit, handover or not."}},
+    {"id": "a03", "text": "How many business customers do we have?",
+     "readings": [
+       {"gloss": "customers on the business-contract tier only",
+        "sql": "SELECT COUNT(*) FROM customers WHERE account_tier = 2",
+        "columns": ["customers.account_tier"]},
+       {"gloss": "customers on the business-contract or enterprise tier",
+        "sql": "SELECT COUNT(*) FROM customers WHERE account_tier IN (2, 3)",
+        "columns": ["customers.account_tier"]}
+     ],
+     "needs_columns": ["customers.account_tier"],
+     "concepts": {"customers.account_tier": "what kind of account each customer holds"},
+     "needs_docs": [{"column": "customers.account_tier", "fact": "code 2 is business contract and code 3 is enterprise"}],
+     "resolving_note": {"table": "customers", "text": "Business customers are those on the business-contract tier, not enterprise accounts."}},
+    {"id": "a04", "text": "How much weight has Gil Amar hauled on his rounds?",
+     "readings": [
+       {"gloss": "weight of every parcel he attempted",
+        "sql": "SELECT SUM(p.weight) FROM parcels p WHERE p.parcel_id IN (SELECT a.parcel_id FROM delivery_attempts a JOIN drivers d ON d.driver_id = a.driver_id WHERE d.driver_name = 'Gil Amar')",
+        "columns": ["drivers.driver_name", "parcels.weight"]},
+       {"gloss": "weight of the parcels he actually delivered",
+        "sql": "SELECT SUM(p.weight) FROM parcels p WHERE p.parcel_id IN (SELECT a.parcel_id FROM delivery_attempts a JOIN drivers d ON d.driver_id = a.driver_id WHERE d.driver_name = 'Gil Amar' AND a.outcome = 1)",
+        "columns": ["drivers.driver_name", "parcels.weight", "delivery_attempts.outcome"]}
+     ],
+     "needs_columns": ["drivers.driver_name", "parcels.weight", "delivery_attempts.outcome"],
+     "concepts": {"drivers.driver_name": "which driver Gil Amar is", "parcels.weight": "how much each parcel weighs", "delivery_attempts.outcome": "whether he handed the parcel over"},
+     "needs_docs": [{"column": "parcels.weight", "fact": "weight is recorded in pounds"},
+                    {"column": "delivery_attempts.outcome", "fact": "code 1 means the parcel was delivered"}],
+     "resolving_note": {"table": "delivery_attempts", "text": "Gil Amar's hauled weight includes every parcel he took to a door, delivered or not."}},
+    {"id": "a05", "text": "How many parcels did we handle on 5 September 2026?",
+     "readings": [
+       {"gloss": "parcels booked that day",
+        "sql": "SELECT COUNT(*) FROM parcels WHERE booked_on = '2026-09-05'",
+        "columns": ["parcels.booked_on"]},
+       {"gloss": "parcels with a doorstep attempt that day",
+        "sql": "SELECT COUNT(DISTINCT parcel_id) FROM delivery_attempts WHERE attempted_on = '2026-09-05'",
+        "columns": ["delivery_attempts.attempted_on"]}
+     ],
+     "needs_columns": ["parcels.booked_on", "delivery_attempts.attempted_on"],
+     "concepts": {"parcels.booked_on": "when a parcel was booked", "delivery_attempts.attempted_on": "when a parcel was taken to the door"},
+     "needs_docs": [],
+     "resolving_note": {"table": "parcels", "text": "Parcels handled on a given day are the ones booked that day."}},
+    {"id": "a06", "text": "How many drivers did we have working in September 2026?",
+     "readings": [
+       {"gloss": "drivers hired by the end of that month",
+        "sql": "SELECT COUNT(*) FROM drivers WHERE hired_on <= '2026-09-30'",
+        "columns": ["drivers.hired_on"]},
+       {"gloss": "drivers who made a delivery attempt that month",
+        "sql": "SELECT COUNT(DISTINCT driver_id) FROM delivery_attempts WHERE attempted_on LIKE '2026-09%'",
+        "columns": ["delivery_attempts.attempted_on"]}
+     ],
+     "needs_columns": ["drivers.hired_on", "delivery_attempts.attempted_on"],
+     "concepts": {"drivers.hired_on": "when each driver joined", "delivery_attempts.attempted_on": "when drivers were out on rounds"},
+     "needs_docs": [],
+     "resolving_note": {"table": "drivers", "text": "Drivers working in a month are all drivers hired by the end of that month."}},
+    {"id": "a07", "text": "How many delivery attempts were made in the week of 7 September 2026?",
+     "readings": [
+       {"gloss": "Monday 7 to Sunday 13 September",
+        "sql": "SELECT COUNT(*) FROM delivery_attempts WHERE attempted_on BETWEEN '2026-09-07' AND '2026-09-13'",
+        "columns": ["delivery_attempts.attempted_on"]},
+       {"gloss": "Sunday 6 to Saturday 12 September",
+        "sql": "SELECT COUNT(*) FROM delivery_attempts WHERE attempted_on BETWEEN '2026-09-06' AND '2026-09-12'",
+        "columns": ["delivery_attempts.attempted_on"]}
+     ],
+     "needs_columns": ["delivery_attempts.attempted_on"],
+     "concepts": {"delivery_attempts.attempted_on": "when each attempt was made"},
+     "needs_docs": [],
+     "resolving_note": {"table": "delivery_attempts", "text": "For attempt counts, a week runs Monday to Sunday."}},
+    {"id": "a08", "text": "How many next-day parcels have we had?",
+     "readings": [
+       {"gloss": "all parcels booked as next-day",
+        "sql": "SELECT COUNT(*) FROM parcels WHERE service_level = 3",
+        "columns": ["parcels.service_level"]},
+       {"gloss": "next-day parcels that were delivered",
+        "sql": "SELECT COUNT(DISTINCT p.parcel_id) FROM parcels p JOIN delivery_attempts a ON a.parcel_id = p.parcel_id WHERE p.service_level = 3 AND a.outcome = 1",
+        "columns": ["parcels.service_level", "delivery_attempts.outcome"]}
+     ],
+     "needs_columns": ["parcels.service_level", "delivery_attempts.outcome"],
+     "concepts": {"parcels.service_level": "whether a parcel was sent next-day", "delivery_attempts.outcome": "whether the parcel was delivered"},
+     "needs_docs": [{"column": "parcels.service_level", "fact": "code 3 means next-day service"},
+                    {"column": "delivery_attempts.outcome", "fact": "code 1 means the parcel was delivered"}],
+     "resolving_note": {"table": "parcels", "text": "Next-day parcels we have had include every one booked, delivered or not."}}
+  ]
+}

@@ -1,0 +1,300 @@
+{
+  "db_id": "recruiting",
+  "domain": "company hiring pipeline",
+  "meta": {"domain_group": "human_resources", "author_model": "opus", "spec_version": 1},
+  "tables": [
+    {
+      "name": "departments",
+      "description": "One row per department that hires staff.",
+      "columns": [
+        {"name": "dept_id", "type": "INTEGER", "pk": true, "doc": "Unique department identifier."},
+        {"name": "dept_name", "type": "TEXT", "label": true, "doc": "Department name."},
+        {"name": "site", "type": "TEXT", "doc": "City of the office where the department sits."}
+      ],
+      "rows": [
+        [1, "Engineering", "Tel Aviv"], [2, "Data Science", "Tel Aviv"], [3, "Sales", "Haifa"],
+        [4, "Marketing", "Haifa"], [5, "Finance", "Jerusalem"], [6, "Legal", "Jerusalem"],
+        [7, "Support", "Beersheba"], [8, "Design", "Tel Aviv"], [9, "Operations", "Haifa"],
+        [10, "People", "Jerusalem"]
+      ]
+    },
+    {
+      "name": "openings",
+      "description": "One row per job opening posted by a department.",
+      "columns": [
+        {"name": "opening_id", "type": "INTEGER", "pk": true, "doc": "Unique opening identifier."},
+        {"name": "dept_id", "type": "INTEGER", "doc": "The department that owns the opening."},
+        {"name": "title", "type": "TEXT", "label": true, "doc": "Job title of the opening."},
+        {"name": "level", "type": "INTEGER", "doc": "Seniority grade: 1 = junior, 2 = mid, 3 = senior, 4 = lead."},
+        {"name": "opened_on", "type": "TEXT", "doc": "Date the opening was posted, YYYY-MM-DD."}
+      ],
+      "rows": [
+        [1, 1, "Backend Engineer", 2, "2026-01-10"], [2, 1, "Engineering Lead", 4, "2026-02-03"],
+        [3, 2, "Data Analyst", 1, "2026-01-20"], [4, 2, "ML Engineer", 3, "2026-03-05"],
+        [5, 3, "Account Executive", 2, "2026-02-15"], [6, 3, "Sales Director", 4, "2026-04-01"],
+        [7, 4, "Content Writer", 1, "2026-03-12"], [8, 5, "Controller", 3, "2026-02-25"],
+        [9, 7, "Support Agent", 1, "2026-01-05"], [10, 8, "Product Designer", 2, "2026-04-10"],
+        [11, 3, "Sales Ops Manager", 3, "2026-05-02"], [12, 6, "Legal Counsel", 4, "2026-05-20"]
+      ]
+    },
+    {
+      "name": "candidates",
+      "description": "One row per person who applied to us.",
+      "columns": [
+        {"name": "candidate_id", "type": "INTEGER", "pk": true, "doc": "Unique candidate identifier."},
+        {"name": "full_name", "type": "TEXT", "label": true, "doc": "Candidate full name."},
+        {"name": "source", "type": "INTEGER", "doc": "Channel: 1 = employee referral, 2 = job board, 3 = agency, 4 = career site."},
+        {"name": "city", "type": "TEXT", "doc": "City where the candidate lives."},
+        {"name": "years_exp", "type": "INTEGER", "doc": "Years of relevant work experience."}
+      ],
+      "rows": [
+        [1, "Avi Cohen", 2, "Tel Aviv", 5], [2, "Rina Levi", 1, "Haifa", 8],
+        [3, "Tomer Katz", 4, "Jerusalem", 2], [4, "Shira Mor", 1, "Tel Aviv", 11],
+        [5, "Eitan Bar", 3, "Haifa", 6], [6, "Noa Peretz", 2, "Tel Aviv", 3],
+        [7, "Gal Adler", 1, "Beersheba", 4], [8, "Yael Sason", 3, "Tel Aviv", 9],
+        [9, "Ido Friedman", 4, "Haifa", 1], [10, "Maya Golan", 2, "Jerusalem", 7],
+        [11, "Lior Azulay", 1, "Tel Aviv", 10], [12, "Dana Shalev", 4, "Haifa", 5]
+      ]
+    },
+    {
+      "name": "applications",
+      "description": "One row per candidate applying to one opening.",
+      "columns": [
+        {"name": "application_id", "type": "INTEGER", "pk": true, "doc": "Unique application identifier."},
+        {"name": "opening_id", "type": "INTEGER", "doc": "The opening applied to."},
+        {"name": "candidate_id", "type": "INTEGER", "doc": "The candidate who applied."},
+        {"name": "applied_on", "type": "TEXT", "doc": "Date the application arrived, YYYY-MM-DD."},
+        {"name": "asked_pay", "type": "INTEGER", "doc": "Requested yearly salary in thousands of US dollars."}
+      ],
+      "rows": [
+        [1, 1, 1, "2026-01-15", 95], [2, 2, 4, "2026-02-10", 180], [3, 3, 3, "2026-01-25", 60],
+        [4, 4, 2, "2026-03-10", 150], [5, 5, 6, "2026-02-20", 85], [6, 6, 11, "2026-04-05", 200],
+        [7, 1, 9, "2026-01-18", 70], [8, 7, 12, "2026-03-15", 55], [9, 8, 8, "2026-03-01", 140],
+        [10, 9, 7, "2026-01-08", 45], [11, 10, 10, "2026-04-15", 100], [12, 2, 5, "2026-02-12", 170]
+      ]
+    },
+    {
+      "name": "interviews",
+      "description": "One row per interview held for an application.",
+      "columns": [
+        {"name": "interview_id", "type": "INTEGER", "pk": true, "doc": "Unique interview identifier."},
+        {"name": "application_id", "type": "INTEGER", "doc": "The application being interviewed."},
+        {"name": "kind", "type": "INTEGER", "doc": "Interview format: 1 = phone screen, 2 = technical, 3 = panel, 4 = hiring manager."},
+        {"name": "score", "type": "INTEGER", "doc": "Interviewer verdict: 1 = strong yes, 2 = yes, 3 = no, 4 = strong no."},
+        {"name": "duration", "type": "INTEGER", "doc": "Interview length in minutes."},
+        {"name": "held_on", "type": "TEXT", "doc": "Date of the interview, YYYY-MM-DD."}
+      ],
+      "rows": [
+        [1, 1, 1, 2, 30, "2026-01-20"], [2, 1, 2, 1, 90, "2026-01-27"], [3, 2, 4, 2, 60, "2026-02-15"],
+        [4, 2, 3, 1, 120, "2026-02-22"], [5, 4, 2, 3, 75, "2026-03-15"], [6, 5, 1, 2, 25, "2026-02-25"],
+        [7, 6, 3, 1, 150, "2026-04-12"], [8, 7, 2, 4, 60, "2026-01-25"], [9, 9, 4, 2, 45, "2026-03-08"],
+        [10, 11, 3, 3, 90, "2026-04-22"], [11, 12, 1, 2, 30, "2026-02-16"], [12, 3, 2, 2, 60, "2026-01-30"]
+      ]
+    },
+    {
+      "name": "offers",
+      "description": "One row per job offer sent for an application.",
+      "columns": [
+        {"name": "offer_id", "type": "INTEGER", "pk": true, "doc": "Unique offer identifier."},
+        {"name": "application_id", "type": "INTEGER", "doc": "The application the offer answers."},
+        {"name": "base_pay", "type": "INTEGER", "doc": "Offered yearly base salary in thousands of US dollars."},
+        {"name": "status", "type": "INTEGER", "doc": "Offer outcome: 1 = pending, 2 = accepted, 3 = declined, 4 = rescinded."},
+        {"name": "sent_on", "type": "TEXT", "doc": "Date the offer was sent, YYYY-MM-DD."}
+      ],
+      "rows": [
+        [1, 1, 92, 2, "2026-02-02"], [2, 2, 185, 3, "2026-03-01"], [3, 6, 180, 2, "2026-04-20"],
+        [4, 5, 80, 2, "2026-03-05"], [5, 9, 135, 1, "2026-03-20"], [6, 3, 58, 2, "2026-02-05"],
+        [7, 12, 190, 2, "2026-03-02"], [8, 4, 145, 3, "2026-03-25"], [9, 11, 98, 4, "2026-05-01"],
+        [10, 10, 44, 3, "2026-01-20"]
+      ]
+    }
+  ],
+  "foreign_keys": [
+    ["openings.dept_id", "departments.dept_id"],
+    ["applications.opening_id", "openings.opening_id"],
+    ["applications.candidate_id", "candidates.candidate_id"],
+    ["interviews.application_id", "applications.application_id"],
+    ["offers.application_id", "applications.application_id"]
+  ],
+  "glossary": [
+    {"term": "Keystone role", "definition": "An opening at lead level."},
+    {"term": "Sunrise referral", "definition": "A candidate who came through an employee referral."},
+    {"term": "Bar-raiser round", "definition": "A panel interview."}
+  ],
+  "questions": [
+    {"id": "q01", "text": "Which people in our pipeline live in Haifa and bring more than five years of experience?",
+     "sql": "SELECT full_name FROM candidates WHERE city = 'Haifa' AND years_exp > 5 ORDER BY full_name",
+     "needs_columns": ["candidates.full_name", "candidates.city", "candidates.years_exp"],
+     "concepts": {"candidates.full_name": "which people", "candidates.city": "where they live", "candidates.years_exp": "years of experience"},
+     "needs_docs": []},
+    {"id": "q02", "text": "How many offers have been accepted so far?",
+     "sql": "SELECT COUNT(*) FROM offers WHERE status = 2",
+     "needs_columns": ["offers.status"],
+     "concepts": {"offers.status": "whether an offer was accepted"},
+     "needs_docs": [{"column": "offers.status", "fact": "status 2 means the offer was accepted"}]},
+    {"id": "q03", "text": "What was the average yearly base salary, in dollars, on offers that candidates turned down?",
+     "sql": "SELECT AVG(base_pay) * 1000 FROM offers WHERE status = 3",
+     "needs_columns": ["offers.base_pay", "offers.status"],
+     "concepts": {"offers.base_pay": "yearly base salary on each offer", "offers.status": "whether candidates turned the offer down"},
+     "needs_docs": [{"column": "offers.base_pay", "fact": "base pay is in thousands of US dollars"},
+                    {"column": "offers.status", "fact": "status 3 means the offer was declined"}]},
+    {"id": "q04", "text": "How many applicants were sent to us by recruiting agencies?",
+     "sql": "SELECT COUNT(*) FROM candidates WHERE source = 3",
+     "needs_columns": ["candidates.source"],
+     "concepts": {"candidates.source": "who sent each applicant to us"},
+     "needs_docs": [{"column": "candidates.source", "fact": "source 3 means a recruiting agency"}]},
+    {"id": "q05", "text": "In total, how many hours did we spend on technical interviews?",
+     "sql": "SELECT SUM(duration) / 60.0 FROM interviews WHERE kind = 2",
+     "needs_columns": ["interviews.duration", "interviews.kind"],
+     "concepts": {"interviews.duration": "how long each interview took", "interviews.kind": "whether an interview was technical"},
+     "needs_docs": [{"column": "interviews.duration", "fact": "duration is in minutes"},
+                    {"column": "interviews.kind", "fact": "kind 2 means a technical interview"}]},
+    {"id": "q06", "text": "List the senior-grade openings together with the department each belongs to.",
+     "sql": "SELECT o.title, d.dept_name FROM openings o JOIN departments d ON d.dept_id = o.dept_id WHERE o.level = 3 ORDER BY o.title",
+     "needs_columns": ["openings.title", "openings.level", "departments.dept_name"],
+     "concepts": {"openings.title": "the openings", "openings.level": "senior grade", "departments.dept_name": "the department each belongs to"},
+     "needs_docs": [{"column": "openings.level", "fact": "level 3 means senior"}]},
+    {"id": "q07", "text": "How many job applications arrived in February 2026?",
+     "sql": "SELECT COUNT(*) FROM applications WHERE applied_on LIKE '2026-02%'",
+     "needs_columns": ["applications.applied_on"],
+     "concepts": {"applications.applied_on": "when each application arrived"},
+     "needs_docs": []},
+    {"id": "q08", "text": "Show every department alongside the number of applications it has received, sorted from most to fewest.",
+     "sql": "SELECT d.dept_name, COUNT(*) AS n FROM applications a JOIN openings o ON o.opening_id = a.opening_id JOIN departments d ON d.dept_id = o.dept_id GROUP BY d.dept_id ORDER BY n DESC, d.dept_name",
+     "needs_columns": ["departments.dept_name"],
+     "concepts": {"departments.dept_name": "every department"},
+     "needs_docs": []},
+    {"id": "q09", "text": "How many applications came in for Keystone roles?",
+     "sql": "SELECT COUNT(*) FROM applications a JOIN openings o ON o.opening_id = a.opening_id WHERE o.level = 4",
+     "needs_columns": ["openings.level"],
+     "concepts": {"openings.level": "the grade of each role"},
+     "needs_docs": [{"column": "openings.level", "fact": "level 4 means lead"}],
+     "needs_terms": ["Keystone role"]},
+    {"id": "q10", "text": "Of our Sunrise referrals, how many said yes to an offer?",
+     "sql": "SELECT COUNT(DISTINCT c.candidate_id) FROM candidates c JOIN applications a ON a.candidate_id = c.candidate_id JOIN offers f ON f.application_id = a.application_id WHERE c.source = 1 AND f.status = 2",
+     "needs_columns": ["candidates.source", "offers.status"],
+     "concepts": {"candidates.source": "how each candidate came to us", "offers.status": "whether they said yes to an offer"},
+     "needs_docs": [{"column": "candidates.source", "fact": "source 1 means an employee referral"},
+                    {"column": "offers.status", "fact": "status 2 means the offer was accepted"}],
+     "needs_terms": ["Sunrise referral"]},
+    {"id": "q11", "text": "How many Bar-raiser rounds ended with a hire recommendation?",
+     "sql": "SELECT COUNT(*) FROM interviews WHERE kind = 3 AND score <= 2",
+     "needs_columns": ["interviews.kind", "interviews.score"],
+     "concepts": {"interviews.kind": "the format of each interview", "interviews.score": "whether it ended with a hire recommendation"},
+     "needs_docs": [{"column": "interviews.kind", "fact": "kind 3 means a panel interview"},
+                    {"column": "interviews.score", "fact": "scores 1 and 2 are yes verdicts"}],
+     "needs_terms": ["Bar-raiser round"]},
+    {"id": "q12", "text": "Who asked us for more than $120,000 a year?",
+     "sql": "SELECT c.full_name FROM candidates c JOIN applications a ON a.candidate_id = c.candidate_id WHERE a.asked_pay > 120 ORDER BY c.full_name",
+     "needs_columns": ["candidates.full_name", "applications.asked_pay"],
+     "concepts": {"candidates.full_name": "who asked us", "applications.asked_pay": "how much each person asked for a year"},
+     "needs_docs": [{"column": "applications.asked_pay", "fact": "asked pay is in thousands of US dollars"}]}
+  ],
+  "ambiguous": [
+    {"id": "a01", "text": "How many of our candidates found us through job sites?",
+     "readings": [
+       {"gloss": "outside job boards only",
+        "sql": "SELECT COUNT(*) FROM candidates WHERE source = 2",
+        "columns": ["candidates.source"]},
+       {"gloss": "outside job boards plus our own career site",
+        "sql": "SELECT COUNT(*) FROM candidates WHERE source IN (2, 4)",
+        "columns": ["candidates.source"]}
+     ],
+     "needs_columns": ["candidates.source"],
+     "concepts": {"candidates.source": "how each candidate found us"},
+     "needs_docs": [{"column": "candidates.source", "fact": "2 is a job board and 4 is our career site"}],
+     "resolving_note": {"table": "candidates", "text": "Job sites means outside job boards, not our own career site."}},
+    {"id": "a02", "text": "How many Haifa applications have we received?",
+     "readings": [
+       {"gloss": "applications from people who live in Haifa",
+        "sql": "SELECT COUNT(*) FROM applications a JOIN candidates c ON c.candidate_id = a.candidate_id WHERE c.city = 'Haifa'",
+        "columns": ["candidates.city"]},
+       {"gloss": "applications for jobs based at the Haifa office",
+        "sql": "SELECT COUNT(*) FROM applications a JOIN openings o ON o.opening_id = a.opening_id JOIN departments d ON d.dept_id = o.dept_id WHERE d.site = 'Haifa'",
+        "columns": ["departments.site"]}
+     ],
+     "needs_columns": ["candidates.city", "departments.site"],
+     "concepts": {"candidates.city": "where each applicant lives", "departments.site": "where each job is based"},
+     "needs_docs": [],
+     "resolving_note": {"table": "applications", "text": "A Haifa application is one sent by a Haifa resident, wherever the job is based."}},
+    {"id": "a03", "text": "How many of our offers fell through?",
+     "readings": [
+       {"gloss": "offers the candidate declined",
+        "sql": "SELECT COUNT(*) FROM offers WHERE status = 3",
+        "columns": ["offers.status"]},
+       {"gloss": "offers declined or rescinded",
+        "sql": "SELECT COUNT(*) FROM offers WHERE status IN (3, 4)",
+        "columns": ["offers.status"]}
+     ],
+     "needs_columns": ["offers.status"],
+     "concepts": {"offers.status": "whether an offer fell through"},
+     "needs_docs": [{"column": "offers.status", "fact": "3 is declined and 4 is rescinded"}],
+     "resolving_note": {"table": "offers", "text": "An offer fell through only when the candidate turned it down."}},
+    {"id": "a04", "text": "How big is our average offer?",
+     "readings": [
+       {"gloss": "average over all offers sent",
+        "sql": "SELECT AVG(base_pay) FROM offers",
+        "columns": ["offers.base_pay"]},
+       {"gloss": "average over accepted offers",
+        "sql": "SELECT AVG(base_pay) FROM offers WHERE status = 2",
+        "columns": ["offers.base_pay", "offers.status"]}
+     ],
+     "needs_columns": ["offers.base_pay", "offers.status"],
+     "concepts": {"offers.base_pay": "how big each offer is", "offers.status": "how each offer ended"},
+     "needs_docs": [{"column": "offers.base_pay", "fact": "base pay is in thousands of US dollars"},
+                    {"column": "offers.status", "fact": "status 2 means the offer was accepted"}],
+     "resolving_note": {"table": "offers", "text": "Offer size averages include pending, declined and rescinded offers too."}},
+    {"id": "a05", "text": "Which recruiting channel has brought us the most people?",
+     "readings": [
+       {"gloss": "channel with the most candidates",
+        "sql": "SELECT source FROM candidates GROUP BY source ORDER BY COUNT(*) DESC LIMIT 1",
+        "columns": ["candidates.source"]},
+       {"gloss": "channel with the most hires",
+        "sql": "SELECT c.source FROM candidates c JOIN applications a ON a.candidate_id = c.candidate_id JOIN offers f ON f.application_id = a.application_id WHERE f.status = 2 GROUP BY c.source ORDER BY COUNT(*) DESC LIMIT 1",
+        "columns": ["candidates.source", "offers.status"]}
+     ],
+     "needs_columns": ["candidates.source", "offers.status"],
+     "concepts": {"candidates.source": "which channel each person came through", "offers.status": "who actually joined"},
+     "needs_docs": [{"column": "candidates.source", "fact": "the codes name the channel a candidate came through"}, {"column": "offers.status", "fact": "status 2 means the offer was accepted"}],
+     "resolving_note": {"table": "candidates", "text": "The people a channel brought are everyone who came through it, hired or not."}},
+    {"id": "a06", "text": "What is the typical salary for our lead roles?",
+     "readings": [
+       {"gloss": "average salary we offered for lead openings",
+        "sql": "SELECT AVG(f.base_pay) FROM offers f JOIN applications a ON a.application_id = f.application_id JOIN openings o ON o.opening_id = a.opening_id WHERE o.level = 4",
+        "columns": ["offers.base_pay", "openings.level"]},
+       {"gloss": "average salary applicants asked for lead openings",
+        "sql": "SELECT AVG(a.asked_pay) FROM applications a JOIN openings o ON o.opening_id = a.opening_id WHERE o.level = 4",
+        "columns": ["applications.asked_pay", "openings.level"]}
+     ],
+     "needs_columns": ["offers.base_pay", "openings.level", "applications.asked_pay"],
+     "concepts": {"offers.base_pay": "what we offered for each role", "openings.level": "which openings are lead roles", "applications.asked_pay": "what applicants asked for"},
+     "needs_docs": [{"column": "openings.level", "fact": "level 4 means lead"}, {"column": "offers.base_pay", "fact": "base pay is in thousands of US dollars"}, {"column": "applications.asked_pay", "fact": "requested pay is in thousands of US dollars"}],
+     "resolving_note": {"table": "openings", "text": "A role's typical salary means what we offered for it, not what applicants asked."}},
+    {"id": "a07", "text": "What is our offer acceptance rate?",
+     "readings": [
+       {"gloss": "accepted offers out of every offer sent",
+        "sql": "SELECT AVG(status = 2) FROM offers",
+        "columns": ["offers.status"]},
+       {"gloss": "accepted offers out of those the candidate answered",
+        "sql": "SELECT AVG(status = 2) FROM offers WHERE status IN (2, 3)",
+        "columns": ["offers.status"]}
+     ],
+     "needs_columns": ["offers.status"],
+     "concepts": {"offers.status": "how each offer ended"},
+     "needs_docs": [{"column": "offers.status", "fact": "2 is accepted and 3 is declined"}],
+     "resolving_note": {"table": "offers", "text": "The acceptance rate counts every offer sent, including pending and rescinded ones."}},
+    {"id": "a08", "text": "Which interview format do we use the most?",
+     "readings": [
+       {"gloss": "format held the most times",
+        "sql": "SELECT kind FROM interviews GROUP BY kind ORDER BY COUNT(*) DESC LIMIT 1",
+        "columns": ["interviews.kind"]},
+       {"gloss": "format with the most interview minutes",
+        "sql": "SELECT kind FROM interviews GROUP BY kind ORDER BY SUM(duration) DESC LIMIT 1",
+        "columns": ["interviews.kind", "interviews.duration"]}
+     ],
+     "needs_columns": ["interviews.kind", "interviews.duration"],
+     "concepts": {"interviews.kind": "each interview format", "interviews.duration": "how much time each format takes"},
+     "needs_docs": [{"column": "interviews.kind", "fact": "the codes name the interview format"}],
+     "resolving_note": {"table": "interviews", "text": "Use of an interview format is counted in interviews held, not minutes."}}
+  ]
+}

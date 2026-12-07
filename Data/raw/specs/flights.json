@@ -1,98 +1,97 @@
 {
   "db_id": "flights",
-  "domain": "airline schedule and ticket bookings",
+  "domain": "airline flights and ticket bookings",
+  "meta": {"domain_group": "transport", "author_model": "sonnet", "spec_version": 1},
   "tables": [
     {
       "name": "airports",
-      "description": "One row per airport on the airline's network.",
+      "description": "One row per airport we serve.",
       "columns": [
-        {"name": "airport_id", "type": "INTEGER", "pk": true, "doc": "Internal number identifying the airport."},
-        {"name": "code", "type": "TEXT", "doc": "Three-letter code printed on tickets and boarding passes."},
-        {"name": "city", "type": "TEXT", "doc": "City the airport serves."},
-        {"name": "country", "type": "TEXT", "doc": "Country where the airport is located."}
+        {"name": "airport_id", "type": "INTEGER", "pk": true, "doc": "Airport identifier."},
+        {"name": "city", "type": "TEXT", "label": true, "doc": "City the airport serves."},
+        {"name": "handling", "type": "INTEGER", "doc": "Ground handling by: 1 = own staff, 2 = partner airline, 3 = contractor."}
       ],
       "rows": [
-        [1, "LIS", "Lisbon", "Portugal"], [2, "OPO", "Porto", "Portugal"], [3, "MAD", "Madrid", "Spain"],
-        [4, "BCN", "Barcelona", "Spain"], [5, "FRA", "Frankfurt", "Germany"], [6, "LHR", "London", "United Kingdom"],
-        [7, "JFK", "New York", "United States"], [8, "ATH", "Athens", "Greece"], [9, "DXB", "Dubai", "United Arab Emirates"]
+        [1, "Lisbon", 1], [2, "Porto", 3], [3, "Madrid", 2], [4, "Barcelona", 1], [5, "Frankfurt", 2],
+        [6, "London", 3], [7, "New York", 2], [8, "Athens", 3], [9, "Dubai", 2], [10, "Paris", 1]
       ]
     },
     {
       "name": "aircraft",
-      "description": "One row per aircraft in the fleet.",
+      "description": "One row per aircraft in our fleet.",
       "columns": [
-        {"name": "aircraft_id", "type": "INTEGER", "pk": true, "doc": "Fleet number identifying the aircraft."},
-        {"name": "tail", "type": "TEXT", "doc": "Registration mark painted on the aircraft."},
-        {"name": "model", "type": "TEXT", "doc": "Manufacturer and model name."},
-        {"name": "seats", "type": "INTEGER", "doc": "Number of passenger seats in the cabin layout."},
-        {"name": "max_range", "type": "INTEGER", "doc": "Longest distance the aircraft can fly with a full passenger load, in nautical miles."},
-        {"name": "flight_hours", "type": "INTEGER", "doc": "Flight hours logged since the aircraft's last major overhaul."}
+        {"name": "aircraft_id", "type": "INTEGER", "pk": true, "doc": "Fleet number."},
+        {"name": "tail", "type": "TEXT", "label": true, "doc": "Registration mark painted on the aircraft."},
+        {"name": "seats", "type": "INTEGER", "doc": "Passenger seats in the cabin."},
+        {"name": "max_range", "type": "INTEGER", "doc": "Longest full-load flight distance, in nautical miles."},
+        {"name": "flight_hours", "type": "INTEGER", "doc": "Hours flown since the last major overhaul."}
       ],
       "rows": [
-        [1, "CS-TNA", "Airbus A320neo", 174, 3100, 3850], [2, "CS-TNB", "Airbus A321LR", 200, 3800, 4610],
-        [3, "CS-TNC", "Airbus A320neo", 174, 3100, 1940], [4, "CS-TND", "Airbus A330-900", 298, 5900, 5230],
-        [5, "CS-TNE", "Airbus A350-900", 317, 7700, 2780], [6, "CS-TNF", "Boeing 787-9", 296, 7300, 6120],
-        [7, "CS-TNG", "Embraer E195-E2", 120, 2300, 410], [8, "CS-TNH", "Boeing 777-300ER", 396, 6950, 4050]
+        [1, "CS-TNA", 174, 3100, 3850], [2, "CS-TNB", 200, 3800, 4610], [3, "CS-TNC", 174, 3100, 1940],
+        [4, "CS-TND", 298, 5900, 5230], [5, "CS-TNE", 317, 7700, 2780], [6, "CS-TNF", 296, 7300, 6120],
+        [7, "CS-TNG", 120, 2300, 410], [8, "CS-TNH", 396, 6950, 4050], [9, "CS-TNI", 200, 3800, 1220],
+        [10, "CS-TNJ", 120, 2300, 3340]
       ]
     },
     {
       "name": "flights",
-      "description": "One row per scheduled flight departure.",
+      "description": "One row per flight on the timetable.",
       "columns": [
-        {"name": "flight_id", "type": "INTEGER", "pk": true, "doc": "Internal number identifying this scheduled departure."},
-        {"name": "flight_no", "type": "TEXT", "doc": "Public flight number shown on tickets, reused on later dates."},
-        {"name": "origin_id", "type": "INTEGER", "doc": "Airport the flight departs from."},
-        {"name": "dest_id", "type": "INTEGER", "doc": "Airport the flight is scheduled to land at."},
-        {"name": "aircraft_id", "type": "INTEGER", "doc": "Aircraft assigned to the flight."},
-        {"name": "departs_at", "type": "TEXT", "doc": "Scheduled departure date and time in UTC, written as YYYY-MM-DD HH:MM."},
-        {"name": "status", "type": "INTEGER", "doc": "Outcome code: 1 = landed at the planned airport, 2 = cancelled, 3 = diverted to another airport."},
-        {"name": "arr_delta", "type": "INTEGER", "doc": "Scheduled arrival time minus actual arrival time in minutes, so positive means early and negative means late."}
+        {"name": "flight_id", "type": "INTEGER", "pk": true, "doc": "Flight identifier."},
+        {"name": "origin_id", "type": "INTEGER", "doc": "Departure airport."},
+        {"name": "dest_id", "type": "INTEGER", "doc": "Planned arrival airport."},
+        {"name": "aircraft_id", "type": "INTEGER", "doc": "Assigned aircraft."},
+        {"name": "departs_at", "type": "TEXT", "doc": "Scheduled departure in UTC, as YYYY-MM-DD HH:MM."},
+        {"name": "status", "type": "INTEGER", "doc": "Outcome: 1 = landed as planned, 2 = cancelled, 3 = diverted."},
+        {"name": "arr_delta", "type": "INTEGER", "doc": "Scheduled minus actual arrival in minutes; positive means early."},
+        {"name": "dep_delay", "type": "INTEGER", "doc": "Minutes the departure ran behind schedule; negative means early."}
       ],
       "rows": [
-        [1, "TP1355", 1, 3, 1, "2027-01-05 06:30", 1, -12], [2, "TP0201", 1, 7, 5, "2027-01-08 10:15", 1, 14],
-        [3, "TP0204", 7, 1, 8, "2027-01-15 21:40", 1, 6], [4, "TP0482", 5, 1, 4, "2027-01-19 12:10", 2, null],
-        [5, "TP1366", 3, 1, 1, "2027-01-26 17:50", 2, null], [6, "TP1210", 1, 8, 2, "2027-02-02 07:55", 1, -22],
-        [7, "TP0363", 9, 1, 6, "2027-02-09 03:30", 1, 9], [8, "TP1301", 6, 1, 7, "2027-02-16 14:20", 1, -7],
-        [9, "TP1940", 1, 2, 3, "2027-02-23 09:05", 1, -18], [10, "TP1040", 3, 4, 1, "2027-02-26 05:15", 1, -3],
-        [11, "TP1210", 1, 8, 2, "2027-03-02 07:55", 2, null], [12, "TP1211", 8, 1, 2, "2027-03-06 04:50", 3, null]
+        [1, 1, 3, 1, "2027-01-05 06:30", 1, -12, 9], [2, 1, 7, 5, "2027-01-08 10:15", 1, 14, 11],
+        [3, 7, 1, 8, "2027-01-15 21:40", 1, 6, 0], [4, 5, 1, 4, "2027-01-19 12:10", 2, null, null],
+        [5, 3, 1, 1, "2027-01-26 17:50", 2, null, null], [6, 1, 8, 2, "2027-01-29 07:55", 3, null, null],
+        [7, 9, 1, 6, "2027-02-09 03:30", 1, 9, 6], [8, 6, 1, 7, "2027-02-16 14:20", 1, -7, 0],
+        [9, 1, 2, 3, "2027-02-23 09:05", 1, -18, 15], [10, 3, 4, 1, "2027-02-26 05:15", 1, -3, -2],
+        [11, 1, 8, 2, "2027-03-02 07:55", 2, null, null], [12, 8, 1, 9, "2027-03-06 04:50", 3, null, 40]
       ]
     },
     {
       "name": "passengers",
       "description": "One row per registered passenger.",
       "columns": [
-        {"name": "passenger_id", "type": "INTEGER", "pk": true, "doc": "Customer number of the passenger."},
-        {"name": "name", "type": "TEXT", "doc": "Passenger full name."},
-        {"name": "nationality", "type": "TEXT", "doc": "Nationality shown on the passport."},
+        {"name": "passenger_id", "type": "INTEGER", "pk": true, "doc": "Customer number."},
+        {"name": "name", "type": "TEXT", "label": true, "doc": "Passenger full name."},
         {"name": "birth_year", "type": "INTEGER", "doc": "Year of birth."},
-        {"name": "tier", "type": "INTEGER", "doc": "Loyalty programme level: 0 = not a member, 1 = silver, 2 = platinum, 3 = gold."},
-        {"name": "points", "type": "INTEGER", "doc": "Current loyalty points balance."}
+        {"name": "tier", "type": "INTEGER", "doc": "Level: 0 = none now, 1 = silver, 2 = platinum, 3 = gold."},
+        {"name": "member_since", "type": "TEXT", "doc": "Date of first joining the loyalty programme."}
       ],
       "rows": [
-        [1, "Marta Ferreira", "Portuguese", 1984, 1, 12300], [2, "Daniel Okafor", "Nigerian", 1991, 0, 0],
-        [3, "Helga Brandt", "German", 1958, 3, 9800], [4, "Tomas Novak", "Czech", 1975, 1, 2500],
-        [5, "Elena Rossi", "Italian", 1969, 2, 61200], [6, "Kenji Watanabe", "Japanese", 1988, 1, 3100],
-        [7, "Sofia Alvarez", "Spanish", 1996, 0, 0], [8, "Liam O'Connor", "Irish", 1953, 3, 22750],
-        [9, "Aisha Khan", "British", 1980, 1, 4900], [10, "Pedro Santos", "Brazilian", 1962, 2, 47300]
+        [1, "Marta Ferreira", 1984, 1, "2015-03-10"], [2, "Daniel Okafor", 1991, 0, "2008-04-02"],
+        [3, "Helga Brandt", 1958, 3, "2019-07-22"], [4, "Tomas Novak", 1975, 1, "2021-01-14"],
+        [5, "Elena Rossi", 1969, 2, "2012-09-05"], [6, "Kenji Watanabe", 1988, 1, "2018-11-30"],
+        [7, "Sofia Alvarez", 1996, 0, null], [8, "Liam O'Connor", 1953, 3, "2016-05-18"],
+        [9, "Aisha Khan", 1980, 1, "2023-02-01"], [10, "Pedro Santos", 1962, 2, "2009-06-12"]
       ]
     },
     {
       "name": "bookings",
-      "description": "One row per ticket sold to a passenger for a flight.",
+      "description": "One row per ticket sold.",
       "columns": [
-        {"name": "booking_id", "type": "INTEGER", "pk": true, "doc": "Ticket reference number."},
-        {"name": "passenger_id", "type": "INTEGER", "doc": "Passenger the ticket was issued to."},
+        {"name": "booking_id", "type": "INTEGER", "pk": true, "doc": "Ticket reference."},
+        {"name": "passenger_id", "type": "INTEGER", "doc": "Ticket holder."},
         {"name": "flight_id", "type": "INTEGER", "doc": "Flight the ticket is for."},
-        {"name": "cabin", "type": "INTEGER", "doc": "Cabin booked: 1 = economy, 2 = business, 3 = premium economy."},
-        {"name": "fare", "type": "INTEGER", "doc": "Price paid for the ticket in euro cents, taxes included."},
-        {"name": "channel", "type": "INTEGER", "doc": "Sales channel code: 1 = airline website, 2 = mobile app, 3 = travel agency, 4 = call centre."},
-        {"name": "booked_on", "type": "TEXT", "doc": "Date the ticket was bought, written as YYYY-MM-DD."}
+        {"name": "cabin", "type": "INTEGER", "doc": "Cabin: 1 = economy, 2 = business, 3 = premium economy."},
+        {"name": "fare", "type": "INTEGER", "doc": "Price paid in euro cents, taxes included."},
+        {"name": "channel", "type": "INTEGER", "doc": "Sales channel: 1 web, 2 app, 3 travel agency, 4 call centre."},
+        {"name": "booked_on", "type": "TEXT", "doc": "Date the ticket was bought."}
       ],
       "rows": [
-        [1, 1, 1, 1, 8900, 1, "2026-12-02"], [2, 6, 1, 1, 9400, 2, "2026-12-15"], [3, 2, 2, 1, 48500, 1, "2026-12-30"],
-        [4, 5, 2, 2, 189000, 3, "2026-11-20"], [5, 10, 2, 2, 176500, 3, "2026-11-28"], [6, 5, 3, 2, 182000, 3, "2026-11-20"],
-        [7, 8, 3, 3, 61000, 2, "2026-12-28"], [8, 3, 4, 3, 15600, 4, "2026-12-20"], [9, 1, 5, 1, 8200, 1, "2027-01-04"],
-        [10, 9, 6, 1, 12900, 3, "2027-01-10"], [11, 3, 7, 2, 98000, 1, "2027-01-18"], [12, 1, 11, 1, 13400, 1, "2027-02-14"]
+        [1, 1, 1, 1, 8900, 1, "2026-12-02"], [2, 6, 1, 1, 9400, 2, "2026-12-15"],
+        [3, 2, 2, 1, 48500, 1, "2026-12-30"], [4, 5, 2, 2, 189000, 3, "2026-11-20"],
+        [5, 10, 2, 2, 176500, 3, "2026-11-28"], [6, 5, 3, 2, 182000, 3, "2026-11-20"],
+        [7, 8, 3, 3, 61000, 2, "2026-12-28"], [8, 3, 1, 3, 15600, 4, "2026-12-20"],
+        [9, 1, 10, 1, 8200, 1, "2027-01-04"], [10, 9, 10, 1, 12900, 3, "2027-01-10"],
+        [11, 3, 7, 2, 98000, 1, "2027-01-18"], [12, 1, 9, 1, 13400, 1, "2027-02-14"]
       ]
     }
   ],
@@ -101,91 +100,185 @@
     ["flights.aircraft_id", "aircraft.aircraft_id"], ["bookings.passenger_id", "passengers.passenger_id"],
     ["bookings.flight_id", "flights.flight_id"]
   ],
+  "glossary": [
+    {"term": "Wave One departure", "definition": "A flight scheduled to leave before 08:00 UTC."},
+    {"term": "Zenith guest", "definition": "A passenger holding gold or platinum loyalty status."},
+    {"term": "Albatross jet", "definition": "An aircraft with more than 250 seats."}
+  ],
   "questions": [
-    {"id": "q01", "text": "Which cities in Spain are on our network?",
-     "sql": "SELECT city FROM airports WHERE country = 'Spain'",
-     "needs_columns": ["airports.city", "airports.country"], "needs_docs": []},
+    {"id": "q01", "text": "In which cities do our own staff handle the ground work?",
+     "sql": "SELECT city FROM airports WHERE handling = 1",
+     "needs_columns": ["airports.city", "airports.handling"],
+     "concepts": {"airports.city": "the cities we serve", "airports.handling": "whether our own staff handle the ground work"},
+     "needs_docs": [{"column": "airports.handling", "fact": "code 1 means our own staff handle the airport"}]},
     {"id": "q02", "text": "How many flights did we have to cancel in January?",
      "sql": "SELECT COUNT(*) FROM flights WHERE status = 2 AND departs_at LIKE '2027-01%'",
      "needs_columns": ["flights.status", "flights.departs_at"],
+     "concepts": {"flights.status": "whether a flight was cancelled", "flights.departs_at": "which flights fell in January"},
      "needs_docs": [{"column": "flights.status", "fact": "code 2 means the flight was cancelled"}]},
     {"id": "q03", "text": "What was our ticket revenue on flights to New York, in euros?",
      "sql": "SELECT SUM(b.fare) / 100.0 FROM bookings b JOIN flights f ON f.flight_id = b.flight_id JOIN airports a ON a.airport_id = f.dest_id WHERE a.city = 'New York'",
      "needs_columns": ["bookings.fare", "airports.city"],
+     "concepts": {"bookings.fare": "the money paid for each ticket", "airports.city": "which flights go to New York"},
      "needs_docs": [{"column": "bookings.fare", "fact": "fares are in euro cents, so divide by 100 to get euros"}]},
     {"id": "q04", "text": "Which of our aircraft can fly more than 12,000 kilometres non-stop?",
      "sql": "SELECT tail FROM aircraft WHERE max_range * 1.852 > 12000",
      "needs_columns": ["aircraft.tail", "aircraft.max_range"],
+     "concepts": {"aircraft.tail": "which aircraft is which", "aircraft.max_range": "how far each aircraft can fly non-stop"},
      "needs_docs": [{"column": "aircraft.max_range", "fact": "range is in nautical miles, so multiply by 1.852 to get kilometres"}]},
-    {"id": "q05", "text": "Give me the names of passengers who have travelled in business class.",
+    {"id": "q05", "text": "Give me the names of passengers who have booked a business class seat.",
      "sql": "SELECT DISTINCT p.name FROM passengers p JOIN bookings b ON b.passenger_id = p.passenger_id WHERE b.cabin = 2",
      "needs_columns": ["passengers.name", "bookings.cabin"],
-     "needs_docs": [{"column": "bookings.cabin", "fact": "code 2 means business class (1 is economy, 3 is premium economy)"}]},
+     "concepts": {"passengers.name": "the names of passengers", "bookings.cabin": "whether a seat was in business class"},
+     "needs_docs": [{"column": "bookings.cabin", "fact": "code 2 means business class (3 is premium economy)"}]},
     {"id": "q06", "text": "Who are our platinum members?",
      "sql": "SELECT name FROM passengers WHERE tier = 2",
      "needs_columns": ["passengers.name", "passengers.tier"],
-     "needs_docs": [{"column": "passengers.tier", "fact": "level 2 is platinum (1 is silver, 3 is gold)"}]},
+     "concepts": {"passengers.name": "who each member is", "passengers.tier": "which members are platinum"},
+     "needs_docs": [{"column": "passengers.tier", "fact": "level 2 is platinum (3 is gold)"}]},
     {"id": "q07", "text": "Which planes have flown more than 4,000 hours since their last overhaul?",
      "sql": "SELECT tail FROM aircraft WHERE flight_hours > 4000",
      "needs_columns": ["aircraft.tail", "aircraft.flight_hours"],
-     "needs_docs": [{"column": "aircraft.flight_hours", "fact": "the hours count only the time since the last major overhaul, not the aircraft's whole life"}]},
+     "concepts": {"aircraft.tail": "which plane is which", "aircraft.flight_hours": "hours flown since the last overhaul"},
+     "needs_docs": [{"column": "aircraft.flight_hours", "fact": "the hours count only the time since the last major overhaul"}]},
     {"id": "q08", "text": "On how many flights did we land later than scheduled?",
      "sql": "SELECT COUNT(*) FROM flights WHERE arr_delta < 0",
      "needs_columns": ["flights.arr_delta"],
-     "needs_docs": [{"column": "flights.arr_delta", "fact": "the value is scheduled minus actual arrival in minutes, so a negative value means the flight arrived late"}]},
+     "concepts": {"flights.arr_delta": "whether we landed later than scheduled"},
+     "needs_docs": [{"column": "flights.arr_delta", "fact": "the value is scheduled minus actual arrival, so negative means late"}]},
     {"id": "q09", "text": "Tell me how many tickets were sold through travel agencies.",
      "sql": "SELECT COUNT(*) FROM bookings WHERE channel = 3",
      "needs_columns": ["bookings.channel"],
+     "concepts": {"bookings.channel": "whether a ticket was sold through a travel agency"},
      "needs_docs": [{"column": "bookings.channel", "fact": "code 3 means the ticket was sold by a travel agency"}]},
     {"id": "q10", "text": "Which passengers hold a ticket from Lisbon to New York?",
      "sql": "SELECT DISTINCT p.name FROM passengers p JOIN bookings b ON b.passenger_id = p.passenger_id JOIN flights f ON f.flight_id = b.flight_id JOIN airports o ON o.airport_id = f.origin_id JOIN airports d ON d.airport_id = f.dest_id WHERE o.city = 'Lisbon' AND d.city = 'New York'",
-     "needs_columns": ["passengers.name", "airports.city"], "needs_docs": []}
+     "needs_columns": ["passengers.name", "airports.city"],
+     "concepts": {"passengers.name": "who the passengers are", "airports.city": "where a flight starts and ends"},
+     "needs_docs": []},
+    {"id": "q11", "text": "How many Wave One departures were on the timetable in February?",
+     "sql": "SELECT COUNT(*) FROM flights WHERE departs_at LIKE '2027-02%' AND substr(departs_at, 12, 5) < '08:00'",
+     "needs_columns": ["flights.departs_at"],
+     "concepts": {"flights.departs_at": "when each February departure was due to leave"},
+     "needs_docs": [{"column": "flights.departs_at", "fact": "scheduled departure times are recorded in UTC"}],
+     "needs_terms": ["Wave One departure"]},
+    {"id": "q12", "text": "List any Zenith guests who were born before 1960.",
+     "sql": "SELECT name FROM passengers WHERE tier IN (2, 3) AND birth_year < 1960",
+     "needs_columns": ["passengers.name", "passengers.tier", "passengers.birth_year"],
+     "concepts": {"passengers.name": "who each guest is", "passengers.tier": "each guest's loyalty status", "passengers.birth_year": "the year each guest was born"},
+     "needs_docs": [{"column": "passengers.tier", "fact": "level 2 is platinum and level 3 is gold"}],
+     "needs_terms": ["Zenith guest"]},
+    {"id": "q13", "text": "In euros, what have passengers paid to travel on an Albatross jet?",
+     "sql": "SELECT SUM(b.fare) / 100.0 FROM bookings b JOIN flights f ON f.flight_id = b.flight_id JOIN aircraft ac ON ac.aircraft_id = f.aircraft_id WHERE ac.seats > 250",
+     "needs_columns": ["bookings.fare", "aircraft.seats"],
+     "concepts": {"bookings.fare": "what passengers have paid", "aircraft.seats": "how many seats each aircraft has"},
+     "needs_docs": [{"column": "bookings.fare", "fact": "fares are in euro cents, so divide by 100 to get euros"}],
+     "needs_terms": ["Albatross jet"]}
   ],
   "ambiguous": [
-    {"id": "a01", "text": "Which route is the busiest?",
+    {"id": "a01", "text": "What is our ticket revenue for January?",
      "readings": [
-       {"gloss": "most scheduled flights",
-        "sql": "SELECT o.code || '-' || d.code FROM flights f JOIN airports o ON o.airport_id = f.origin_id JOIN airports d ON d.airport_id = f.dest_id GROUP BY f.origin_id, f.dest_id ORDER BY COUNT(*) DESC LIMIT 1"},
-       {"gloss": "most tickets sold",
-        "sql": "SELECT o.code || '-' || d.code FROM bookings b JOIN flights f ON f.flight_id = b.flight_id JOIN airports o ON o.airport_id = f.origin_id JOIN airports d ON d.airport_id = f.dest_id GROUP BY f.origin_id, f.dest_id ORDER BY COUNT(*) DESC LIMIT 1"}
+       {"gloss": "tickets bought during January",
+        "sql": "SELECT SUM(fare) / 100.0 FROM bookings WHERE booked_on LIKE '2027-01%'",
+        "columns": ["bookings.fare", "bookings.booked_on"]},
+       {"gloss": "tickets for flights departing in January",
+        "sql": "SELECT SUM(b.fare) / 100.0 FROM bookings b JOIN flights f ON f.flight_id = b.flight_id WHERE f.departs_at LIKE '2027-01%'",
+        "columns": ["bookings.fare", "flights.departs_at"]}
      ],
-     "needs_columns": ["airports.code", "flights.origin_id", "flights.dest_id"],
-     "resolving_note": {"table": "flights", "text": "Route traffic is measured by the number of scheduled flights on the route."}},
-    {"id": "a02", "text": "How many passengers are booked on our January flights?",
+     "needs_columns": ["bookings.fare", "bookings.booked_on", "flights.departs_at"],
+     "concepts": {"bookings.fare": "the money each ticket brought in", "bookings.booked_on": "when each ticket was bought", "flights.departs_at": "which month each flight was in"},
+     "needs_docs": [{"column": "bookings.fare", "fact": "fares are in euro cents"}],
+     "resolving_note": {"table": "bookings", "text": "Revenue for a month counts the tickets bought during that month."}},
+    {"id": "a02", "text": "How many flights did we have in January?",
+     "readings": [
+       {"gloss": "every timetabled flight",
+        "sql": "SELECT COUNT(*) FROM flights WHERE departs_at LIKE '2027-01%'",
+        "columns": ["flights.departs_at"]},
+       {"gloss": "only flights that were not cancelled",
+        "sql": "SELECT COUNT(*) FROM flights WHERE departs_at LIKE '2027-01%' AND status <> 2",
+        "columns": ["flights.departs_at", "flights.status"]}
+     ],
+     "needs_columns": ["flights.departs_at", "flights.status"],
+     "concepts": {"flights.departs_at": "which flights were in January", "flights.status": "whether a flight was cancelled"},
+     "needs_docs": [{"column": "flights.status", "fact": "code 2 means the flight was cancelled"}],
+     "resolving_note": {"table": "flights", "text": "A month's flight count includes every timetabled flight, even cancelled ones."}},
+    {"id": "a03", "text": "How many passengers are booked on our January flights?",
      "readings": [
        {"gloss": "each person counted once",
-        "sql": "SELECT COUNT(DISTINCT b.passenger_id) FROM bookings b JOIN flights f ON f.flight_id = b.flight_id WHERE f.departs_at LIKE '2027-01%'"},
+        "sql": "SELECT COUNT(DISTINCT b.passenger_id) FROM bookings b JOIN flights f ON f.flight_id = b.flight_id WHERE f.departs_at LIKE '2027-01%'",
+        "columns": ["flights.departs_at"]},
        {"gloss": "every ticket counted",
-        "sql": "SELECT COUNT(*) FROM bookings b JOIN flights f ON f.flight_id = b.flight_id WHERE f.departs_at LIKE '2027-01%'"}
+        "sql": "SELECT COUNT(*) FROM bookings b JOIN flights f ON f.flight_id = b.flight_id WHERE f.departs_at LIKE '2027-01%'",
+        "columns": ["flights.departs_at"]}
      ],
-     "needs_columns": ["bookings.passenger_id", "flights.departs_at"],
-     "resolving_note": {"table": "bookings", "text": "Passenger counts treat each person once, even when they hold several tickets."}},
-    {"id": "a03", "text": "What does a ticket to Madrid cost?",
+     "needs_columns": ["flights.departs_at"],
+     "concepts": {"flights.departs_at": "which flights are January flights"},
+     "needs_docs": [],
+     "resolving_note": {"table": "bookings", "text": "A month's passenger figure counts each traveller once, even with several tickets."}},
+    {"id": "a04", "text": "Who is our biggest customer?",
      "readings": [
-       {"gloss": "average fare in euros",
-        "sql": "SELECT AVG(b.fare) / 100.0 FROM bookings b JOIN flights f ON f.flight_id = b.flight_id JOIN airports a ON a.airport_id = f.dest_id WHERE a.city = 'Madrid'"},
-       {"gloss": "cheapest fare in euros",
-        "sql": "SELECT MIN(b.fare) / 100.0 FROM bookings b JOIN flights f ON f.flight_id = b.flight_id JOIN airports a ON a.airport_id = f.dest_id WHERE a.city = 'Madrid'"}
+       {"gloss": "passenger with the most tickets",
+        "sql": "SELECT p.name FROM passengers p JOIN bookings b ON b.passenger_id = p.passenger_id GROUP BY p.passenger_id ORDER BY COUNT(*) DESC LIMIT 1",
+        "columns": ["passengers.name"]},
+       {"gloss": "passenger who has paid the most",
+        "sql": "SELECT p.name FROM passengers p JOIN bookings b ON b.passenger_id = p.passenger_id GROUP BY p.passenger_id ORDER BY SUM(b.fare) DESC LIMIT 1",
+        "columns": ["passengers.name", "bookings.fare"]}
      ],
-     "needs_columns": ["bookings.fare", "airports.city"],
-     "resolving_note": {"table": "bookings", "text": "The cost of a ticket to a city is quoted as the average fare actually paid."}},
-    {"id": "a04", "text": "When was our most recent flight to Athens?",
+     "needs_columns": ["passengers.name", "bookings.fare"],
+     "concepts": {"passengers.name": "who each customer is", "bookings.fare": "how much each customer has paid"},
+     "needs_docs": [],
+     "resolving_note": {"table": "passengers", "text": "Our biggest customer is the passenger holding the largest number of tickets."}},
+    {"id": "a05", "text": "Which sales channel sells the most for us?",
      "readings": [
-       {"gloss": "latest flight that was not cancelled",
-        "sql": "SELECT MAX(f.departs_at) FROM flights f JOIN airports a ON a.airport_id = f.dest_id WHERE a.city = 'Athens' AND f.status <> 2"},
-       {"gloss": "latest scheduled flight, cancelled or not",
-        "sql": "SELECT MAX(f.departs_at) FROM flights f JOIN airports a ON a.airport_id = f.dest_id WHERE a.city = 'Athens'"}
+       {"gloss": "channel with the most tickets",
+        "sql": "SELECT channel FROM bookings GROUP BY channel ORDER BY COUNT(*) DESC LIMIT 1",
+        "columns": ["bookings.channel"]},
+       {"gloss": "channel with the highest ticket value",
+        "sql": "SELECT channel FROM bookings GROUP BY channel ORDER BY SUM(fare) DESC LIMIT 1",
+        "columns": ["bookings.channel", "bookings.fare"]}
      ],
-     "needs_columns": ["flights.departs_at", "flights.status", "airports.city"],
-     "resolving_note": {"table": "flights", "text": "Cancelled flights are not counted as flights that took place."}},
-    {"id": "a05", "text": "Who is our most loyal passenger?",
+     "needs_columns": ["bookings.channel", "bookings.fare"],
+     "concepts": {"bookings.channel": "the sales channel of each ticket", "bookings.fare": "how much money each sale was worth"},
+     "needs_docs": [{"column": "bookings.channel", "fact": "what each sales channel code stands for"}],
+     "resolving_note": {"table": "bookings", "text": "A sales channel sells the most when it issues the most tickets."}},
+    {"id": "a06", "text": "Which of our planes carries the most passengers?",
      "readings": [
-       {"gloss": "highest loyalty points balance",
-        "sql": "SELECT name FROM passengers ORDER BY points DESC LIMIT 1"},
-       {"gloss": "most tickets bought",
-        "sql": "SELECT p.name FROM passengers p JOIN bookings b ON b.passenger_id = p.passenger_id GROUP BY p.passenger_id ORDER BY COUNT(*) DESC LIMIT 1"}
+       {"gloss": "most tickets on its flights",
+        "sql": "SELECT ac.tail FROM aircraft ac JOIN flights f ON f.aircraft_id = ac.aircraft_id JOIN bookings b ON b.flight_id = f.flight_id WHERE f.status <> 2 GROUP BY ac.aircraft_id ORDER BY COUNT(*) DESC LIMIT 1",
+        "columns": ["aircraft.tail", "flights.status"]},
+       {"gloss": "largest seating capacity",
+        "sql": "SELECT tail FROM aircraft ORDER BY seats DESC LIMIT 1",
+        "columns": ["aircraft.tail", "aircraft.seats"]}
      ],
-     "needs_columns": ["passengers.name", "passengers.points"],
-     "resolving_note": {"table": "passengers", "text": "Loyalty is judged by the size of the loyalty points balance."}}
+     "needs_columns": ["aircraft.tail", "flights.status", "aircraft.seats"],
+     "concepts": {"aircraft.tail": "which plane is which", "flights.status": "whether a flight was cancelled", "aircraft.seats": "how many people each plane can seat"},
+     "needs_docs": [{"column": "flights.status", "fact": "code 2 means the flight was cancelled"}],
+     "resolving_note": {"table": "aircraft", "text": "What a plane carries means the people it has actually flown, not its capacity."}},
+    {"id": "a07", "text": "How many of our flights ran late?",
+     "readings": [
+       {"gloss": "arrived after schedule",
+        "sql": "SELECT COUNT(*) FROM flights WHERE arr_delta < 0",
+        "columns": ["flights.arr_delta"]},
+       {"gloss": "departed after schedule",
+        "sql": "SELECT COUNT(*) FROM flights WHERE dep_delay > 0",
+        "columns": ["flights.dep_delay"]}
+     ],
+     "needs_columns": ["flights.arr_delta", "flights.dep_delay"],
+     "concepts": {"flights.arr_delta": "whether a flight arrived late", "flights.dep_delay": "whether a flight left late"},
+     "needs_docs": [{"column": "flights.arr_delta", "fact": "a negative value means the flight arrived late"}],
+     "resolving_note": {"table": "flights", "text": "A flight counts as late when it reaches its destination after schedule."}},
+    {"id": "a08", "text": "Who is our oldest loyalty member?",
+     "readings": [
+       {"gloss": "current member born earliest",
+        "sql": "SELECT name FROM passengers WHERE tier > 0 ORDER BY birth_year LIMIT 1",
+        "columns": ["passengers.name", "passengers.tier", "passengers.birth_year"]},
+       {"gloss": "current member who joined earliest",
+        "sql": "SELECT name FROM passengers WHERE tier > 0 ORDER BY member_since LIMIT 1",
+        "columns": ["passengers.name", "passengers.tier", "passengers.member_since"]}
+     ],
+     "needs_columns": ["passengers.name", "passengers.tier", "passengers.birth_year", "passengers.member_since"],
+     "concepts": {"passengers.name": "who each member is", "passengers.tier": "who is currently a loyalty member", "passengers.birth_year": "how old each member is", "passengers.member_since": "how long each member has belonged"},
+     "needs_docs": [{"column": "passengers.tier", "fact": "level 0 means no current membership"}],
+     "resolving_note": {"table": "passengers", "text": "Among loyalty members, oldest refers to the person's age."}}
   ]
 }

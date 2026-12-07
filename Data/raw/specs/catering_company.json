@@ -1,0 +1,300 @@
+{
+  "db_id": "catering_company",
+  "domain": "event catering company",
+  "meta": {"domain_group": "food_service", "author_model": "sonnet", "spec_version": 1},
+  "tables": [
+    {
+      "name": "clients",
+      "description": "Households and organisations that hire us.",
+      "columns": [
+        {"name": "client_id", "type": "INTEGER", "pk": true, "doc": "Client identifier."},
+        {"name": "client_name", "type": "TEXT", "label": true, "doc": "Short client name."},
+        {"name": "segment", "type": "INTEGER", "doc": "1 = private household, 2 = corporate, 3 = public body."},
+        {"name": "town", "type": "TEXT", "doc": "Town where the client is based."},
+        {"name": "account", "type": "INTEGER", "doc": "Account state: 1 = current, 2 = lapsed."}
+      ],
+      "rows": [
+        [1, "Sela", 2, "Haifa", 1], [2, "Narkis", 1, "Netanya", 2], [3, "Orbit", 3, "Haifa", 1],
+        [4, "Almog", 2, "Tel Aviv", 1], [5, "Dekel", 1, "Haifa", 2], [6, "Rimon", 2, "Haifa", 2],
+        [7, "Barak", 1, "Tel Aviv", 1], [8, "Carmel", 2, "Netanya", 1], [9, "Tzur", 3, "Tel Aviv", 2],
+        [10, "Gefen", 1, "Haifa", 1]
+      ]
+    },
+    {
+      "name": "events",
+      "description": "One row per catering job.",
+      "columns": [
+        {"name": "event_id", "type": "INTEGER", "pk": true, "doc": "Event identifier."},
+        {"name": "client_id", "type": "INTEGER", "doc": "Client who booked it."},
+        {"name": "title", "type": "TEXT", "label": true, "doc": "Event name."},
+        {"name": "held_on", "type": "TEXT", "doc": "Day the event takes place."},
+        {"name": "booked_on", "type": "TEXT", "doc": "Day the booking was taken."},
+        {"name": "style", "type": "INTEGER", "doc": "1 = plated dinner, 2 = buffet, 3 = cocktail reception."},
+        {"name": "guests", "type": "INTEGER", "doc": "Number of guests catered for."},
+        {"name": "fee", "type": "INTEGER", "doc": "Agreed price in shekels for the entire event."}
+      ],
+      "rows": [
+        [1, 1, "Spring Gala", "2026-03-12", "2025-11-20", 2, 140, 18000],
+        [2, 4, "Founders Night", "2026-04-18", "2026-01-15", 1, 240, 64000],
+        [3, 7, "Rooftop Evening", "2026-05-07", "2025-12-30", 3, 60, 9500],
+        [4, 3, "Harvest Feast", "2026-09-24", "2026-03-30", 2, 210, 31000],
+        [5, 2, "Silver Jubilee", "2026-06-05", "2026-01-08", 1, 150, 42000],
+        [6, 1, "Summer Social", "2026-07-16", "2026-05-11", 3, 110, 15000],
+        [7, 5, "Award Night", "2026-02-19", "2025-12-14", 1, 80, 22500],
+        [8, 6, "Open House", "2026-08-03", "2026-07-21", 2, 200, 26000],
+        [9, 8, "Winter Ball", "2026-12-17", "2026-04-06", 1, 180, 55000],
+        [10, 9, "Launch Day", "2026-10-08", "2026-08-30", 3, 130, 17500],
+        [11, 7, "Donor Evening", "2026-11-12", "2026-09-02", 2, 70, 13500],
+        [12, 10, "Sunset Toast", "2026-10-29", "2026-10-02", 3, 45, 7800]
+      ]
+    },
+    {
+      "name": "dishes",
+      "description": "Dishes the kitchen offers.",
+      "columns": [
+        {"name": "dish_id", "type": "INTEGER", "pk": true, "doc": "Dish identifier."},
+        {"name": "dish_name", "type": "TEXT", "label": true, "doc": "Name printed on menus."},
+        {"name": "course", "type": "INTEGER", "doc": "1 = starter, 2 = main, 3 = dessert."},
+        {"name": "diet", "type": "INTEGER", "doc": "Kosher class: 1 = meat, 2 = dairy, 3 = parve."},
+        {"name": "food_cost", "type": "INTEGER", "doc": "Ingredient cost of one portion, in agorot."}
+      ],
+      "rows": [
+        [1, "Silk Road", 2, 1, 4200], [2, "Jaffa Dawn", 1, 3, 1100], [3, "Negev Ember", 3, 2, 1650],
+        [4, "Golden Dune", 3, 3, 900], [5, "Olive Grove", 1, 3, 800], [6, "Cedar Smoke", 2, 1, 5600],
+        [7, "Blue Lagoon", 2, 3, 3800], [8, "Amber Field", 1, 2, 1350], [9, "White Orchard", 3, 2, 2100],
+        [10, "Coral Reef", 2, 2, 3100]
+      ]
+    },
+    {
+      "name": "menu_items",
+      "description": "Dishes chosen for event menus.",
+      "columns": [
+        {"name": "event_id", "type": "INTEGER", "doc": "Event being served."},
+        {"name": "dish_id", "type": "INTEGER", "doc": "Dish on its menu."},
+        {"name": "portions", "type": "INTEGER", "doc": "Portions of the dish ordered."}
+      ],
+      "rows": [
+        [2, 1, 160], [2, 2, 210], [2, 3, 190], [1, 4, 50], [1, 6, 40], [3, 4, 35],
+        [3, 5, 55], [4, 1, 130], [6, 4, 60], [8, 7, 90], [9, 9, 140], [9, 6, 55]
+      ]
+    },
+    {
+      "name": "staff",
+      "description": "People we roster for events.",
+      "columns": [
+        {"name": "staff_id", "type": "INTEGER", "pk": true, "doc": "Staff identifier."},
+        {"name": "staff_name", "type": "TEXT", "label": true, "doc": "Full name."},
+        {"name": "role", "type": "INTEGER", "doc": "1 = chef, 2 = server, 3 = bartender, 4 = driver."},
+        {"name": "hourly_pay", "type": "INTEGER", "doc": "Wage per hour in shekels."}
+      ],
+      "rows": [
+        [1, "Yael Peretz", 2, 55], [2, "Omer Katz", 1, 95], [3, "Lina Haddad", 2, 60],
+        [4, "Avi Mor", 3, 70], [5, "Noa Shalev", 2, 52], [6, "Rami Odeh", 4, 58],
+        [7, "Tali Gross", 1, 110], [8, "Ido Navon", 3, 65], [9, "Sami Nassar", 2, 63],
+        [10, "Hila Bar", 4, 50]
+      ]
+    },
+    {
+      "name": "shifts",
+      "description": "Work done by staff at events.",
+      "columns": [
+        {"name": "shift_id", "type": "INTEGER", "pk": true, "doc": "Shift identifier."},
+        {"name": "event_id", "type": "INTEGER", "doc": "Event worked."},
+        {"name": "staff_id", "type": "INTEGER", "doc": "Person who worked it."},
+        {"name": "duration", "type": "INTEGER", "doc": "Time worked, counted in quarter hours."}
+      ],
+      "rows": [
+        [1, 2, 1, 26], [2, 2, 2, 44], [3, 2, 3, 38], [4, 2, 4, 30], [5, 4, 5, 18], [6, 8, 5, 20],
+        [7, 6, 5, 16], [8, 9, 3, 36], [9, 9, 7, 40], [10, 11, 1, 32], [11, 3, 8, 22], [12, 8, 6, 24]
+      ]
+    }
+  ],
+  "foreign_keys": [
+    ["events.client_id", "clients.client_id"],
+    ["menu_items.event_id", "events.event_id"],
+    ["menu_items.dish_id", "dishes.dish_id"],
+    ["shifts.event_id", "events.event_id"],
+    ["shifts.staff_id", "staff.staff_id"]
+  ],
+  "glossary": [
+    {"term": "Tier-A event", "definition": "An event with 200 or more guests."},
+    {"term": "Iron Apron shift", "definition": "A shift lasting more than 8 hours."},
+    {"term": "Saffron Circle client", "definition": "A client with two or more events."}
+  ],
+  "questions": [
+    {"id": "q01", "text": "How many of our events are set up as buffets?",
+     "sql": "SELECT COUNT(*) FROM events WHERE style = 2",
+     "needs_columns": ["events.style"],
+     "concepts": {"events.style": "whether an event is set up as a buffet"},
+     "needs_docs": [{"column": "events.style", "fact": "code 2 means buffet"}]},
+    {"id": "q02", "text": "How many shekels of ingredients go into all the portions ordered for the Winter Ball?",
+     "sql": "SELECT SUM(m.portions * d.food_cost) / 100.0 FROM menu_items m JOIN dishes d ON d.dish_id = m.dish_id JOIN events e ON e.event_id = m.event_id WHERE e.title = 'Winter Ball'",
+     "needs_columns": ["events.title", "menu_items.portions", "dishes.food_cost"],
+     "concepts": {"events.title": "which event is the Winter Ball", "menu_items.portions": "the portions ordered for the event", "dishes.food_cost": "what the ingredients cost"},
+     "needs_docs": [{"column": "dishes.food_cost", "fact": "the cost is for one portion and is stored in agorot"}]},
+    {"id": "q03", "text": "Who were the servers at Founders Night?",
+     "sql": "SELECT s.staff_name FROM shifts h JOIN staff s ON s.staff_id = h.staff_id JOIN events e ON e.event_id = h.event_id WHERE e.title = 'Founders Night' AND s.role = 2",
+     "needs_columns": ["events.title", "staff.role", "staff.staff_name"],
+     "concepts": {"events.title": "which event is Founders Night", "staff.role": "which people work as servers", "staff.staff_name": "the servers' names"},
+     "needs_docs": [{"column": "staff.role", "fact": "code 2 means server"}]},
+    {"id": "q04", "text": "How many hours have our bartenders put in altogether?",
+     "sql": "SELECT SUM(h.duration) / 4.0 FROM shifts h JOIN staff s ON s.staff_id = h.staff_id WHERE s.role = 3",
+     "needs_columns": ["staff.role", "shifts.duration"],
+     "concepts": {"staff.role": "which people are bartenders", "shifts.duration": "the hours they have put in"},
+     "needs_docs": [{"column": "staff.role", "fact": "code 3 means bartender"}, {"column": "shifts.duration", "fact": "time is counted in quarter hours"}]},
+    {"id": "q05", "text": "What did Founders Night cost us in wages?",
+     "sql": "SELECT SUM(h.duration * s.hourly_pay) / 4.0 FROM shifts h JOIN staff s ON s.staff_id = h.staff_id JOIN events e ON e.event_id = h.event_id WHERE e.title = 'Founders Night'",
+     "needs_columns": ["events.title", "shifts.duration", "staff.hourly_pay"],
+     "concepts": {"events.title": "which event is Founders Night", "shifts.duration": "how long each person worked there", "staff.hourly_pay": "the wage each person earns"},
+     "needs_docs": [{"column": "shifts.duration", "fact": "time is counted in quarter hours"}]},
+    {"id": "q06", "text": "Please list our lapsed clients and the towns they are in.",
+     "sql": "SELECT client_name, town FROM clients WHERE account = 2",
+     "needs_columns": ["clients.account", "clients.client_name", "clients.town"],
+     "concepts": {"clients.account": "whether a client has lapsed", "clients.client_name": "the clients' names", "clients.town": "the town each client is in"},
+     "needs_docs": [{"column": "clients.account", "fact": "code 2 means lapsed"}]},
+    {"id": "q07", "text": "What is the combined guest count of all events for corporate clients?",
+     "sql": "SELECT SUM(e.guests) FROM events e JOIN clients c ON c.client_id = e.client_id WHERE c.segment = 2",
+     "needs_columns": ["clients.segment", "events.guests"],
+     "concepts": {"clients.segment": "which clients are corporate", "events.guests": "the guest count of each event"},
+     "needs_docs": [{"column": "clients.segment", "fact": "code 2 means corporate"}]},
+    {"id": "q08", "text": "Which dessert has the lowest ingredient cost?",
+     "sql": "SELECT dish_name FROM dishes WHERE course = 3 ORDER BY food_cost LIMIT 1",
+     "needs_columns": ["dishes.course", "dishes.food_cost", "dishes.dish_name"],
+     "concepts": {"dishes.course": "which dishes are desserts", "dishes.food_cost": "the ingredient cost of each dessert", "dishes.dish_name": "the dessert's name"},
+     "needs_docs": [{"column": "dishes.course", "fact": "code 3 means dessert"}]},
+    {"id": "q09", "text": "Give me the names of the parve starters.",
+     "sql": "SELECT dish_name FROM dishes WHERE course = 1 AND diet = 3",
+     "needs_columns": ["dishes.course", "dishes.diet", "dishes.dish_name"],
+     "concepts": {"dishes.course": "which dishes are starters", "dishes.diet": "which dishes are parve", "dishes.dish_name": "the starters' names"},
+     "needs_docs": [{"column": "dishes.course", "fact": "code 1 means starter"}, {"column": "dishes.diet", "fact": "code 3 means parve"}]},
+    {"id": "q10", "text": "How many Tier-A events are on our calendar?",
+     "sql": "SELECT COUNT(*) FROM events WHERE guests >= 200",
+     "needs_columns": ["events.guests"],
+     "concepts": {"events.guests": "how many guests each event has"},
+     "needs_docs": [],
+     "needs_terms": ["Tier-A event"]},
+    {"id": "q11", "text": "How many Iron Apron shifts have our people worked?",
+     "sql": "SELECT COUNT(*) FROM shifts WHERE duration > 32",
+     "needs_columns": ["shifts.duration"],
+     "concepts": {"shifts.duration": "how long each shift lasted"},
+     "needs_docs": [{"column": "shifts.duration", "fact": "time is counted in quarter hours, so 8 hours is 32"}],
+     "needs_terms": ["Iron Apron shift"]},
+    {"id": "q12", "text": "What is the combined price agreed with our Saffron Circle clients?",
+     "sql": "SELECT SUM(fee) FROM events WHERE client_id IN (SELECT client_id FROM events GROUP BY client_id HAVING COUNT(*) >= 2)",
+     "needs_columns": ["events.fee"],
+     "concepts": {"events.fee": "the price agreed for each event"},
+     "needs_docs": [],
+     "needs_terms": ["Saffron Circle client"]},
+    {"id": "q13", "text": "On average, how many days ahead of the event do our clients book?",
+     "sql": "SELECT AVG(julianday(held_on) - julianday(booked_on)) FROM events",
+     "needs_columns": ["events.held_on", "events.booked_on"],
+     "concepts": {"events.held_on": "the day of each event", "events.booked_on": "the day the client booked"},
+     "needs_docs": []}
+  ],
+  "ambiguous": [
+    {"id": "a01", "text": "Who is our busiest server?",
+     "readings": [
+       {"gloss": "server with the most shifts",
+        "sql": "SELECT s.staff_name FROM staff s JOIN shifts h ON h.staff_id = s.staff_id WHERE s.role = 2 GROUP BY s.staff_id ORDER BY COUNT(*) DESC LIMIT 1",
+        "columns": ["staff.staff_name", "staff.role"]},
+       {"gloss": "server with the most time worked",
+        "sql": "SELECT s.staff_name FROM staff s JOIN shifts h ON h.staff_id = s.staff_id WHERE s.role = 2 GROUP BY s.staff_id ORDER BY SUM(h.duration) DESC LIMIT 1",
+        "columns": ["staff.staff_name", "staff.role", "shifts.duration"]}
+     ],
+     "needs_columns": ["staff.staff_name", "staff.role", "shifts.duration"],
+     "concepts": {"staff.staff_name": "who each server is", "staff.role": "which people are servers", "shifts.duration": "how long each shift lasted"},
+     "needs_docs": [{"column": "staff.role", "fact": "code 2 means server"}, {"column": "shifts.duration", "fact": "time is counted in quarter hours"}],
+     "resolving_note": {"table": "shifts", "text": "How busy a server is depends on shift count, not shift length."}},
+    {"id": "a02", "text": "How much do we pay Yael Peretz?",
+     "readings": [
+       {"gloss": "her wage per hour",
+        "sql": "SELECT hourly_pay FROM staff WHERE staff_name = 'Yael Peretz'",
+        "columns": ["staff.staff_name", "staff.hourly_pay"]},
+       {"gloss": "total wages for all her shifts",
+        "sql": "SELECT SUM(h.duration * s.hourly_pay) / 4.0 FROM shifts h JOIN staff s ON s.staff_id = h.staff_id WHERE s.staff_name = 'Yael Peretz'",
+        "columns": ["staff.staff_name", "staff.hourly_pay", "shifts.duration"]}
+     ],
+     "needs_columns": ["staff.staff_name", "staff.hourly_pay", "shifts.duration"],
+     "concepts": {"staff.staff_name": "which person is Yael Peretz", "staff.hourly_pay": "what we pay her", "shifts.duration": "how long she has worked"},
+     "needs_docs": [{"column": "shifts.duration", "fact": "time is counted in quarter hours"}],
+     "resolving_note": {"table": "staff", "text": "Asking what we pay a person means their hourly wage."}},
+    {"id": "a03", "text": "Which dessert is the most popular?",
+     "readings": [
+       {"gloss": "dessert listed on the most event menus",
+        "sql": "SELECT d.dish_name FROM dishes d JOIN menu_items m ON m.dish_id = d.dish_id WHERE d.course = 3 GROUP BY d.dish_id ORDER BY COUNT(*) DESC LIMIT 1",
+        "columns": ["dishes.dish_name", "dishes.course"]},
+       {"gloss": "dessert with the most portions ordered",
+        "sql": "SELECT d.dish_name FROM dishes d JOIN menu_items m ON m.dish_id = d.dish_id WHERE d.course = 3 GROUP BY d.dish_id ORDER BY SUM(m.portions) DESC LIMIT 1",
+        "columns": ["dishes.dish_name", "dishes.course", "menu_items.portions"]}
+     ],
+     "needs_columns": ["dishes.dish_name", "dishes.course", "menu_items.portions"],
+     "concepts": {"dishes.dish_name": "the dessert's name", "dishes.course": "which dishes are desserts", "menu_items.portions": "how many portions were ordered"},
+     "needs_docs": [{"column": "dishes.course", "fact": "code 3 means dessert"}],
+     "resolving_note": {"table": "dishes", "text": "A dish's popularity is the number of event menus listing it."}},
+    {"id": "a04", "text": "Which dish costs us the most?",
+     "readings": [
+       {"gloss": "dish with the highest ingredient cost per portion",
+        "sql": "SELECT dish_name FROM dishes ORDER BY food_cost DESC LIMIT 1",
+        "columns": ["dishes.dish_name", "dishes.food_cost"]},
+       {"gloss": "dish with the highest total ingredient spend across menus",
+        "sql": "SELECT d.dish_name FROM dishes d JOIN menu_items m ON m.dish_id = d.dish_id GROUP BY d.dish_id ORDER BY SUM(m.portions * d.food_cost) DESC LIMIT 1",
+        "columns": ["dishes.dish_name", "dishes.food_cost", "menu_items.portions"]}
+     ],
+     "needs_columns": ["dishes.dish_name", "dishes.food_cost", "menu_items.portions"],
+     "concepts": {"dishes.dish_name": "the dish's name", "dishes.food_cost": "what each dish costs us", "menu_items.portions": "how many portions were ordered"},
+     "needs_docs": [{"column": "dishes.food_cost", "fact": "the cost is for one portion"}],
+     "resolving_note": {"table": "dishes", "text": "Dish costs are always compared for one single portion."}},
+    {"id": "a05", "text": "Which of our corporate clients has given us the most business?",
+     "readings": [
+       {"gloss": "corporate client with the most events",
+        "sql": "SELECT c.client_name FROM clients c JOIN events e ON e.client_id = c.client_id WHERE c.segment = 2 GROUP BY c.client_id ORDER BY COUNT(*) DESC LIMIT 1",
+        "columns": ["clients.client_name", "clients.segment"]},
+       {"gloss": "corporate client with the highest total agreed price",
+        "sql": "SELECT c.client_name FROM clients c JOIN events e ON e.client_id = c.client_id WHERE c.segment = 2 GROUP BY c.client_id ORDER BY SUM(e.fee) DESC LIMIT 1",
+        "columns": ["clients.client_name", "clients.segment", "events.fee"]}
+     ],
+     "needs_columns": ["clients.client_name", "clients.segment", "events.fee"],
+     "concepts": {"clients.client_name": "the client's name", "clients.segment": "which clients are corporate", "events.fee": "the money each event brought"},
+     "needs_docs": [{"column": "clients.segment", "fact": "code 2 means corporate"}],
+     "resolving_note": {"table": "clients", "text": "A client's business with us is measured in events, not money."}},
+    {"id": "a06", "text": "How many of our clients are based in Haifa?",
+     "readings": [
+       {"gloss": "all Haifa clients on file",
+        "sql": "SELECT COUNT(*) FROM clients WHERE town = 'Haifa'",
+        "columns": ["clients.town"]},
+       {"gloss": "only Haifa clients whose account is current",
+        "sql": "SELECT COUNT(*) FROM clients WHERE town = 'Haifa' AND account = 1",
+        "columns": ["clients.town", "clients.account"]}
+     ],
+     "needs_columns": ["clients.town", "clients.account"],
+     "concepts": {"clients.town": "where each client is based", "clients.account": "whether a client is still current"},
+     "needs_docs": [{"column": "clients.account", "fact": "code 1 means current and 2 means lapsed"}],
+     "resolving_note": {"table": "clients", "text": "Client head counts include lapsed accounts too."}},
+    {"id": "a07", "text": "What is our latest booking?",
+     "readings": [
+       {"gloss": "event with the latest event day",
+        "sql": "SELECT title FROM events ORDER BY held_on DESC LIMIT 1",
+        "columns": ["events.title", "events.held_on"]},
+       {"gloss": "booking that was taken most recently",
+        "sql": "SELECT title FROM events ORDER BY booked_on DESC LIMIT 1",
+        "columns": ["events.title", "events.booked_on"]}
+     ],
+     "needs_columns": ["events.title", "events.held_on", "events.booked_on"],
+     "concepts": {"events.title": "the name of the booking", "events.held_on": "the day each event takes place", "events.booked_on": "the day each booking was taken"},
+     "needs_docs": [],
+     "resolving_note": {"table": "events", "text": "The latest booking is the one with the latest event day."}},
+    {"id": "a08", "text": "On average, what do we charge for a buffet?",
+     "readings": [
+       {"gloss": "average price of a whole buffet event",
+        "sql": "SELECT AVG(fee) FROM events WHERE style = 2",
+        "columns": ["events.fee", "events.style"]},
+       {"gloss": "average price per guest at buffet events",
+        "sql": "SELECT AVG(fee * 1.0 / guests) FROM events WHERE style = 2",
+        "columns": ["events.fee", "events.style", "events.guests"]}
+     ],
+     "needs_columns": ["events.fee", "events.style", "events.guests"],
+     "concepts": {"events.fee": "what we charge", "events.style": "which events are buffets", "events.guests": "how many guests each buffet had"},
+     "needs_docs": [{"column": "events.style", "fact": "code 2 means buffet"}],
+     "resolving_note": {"table": "events", "text": "Questions about our charges mean per event, not per guest."}}
+  ]
+}

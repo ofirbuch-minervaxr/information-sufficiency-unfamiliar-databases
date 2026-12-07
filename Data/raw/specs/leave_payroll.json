@@ -1,0 +1,298 @@
+{
+  "db_id": "leave_payroll",
+  "domain": "payroll and leave at a mid-size firm",
+  "meta": {"domain_group": "human_resources", "author_model": "opus", "spec_version": 1},
+  "tables": [
+    {
+      "name": "teams",
+      "description": "One row per team in the firm.",
+      "columns": [
+        {"name": "team_id", "type": "INTEGER", "pk": true, "doc": "Unique team number."},
+        {"name": "team_name", "type": "TEXT", "label": true, "doc": "Name of the team."},
+        {"name": "city", "type": "TEXT", "doc": "City of the office where the team sits."}
+      ],
+      "rows": [
+        [1, "Payroll Ops", "Tel Aviv"], [2, "Talent", "Tel Aviv"], [3, "Platform", "Haifa"],
+        [4, "Mobile", "Haifa"], [5, "Data", "Tel Aviv"], [6, "Support", "Beersheba"],
+        [7, "Finance", "Tel Aviv"], [8, "Legal", "Jerusalem"], [9, "Sales North", "Haifa"],
+        [10, "Sales South", "Beersheba"]
+      ]
+    },
+    {
+      "name": "employees",
+      "description": "One row per employee.",
+      "columns": [
+        {"name": "employee_id", "type": "INTEGER", "pk": true, "doc": "Unique employee number."},
+        {"name": "full_name", "type": "TEXT", "label": true, "doc": "Employee's first and last name."},
+        {"name": "team_id", "type": "INTEGER", "doc": "Team the employee belongs to."},
+        {"name": "hired_on", "type": "TEXT", "doc": "First day of employment, YYYY-MM-DD."},
+        {"name": "grade", "type": "INTEGER", "doc": "Pay grade: 1 = entry, 2 = mid, 3 = senior, 4 = principal."},
+        {"name": "contract_kind", "type": "INTEGER", "doc": "Contract code: 1 = full-time, 2 = part-time, 3 = fixed-term."}
+      ],
+      "rows": [
+        [1, "Noa Levi", 3, "2017-03-01", 3, 1], [2, "Amir Katz", 3, "2021-06-15", 2, 2],
+        [3, "Rina Golan", 1, "2015-09-01", 4, 1], [4, "Tal Mizrahi", 5, "2022-01-10", 1, 2],
+        [5, "Yael Adler", 2, "2018-11-05", 2, 1], [6, "Omri Peretz", 4, "2023-02-20", 1, 3],
+        [7, "Shira Ben-David", 6, "2016-04-12", 3, 1], [8, "Eitan Rosen", 7, "2019-07-01", 2, 3],
+        [9, "Lior Avraham", 3, "2020-03-16", 2, 2], [10, "Maya Friedman", 9, "2014-01-06", 3, 1],
+        [11, "Dor Shalev", 10, "2024-05-01", 1, 3], [12, "Gal Hadad", 8, "2018-02-26", 3, 1]
+      ]
+    },
+    {
+      "name": "leave_requests",
+      "description": "One row per leave request.",
+      "columns": [
+        {"name": "request_id", "type": "INTEGER", "pk": true, "doc": "Unique request number."},
+        {"name": "employee_id", "type": "INTEGER", "doc": "Employee asking for the leave."},
+        {"name": "leave_type", "type": "INTEGER", "doc": "Leave kind: 1 = annual, 2 = sick, 3 = unpaid, 4 = study."},
+        {"name": "requested_on", "type": "TEXT", "doc": "Date the request was submitted, YYYY-MM-DD."},
+        {"name": "start_date", "type": "TEXT", "doc": "First day of the leave, YYYY-MM-DD."},
+        {"name": "work_days", "type": "INTEGER", "doc": "Length of the leave in working days."},
+        {"name": "status", "type": "INTEGER", "doc": "Decision code: 1 = pending, 2 = approved, 3 = rejected."}
+      ],
+      "rows": [
+        [1, 1, 1, "2025-12-20", "2026-01-12", 5, 2], [2, 2, 2, "2026-01-20", "2026-01-20", 2, 2],
+        [3, 3, 1, "2026-01-05", "2026-02-02", 10, 3], [4, 1, 1, "2026-02-16", "2026-03-09", 4, 2],
+        [5, 5, 3, "2026-02-25", "2026-03-16", 15, 2], [6, 7, 2, "2026-04-01", "2026-04-01", 6, 2],
+        [7, 3, 1, "2026-03-02", "2026-04-20", 12, 2], [8, 9, 1, "2026-03-20", "2026-05-04", 6, 1],
+        [9, 10, 4, "2026-03-27", "2026-05-18", 20, 1], [10, 2, 1, "2026-05-11", "2026-06-01", 7, 3],
+        [11, 2, 2, "2026-06-15", "2026-06-15", 1, 2], [12, 8, 1, "2026-06-08", "2026-07-06", 3, 2]
+      ]
+    },
+    {
+      "name": "payslips",
+      "description": "One row per monthly payslip.",
+      "columns": [
+        {"name": "payslip_id", "type": "INTEGER", "pk": true, "doc": "Unique payslip number."},
+        {"name": "employee_id", "type": "INTEGER", "doc": "Employee who was paid."},
+        {"name": "pay_month", "type": "TEXT", "doc": "Month of work the payslip covers, YYYY-MM."},
+        {"name": "paid_on", "type": "TEXT", "doc": "Date the money reached the employee, YYYY-MM-DD."},
+        {"name": "gross_pay", "type": "INTEGER", "doc": "Pay before tax in Israeli shekels, bonuses excluded."},
+        {"name": "overtime_hours", "type": "INTEGER", "doc": "Overtime worked in the pay month, in hours."}
+      ],
+      "rows": [
+        [1, 1, "2026-05", "2026-06-01", 21500, 4], [2, 2, "2026-05", "2026-06-01", 15800, 12],
+        [3, 3, "2026-05", "2026-05-31", 32000, 0], [4, 1, "2026-06", "2026-06-30", 22900, 10],
+        [5, 2, "2026-06", "2026-07-01", 17200, 22], [6, 3, "2026-06", "2026-06-30", 32000, 0],
+        [7, 4, "2026-06", "2026-07-01", 7400, 0], [8, 9, "2026-06", "2026-07-01", 16900, 25],
+        [9, 10, "2026-06", "2026-06-30", 34500, 0], [10, 5, "2026-05", "2026-06-01", 18600, 2],
+        [11, 7, "2026-06", "2026-06-30", 24800, 3], [12, 12, "2026-05", "2026-06-02", 23300, 0]
+      ]
+    },
+    {
+      "name": "leave_allowances",
+      "description": "One row per employee for the 2026 leave year.",
+      "columns": [
+        {"name": "employee_id", "type": "INTEGER", "pk": true, "doc": "Employee the allowance belongs to."},
+        {"name": "annual_days", "type": "INTEGER", "doc": "Working days of leave newly granted for 2026."},
+        {"name": "carried_days", "type": "INTEGER", "doc": "Unused working days carried over from 2025."}
+      ],
+      "rows": [
+        [1, 20, 3], [2, 18, 0], [3, 26, 2], [4, 12, 0], [5, 20, 8], [6, 14, 0],
+        [7, 22, 10], [8, 12, 4], [9, 18, 5], [10, 24, 9], [11, 14, 0], [12, 22, 1]
+      ]
+    },
+    {
+      "name": "bonuses",
+      "description": "One row per one-off bonus decision.",
+      "columns": [
+        {"name": "bonus_id", "type": "INTEGER", "pk": true, "doc": "Unique bonus number."},
+        {"name": "employee_id", "type": "INTEGER", "doc": "Employee receiving the bonus."},
+        {"name": "awarded_on", "type": "TEXT", "doc": "Date the bonus was decided, YYYY-MM-DD."},
+        {"name": "proposed_amount", "type": "INTEGER", "doc": "Amount the manager asked for, in Israeli shekels."},
+        {"name": "awarded_amount", "type": "INTEGER", "doc": "Amount HR approved and paid, in Israeli shekels."}
+      ],
+      "rows": [
+        [1, 1, "2026-01-15", 5000, 4000], [2, 3, "2026-01-15", 12000, 12000],
+        [3, 7, "2026-01-15", 6000, 5000], [4, 2, "2026-03-10", 3000, 3000],
+        [5, 1, "2026-03-10", 2500, 2000], [6, 10, "2026-03-10", 15000, 13000],
+        [7, 1, "2026-04-20", 1500, 1500], [8, 9, "2026-04-20", 4000, 2500],
+        [9, 5, "2026-04-20", 3500, 3500], [10, 12, "2026-05-05", 8000, 6000],
+        [11, 3, "2026-05-05", 3000, 2000], [12, 8, "2026-05-05", 2000, 2000]
+      ]
+    }
+  ],
+  "foreign_keys": [
+    ["employees.team_id", "teams.team_id"],
+    ["leave_requests.employee_id", "employees.employee_id"],
+    ["payslips.employee_id", "employees.employee_id"],
+    ["leave_allowances.employee_id", "employees.employee_id"],
+    ["bonuses.employee_id", "employees.employee_id"]
+  ],
+  "glossary": [
+    {"term": "Founding Crew", "definition": "Employees hired before 1 January 2019."},
+    {"term": "Overdrive month", "definition": "A payslip showing more than 20 overtime hours."},
+    {"term": "Long Haul leave", "definition": "A leave request of 10 or more working days."}
+  ],
+  "questions": [
+    {"id": "q01", "text": "How many days of annual leave have been approved so far?",
+     "sql": "SELECT SUM(work_days) FROM leave_requests WHERE leave_type = 1 AND status = 2",
+     "needs_columns": ["leave_requests.leave_type", "leave_requests.status", "leave_requests.work_days"],
+     "concepts": {"leave_requests.leave_type": "whether the leave is annual leave", "leave_requests.status": "whether the leave was approved", "leave_requests.work_days": "how many days each leave lasts"},
+     "needs_docs": [{"column": "leave_requests.leave_type", "fact": "code 1 means annual leave"}, {"column": "leave_requests.status", "fact": "code 2 means approved"}]},
+    {"id": "q02", "text": "Count the part-time employees working on Haifa teams.",
+     "sql": "SELECT COUNT(*) FROM employees e JOIN teams t ON t.team_id = e.team_id WHERE e.contract_kind = 2 AND t.city = 'Haifa'",
+     "needs_columns": ["employees.contract_kind", "teams.city"],
+     "concepts": {"employees.contract_kind": "whether an employee is part-time", "teams.city": "which city a team is in"},
+     "needs_docs": [{"column": "employees.contract_kind", "fact": "code 2 means part-time"}]},
+    {"id": "q03", "text": "What were total gross earnings in shekels for the May 2026 pay period?",
+     "sql": "SELECT SUM(gross_pay) FROM payslips WHERE pay_month = '2026-05'",
+     "needs_columns": ["payslips.gross_pay", "payslips.pay_month"],
+     "concepts": {"payslips.gross_pay": "gross earnings in shekels", "payslips.pay_month": "the pay period"},
+     "needs_docs": [{"column": "payslips.gross_pay", "fact": "gross pay is in Israeli shekels"}]},
+    {"id": "q04", "text": "How many Founding Crew members work on Tel Aviv teams?",
+     "sql": "SELECT COUNT(*) FROM employees e JOIN teams t ON t.team_id = e.team_id WHERE e.hired_on < '2019-01-01' AND t.city = 'Tel Aviv'",
+     "needs_columns": ["employees.hired_on", "teams.city"],
+     "concepts": {"employees.hired_on": "when each person joined", "teams.city": "which city a team is in"},
+     "needs_docs": [],
+     "needs_terms": ["Founding Crew"]},
+    {"id": "q05", "text": "Which employees have had an Overdrive month?",
+     "sql": "SELECT DISTINCT e.full_name FROM employees e JOIN payslips p ON p.employee_id = e.employee_id WHERE p.overtime_hours > 20 ORDER BY e.full_name",
+     "needs_columns": ["employees.full_name", "payslips.overtime_hours"],
+     "concepts": {"employees.full_name": "who the employees are", "payslips.overtime_hours": "overtime worked each month"},
+     "needs_docs": [],
+     "needs_terms": ["Overdrive month"]},
+    {"id": "q06", "text": "How many working days do the approved Long Haul leave requests add up to?",
+     "sql": "SELECT SUM(work_days) FROM leave_requests WHERE work_days >= 10 AND status = 2",
+     "needs_columns": ["leave_requests.work_days", "leave_requests.status"],
+     "concepts": {"leave_requests.work_days": "working days each request covers", "leave_requests.status": "whether a request was approved"},
+     "needs_docs": [{"column": "leave_requests.status", "fact": "code 2 means approved"}],
+     "needs_terms": ["Long Haul leave"]},
+    {"id": "q07", "text": "How much gross pay, in shekels, went to senior-grade staff for the June 2026 pay period?",
+     "sql": "SELECT SUM(p.gross_pay) FROM payslips p JOIN employees e ON e.employee_id = p.employee_id WHERE e.grade = 3 AND p.pay_month = '2026-06'",
+     "needs_columns": ["payslips.gross_pay", "employees.grade", "payslips.pay_month"],
+     "concepts": {"payslips.gross_pay": "gross pay in shekels", "employees.grade": "which staff are senior-grade", "payslips.pay_month": "the pay period"},
+     "needs_docs": [{"column": "payslips.gross_pay", "fact": "gross pay is in Israeli shekels"}, {"column": "employees.grade", "fact": "grade 3 means senior"}]},
+    {"id": "q08", "text": "Which employee carried the most unused leave days into this year?",
+     "sql": "SELECT e.full_name FROM employees e JOIN leave_allowances a ON a.employee_id = e.employee_id ORDER BY a.carried_days DESC LIMIT 1",
+     "needs_columns": ["employees.full_name", "leave_allowances.carried_days"],
+     "concepts": {"employees.full_name": "who the employee is", "leave_allowances.carried_days": "unused leave days carried into this year"},
+     "needs_docs": []},
+    {"id": "q09", "text": "In total, how many vacation days has Noa Levi asked for?",
+     "sql": "SELECT SUM(r.work_days) FROM leave_requests r JOIN employees e ON e.employee_id = r.employee_id WHERE e.full_name = 'Noa Levi' AND r.leave_type = 1",
+     "needs_columns": ["employees.full_name", "leave_requests.leave_type", "leave_requests.work_days"],
+     "concepts": {"employees.full_name": "which employee is Noa Levi", "leave_requests.leave_type": "whether a request is for vacation", "leave_requests.work_days": "how many days each request asks for"},
+     "needs_docs": [{"column": "leave_requests.leave_type", "fact": "code 1 means annual leave"}]},
+    {"id": "q10", "text": "Which fixed-term staff were hired from 2020 onward?",
+     "sql": "SELECT full_name FROM employees WHERE contract_kind = 3 AND hired_on >= '2020-01-01' ORDER BY full_name",
+     "needs_columns": ["employees.full_name", "employees.contract_kind", "employees.hired_on"],
+     "concepts": {"employees.full_name": "who the staff are", "employees.contract_kind": "whether someone is on a fixed-term contract", "employees.hired_on": "when each person was hired"},
+     "needs_docs": [{"column": "employees.contract_kind", "fact": "code 3 means fixed-term"}]},
+    {"id": "q11", "text": "Are there leave requests still awaiting a decision, and how many?",
+     "sql": "SELECT COUNT(*) FROM leave_requests WHERE status = 1",
+     "needs_columns": ["leave_requests.status"],
+     "concepts": {"leave_requests.status": "whether a request still awaits a decision"},
+     "needs_docs": [{"column": "leave_requests.status", "fact": "code 1 means pending"}]},
+    {"id": "q12", "text": "What is the Platform team's combined leave entitlement for 2026, including carried-over days?",
+     "sql": "SELECT SUM(a.annual_days + a.carried_days) FROM leave_allowances a JOIN employees e ON e.employee_id = a.employee_id JOIN teams t ON t.team_id = e.team_id WHERE t.team_name = 'Platform'",
+     "needs_columns": ["leave_allowances.annual_days", "leave_allowances.carried_days", "teams.team_name"],
+     "concepts": {"leave_allowances.annual_days": "leave days granted for 2026", "leave_allowances.carried_days": "carried-over days", "teams.team_name": "which team is Platform"},
+     "needs_docs": []}
+  ],
+  "ambiguous": [
+    {"id": "a01", "text": "Who is our most senior employee?",
+     "readings": [
+       {"gloss": "employee with the earliest hire date",
+        "sql": "SELECT full_name FROM employees ORDER BY hired_on LIMIT 1",
+        "columns": ["employees.full_name", "employees.hired_on"]},
+       {"gloss": "employee on the highest pay grade",
+        "sql": "SELECT full_name FROM employees ORDER BY grade DESC LIMIT 1",
+        "columns": ["employees.full_name", "employees.grade"]}
+     ],
+     "needs_columns": ["employees.full_name", "employees.hired_on", "employees.grade"],
+     "concepts": {"employees.full_name": "who the employee is", "employees.hired_on": "when each employee joined", "employees.grade": "each employee's pay grade"},
+     "needs_docs": [{"column": "employees.grade", "fact": "grade 4 is the highest grade"}],
+     "resolving_note": {"table": "employees", "text": "Seniority means length of service, counted from the hire date."}},
+    {"id": "a02", "text": "Who got the biggest bonus?",
+     "readings": [
+       {"gloss": "employee with the largest single bonus award",
+        "sql": "SELECT e.full_name FROM bonuses b JOIN employees e ON e.employee_id = b.employee_id ORDER BY b.awarded_amount DESC LIMIT 1",
+        "columns": ["employees.full_name", "bonuses.awarded_amount"]},
+       {"gloss": "employee with the largest total of awarded bonuses",
+        "sql": "SELECT e.full_name FROM bonuses b JOIN employees e ON e.employee_id = b.employee_id GROUP BY e.employee_id ORDER BY SUM(b.awarded_amount) DESC LIMIT 1",
+        "columns": ["employees.full_name", "bonuses.awarded_amount"]}
+     ],
+     "needs_columns": ["employees.full_name", "bonuses.awarded_amount"],
+     "concepts": {"employees.full_name": "who the employee is", "bonuses.awarded_amount": "how much each bonus was"},
+     "needs_docs": [],
+     "resolving_note": {"table": "bonuses", "text": "The biggest bonus means the largest single award, not a sum over several."}},
+    {"id": "a03", "text": "How many March 2026 leave requests do we have?",
+     "readings": [
+       {"gloss": "requests whose leave starts in March 2026",
+        "sql": "SELECT COUNT(*) FROM leave_requests WHERE start_date LIKE '2026-03%'",
+        "columns": ["leave_requests.start_date"]},
+       {"gloss": "requests submitted in March 2026",
+        "sql": "SELECT COUNT(*) FROM leave_requests WHERE requested_on LIKE '2026-03%'",
+        "columns": ["leave_requests.requested_on"]}
+     ],
+     "needs_columns": ["leave_requests.start_date", "leave_requests.requested_on"],
+     "concepts": {"leave_requests.start_date": "when each leave begins", "leave_requests.requested_on": "when each request was submitted"},
+     "needs_docs": [],
+     "resolving_note": {"table": "leave_requests", "text": "A leave request belongs to the month in which the leave itself starts."}},
+    {"id": "a04", "text": "Who has the biggest leave allowance this year?",
+     "readings": [
+       {"gloss": "most leave days newly granted for 2026",
+        "sql": "SELECT e.full_name FROM leave_allowances a JOIN employees e ON e.employee_id = a.employee_id ORDER BY a.annual_days DESC LIMIT 1",
+        "columns": ["employees.full_name", "leave_allowances.annual_days"]},
+       {"gloss": "most leave days including those carried over",
+        "sql": "SELECT e.full_name FROM leave_allowances a JOIN employees e ON e.employee_id = a.employee_id ORDER BY a.annual_days + a.carried_days DESC LIMIT 1",
+        "columns": ["employees.full_name", "leave_allowances.annual_days", "leave_allowances.carried_days"]}
+     ],
+     "needs_columns": ["employees.full_name", "leave_allowances.annual_days", "leave_allowances.carried_days"],
+     "concepts": {"employees.full_name": "who the employee is", "leave_allowances.annual_days": "leave days granted this year", "leave_allowances.carried_days": "leave days carried over from last year"},
+     "needs_docs": [],
+     "resolving_note": {"table": "leave_allowances", "text": "An allowance is only the days newly granted for the year, without carry-over."}},
+    {"id": "a05", "text": "What was the June 2026 payroll?",
+     "readings": [
+       {"gloss": "gross pay for work done in June 2026",
+        "sql": "SELECT SUM(gross_pay) FROM payslips WHERE pay_month = '2026-06'",
+        "columns": ["payslips.gross_pay", "payslips.pay_month"]},
+       {"gloss": "gross pay paid out during June 2026",
+        "sql": "SELECT SUM(gross_pay) FROM payslips WHERE paid_on LIKE '2026-06%'",
+        "columns": ["payslips.gross_pay", "payslips.paid_on"]}
+     ],
+     "needs_columns": ["payslips.gross_pay", "payslips.pay_month", "payslips.paid_on"],
+     "concepts": {"payslips.gross_pay": "how much each payslip pays", "payslips.pay_month": "which month of work a payslip covers", "payslips.paid_on": "when the money was paid"},
+     "needs_docs": [],
+     "resolving_note": {"table": "payslips", "text": "A month's payroll is the pay for work done in that month, whenever it was paid."}},
+    {"id": "a06", "text": "Who has been off sick the most?",
+     "readings": [
+       {"gloss": "most approved sick working days",
+        "sql": "SELECT e.full_name FROM leave_requests r JOIN employees e ON e.employee_id = r.employee_id WHERE r.leave_type = 2 AND r.status = 2 GROUP BY e.employee_id ORDER BY SUM(r.work_days) DESC LIMIT 1",
+        "columns": ["employees.full_name", "leave_requests.leave_type", "leave_requests.status", "leave_requests.work_days"]},
+       {"gloss": "most separate approved sick absences",
+        "sql": "SELECT e.full_name FROM leave_requests r JOIN employees e ON e.employee_id = r.employee_id WHERE r.leave_type = 2 AND r.status = 2 GROUP BY e.employee_id ORDER BY COUNT(*) DESC LIMIT 1",
+        "columns": ["employees.full_name", "leave_requests.leave_type", "leave_requests.status"]}
+     ],
+     "needs_columns": ["employees.full_name", "leave_requests.leave_type", "leave_requests.status", "leave_requests.work_days"],
+     "concepts": {"employees.full_name": "who the employee is", "leave_requests.leave_type": "whether the leave was sick leave", "leave_requests.status": "whether the leave was approved", "leave_requests.work_days": "how many days each absence lasted"},
+     "needs_docs": [{"column": "leave_requests.leave_type", "fact": "code 2 means sick leave"}, {"column": "leave_requests.status", "fact": "code 2 means approved"}],
+     "resolving_note": {"table": "leave_requests", "text": "Time off sick is measured in working days missed, not in separate absences."}},
+    {"id": "a07", "text": "Whom do we reward the most with bonuses?",
+     "readings": [
+       {"gloss": "employee with the most separate bonus awards",
+        "sql": "SELECT e.full_name FROM bonuses b JOIN employees e ON e.employee_id = b.employee_id GROUP BY e.employee_id ORDER BY COUNT(*) DESC LIMIT 1",
+        "columns": ["employees.full_name"]},
+       {"gloss": "employee with the highest total awarded bonus money",
+        "sql": "SELECT e.full_name FROM bonuses b JOIN employees e ON e.employee_id = b.employee_id GROUP BY e.employee_id ORDER BY SUM(b.awarded_amount) DESC LIMIT 1",
+        "columns": ["employees.full_name", "bonuses.awarded_amount"]}
+     ],
+     "needs_columns": ["employees.full_name", "bonuses.awarded_amount"],
+     "concepts": {"employees.full_name": "who the employee is", "bonuses.awarded_amount": "how much bonus money was received"},
+     "needs_docs": [],
+     "resolving_note": {"table": "bonuses", "text": "Being rewarded most means getting the most separate bonus awards, whatever their size."}},
+    {"id": "a08", "text": "What is the Platform team's bonus total?",
+     "readings": [
+       {"gloss": "sum of amounts awarded to Platform staff",
+        "sql": "SELECT SUM(b.awarded_amount) FROM bonuses b JOIN employees e ON e.employee_id = b.employee_id JOIN teams t ON t.team_id = e.team_id WHERE t.team_name = 'Platform'",
+        "columns": ["teams.team_name", "bonuses.awarded_amount"]},
+       {"gloss": "sum of amounts proposed for Platform staff",
+        "sql": "SELECT SUM(b.proposed_amount) FROM bonuses b JOIN employees e ON e.employee_id = b.employee_id JOIN teams t ON t.team_id = e.team_id WHERE t.team_name = 'Platform'",
+        "columns": ["teams.team_name", "bonuses.proposed_amount"]}
+     ],
+     "needs_columns": ["teams.team_name", "bonuses.awarded_amount", "bonuses.proposed_amount"],
+     "concepts": {"teams.team_name": "which team is Platform", "bonuses.awarded_amount": "bonus amounts actually given", "bonuses.proposed_amount": "bonus amounts managers asked for"},
+     "needs_docs": [],
+     "resolving_note": {"table": "teams", "text": "A team's bonus total counts the amounts HR actually awarded, not the proposals."}}
+  ]
+}

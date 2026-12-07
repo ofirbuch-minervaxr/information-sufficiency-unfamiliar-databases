@@ -1,0 +1,10 @@
+Write one database spec as JSON: `D:\NLP AI HIT Ptoject\Data\raw\specs\{db_id}.json`.
+Domain group: {group}. Business: {business}. `meta` must be {{"domain_group": "{group}", "author_model": "{model}", "spec_version": 1}}.
+
+Read first, from `D:\NLP AI HIT Ptoject`: `Project Notes/pilot/README.md` (format and authoring rules; follow all of them), `Code/utils/example_spec.json`, and section 6.1 of `Project Notes/11_Build_Plan_EN.md`. Do not open other files in `Data/raw/specs/`, so that your wording and design are your own.
+
+Requirements: 5 to 6 tables, 3 to 8 columns each (at most 30 columns in all), 10 to 12 rows per table that respect the foreign keys; every column has a one-sentence doc; at least 4 coded or unit-bearing columns whose meaning cannot be guessed from the name or the first 3 rows; `label: true` on each display-name column; 3 or 4 glossary terms that are house jargon or proper names, each used by exactly one question; 10 to 13 questions in natural business wording with gold SQLite SQL (no double-quoted identifiers), each with `needs_columns`, a `concepts` phrase for every needed column, a complete `needs_docs` (at least 7 questions have one) and `needs_terms` on 3 questions; exactly 8 ambiguous questions, each with two readings whose SQL returns different results, the `columns` of each reading, and a resolving note; at least 5 of them have a column only reading 2 uses. In each ambiguous question only those two readings may be reasonable in your database: check every table for a third possible meaning, and make sure that with reading 2's column deleted, reading 1 is clearly the only answer (see rule 7 of the README). No two columns may hold the same information, and no needed column may be derivable from other columns.
+
+Validate with (Bash, from the repository root):
+PYTHONUTF8=1 D:/venvs/suff312/Scripts/python.exe Code/data/validate_spec.py Data/raw/specs/{db_id}.json
+Repair until it reports 0 errors; then read each warning and fix the real ones. Edit no other file. Reply with only: the file path, the number of validator runs you needed, and the validator's last output.
