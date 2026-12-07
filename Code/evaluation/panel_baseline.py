@@ -108,9 +108,10 @@ def sample_replies(model, tok, rows, n, temperature, max_new, batch_size, seed):
     for group in eval_model._by_length(prompts, batch_size, per_item=n):
         ids, mask = eval_model.pad_left([prompts[i] for i in group], tok.pad_token_id)
         with torch.no_grad():
+            # repetition_penalty: the model's own default (1.1) would punish SQL for repeating a column name
             gen = model.generate(input_ids=ids, attention_mask=mask, do_sample=True, temperature=temperature,
-                                 top_p=0.95, top_k=None, num_return_sequences=n, max_new_tokens=max_new,
-                                 pad_token_id=tok.pad_token_id)
+                                 top_p=0.95, top_k=None, repetition_penalty=1.0, num_return_sequences=n,
+                                 max_new_tokens=max_new, pad_token_id=tok.pad_token_id)
         texts = tok.batch_decode(gen[:, ids.shape[1]:], skip_special_tokens=True)
         for k, i in enumerate(group):
             out[i] = texts[k * n:(k + 1) * n]
