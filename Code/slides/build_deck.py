@@ -389,7 +389,8 @@ def real_and_humans(n, story):
     s.card(8.8, 1.45, 3.65, 2.7,
            [f"**{len(n.real)} items**: " + ", ".join(f"{v} {k}" for k, v in counts.items()),
             "Human-written BIRD questions; our removals.",
-            "No UNDERSPECIFIED items; ambiguous ones wait for our own questions; BIRD may be in pre-training."], 13)
+            "No AMBIGUOUS or UNDERSPECIFIED items yet, so macro-F1 here averages the other two outcomes.",
+            "Ambiguous items wait for our own questions; BIRD may be in pre-training."], 13)
     done = [f"{k}: kappa {v['between_raters']['kappa3']:.2f} between the two of us"
             for k, v in n.agreement.items() if v and "between_raters" in v]
     s.card(8.8, 4.3, 3.65, 1.55, ["**Human agreement**"] + (done or ["Label pages are ready; the two of us have not "
