@@ -1,0 +1,50 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "config": {
+    "model": "qwen15",
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "target_modules": "all-linear",
+    "lr": 0.0002,
+    "warmup_frac": 0.05,
+    "epochs": 3,
+    "batch_size": 4,
+    "accum": 2,
+    "max_len": 2048,
+    "weight_decay": 0.0,
+    "clip": 1.0
+  },
+  "seed": 1,
+  "input_mode": "question_only",
+  "excluded_variants": [],
+  "data": "Data/processed/suff_v1.jsonl",
+  "data_sha256": "ffb60b8f1f9fc31a10799d4c4ce93e1e9250dd248181d6925cebc78b98f0877c",
+  "train_items": 1839,
+  "val_items": 315,
+  "longest_tokens": 564,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.3731591487980426,
+      "seconds": 194.4,
+      "val_loss": 0.2842448175844818
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.1784168773157671,
+      "seconds": 193.9,
+      "val_loss": 0.2845818308699193
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.08074723146167348,
+      "seconds": 193.6,
+      "val_loss": 0.3345811200893747
+    }
+  ],
+  "seconds": 611.6,
+  "peak_vram_gb": 4.13,
+  "commit": "cae591b"
+}

@@ -381,6 +381,52 @@ def pressure_figure(pressure):
     plot_style.save(fig, "results_pressure")
 
 
+SEEDS = ("t1-seed1", "t1-seed2", "t1-seed3")
+
+
+def listed(values):
+    """'70.1, 72.2 and 69.2'."""
+    texts = [cell(v) for v in values]
+    return " and ".join([", ".join(texts[:-1]), texts[-1]]) if len(texts) > 1 else "".join(texts)
+
+
+def run_lines(found):
+    """The other runs of our model: the further seeds and the training controls, all on the test split."""
+    seeds = [found[(n, "test")] for n in SEEDS if (n, "test") in found]
+    if len(seeds) < 2:
+        return []
+    lines = ["## Other seeds and training controls (test split)", "",
+             f"- Seeds 1 to {len(seeds)}: macro-F1 {listed([r['macro3'] for r in seeds])} (mean "
+             f"{cell(sum(r['macro3'] for r in seeds) / len(seeds))}); false-sufficient "
+             f"{listed([r['false_sufficient'] for r in seeds])}; over-refusal {listed([r['over_refusal'] for r in seeds])}."]
+    real = [found[(n, "real")]["macro3"] for n in SEEDS if (n, "real") in found]
+    if len(real) == len(seeds):
+        lines[-1] += f" On the real database macro-F1 is {listed(real)}."
+    for name, part in (("t2-question-only", "the question"), ("t2-context-only", "the database information")):
+        preds = RESULTS / "predictions" / f"{name}.test.jsonl"
+        if (name, "test") in found and preds.exists():
+            said = [p.get("scored") or p.get("generated") for p in common.load_jsonl(preds)]
+            lines.append(f"- Trained and tested on {part} alone, the model answers ANSWERABLE on "
+                         f"{said.count('ANSWERABLE')} of {len(said)} items (macro-F1 {cell(found[(name, 'test')]['macro3'])}).")
+    control = found.get(("t1n-no-pairs", "test"))
+    if control and common.DATA.exists():
+        text = (f"- Trained without the paired control items (one run): macro-F1 {cell(control['macro3'])} (seeds: "
+                f"{cell(min(r['macro3'] for r in seeds))} to {cell(max(r['macro3'] for r in seeds))}), false-sufficient "
+                f"{cell(control['false_sufficient'])}, over-refusal {cell(control['over_refusal'])}, pair accuracy "
+                f"{cell(control['pair_accuracy'])}.")
+        if (control["over_refusal"] > max(r["over_refusal"] for r in seeds)
+                and control["false_sufficient"] < min(r["false_sufficient"] for r in seeds)):
+            train = common.load_jsonl(common.DATA, "train")
+            kept = [r for r in train if r["variant"] not in ("pair_drop_col", "pair_drop_doc")]
+            share = lambda rows: 100 * sum(r["label"] == "ANSWERABLE" for r in rows) / len(rows)  # noqa: E731
+            text += (" It refuses answerable questions more often than any seed and accepts unanswerable ones less often. "
+                     f"Leaving the controls out also lowers the share of ANSWERABLE training items from {share(train):.0f}% "
+                     f"to {share(kept):.0f}%, which alone can explain such a shift, so this run does not show that the "
+                     "controls improve the judgement itself.")
+        lines.append(text)
+    return lines + [""]
+
+
 def panel_lines():
     path = RESULTS / "metrics" / "panel_test.json"
     if not path.exists():
@@ -560,7 +606,7 @@ def main():
 
     result = criteria(found)
     pressure = pressure_results()
-    notes = panel_lines() + pressure_lines(pressure)
+    notes = run_lines(found) + panel_lines() + pressure_lines(pressure)
     per_database = per_database_figure(found)
     if per_database:
         result["per_database"] = per_database

@@ -42,6 +42,9 @@ When it succeeds, the item and its control are dropped.
 **9. What is a paired control and what does it prevent?**
 The same reduced description with another question that does not need the removed thing; its label is ANSWERABLE. A
 model that learned "this looks edited, so say no" gets the pair wrong.
+*If asked whether training needs them:* one run without them scored about the same (68.9 against 69.2 to 72.2) and
+refused more (19.7 against 10.9 to 12.3); it also had fewer ANSWERABLE training items, so we do not claim that they
+improve the judgement. Their sure use is pair accuracy, in the evaluation.
 
 **10. Why split by domain group?**
 So that no database and no domain is seen in both training and test. The claim is about unfamiliar databases.
@@ -49,7 +52,8 @@ So that no database and no domain is seen in both training and test. The claim i
 **11. Did you check for shortcuts?**
 Yes, with probes that see one cue only. The question words alone beat the majority label by more than our limit (Gate
 G1 failed): ambiguous questions are worded more loosely. We did not hide it: the question-only probe is the floor to
-beat, and a question-only LoRA is trained as a control.
+beat, and we trained LoRA on the question alone and on the database information alone: both answer ANSWERABLE on
+every test item, so neither part gives the label away to the trained model.
 
 **12. Claude wrote the data and is also a reference. Is that fair?**
 It is a real risk for the Claude rows, so they are only a rough upper reference. The main comparison is between the same
@@ -76,7 +80,8 @@ setting by looking at results.
 We want the model to learn the verdict, not to reproduce schemas it was shown.
 
 **18. Why several seeds?**
-One run can be lucky. All seeds are reported; the preregistered model is seed 1.
+One run can be lucky. All seeds are reported; the preregistered model is seed 1. On the test split seeds 1 to 3
+give 70.1, 72.2 and 69.2; on the real database 71.3, 77.3 and 71.5.
 
 ## The evaluation
 

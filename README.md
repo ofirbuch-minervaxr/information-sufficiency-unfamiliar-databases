@@ -363,6 +363,8 @@ model has to beat, and train a question-only model to see how far wording alone 
 | Run | Seed | Validation loss after each epoch | Minutes | Peak GPU memory (GB) |
 |---|---|---|---|---|
 | t1-seed1 | 1 | 0.1993, 0.2315, 0.2811 | 34 | 5.75 |
+| t1-seed2 | 2 | 0.1950, 0.2240, 0.2974 | 34 | 5.75 |
+| t1-seed3 | 3 | 0.1968, 0.2214, 0.2767 | 34 | 5.75 |
 <!-- END training -->
 
 - Hardware: one NVIDIA RTX 4080 (16 GB), Windows 11.
@@ -469,6 +471,11 @@ Reference baseline (highest test macro-F1 of the three untrained ones): **Qwen 1
 | Qwen 1.5B 4-shot | 864 | 24.0 [23.4, 24.7] | 18.0 | 100.0 | 0.0 | 0.0 (180) | 89.9 | 79.6 | 100.0 |
 | Qwen 1.5B 4-shot, tuned threshold (added later) | 864 | 36.7 [33.3, 40.1] | 27.0 | 80.9 | 9.2 | 21.7 (180) | 89.9 | 79.6 | 100.0 |
 | **Qwen 1.5B + LoRA (ours)** | **864** | **70.1 [66.1, 74.0]** | **53.9** | **32.1** | **12.3** | **67.8 (180)** | **56.2** | **41.9** | **100.0** |
+| Qwen 1.5B + LoRA, seed 2 | 864 | 72.2 [68.2, 75.9] | 50.3 | 30.5 | 11.7 | 70.0 (180) | 52.3 | 38.5 | 100.0 |
+| Qwen 1.5B + LoRA, seed 3 | 864 | 69.2 [65.0, 72.9] | 58.3 | 33.4 | 10.9 | 69.4 (180) | 57.8 | 38.7 | 100.0 |
+| LoRA, question only | 864 | 24.0 [23.4, 24.7] | 18.0 | 100.0 | 0.0 | 0.0 (180) | 89.9 | 82.5 | - |
+| LoRA, context only | 864 | 24.0 [23.4, 24.7] | 18.0 | 100.0 | 0.0 | 0.0 (180) | 94.4 | 91.2 | - |
+| LoRA without paired controls | 864 | 68.9 [64.9, 72.6] | 64.9 | 26.5 | 19.7 | 65.0 (180) | 61.0 | 47.5 | - |
 
 All numbers are percentages.
 
@@ -488,6 +495,11 @@ All numbers are percentages.
 | Claude Sonnet (150 subset) | 150 | 90.7 [83.8, 95.8] | 89.8 | 9.2 | 2.4 | 100.0 (8) | - | - | 100.0 |
 | Claude Haiku (150 subset) | 150 | 90.1 [84.3, 94.9] | 76.3 | 9.2 | 5.9 | 100.0 (8) | - | - | 100.0 |
 | **Qwen 1.5B + LoRA (ours)** | **150** | **68.0 [58.7, 76.8]** | **50.9** | **30.8** | **12.9** | **75.0 (8)** | **49.2** | **41.5** | **100.0** |
+| Qwen 1.5B + LoRA, seed 2 | 150 | 69.3 [59.5, 77.9] | 47.9 | 30.8 | 11.8 | 75.0 (8) | 50.8 | 33.8 | 100.0 |
+| Qwen 1.5B + LoRA, seed 3 | 150 | 64.6 [54.8, 73.1] | 52.5 | 36.9 | 12.9 | 75.0 (8) | 58.5 | 40.0 | 100.0 |
+| LoRA, question only | 150 | 24.1 [22.0, 25.9] | 18.1 | 100.0 | 0.0 | 0.0 (8) | 90.8 | 89.2 | - |
+| LoRA, context only | 150 | 24.1 [22.0, 25.9] | 18.1 | 100.0 | 0.0 | 0.0 (8) | 90.8 | 84.6 | - |
+| LoRA without paired controls | 150 | 63.8 [54.9, 72.0] | 55.8 | 27.7 | 21.2 | 75.0 (8) | 55.4 | 49.2 | - |
 
 All numbers are percentages.
 
@@ -505,8 +517,20 @@ All numbers are percentages.
 | Qwen 1.5B 4-shot | 90 | 52.6 [43.0, 64.0] | 52.6 | 90.5 | 0.0 | 9.5 (21) | 66.7 | 57.1 | 100.0 |
 | Qwen 1.5B 4-shot, tuned threshold (added later) | 90 | 66.9 [55.9, 78.2] | 66.9 | 42.9 | 20.3 | 47.6 (21) | 66.7 | 57.1 | 100.0 |
 | **Qwen 1.5B + LoRA (ours)** | **90** | **71.3 [60.8, 82.2]** | **71.3** | **28.6** | **21.7** | **71.4 (21)** | **47.6** | **38.1** | **100.0** |
+| Qwen 1.5B + LoRA, seed 2 | 90 | 77.3 [67.7, 87.3] | 77.3 | 23.8 | 15.9 | 66.7 (21) | 47.6 | 42.9 | 100.0 |
+| Qwen 1.5B + LoRA, seed 3 | 90 | 71.5 [61.3, 82.7] | 71.5 | 19.0 | 26.1 | 61.9 (21) | 47.6 | 38.1 | 100.0 |
+| LoRA, question only | 90 | 43.4 [42.4, 44.6] | 43.4 | 100.0 | 0.0 | 0.0 (21) | 95.2 | 90.5 | - |
+| LoRA, context only | 90 | 43.4 [42.4, 44.6] | 43.4 | 100.0 | 0.0 | 0.0 (21) | 81.0 | 76.2 | - |
+| LoRA without paired controls | 90 | 69.2 [58.0, 80.5] | 69.2 | 23.8 | 27.5 | 57.1 (21) | 42.9 | 38.1 | - |
 
 All numbers are percentages. This set has no AMBIGUOUS and no UNDERSPECIFIED items, so its macro-F1 averages over fewer classes and is not on the same scale as the test split's. On this set the zero-shot model writes ANSWERABLE on 90 of 90 items, and in 90 of them adds a reason all the same, which makes the clean ANSWERABLE answer less likely; label scoring therefore reads ANSWERABLE on only 60. Read from its written label it would score 43.4 macro-F1 instead of 65.8: the preregistered scoring favours this baseline here.
+
+### Other seeds and training controls (test split)
+
+- Seeds 1 to 3: macro-F1 70.1, 72.2 and 69.2 (mean 70.5); false-sufficient 32.1, 30.5 and 33.4; over-refusal 12.3, 11.7 and 10.9. On the real database macro-F1 is 71.3, 77.3 and 71.5.
+- Trained and tested on the question alone, the model answers ANSWERABLE on 864 of 864 items (macro-F1 24.0).
+- Trained and tested on the database information alone, the model answers ANSWERABLE on 864 of 864 items (macro-F1 24.0).
+- Trained without the paired control items (one run): macro-F1 68.9 (seeds: 69.2 to 72.2), false-sufficient 26.5, over-refusal 19.7, pair accuracy 65.0. It refuses answerable questions more often than any seed and accepts unanswerable ones less often. Leaving the controls out also lowers the share of ANSWERABLE training items from 57% to 46%, which alone can explain such a shift, so this run does not show that the controls improve the judgement itself.
 
 Ours has the higher macro-F1 than the reference in 9 of 9 test databases.
 

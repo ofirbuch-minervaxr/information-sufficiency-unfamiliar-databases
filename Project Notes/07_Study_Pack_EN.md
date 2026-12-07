@@ -117,7 +117,7 @@ Intervals are 95% bootstrap over **base questions**: all variants of one questio
 | Loss | cross-entropy on the **answer tokens only** | learn the verdict, not to copy schemas |
 | Seeds | 3, all reported | one lucky run proves nothing |
 
-**Controls trained for comparison:** without paired controls (T1n); question only and context only (T2): they must fail, if they do not, the data leaks the answer.
+**Controls trained for comparison:** without paired controls (T1n); question only and context only (T2): they must fail, if they do not, the data leaks the answer. **What happened** (`Results/summary.md`): both T2 models answer ANSWERABLE on every test item. T1n scores about the same as the three seeds but refuses more; leaving the controls out also changes the balance of labels, so that run does not show that training on the controls improves the judgement.
 
 **Be able to explain:** what is frozen; why the loss ignores the prompt; why T2 should fail.
 
@@ -161,7 +161,7 @@ For a removed note, one lucky guess is possible, so **two separate** solvers mus
 
 **Extra notes.** 40% of the other contexts carry an unrelated note, so "there is a note" says nothing about the label.
 
-**The check we failed (Gate G1).** A probe that reads **only the question** beats the majority label by more than our limit: ambiguous questions are vaguer. Shuffle test: the question probe still beats its own shuffled answers; the context probe does not. We kept the data, report the probe as the floor to beat, and train a question-only LoRA.
+**The check we failed (Gate G1).** A probe that reads **only the question** beats the majority label by more than our limit: ambiguous questions are vaguer. Shuffle test: the question probe still beats its own shuffled answers; the context probe does not. We kept the data, report the probe as the floor to beat, and trained a question-only LoRA (it answers ANSWERABLE on every test item).
 
 **Be able to explain:** what a pair measures that macro-F1 does not; why one solver is not enough for notes; what G1 failed on and why we did not hide it.
 

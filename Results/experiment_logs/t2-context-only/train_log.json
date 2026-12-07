@@ -1,0 +1,50 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "config": {
+    "model": "qwen15",
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "target_modules": "all-linear",
+    "lr": 0.0002,
+    "warmup_frac": 0.05,
+    "epochs": 3,
+    "batch_size": 4,
+    "accum": 2,
+    "max_len": 2048,
+    "weight_decay": 0.0,
+    "clip": 1.0
+  },
+  "seed": 1,
+  "input_mode": "context_only",
+  "excluded_variants": [],
+  "data": "Data/processed/suff_v1.jsonl",
+  "data_sha256": "ffb60b8f1f9fc31a10799d4c4ce93e1e9250dd248181d6925cebc78b98f0877c",
+  "train_items": 1839,
+  "val_items": 315,
+  "longest_tokens": 1778,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.3754603119604371,
+      "seconds": 636.3,
+      "val_loss": 0.32119581903123884
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.17770434902216525,
+      "seconds": 635.6,
+      "val_loss": 0.3518597956209096
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.10611846925180478,
+      "seconds": 635.4,
+      "val_loss": 0.4111373032163465
+    }
+  ],
+  "seconds": 2001.0,
+  "peak_vram_gb": 5.73,
+  "commit": "cae591b"
+}
