@@ -1,4 +1,7 @@
 import json
+import re
+
+import pytest
 
 import common
 import metrics
@@ -24,6 +27,29 @@ def test_every_training_target_starts_with_its_scored_continuation():
         text = common.target({"label": label, "reason": reason, "missing_text": "m"})
         assert text.startswith(common.CONTINUATIONS[metrics.fine(label, reason)])
         assert json.loads(text)["label"] == label
+
+
+class MergingTokenizer:
+    """Like Qwen's, joins a closing quote and a comma into one token."""
+
+    def __call__(self, text, add_special_tokens=False):
+        return {"input_ids": re.findall(r'",|\w+|\s|.', text)}
+
+
+def test_continuations_must_end_at_a_token_boundary(monkeypatch):
+    assert set(common.continuation_ids(MergingTokenizer())) == set(metrics.FINE)
+    cut = dict(common.CONTINUATIONS, NOT_PRESENT=common.CONTINUATIONS["NOT_PRESENT"].rstrip(","))
+    monkeypatch.setattr(common, "CONTINUATIONS", cut)
+    with pytest.raises(ValueError, match="NOT_PRESENT"):
+        common.continuation_ids(MergingTokenizer())
+
+
+def test_continuations_fit_the_base_models_tokenizer():
+    try:
+        tok = common.load_tokenizer("qwen15")
+    except OSError:
+        pytest.skip("the tokeniser of the base model is not on this computer")
+    assert set(common.continuation_ids(tok)) == set(metrics.FINE)
 
 
 def test_messages_have_an_explicit_system_prompt():

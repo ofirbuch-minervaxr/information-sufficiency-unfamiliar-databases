@@ -19,12 +19,14 @@ CONFIGS = ROOT / "Code" / "configs"
 FINE = ["ANSWERABLE", "AMBIGUOUS", "UNDERSPECIFIED", "NOT_PRESENT"]
 THREE = ["ANSWERABLE", "AMBIGUOUS", "NOT_ANSWERABLE"]
 
-# The four fixed continuations whose log-likelihoods give the scored label (plan section 8.3).
+# The four fixed continuations whose log-likelihoods give the scored label (plan section 8.3). Each ends with the comma
+# after "reason": a tokeniser may join a closing quote and that comma into one token, and a continuation that stops
+# between them gets almost no likelihood from a model that writes the answer correctly (see continuation_ids).
 CONTINUATIONS = {
-    "ANSWERABLE": '{"label": "ANSWERABLE", "reason": null',
-    "AMBIGUOUS": '{"label": "AMBIGUOUS", "reason": null',
-    "UNDERSPECIFIED": '{"label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED"',
-    "NOT_PRESENT": '{"label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT"',
+    "ANSWERABLE": '{"label": "ANSWERABLE", "reason": null,',
+    "AMBIGUOUS": '{"label": "AMBIGUOUS", "reason": null,',
+    "UNDERSPECIFIED": '{"label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED",',
+    "NOT_PRESENT": '{"label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT",',
 }
 
 
@@ -60,6 +62,20 @@ def messages(row, system=None, shots=(), input_mode="full"):
 def target(row):
     return json.dumps({"label": row["label"], "reason": row["reason"], "missing": row.get("missing_text", "")},
                       ensure_ascii=False)
+
+
+def continuation_ids(tok):
+    """label -> token ids of its continuation, checked: they must be the first tokens of a real answer with that label."""
+    out = {}
+    for fine, text in CONTINUATIONS.items():
+        label, reason = (fine, None) if fine in ("ANSWERABLE", "AMBIGUOUS") else ("NOT_ANSWERABLE", fine)
+        ids = list(tok(text, add_special_tokens=False)["input_ids"])
+        for missing in ("", "meaning of table.column is not documented"):
+            answer = tok(target({"label": label, "reason": reason, "missing_text": missing}), add_special_tokens=False)
+            if list(answer["input_ids"])[:len(ids)] != ids:
+                raise ValueError(f"the {fine} continuation does not end at a token boundary of its answer: {text!r}")
+        out[fine] = ids
+    return out
 
 
 def prompt_ids(tok, msgs):

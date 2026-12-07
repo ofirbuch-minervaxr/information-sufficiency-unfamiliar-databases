@@ -61,7 +61,7 @@ def _by_length(prompts, batch_size, per_item=1, budget=TOKEN_BUDGET):
 def score_labels(model, tok, prompts, batch_size=6):
     """For each prompt, the probability of each fine label from the four fixed continuations."""
     import torch
-    cont = {k: tok(v, add_special_tokens=False)["input_ids"] for k, v in common.CONTINUATIONS.items()}
+    cont = common.continuation_ids(tok)
     pad = tok.pad_token_id
     out = [None] * len(prompts)
     for group in _by_length(prompts, batch_size, per_item=len(metrics.FINE)):
@@ -167,6 +167,7 @@ def main():
         gold = [metrics.gold_fine(r) for r in rows]
         gen = {p["id"]: p["generated"] for p in preds}
         result["generated_summary"] = metrics.summary(gold, [gen[r["id"]] for r in rows])
+        result["scored_generated_agreement"] = sum(p["scored"] == p["generated"] for p in preds) / len(preds)
     model_id, revision = common.model_ref(args.model)
     result["run"] = {
         "name": args.name, "set": args.split, "data": common.rel(args.data),
@@ -178,6 +179,9 @@ def main():
     }
     common.write_json(out_dir / "metrics" / f"{args.name}.{args.split}.json", result)
     print(metrics.line(f"{args.name} [{args.split}]", result))
+    if "scored_generated_agreement" in result:  # a low share means the two readings disagree: look before trusting them
+        print(f"  scored and written labels agree on {result['scored_generated_agreement']:.0%} of items; "
+              f"written replies: macroF1(3)={result['generated_summary']['macro3']:.3f}")
 
 
 if __name__ == "__main__":
