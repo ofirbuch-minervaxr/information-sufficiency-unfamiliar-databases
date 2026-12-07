@@ -93,8 +93,8 @@ We compute the likelihood of four fixed answers and take the highest. Formatting
 trained and untrained models are compared the same way. Free generation is used for the "missing" text.
 
 **22. What is the tuned-threshold baseline for?**
-An untrained model may simply lean to "yes". Moving the threshold on validation fixes that without training. What is
-left over is what training adds; pair accuracy cannot be gained by moving a threshold.
+An untrained model may simply lean to "yes". Moving the threshold on validation fixes that without training, so what is
+left over is what training adds. A threshold helps a pair only if the model already scores its two items differently.
 
 **23. How are the confidence intervals computed?**
 Bootstrap over base questions: all variants of one question are resampled together, because they are not independent.

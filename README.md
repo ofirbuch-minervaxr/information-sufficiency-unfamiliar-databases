@@ -418,7 +418,7 @@ Percentages. False-sufficient: unanswerable questions accepted. Over-refusal: an
 
 ![Pair accuracy by method](Visuals/result_figures/results_pair_accuracy.png)
 
-*Figure 6. Pair accuracy: a model cannot gain here by saying "no" more often.*
+*Figure 6. Pair accuracy: saying "no" to everything gains nothing here.*
 
 ![Confusion matrices of the reference baseline and our model](Visuals/result_figures/results_confusion.png)
 

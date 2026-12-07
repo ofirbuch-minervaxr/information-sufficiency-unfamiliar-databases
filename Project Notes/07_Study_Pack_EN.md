@@ -72,7 +72,7 @@ It also returns **what is missing**, and code turns the verdict into a **next ac
 |---|---|---|
 | **false-sufficient rate** (headline) | unanswerable (or ambiguous) items accepted as ANSWERABLE | the dangerous mistake |
 | **over-refusal** | answerable items refused | refusing everything gives zero false-sufficient and is useless, so report both |
-| **pair accuracy** | a removal item and its paired control both right | cannot rise by saying "no" more often |
+| **pair accuracy** | a removal item and its paired control both right | saying "no" to everything scores zero here |
 | **macro-F1** (3 outcomes, 4 labels) | F1 per class, equal weights | a big class cannot hide a failure on a small one |
 | **false-sufficient at 5% / 10% over-refusal** | move the threshold until only 5% of answerable items are refused, then count | compares models at the same strictness |
 | **missing match** | does the named gap match what was removed | tests "name what is missing" |
@@ -179,7 +179,7 @@ The four fixed continuations start the JSON: ANSWERABLE, AMBIGUOUS, NOT_ANSWERAB
 
 **Why score.** No model loses points for bad formatting, so untrained and trained models are compared fairly. The probability of ANSWERABLE can be thresholded.
 
-**Threshold tuning (B2t).** An untrained model may lean to "yes". B2t keeps the model but moves the threshold, chosen on validation. If fine-tuning only moved the model's prior, B2t would catch up on macro-F1; it cannot catch up on **pair accuracy**, because a prior shift moves both items of a pair the same way.
+**Threshold tuning (B2t).** An untrained model may lean to "yes". B2t keeps the model but moves the threshold, chosen on validation. If fine-tuning only moved the model's prior, B2t would catch up. **Pair accuracy** shows the difference best: a threshold moves both items of a pair the same way, so it helps a pair only if the model already scored the two items differently.
 
 **What we saw with the untrained model.** It labels every question ANSWERABLE, both when scored and when writing freely, even when its own "missing" field names a missing thing. That is the "answers anyway" behaviour of Sufficient Context.
 
