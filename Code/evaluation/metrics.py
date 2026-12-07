@@ -8,9 +8,14 @@ A "prediction" is a dict with the item id and either fine labels already decided
 """
 import math
 import re
+import sys
 from collections import Counter, defaultdict
+from pathlib import Path
 
 import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "utils"))
+import respond  # noqa: E402
 
 FINE = ["ANSWERABLE", "AMBIGUOUS", "UNDERSPECIFIED", "NOT_PRESENT"]
 THREE = ["ANSWERABLE", "AMBIGUOUS", "NOT_ANSWERABLE"]
@@ -286,6 +291,11 @@ def evaluate(rows, preds, label_key="scored", n_boot=2000):
     if any("generated" in p for p in preds):
         gen = [by_id[r["id"]].get("generated", INVALID) for r in rows]
         out["valid_json_rate"] = _rate(sum(g != INVALID for g in gen), len(gen))
+        lengths = [len(respond.message(pred_f[r["id"]], by_id[r["id"]].get("missing"))) for r in rows]
+        out["message_length"] = {
+            "mean": sum(lengths) / len(lengths),
+            "within_256": _rate(sum(n <= respond.TARGET for n in lengths), len(lengths)),
+            "within_512": _rate(sum(n <= respond.LIMIT for n in lengths), len(lengths))}
 
     by_variant, by_db = defaultdict(list), defaultdict(list)
     for r in rows:

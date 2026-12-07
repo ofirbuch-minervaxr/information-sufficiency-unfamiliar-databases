@@ -1,10 +1,10 @@
-# Label rules v0.1 (draft: Ofir and Gilad test these, then they are frozen)
+# Label rules v0.2 (Ofir and Gilad test these, then they are frozen)
 
-Written 2026-11-26 by Claude. The rules are **sections 1-3 (one page)**. The rest supports the 30-example agreement check and the generator.
+Written 2026-11-26 by Claude, v0.2 on 2026-12-07. The rules are **sections 1-3 (one page)**; human labellers use sections 1-4. The rest supports the 30-example agreement check and the generator.
 Based on the merged 3-outcome framing in `01_Honest_Assessment.md` (decision D1, not yet confirmed with Gilad).
 
 ## 1. What you see, and what you may use
-You see exactly what the model sees: **tables and columns, descriptions ("docs"), keys, sample rows (if any), and one question.** Nothing else. You never see the hidden full database.
+You see exactly what the model sees: **tables and columns, descriptions ("docs"), keys, the first rows of each table, sometimes a short list of business terms, and one question.** Nothing else. You never see the hidden full database.
 - **Self-explanatory names are fine:** `email`, `created_at`, `customer_id` joining `Customers`.
 - **Do not guess** coded values, flags, units, currencies or business terms ("active", "revenue", "completed", "recent") unless the docs or the sample rows define them.
 - **Sample rows count as documentation.** If rows show `status` = paid / refunded, those codes are readable. A value that is not shown may still exist; that is fine.
@@ -38,8 +38,10 @@ Quick tests when torn:
 - **E4** Standard derivations (age from `birth_date`, a total from line items) are fine: ANSWERABLE.
 - **E5** Missing calculation inputs ("profit" with no cost column) -> NOT_PRESENT.
 - **E6** Readings that differ only in wording, or always return the same rows, count as one reading.
-- **E7** One supported reading plus another reasonable reading you cannot support: label UNDERSPECIFIED only if the unsupported reading is at least as plausible as the supported one; otherwise ANSWERABLE. Flag it `unsure`.
+- **E7** A reading that needs something that is not visible at all does not count as a reading. One reading left that is fully supported -> ANSWERABLE.
 - **E8** Hesitated for more than half a minute? Set `unsure = 1`. Disagreements on these items teach the most.
+- **E9** A display name whose id is still there is not "missing": a doctor without a visible name is still identified by the doctor's id. (A question that filters or sorts by the name does need it.)
+- **E10** An undefined **house term or proper name** (a "Gold Circle member", a "P1 ticket", a "Tier-A supplier") -> NOT_ANSWERABLE, UNDERSPECIFIED. An **ordinary vague word** ("recent", "active", "large", "best") -> AMBIGUOUS when two readings are supported. A business term line that defines the term makes it clear.
 
 ## 5. Worked examples
 
@@ -87,21 +89,24 @@ K      Orders(order_id, ref1, order_date) ; Customers(customer_id, name)      (n
 30 items is a sanity check, not a result: the uncertainty on kappa is wide.
 **Fallback:** if most confusion is AMBIGUOUS vs UNDERSPECIFIED, report only the 3 outcomes as the headline and keep the reason as an exploratory field.
 
-## 7. From human rules to the generator
-Removal is not a label. An example changes label only if the removed information was **necessary** for the question.
+## 7. From human rules to the generator (v1, `Code/data/build_dataset.py`)
+Removal is not a label. An example changes label only if the removed information was **necessary** for the question. Every removal that makes a negative item is paired with a control: the same context with a question that does not need what was removed.
 
-| What the generator removes | Label becomes | Condition |
+| What the generator does | Label | Condition checked |
 |---|---|---|
-| A table or column the question needs | NOT_ANSWERABLE (NOT_PRESENT) | looks the same as "never existed" |
-| Docs for something the question needs (code meanings, units, definitions) | NOT_ANSWERABLE (UNDERSPECIFIED) | necessity test passes |
-| A key the question needs, when the join is not guessable from the names | NOT_ANSWERABLE (UNDERSPECIFIED) | necessity test passes |
-| Sample rows | UNDERSPECIFIED only if the values or format were evident only from the rows; otherwise unchanged | necessity test |
-| Anything the question does not need | **unchanged** (control) | at least a third of ANSWERABLE and AMBIGUOUS examples should be controls |
-| (adds) a second plausible column or reading | AMBIGUOUS | the readings must give different results when run |
+| removes a column the question needs (not a key; not a display name used only for output) | NOT_ANSWERABLE (NOT_PRESENT) | the gold SQL fails on the reduced database |
+| removes the doc of a coded or unit column the question needs | NOT_ANSWERABLE (UNDERSPECIFIED) | the column is listed in `needs_docs` |
+| removes the doc of a needed column that is obvious without it | ANSWERABLE | the column is not in `needs_docs` |
+| shows a question with two readings | AMBIGUOUS | both readings run and give different results |
+| adds the note that settles the question / a note about another question | ANSWERABLE / AMBIGUOUS | |
+| removes a column only reading 2 uses / one both readings need | ANSWERABLE / NOT_PRESENT | reading 1 still runs / both fail |
+| (v1.1) removes a table, or the line defining a business term | NOT_PRESENT / UNDERSPECIFIED | as above |
 
-**Necessity test:** ask a strong model to answer with the information removed. If it still gets the right query, the removal did not matter, so the example keeps its original label. (The idea follows the "Evidence Necessity" stage in ABISS.)
+**Necessity test:** a solver (a strong model) tries to answer the negative items from the reduced context only. If it gets the gold result, the removal did not matter: the item and its control are dropped. (The idea follows PRACTIQ's critic check and the "Evidence Necessity" stage in ABISS.)
 
 ## 8. Record format for the pilot (JSONL, one object per line)
+The v1 record format is in `Code/data/build_dataset.py` (`Data/processed/suff_v1.jsonl`); the format below is the pilot's.
+
 ```json
 {
   "id": "ex001",
@@ -130,3 +135,4 @@ Removal is not a label. An example changes label only if the removed information
 
 ## Changelog
 - v0.1 (2026-11-26): first draft, untested.
+- v0.2 (2026-12-07): E7 reworded (a reading that needs something not visible does not count); E9 added (a display name whose id stays is not missing; found in the pilot, where every NOT_PRESENT miss of both judges was a name-column drop); E10 added (undefined house term = UNDERSPECIFIED, ordinary vague word = AMBIGUOUS); business terms listed as part of the visible context; section 7 describes the v1 generator.

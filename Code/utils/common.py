@@ -75,10 +75,9 @@ def end_of_turn(tok):
     return text.split(marker, 1)[1].rstrip()
 
 
-def parse(text):
-    """The last JSON object in a reply that has a "label" key, or None."""
+def json_objects(text, key):
+    """Every JSON object in a reply that has this key, in order."""
     decoder = json.JSONDecoder()
-    found = None
     i = text.find("{")
     while i != -1:
         try:
@@ -86,12 +85,36 @@ def parse(text):
         except ValueError:
             i = text.find("{", i + 1)
             continue
-        if isinstance(obj, dict) and "label" in obj:
-            found = obj
+        if isinstance(obj, dict) and key in obj:
+            yield obj
             i = text.find("{", end)
         else:
             i = text.find("{", i + 1)
+
+
+def parse(text):
+    """The last JSON object in a reply that has a "label" key, or None."""
+    found = None
+    for found in json_objects(text, "label"):
+        pass
     return found
+
+
+# ---------------------------------------------------------------- evaluation sets
+
+DATA = ROOT / "Data" / "processed" / "suff_v1.jsonl"
+SUBSET = ROOT / "Data" / "processed" / "subset150.json"
+REAL = ROOT / "Data" / "real" / "real_v1.jsonl"
+
+
+def load_set(name):
+    """(rows of a named evaluation set, the split whose prediction file covers it): val, test, subset150, real."""
+    if name == "real":
+        return load_jsonl(REAL), "real"
+    if name == "subset150":
+        ids = set(read_json(SUBSET)["ids"])
+        return [r for r in load_jsonl(DATA, "test") if r["id"] in ids], "test"
+    return load_jsonl(DATA, name), name
 
 
 # ---------------------------------------------------------------- files
@@ -102,12 +125,15 @@ def load_jsonl(path, split=None):
     return [r for r in rows if split is None or r.get("split") == split]
 
 
+def jsonl_text(rows):
+    return "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
+
+
 def write_jsonl(path, rows):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="\n") as f:
-        for r in rows:
-            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+        f.write(jsonl_text(rows))
 
 
 def read_json(path):

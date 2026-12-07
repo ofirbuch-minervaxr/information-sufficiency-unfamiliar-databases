@@ -1,0 +1,5 @@
+{
+  "train": ["healthcare", "food_service", "transport", "education", "media_library", "retail"],
+  "val": ["hospitality_property"],
+  "test": ["finance", "logistics", "human_resources"]
+}
