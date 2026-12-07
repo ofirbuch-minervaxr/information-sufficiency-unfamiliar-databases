@@ -3,8 +3,9 @@
 Usage (from the repository root):
   python Code/slides/build_deck.py [--browser "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"]
                                    [--preview <folder outside the repository>]
-Every number is read from a file. What is not measured yet is shown as such. The sentences that interpret results are in
-Slides/Interim/story.json, so they can be edited without touching code.
+Every number is read from a file. What is not measured yet is shown as such. The sentences that interpret results, the
+speaker notes and the Hebrew presenter text are in Slides/Interim/story.json, so they can be edited without touching
+code. A {name} in a sentence there is replaced by a value from the result files (see Numbers.values).
 """
 import argparse
 import html
@@ -66,6 +67,54 @@ class Numbers:
         self.items = report.example_items()
         self.ref = self.criteria.get("reference")
 
+    def values(self):
+        """name -> text, for the {name} places in story.json. Percentages as in the tables (one decimal)."""
+        d, nec, train, real = self.data, self.necessity, self.necessity_train or {}, self.necessity_real
+        checked, solved = sum(nec.get("checked_by_variant", {}).values()), sum(nec.get("dropped_by_variant", {}).values())
+        rows = common.load_jsonl(common.DATA)
+        v = {"items": f"{d['items']:,}", "databases": d["databases"], "variants": len(d["variants"]),
+             "groups": sum(len(x) for x in self.splits.values()), "removed": d["removed_by_necessity_check"],
+             "checked": checked, "solved": solved, "train_checked": train.get("negative_items_checked"),
+             "train_solved": train.get("solved_anyway"), "real_items": len(self.real),
+             "real_checked": sum(real.get("checked_by_variant", {}).values()),
+             "real_derivable": sum(real.get("dropped_by_variant", {}).values()),
+             "ref_name": report.NAMES.get(self.ref, self.ref)}
+        for split in ("train", "val", "test"):
+            v[f"{split}_items"] = sum(d["counts"][split].values())
+            v[f"{split}_databases"] = len({r["db_id"] for r in rows if r["split"] == split})
+        prefixes = {"ref": self.ref, "t1": "t1-seed1", "t1s2": "t1-seed2", "t1s3": "t1-seed3", "t1n": "t1n-no-pairs",
+                    "t2q": "t2-question-only", "t2c": "t2-context-only", "probeq": "b1-question",
+                    "probec": "b1-context", "b2": "b2-zero-qwen15", "b3": "b3-fewshot-qwen15", "panela": "b5-panel-a",
+                    "panelb": "b5-panel-b", "phi": "b6-phi4-mini", "obj": "b7-objectivity", "vanna": "b8-vanna",
+                    "practiq": "b8-practiq", "sonnet": "b4-claude-sonnet", "haiku": "b8-claude-haiku"}
+        for prefix, name in prefixes.items():
+            for set_name in report.SETS:
+                if (name, set_name) not in self.found:
+                    continue
+                for column, x in report.flat(self.found[(name, set_name)]).items():
+                    v[f"{prefix}_{set_name}_{column}"] = x if column in ("n", "pairs") else report.cell(x)
+        gain = [self.found[(m, "test")]["macro3"] for m in ("t1-seed1", self.ref) if (m, "test") in self.found]
+        if len(gain) == 2:
+            v["gain"] = f"{100 * (gain[0] - gain[1]):+.1f}"
+        if self.panel:
+            v.update(panel_one_right=report.cell(self.panel["one_engineer_right_on_full_items"]),
+                     panel_all_agree=self.panel["all_agree"],
+                     panel_agree_wrong=report.cell(self.panel["all_agree_but_not_answerable"]))
+        for prefix, name in (("t1", "t1-seed1"), ("b2", "b2-zero-qwen15")):
+            if name in self.pressure:
+                x = self.pressure[name]
+                v.update({f"{prefix}_flip": report.cell(x["empty"]["flip_rate_of_correct_no"]),
+                          f"{prefix}_update": report.cell(x["informative"]["update_rate"]),
+                          f"{prefix}_doubt": report.cell(x["doubt"]["flip_rate_of_correct_yes"]),
+                          f"{prefix}_empty_pushes": x["empty"]["pushes"]})
+        per_database = self.criteria.get("per_database")
+        if per_database:
+            v.update(databases_higher=per_database["databases_where_ours_is_higher"])
+        for set_name, x in self.agreement.items():
+            if x and "kappa" in x:
+                v[f"kappa_{set_name}"] = f"{x['kappa']:.2f}"
+        return v
+
     def row(self, name, set_name="test", pairs=True):
         if (name, set_name) not in self.found:
             return None
@@ -77,8 +126,7 @@ class Numbers:
 # ---------------------------------------------------------------- slides
 
 def cover(n, story):
-    s = kit.Slide("Recognizing information sufficiency in unfamiliar databases", kind="cover",
-                  notes=story.get("notes_1", ""))
+    s = kit.Slide("Recognizing information sufficiency in unfamiliar databases", kind="cover")
     s.text(0.9, 1.05, 11.6, 0.4, "Can controlled information removal teach a small language model when not to answer?",
            18)
     s.image(0.9, 1.6, 11.53, 5.1, VIS / "visual_abstract.png")
@@ -88,7 +136,7 @@ def cover(n, story):
 
 
 def problem(n, story):
-    s = kit.Slide("The problem: is the information enough to answer?", notes=story.get("notes_2", ""))
+    s = kit.Slide("The problem: is the information enough to answer?")
     s.text(0.9, 1.3, 11.6, 0.45, "Before any SQL: say **yes**, ask **which meaning**, or say **what is missing**. Four real "
                                  f"test items of the database {n.items[0][0]['db_id']}:", 16)
     shows = {"ANSWERABLE": "The weight column and its note (pounds) are shown.",
@@ -112,7 +160,7 @@ def problem(n, story):
 
 def changes(n, story):
     groups = sum(len(v) for v in n.splits.values())
-    s = kit.Slide("What changed since the proposal", notes=story.get("notes_3", ""))
+    s = kit.Slide("What changed since the proposal")
     rows = [["Proposal", "Now", "Why"],
             ["Four statuses", "Three outcomes; the reason sits under NOT_ANSWERABLE",
              "Same four classes; the headline survives if people disagree on the reason"],
@@ -132,7 +180,7 @@ def changes(n, story):
 
 
 def related(n, story):
-    s = kit.Slide("Previous work", notes=story.get("notes_4", ""))
+    s = kit.Slide("Previous work")
     rows = [["Paper", "What they did", "What we reuse or change"],
             ["Know What I Don't Know (ACL Findings 2023)", "Unanswerable examples by deleting schema columns",
              "Reuse: removal gives the label"],
@@ -161,7 +209,7 @@ def related(n, story):
 
 
 def data_pipeline(n, story):
-    s = kit.Slide("Data: remove one thing, so the label is known", notes=story.get("notes_5", ""))
+    s = kit.Slide("Data: remove one thing, so the label is known")
     s.image(0.9, 1.4, 7.4, 3.6, VIS / "pipeline.png")
     nec, train, real = n.necessity, n.necessity_train, n.necessity_real
     checked = sum(nec.get("checked_by_variant", {}).values())
@@ -189,7 +237,7 @@ def data_pipeline(n, story):
 
 
 def eda(n, story):
-    s = kit.Slide("EDA: what we learned and what it changed", notes=story.get("notes_6", ""))
+    s = kit.Slide("EDA: what we learned and what it changed")
     real, auc = n.eda["realism"], n.eda["leakage"]["feature_auc"]
     gate = n.eda["leakage"]["gate_g1"]["checks"]["b1-question within 5 macro-F1 points of majority"]["value"]
     coverage = n.eda["coverage"]
@@ -209,7 +257,7 @@ def eda(n, story):
 
 
 def methods(n, story):
-    s = kit.Slide("Methods and baselines", notes=story.get("notes_7", ""))
+    s = kit.Slide("Methods and baselines")
     rows = [["Method", "What it is"],
             ["Floors", "Always ANSWERABLE; majority label; linear probes on one cue (question, context, length)"],
             ["Same model, prompts only", "Qwen 1.5B zero-shot; with a threshold tuned on validation; 4-shot"],
@@ -229,7 +277,7 @@ def methods(n, story):
 
 
 def results(n, story):
-    s = kit.Slide("Results on databases from new domains", notes=story.get("notes_8", ""))
+    s = kit.Slide("Results on databases from new domains")
     wanted = ["b0-always-answerable", "b1-question", "b2-zero-qwen15", "b2t-qwen15", "b3-fewshot-qwen15", "b5-panel-a",
               "b5-panel-b", "b6-phi4-mini", "b7-objectivity", "b8-vanna", "b8-practiq", "t1-seed1", "t1-seed2",
               "t1-seed3"]
@@ -252,7 +300,7 @@ def results(n, story):
 
 
 def errors(n, story):
-    s = kit.Slide("Error analysis", notes=story.get("notes_9", ""))
+    s = kit.Slide("Error analysis")
     if not (n.errors and n.categories):
         s.card(0.9, 1.5, 11.55, 4.0, "Not done yet.", 18, anchor="middle", align="center")
         return s
@@ -271,7 +319,7 @@ def errors(n, story):
 
 
 def our_ideas(n, story):
-    s = kit.Slide("Our own ideas tested: a panel of three, and push-back", notes=story.get("notes_10", ""))
+    s = kit.Slide("Our own ideas tested: a panel of three, and push-back")
     if n.panel:
         p = n.panel
         rows = [["Panel of three (test)", "macro-F1 (3)", "false-sufficient", "over-refusal"]]
@@ -297,7 +345,7 @@ def our_ideas(n, story):
 
 
 def real_and_humans(n, story):
-    s = kit.Slide("A real database, and human agreement", notes=story.get("notes_11", ""))
+    s = kit.Slide("A real database, and human agreement")
     rows = [["BIRD student_club", "macro-F1", "false-sufficient", "over-refusal", "pair accuracy"]]
     marked = []
     for name in ("b0-always-answerable", "b2t-qwen15", "b3-fewshot-qwen15", "b5-panel-b", "b6-phi4-mini", "t1-seed1",
@@ -323,7 +371,7 @@ def real_and_humans(n, story):
 
 
 def plan(n, story):
-    s = kit.Slide("Plan to the final", notes=story.get("notes_12", ""))
+    s = kit.Slide("Plan to the final")
     rows = [["Task", "Owner", "Due", "Output", "Risk", "Fallback"],
             ["Data v1.1: drop table, drop term, twin columns", "Ofir", "22 Dec", "rebuilt data, EDA",
              "AMBIGUOUS vs UNDERSPECIFIED noise", "keep v1.0"],
@@ -344,7 +392,7 @@ def plan(n, story):
 
 
 def backup_rules(n, story):
-    s = kit.Slide("Backup: the label rules", notes=story.get("notes_13", ""))
+    s = kit.Slide("Backup: the label rules")
     rows = [["Label", "When"],
             ["ANSWERABLE", "Exactly one reasonable reading, and everything it needs is shown"],
             ["AMBIGUOUS", "Two or more reasonable readings, each fully supported, with different results"],
@@ -362,7 +410,7 @@ def backup_rules(n, story):
 
 
 def backup_prompt(n, story):
-    s = kit.Slide("Backup: the system prompt", notes=story.get("notes_14", "The same text for training and for evaluation."))
+    s = kit.Slide("Backup: the system prompt")
     text = [x for x in common.system_prompt().splitlines() if x.strip()]
     half = next(i for i, line in enumerate(text) if line.lstrip("# ").startswith("Labels"))
     s.card(0.6, 1.4, 6.1, 5.8, text[:half], 12)
@@ -371,7 +419,7 @@ def backup_prompt(n, story):
 
 
 def backup_settings(n, story):
-    s = kit.Slide("Backup: training settings", notes=story.get("notes_15", ""))
+    s = kit.Slide("Backup: training settings")
     c = n.config
     rows = [["Setting", "Value"],
             ["Base model", "Qwen/Qwen2.5-1.5B-Instruct" + (f", revision {n.train['revision'][:10]}" if n.train else "")],
@@ -387,7 +435,7 @@ def backup_settings(n, story):
 
 
 def backup_licences(n, story):
-    s = kit.Slide("Backup: licences and reuse", notes=story.get("notes_16", ""))
+    s = kit.Slide("Backup: licences and reuse")
     rows = [["What", "Licence", "How we use it"],
             ["Our code", "MIT", "-"], ["Our synthetic data", "CC BY 4.0", "-"],
             ["BIRD student_club and questions", "CC BY-SA 4.0", "real test set; our removals shared alike"],
@@ -400,6 +448,44 @@ def backup_licences(n, story):
 
 BUILDERS = [cover, problem, changes, related, data_pipeline, eda, methods, results, errors, our_ideas, real_and_humans,
             plan, backup_rules, backup_prompt, backup_settings, backup_licences]
+
+
+class Values(dict):
+    """A value that is not there shows as "?" and is listed, so that no sentence quietly claims a number."""
+
+    def __init__(self, *args):
+        super().__init__(*args)
+        self.unknown = set()
+
+    def __missing__(self, key):
+        self.unknown.add(key)
+        return "?"
+
+
+def fill(thing, values):
+    if isinstance(thing, str):
+        return thing.format_map(values)
+    if isinstance(thing, list):
+        return [fill(x, values) for x in thing]
+    if isinstance(thing, dict):
+        return {k: fill(x, values) for k, x in thing.items()}
+    return thing
+
+
+def load_story(n):
+    """story.json with the numbers filled in."""
+    values = Values(n.values())
+    story = fill(read(STORY, {}), values)
+    if values.unknown:
+        print("no value yet for:", ", ".join(sorted(values.unknown)))
+    return story
+
+
+def build_slides(n, story):
+    slides = [build(n, story) for build in BUILDERS]
+    for number, slide in enumerate(slides, 1):
+        slide.notes = " ".join([story.get("slides", {}).get(str(number), {}).get("notes", ""), slide.notes]).strip()
+    return slides
 
 
 def theme_background(work):
@@ -416,9 +502,8 @@ def main():
     ap.add_argument("--preview", help="also write one PNG per slide into this folder")
     args = ap.parse_args()
 
-    story = read(STORY, {})
     n = Numbers()
-    slides = [build(n, story) for build in BUILDERS]
+    slides = build_slides(n, load_story(n))
     OUT.mkdir(parents=True, exist_ok=True)
     kit.write_pptx(slides, PROPOSAL, OUT / "interim.pptx")
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
