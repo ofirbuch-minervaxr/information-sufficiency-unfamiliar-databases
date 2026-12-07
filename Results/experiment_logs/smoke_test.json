@@ -1,0 +1,18 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4080",
+  "torch": "2.15.0+cu132",
+  "model": [
+    "Qwen/Qwen2.5-1.5B-Instruct",
+    "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+  ],
+  "load_seconds": 3.4,
+  "zero_shot_parsed_of_8": 8,
+  "overfit_items": 32,
+  "overfit_epochs": 17,
+  "final_train_loss": 0.001558179093175489,
+  "exact_of_32": 32,
+  "train_seconds": 227.1,
+  "peak_vram_gb": 5.45,
+  "commit": "77855b5",
+  "passed": true
+}

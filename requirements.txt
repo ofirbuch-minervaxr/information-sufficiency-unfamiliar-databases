@@ -1,0 +1,17 @@
+# Python 3.12, Windows or Linux with an NVIDIA GPU (CUDA 13.2 wheels).
+# Exact versions of everything that was installed: requirements.lock.txt
+--extra-index-url https://download.pytorch.org/whl/cu132
+torch==2.15.0
+transformers==5.26.0
+tokenizers==0.23.3
+safetensors==0.8.0
+peft==0.22.0
+accelerate==1.16.0
+datasets==5.2.0
+huggingface-hub==2.6.0
+scikit-learn==1.9.1
+pandas==3.1.2
+matplotlib==3.11.2
+gradio==6.33.0
+pytest==9.2.0
+python-pptx==1.0.2
