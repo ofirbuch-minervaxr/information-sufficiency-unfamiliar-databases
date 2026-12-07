@@ -32,3 +32,13 @@ Download the two sources above, then:
 ```
 python -I -X utf8 Code/data/real_db_to_spec.py build --db <downloaded student_club folder>
 ```
+
+## Adding the team's own questions
+1. From the filled templates, write `human_questions.json` here: `{"questions": [...], "ambiguous": [...]}`, each entry
+   in the format of a synthetic spec (`Code/data/specs/`): `id`, `text`, `sql` or `readings`, `needs_columns`,
+   `concepts`, `needs_docs`, and for an ambiguous one a `resolving_note`. Each author checks the SQL of their questions.
+2. Build with `--drops ""`. Adding ambiguous questions puts unrelated notes on other contexts, so some existing items
+   change, and the builder refuses to apply old drops to changed items.
+3. Run the solver check again on the new and changed negatives (the head of `Code/data/necessity_check.py`, with another
+   `--name`), build again with the default drops, rerun the evaluations on the real set, and write the new version in
+   the build log.
