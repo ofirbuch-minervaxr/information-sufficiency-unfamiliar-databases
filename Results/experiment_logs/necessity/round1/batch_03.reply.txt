@@ -1,0 +1,12 @@
+n0025 CANNOT: nothing identifies which charges are cancellation fees (charges has no type column, and the bookings.status codes are not defined)
+n0026 SQL: SELECT e.full_name FROM leave_requests lr JOIN employees e ON e.employee_id = lr.employee_id WHERE lr.leave_type = 2 GROUP BY e.employee_id, e.full_name ORDER BY SUM(lr.work_days) DESC LIMIT 1
+n0027 CANNOT: which salary is meant (candidates' asked_pay or offered base_pay, and for which offer outcomes) and what measure "typical" refers to
+n0028 CANNOT: no column records the city or location of a hotel
+n0029 CANNOT: no cost data for courses or sessions
+n0030 CANNOT: no column records loan type or purpose, so auto loans cannot be identified
+n0031 CANNOT: no building name column to identify Cedar Court (and "new" could mean signed or starting in that month)
+n0032 CANNOT: the unit of parcels.weight is not stated, so 10 pounds cannot be compared with it
+n0033 CANNOT: no column records whether an account or order is on margin
+n0034 CANNOT: the meaning of the bookings.event_kind codes is not given, so business conferences cannot be identified
+n0035 CANNOT: no column records a client's contract tier, so Keystone accounts cannot be identified
+n0036 CANNOT: no column records the type of cover on a policy

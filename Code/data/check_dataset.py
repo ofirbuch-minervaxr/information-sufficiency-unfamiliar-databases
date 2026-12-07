@@ -8,7 +8,7 @@ Usage:  python Code/data/check_dataset.py [--data Data/processed/suff_v1.jsonl] 
 - every removal context (drop_col, drop_doc, drop_table, drop_term) has exactly one ANSWERABLE twin
 - no duplicate (question, context); a needed doc is never blank by accident
 - no question outside needs_terms contains a glossary term
-- the longest prompt plus answer fits in 2,048 Qwen tokens
+- the longest prompt plus answer fits in 2,048 Qwen tokens (4,096 for the real set, which is only evaluated)
 """
 import argparse
 import collections
@@ -30,6 +30,7 @@ EXPECTED = {
     "amb_drop_both": "NOT_PRESENT"}
 PAIRED = ["drop_col", "drop_doc", "drop_table", "drop_term"]
 MAX_TOKENS = 2048
+REAL_MAX_TOKENS = 4096  # real database text is longer; evaluation has no hard limit
 
 
 class Checker:
@@ -186,10 +187,14 @@ def main():
         print(f"  {n:>4}  {mix}")
     if not args.no_tokenizer:
         lengths = token_lengths(rows)
-        print(f"longest prompt + answer: {max(lengths)} tokens (limit {MAX_TOKENS})")
+        for split in sorted({r["split"] for r in rows}):
+            longest = max(n for r, n in zip(rows, lengths) if r["split"] == split)
+            limit = REAL_MAX_TOKENS if split == "real" else MAX_TOKENS
+            print(f"longest prompt + answer in {split}: {longest} tokens (limit {limit})")
         for r, n in zip(rows, lengths):
-            if n > MAX_TOKENS:
-                checker.fail(r["id"], f"{n} tokens, over {MAX_TOKENS}")
+            limit = REAL_MAX_TOKENS if r["split"] == "real" else MAX_TOKENS
+            if n > limit:
+                checker.fail(r["id"], f"{n} tokens, over {limit}")
     if checker.failures:
         print(f"{len(checker.failures)} FAILURES")
         for line in checker.failures[:40]:

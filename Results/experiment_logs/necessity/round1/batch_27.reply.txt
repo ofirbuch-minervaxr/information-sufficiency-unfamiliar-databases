@@ -1,0 +1,8 @@
+n0310 CANNOT: the meaning of the leases.status codes (which value marks a lease ended early)
+n0311 CANNOT: no region is recorded for agents, and nothing defines which of them belong to the North region
+n0312 CANNOT: no savings product or account type is recorded on accounts
+n0313 CANNOT: the meaning of the openings.level codes (which value is lead level)
+n0314 CANNOT: no check-out date or number of nights is recorded, so stays of five nights or more cannot be identified
+n0315 CANNOT: no client contract tier is recorded in clients
+n0316 CANNOT: no country or location is recorded for shippers
+n0317 CANNOT: no account type is recorded that identifies retirement savings accounts

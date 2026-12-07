@@ -1,0 +1,12 @@
+n0037 CANNOT: the meaning of the policyholders.risk_band values, so which value is the highest-risk band is unknown
+n0038 CANNOT: repayments record no payment channel
+n0039 CANNOT: there is no information on the vehicle or bike type a driver uses
+n0040 CANNOT: no monetary amount is stored for charges or bookings, so revenue cannot be calculated
+n0041 CANNOT: orders have no date column, so those from March 2026 cannot be identified
+n0042 CANNOT: the meaning of the charges.kind codes, so which code is parking is unknown
+n0043 CANNOT: nothing identifies which employees are managers (there is no role column and the grade codes are undefined)
+n0044 CANNOT: the meaning of the orders.service codes, so which code is same-day delivery is unknown
+n0045 CANNOT: leave requests have no approval status
+n0046 CANNOT: no weekend hire price is stored, only the Sunday to Thursday rate
+n0047 CANNOT: no district is recorded for buildings or flats
+n0048 CANNOT: the meaning of the interviews.kind codes, so which code is a panel interview is unknown

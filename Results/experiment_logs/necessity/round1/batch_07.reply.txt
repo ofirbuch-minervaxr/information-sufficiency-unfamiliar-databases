@@ -1,0 +1,12 @@
+n0073 SQL: SELECT e.emp_id FROM employees e WHERE e.hired_on < '2020-01-01' AND NOT EXISTS (SELECT 1 FROM enrolments n WHERE n.emp_id = e.emp_id);
+n0074 CANNOT: the meaning of the accounts.kind codes (which value denotes a retirement account)
+n0075 SQL: SELECT COUNT(*) FROM applications a JOIN openings o ON o.opening_id = a.opening_id WHERE o.title LIKE '%Lead%';
+n0076 CANNOT: no column records a client's contract type or tier, so trial-contract clients cannot be identified
+n0077 CANNOT: each employee's base annual leave entitlement for 2026 (leave_allowances holds only days carried over from 2025)
+n0078 SQL: SELECT shipper_id FROM shippers WHERE opened_on < '2020-01-01';
+n0079 CANNOT: the meaning of the tenants.contact_mode codes (which value denotes printed letters)
+n0080 CANNOT: no expected guest count is recorded per booking (venues.max_guests is only hall capacity)
+n0081 CANNOT: no claim cause or type is recorded, so theft claims cannot be identified (policy cover type does not say what a claim was for)
+n0082 CANNOT: drivers have no name column, so Gil Amar cannot be matched to a driver
+n0083 CANNOT: no membership join date is recorded, so Founders Circle members cannot be identified
+n0084 CANNOT: no list price per room is stored (reservations.night_rate is only the agreed price on each booking)

@@ -1,0 +1,12 @@
+n0013 CANNOT: no gross weight (or any weight) is recorded for containers
+n0014 CANNOT: ordered quantity is not recorded; order_lines holds only the units actually picked and packed
+n0015 CANNOT: nothing marks a repair as emergency work (no urgency or priority field or definition)
+n0016 SQL: SELECT SUM(gross_pay) AS total_gross_pay FROM payslips WHERE pay_month = '2026-05';
+n0017 CANNOT: openings.level codes are undocumented, so which value means senior grade is unknown
+n0018 CANNOT: clients.risk_grade codes are undocumented, so which value means a balanced risk profile is unknown
+n0019 CANNOT: claims have no cause or damage-type field to identify glass damage
+n0020 CANNOT: invoices.state codes are undocumented, so which invoices are still unpaid is unknown
+n0021 CANNOT: no pass or fail result is recorded for bookings (rating is only employee feedback)
+n0022 CANNOT: hotels have no city or location column to identify the Porto hotels
+n0023 CANNOT: no term deposit product or account type is recorded (accounts lists only savings accounts)
+n0024 CANNOT: delivery_attempts has no attempt date

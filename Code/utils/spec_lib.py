@@ -288,6 +288,11 @@ def analyse(spec, con, sql):
 # ---------------------------------------------------------------- the visible context
 
 
+def words(text):
+    """The text as space-separated lower-case words, padded, so that `words(a) in words(b)` matches whole words."""
+    return " " + " ".join(re.findall(r"[a-z0-9]+", text.lower())) + " "
+
+
 def render_context(spec, drop_columns=(), drop_tables=(), blank_docs=(), notes=None, drop_terms=()):
     """What a model sees: tables, columns, docs, foreign keys, the first 3 rows of each table, business terms."""
     notes = notes or {}
@@ -317,6 +322,10 @@ def render_context(spec, drop_columns=(), drop_tables=(), blank_docs=(), notes=N
     lines.append("Sample rows (first 3 per table):")
     lines += ["  " + s for s in samples]
     terms = [g for g in spec.get("glossary", []) if not g.get("term") or g["term"] not in drop_terms]
+    if spec.get("meta", {}).get("terms_name_columns"):
+        # Hints copied from a real database quote column names; a database without a column must not still name it.
+        gone = [words(c.split(".", 1)[1]) for c in drop_columns] + [words(t) for t in drop_tables]
+        terms = [g for g in terms if not any(name in words(g["definition"]) for name in gone)]
     if terms:
         lines.append("Business terms:")
         lines += [f"  - {g['term']}: {g['definition']}" if g.get("term") else f"  - {g['definition']}" for g in terms]

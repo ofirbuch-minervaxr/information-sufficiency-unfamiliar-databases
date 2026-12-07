@@ -1,0 +1,12 @@
+n0109 CANNOT: no job grade or seniority field, and no definition of "senior-grade" staff
+n0110 CANNOT: nothing records whether a session was online (no delivery mode column or code)
+n0111 CANNOT: no room type or any definition that identifies a suite
+n0112 CANNOT: the meaning of the accounts.kind codes (which value is a standard account)
+n0113 SQL: SELECT SUM(paid_amount) FROM claims WHERE peril = 3;
+n0114 CANNOT: no guest capacity for halls, so Flagship halls (400 or more guests) cannot be identified
+n0115 CANNOT: no record of whether an offer was accepted or turned down
+n0116 CANNOT: the meaning of the repayments.channel codes (which value is payroll deduction)
+n0117 CANNOT: no equipment or container type column
+n0118 SQL: SELECT SUM(rent) * 12 FROM leases WHERE status = 2;
+n0119 CANNOT: the drivers table has no name column
+n0120 CANNOT: stock batches record no unit quantity

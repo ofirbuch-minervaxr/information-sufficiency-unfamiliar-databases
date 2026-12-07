@@ -1,0 +1,12 @@
+n0097 CANNOT: the unit of interviews.duration is not stated, so it cannot be converted to hours
+n0098 SQL: SELECT DISTINCT customer_id FROM parcels WHERE booked_on BETWEEN '2026-09-08' AND '2026-09-14';
+n0099 CANNOT: products has no name column, so Glow Serum cannot be identified
+n0100 CANNOT: the room price actually charged per reservation is not recorded (list_rate is only the published price)
+n0101 CANNOT: no column records the type of repair, so heating jobs cannot be identified
+n0102 CANNOT: the meaning of the claims.peril codes (which code is theft)
+n0103 CANNOT: the meaning of the charges.kind codes (which code is a cancellation fee)
+n0104 CANNOT: departments has no name column, so Warehouse cannot be identified (and "most senior" is undefined, grade or hire date)
+n0105 CANNOT: no unit price or execution price is recorded, so order value cannot be computed
+n0106 CANNOT: no repayment schedule, due dates or arrears status for loans
+n0107 CANNOT: the meaning of the leave_requests.leave_type codes (which code is vacation)
+n0108 CANNOT: the meaning of the bookings.event_kind codes (which code is a wedding)

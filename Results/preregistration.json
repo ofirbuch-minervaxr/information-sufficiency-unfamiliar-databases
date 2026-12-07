@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-07",
+  "commit_before_freeze": "daeedc5",
+  "data": "Data/processed/suff_v1.jsonl",
+  "data_sha256": "757e04d904d32115ba9b9aeadf7e4f231f9a11d7354d552d42ef920153e2ae9d",
+  "splits": {
+    "train": {
+      "items": 1839,
+      "databases": 18,
+      "base_questions": 372,
+      "labels": {
+        "ANSWERABLE": 1057,
+        "AMBIGUOUS": 288,
+        "UNDERSPECIFIED": 152,
+        "NOT_PRESENT": 342
+      },
+      "sha256": "64bcd088ae27ce365cefb163344412f61ea43fc8eb280af3f93786b806e70b03"
+    },
+    "val": {
+      "items": 315,
+      "databases": 3,
+      "base_questions": 63,
+      "labels": {
+        "ANSWERABLE": 183,
+        "AMBIGUOUS": 48,
+        "UNDERSPECIFIED": 26,
+        "NOT_PRESENT": 58
+      },
+      "sha256": "cb59724abfc328f9eb92e6e02e92d23ef1856bc7a7ef058403ba67022d0eb8ed"
+    },
+    "test": {
+      "items": 866,
+      "databases": 9,
+      "base_questions": 181,
+      "labels": {
+        "ANSWERABLE": 488,
+        "AMBIGUOUS": 144,
+        "UNDERSPECIFIED": 73,
+        "NOT_PRESENT": 161
+      },
+      "sha256": "5c44d5b87188c3ab0830d1c43189eaa786e18eb5b47986b279a25ca1286f35c1"
+    }
+  },
+  "subset150": {
+    "items": 150,
+    "sha256": "53fa4d062e416882842576028fcaaece455c5c7f4b88c7308909aa559c861a23"
+  },
+  "real": {
+    "items": 90,
+    "databases": 1,
+    "base_questions": 25,
+    "labels": {
+      "ANSWERABLE": 69,
+      "AMBIGUOUS": 0,
+      "UNDERSPECIFIED": 0,
+      "NOT_PRESENT": 21
+    },
+    "sha256": "50eeecfb5fccb7596f8c36ad5750944a40972666276c6b02ec0c4121ef136a7f"
+  },
+  "necessity_check": {
+    "splits": "test,val",
+    "checked": 327,
+    "dropped": 9
+  },
+  "history": [],
+  "criteria": {
+    "H1": "On the test split, macro-F1 over the 3 outcomes of T1 is at least 10 points above that of the reference baseline.",
+    "H2": "On the test split, at the operating point that refuses 10% of answerable items, the false-sufficient rate of T1 is at most half that of the reference baseline. The 5% point is reported too.",
+    "H3": "On the test split, the over-refusal rate of T1 is at most 5 points above that of the reference baseline.",
+    "H4": "On the test split, the pair accuracy of T1 is at least 10 points above that of the reference baseline.",
+    "H5": "On the real-database set, macro-F1 over the 3 outcomes of T1 is not below that of the reference baseline. The drop from synthetic to real is reported whatever it is.",
+    "H6": "On the test split, T1 has a higher macro-F1 over the 3 outcomes than the panel of three, under the better of its two voting rules.",
+    "H7": "Exploratory: under empty insistence the untrained model (zero-shot) drops more than 30% of the 'no' verdicts (AMBIGUOUS or NOT_ANSWERABLE) it first had right."
+  },
+  "definitions": [
+    "T1 is Qwen2.5-1.5B-Instruct with LoRA, seed 1, the adapter after the last epoch; seeds 2 and 3 are reported beside it, never instead of it.",
+    "The reference baseline is whichever of b2-zero-qwen15, b2t-qwen15, b3-fewshot-qwen15 has the highest test macro-F1 (3 outcomes): the hardest one to beat. The same baseline is used for H1 to H5.",
+    "Local models are scored by the log-likelihood of the four fixed label continuations; Claude by its generated answer. An unreadable reply counts as wrong in every metric.",
+    "Intervals are 95% bootstrap intervals over base questions. A criterion is judged on the point estimate, and the interval of the difference is printed beside it.",
+    "Prompts are revised at most three times, on validation only, and are frozen before the test split is read.",
+    "Every criterion is reported, passed or failed."
+  ]
+}

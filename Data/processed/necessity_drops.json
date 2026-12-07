@@ -1,0 +1,28 @@
+{
+  "checked_sha256": "987606516d145f141d971de9354d903c6ba9114a40b9a2fc5631886cdbba8c6f",
+  "splits": "test,val",
+  "checked_by_variant": {
+    "drop_doc": 106,
+    "drop_col": 148,
+    "amb_drop_both": 73
+  },
+  "dropped_by_variant": {
+    "drop_doc": 7,
+    "amb_drop_both": 1,
+    "drop_col": 1
+  },
+  "solved_once_only": [
+    "leave_payroll:q07:drop_doc"
+  ],
+  "drop_ids": [
+    "credit_union:q02:drop_col",
+    "credit_union:q10:drop_doc",
+    "freight_forwarder:q06:drop_doc",
+    "leave_payroll:a06:amb_drop_both",
+    "leave_payroll:q03:drop_doc",
+    "motor_insurance:q05:drop_doc",
+    "motor_insurance:q08:drop_doc",
+    "motor_insurance:q13:drop_doc",
+    "property_management:q06:drop_doc"
+  ]
+}

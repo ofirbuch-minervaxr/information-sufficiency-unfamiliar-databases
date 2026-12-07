@@ -78,6 +78,16 @@ def test_context_leaves_out_what_was_dropped():
     assert "visits" not in ctx and "Foreign keys" not in ctx
 
 
+def test_hints_naming_a_dropped_column_go_with_it():
+    spec = dict(SPEC, glossary=[{"term": "", "definition": "free visit refers to FEE = 0"},
+                                {"term": "", "definition": "done refers to status = 1"}])
+    assert "free visit" in spec_lib.render_context(spec, drop_columns={"visits.fee"})  # synthetic terms always stay
+    spec["meta"] = {"terms_name_columns": True}
+    ctx = spec_lib.render_context(spec, drop_columns={"visits.fee"})
+    assert "free visit" not in ctx and "done refers to status" in ctx
+    assert "free visit" in spec_lib.render_context(spec)
+
+
 def test_term_mentions():
     assert spec_lib.mentions("How many Gold Circle members joined?", "Gold Circle member")
     assert not spec_lib.mentions("How many gold circles?", "Gold Circle member")

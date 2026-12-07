@@ -1,0 +1,12 @@
+n0217 CANNOT: which candidates.source code means employee referral
+n0218 CANNOT: no definition of a dormant account, and no activity or status data to identify one
+n0219 CANNOT: the currency of courses.price is not stated, so the cost cannot be given in euros
+n0220 CANNOT: stock records no unit quantity, so how full each bin is cannot be computed
+n0221 SQL: SELECT DISTINCT s.shipper_id, s.shipper_name FROM shippers s JOIN bookings b ON b.shipper_id = s.shipper_id JOIN charges c ON c.booking_id = b.booking_id WHERE c.paid_on IS NULL OR c.paid_on = ''
+n0222 CANNOT: leave_requests has no end date or day count, so the number of days requested is unknown
+n0223 CANNOT: the unit of policies.annual_premium is not stated
+n0224 CANNOT: no guest capacity is recorded for halls (and "hire price" could mean the weekday or weekend rate)
+n0225 CANNOT: no data on depot sorting throughput
+n0226 CANNOT: no room type or category that identifies suites
+n0227 CANNOT: orders has no quantity of units, so Tidewater orders cannot be identified
+n0228 CANNOT: no urgency or emergency field and no definition of a same-day emergency

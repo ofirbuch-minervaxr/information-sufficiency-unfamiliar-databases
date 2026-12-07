@@ -1,0 +1,12 @@
+n0277 CANNOT: sessions record no delivery mode, so classroom sessions cannot be identified
+n0278 CANNOT: applications.asked_pay has no description, so its currency, scale and pay period are not stated
+n0279 CANNOT: no floor area or size is recorded for flats
+n0280 CANNOT: employees.contract_kind codes are not defined, so the value meaning part-time is unknown
+n0281 CANNOT: orders record no quantity of units, so an order's worth cannot be computed
+n0282 CANNOT: repayments record no payment method, so payroll deductions cannot be identified
+n0283 CANNOT: delivery_attempts.outcome codes are not defined, so the value meaning handed over is unknown
+n0284 CANNOT: stock batches have no receipt or arrival date
+n0285 CANNOT: booking_services records no quantity of units ordered for each extra
+n0286 CANNOT: "stayed the most" is not defined (number of stays or total nights)
+n0287 CANNOT: charges have no type or kind column
+n0288 CANNOT: claims have no decision status, and the undocumented paid_amount does not say how pending claims are marked

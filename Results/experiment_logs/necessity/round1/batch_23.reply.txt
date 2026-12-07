@@ -1,0 +1,12 @@
+n0265 CANNOT: offers have no salary or amount recorded (asked_pay is what the candidate requested, not what was offered)
+n0266 CANNOT: a definition of "biggest" session (most seats offered or most employees attending)
+n0267 CANNOT: the meaning of the parcels.service_level codes (which value is next-day)
+n0268 CANNOT: no interest rate is recorded for loans
+n0269 CANNOT: the meaning of the rooms.kind codes (which value is a standard room)
+n0270 CANNOT: the meaning of the containers.equip_type codes (which value is a refrigerated container)
+n0271 CANNOT: the meaning of the clients.risk_grade codes (which value is aggressive)
+n0272 CANNOT: the meaning of the leave_requests.status codes (which value is awaiting a decision)
+n0273 CANNOT: orders have no date, so 2026 orders cannot be identified
+n0274 CANNOT: repair requests have no status or any record of waiting for parts
+n0275 CANNOT: the amount actually paid on claims is not recorded (only the amount the customer asked for)
+n0276 CANNOT: no invoice or revenue amount is recorded, and the hall rates have no stated unit or charging rule

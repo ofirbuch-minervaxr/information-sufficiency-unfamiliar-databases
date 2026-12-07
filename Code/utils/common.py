@@ -107,6 +107,12 @@ SUBSET = ROOT / "Data" / "processed" / "subset150.json"
 REAL = ROOT / "Data" / "real" / "real_v1.jsonl"
 
 
+def spec_path(db_id):
+    """The spec file of a database: the synthetic ones are in Data/raw/specs, the real one in Data/real."""
+    synthetic = ROOT / "Data" / "raw" / "specs" / f"{db_id}.json"
+    return synthetic if synthetic.exists() else ROOT / "Data" / "real" / f"{db_id}.json"
+
+
 def load_set(name):
     """(rows of a named evaluation set, the split whose prediction file covers it): val, test, subset150, real."""
     if name == "real":

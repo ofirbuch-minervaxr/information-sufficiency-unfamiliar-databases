@@ -360,9 +360,10 @@ def main():
     dropped = 0
     if args.drops and Path(args.drops).exists():
         drops = common.read_json(args.drops)
-        built = common.sha256_text(common.jsonl_text(rows))  # what write_jsonl would write before dropping
+        checked = [r for r in rows if "splits" not in drops or r["split"] in drops["splits"].split(",")]
+        built = common.sha256_text(common.jsonl_text(checked))  # the checked splits, before anything is dropped
         if drops.get("checked_sha256") not in (None, built):
-            raise SystemExit("the specs or the builder changed since the necessity check: run it again")
+            raise SystemExit("the checked splits changed since the necessity check: run it again")
         before = len(rows)
         rows = apply_drops(rows, drops["drop_ids"])
         dropped = before - len(rows)

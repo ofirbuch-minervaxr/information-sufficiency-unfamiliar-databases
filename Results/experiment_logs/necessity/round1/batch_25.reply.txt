@@ -1,0 +1,12 @@
+n0289 CANNOT: the meaning of the accounts.status codes (which value means dormant), as "dormant" is not defined
+n0290 CANNOT: an interview type column or code that identifies which interviews are technical
+n0291 CANNOT: the meaning of the drivers.vehicle_type codes (which value means cargo bike)
+n0292 CANNOT: a room type or category that identifies which rooms are suites
+n0293 CANNOT: any record of the fees or payments charged to clients for orders or deliveries
+n0294 CANNOT: a course name or title that identifies which course is Induction Essentials
+n0295 SQL: SELECT employee_id FROM employees WHERE contract_kind = 3 AND hired_on >= '2020-01-01';
+n0296 CANNOT: the meaning of the leases.status codes (which value means the lease is still in force)
+n0297 CANNOT: a container type or refrigeration flag that identifies Cold Chain (refrigerated) boxes
+n0298 CANNOT: the meaning of the clients.risk_grade codes (which value is the conservative profile)
+n0299 CANNOT: a supplier or provider field showing which services come from outside contractors
+n0300 CANNOT: a vehicle use or type field that identifies taxi and rental cars

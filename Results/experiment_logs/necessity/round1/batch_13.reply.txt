@@ -1,0 +1,12 @@
+n0145 CANNOT: which customers.account_tier code means an enterprise account
+n0146 CANNOT: the unit of contractors.callout_fee is not stated, so the 50-euro threshold cannot be applied without assuming it
+n0147 CANNOT: which reservations.status code means a completed stay
+n0148 CANNOT: which clients.tier code means the strategic contract tier (Keystone account)
+n0149 CANNOT: nothing records whether a client is a company or a person
+n0150 CANNOT: which courses.category code means workplace safety (Red Book course)
+n0151 CANNOT: the amount actually paid out on a claim is not recorded (only the amount claimed)
+n0152 CANNOT: branches have no name column, so the "Riverside branch" cannot be identified
+n0153 CANNOT: nothing records whether an offer was accepted
+n0154 CANNOT: orders have no status or execution record showing which ones never went through
+n0155 CANNOT: which leave_requests.status code means approved
+n0156 CANNOT: shippers have no name column, so Negev Plastics cannot be identified

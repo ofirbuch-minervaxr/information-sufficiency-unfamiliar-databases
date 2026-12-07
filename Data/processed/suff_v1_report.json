@@ -1,0 +1,117 @@
+{
+  "items": 3020,
+  "databases": 30,
+  "seed": 7,
+  "variants": [
+    "amb_drop_both",
+    "amb_drop_r2",
+    "ambiguous",
+    "blank_plain_doc",
+    "drop_col",
+    "drop_doc",
+    "full",
+    "pair_drop_col",
+    "pair_drop_doc",
+    "resolved",
+    "resolved_other"
+  ],
+  "removed_by_necessity_check": 17,
+  "counts": {
+    "test": {
+      "AMBIGUOUS": 144,
+      "ANSWERABLE": 488,
+      "NOT_PRESENT": 161,
+      "UNDERSPECIFIED": 73
+    },
+    "train": {
+      "AMBIGUOUS": 288,
+      "ANSWERABLE": 1057,
+      "NOT_PRESENT": 342,
+      "UNDERSPECIFIED": 152
+    },
+    "val": {
+      "AMBIGUOUS": 48,
+      "ANSWERABLE": 183,
+      "NOT_PRESENT": 58,
+      "UNDERSPECIFIED": 26
+    }
+  },
+  "variants_by_split": {
+    "test": {
+      "amb_drop_both": 53,
+      "amb_drop_r2": 51,
+      "ambiguous": 72,
+      "blank_plain_doc": 75,
+      "drop_col": 108,
+      "drop_doc": 73,
+      "full": 109,
+      "pair_drop_col": 108,
+      "pair_drop_doc": 73,
+      "resolved": 72,
+      "resolved_other": 72
+    },
+    "train": {
+      "amb_drop_both": 114,
+      "amb_drop_r2": 128,
+      "ambiguous": 144,
+      "blank_plain_doc": 177,
+      "drop_col": 228,
+      "drop_doc": 152,
+      "full": 228,
+      "pair_drop_col": 228,
+      "pair_drop_doc": 152,
+      "resolved": 144,
+      "resolved_other": 144
+    },
+    "val": {
+      "amb_drop_both": 19,
+      "amb_drop_r2": 24,
+      "ambiguous": 24,
+      "blank_plain_doc": 31,
+      "drop_col": 39,
+      "drop_doc": 26,
+      "full": 39,
+      "pair_drop_col": 39,
+      "pair_drop_doc": 26,
+      "resolved": 24,
+      "resolved_other": 24
+    }
+  },
+  "skipped": {
+    "amb_drop_both: no removable column shared by both readings": 53,
+    "amb_drop_r2: no column that only reading 2 needs": 37,
+    "blank_plain_doc: every needed column needs its doc or is a key": 93
+  },
+  "specs": {
+    "bakery_wholesale": "7c1b6ef534cb34482f6e1aabe488649df9440dcba0526923b0a9f0a16c1a9d56",
+    "bike_share": "6228c26777c8d895871bc132bdd57c316a68b1a134d225764572a25f5a673747",
+    "brokerage": "9c0098abd37cdd5f1c4b83483420b12bf13a5a6b376550b935f7b953e8dd20ad",
+    "catering_company": "c035016ce57ea865c2233d87e2293daf94487c0ba645a96ea1eae959bd58e317",
+    "city_hotels": "2ce1f1e1849be6e40504bbaf027e15413f5695b58e122dcf4870445166293238",
+    "clinic": "0fe9f3e2db2b0e4fc7d59ffbe3c2e48019bfd2138b7bc5c53fc633ccba030d79",
+    "credit_union": "2ae25324e6f50b8f2018dc95d99baea284fdbfc42670e746a4b4001a40a00ea0",
+    "electronics_store": "845738b19378be0163aa2b637667e7c1af8513b93c134abb09dccaf4ba0522d7",
+    "event_venues": "ea11c43794284aa60b71f9e1c69f9eb24008083a8fb6acdfe7a81de4ffb3d156",
+    "flights": "22cf511a54eb36d642bbca6e21fcd83ed026584c325359b66d8d53055732e7c1",
+    "freight_forwarder": "9587b1f9175b10b34499a57e533c39ea80ebf83669126534d1ce0aaf0fad6a73",
+    "fulfilment_warehouse": "251d1f6fe99ed1c601be060fae6377a7dca297517848ac8eb606f9d6cc183ffe",
+    "furniture_retailer": "f4280a9290320dcf3fa41a827a4f3381cac7105796eef40a9f36ae1ff40f7ca1",
+    "language_school": "54206470df63555f16f46a8c76a19ef5cecd3178c3c9cede32fa77627b0286ee",
+    "leave_payroll": "a684fca377580771ab722672601d11ee47995fb0d7d0ec1c21ece0394625dc35",
+    "library_loans": "ae29af1803524d77ca0a37d146664dc2ecaf5f03e1c3a04bf48c8acae74fd329",
+    "motor_insurance": "fb23944657ea75fcca8f7a1fe9645568954fd1e7d5205599140652f49a0e35b8",
+    "newspaper_publisher": "4349db05cce3db4bc77a7009cec2efb6befd3970f07177270fdd98fcefb7bc9b",
+    "online_courses": "11c3af1c5b7271726903e3cc381737fe5d108ad0d4ae4730ba5ba91a599ea5dd",
+    "parcel_courier": "bd00875e9f1a4c044865213868c0d9a6905ad26d5f350162cf4f589462e9f80e",
+    "pharmacy": "1d843ea50dcb18c4cbb09a4de3c02cbb95d5718035987eec5fd956ef070f222f",
+    "property_management": "29792c7abf577a28e94e3b7fde9ea808409ef5abde133f556865460f308e21f1",
+    "recruiting": "442a3917e9df7c9b279fbd2c3fecfea2bfa5feedeaa971147e96d35e025327d3",
+    "restaurant_chain": "cf9f0b06bcde8f0299cb8a9dee74bf6c4b46ad3e17d0f5faa31dbf3d7dc047a1",
+    "sports_shop": "4ad744b0eacc935e72b55b37859208cb2853b4ba396a10f42e8c5eb4aaa79972",
+    "staff_training": "b2aa598db5abbc92b76b4dd9915988b756f6a39cc12c8f06e0e35ad0590b437f",
+    "streaming_service": "4bdbf3a708f622f82bd4042ab03a83766ddfb6ac1f3e6fdd8bffb3bb8755cb87",
+    "taxi_fleet": "2304e52234cc8362307998ee4a3cad9a6d1b2b8912782bd9b0da5d9839948f10",
+    "university": "db576280fd442d657ee6beb9d32427720d4a2f47777c2b9726eb207af7a7a439",
+    "veterinary_hospital": "1750f4bf6d05605d492b8db8254f163a07bba03a1c6bf1f447fd8d7e832fb005"
+  }
+}

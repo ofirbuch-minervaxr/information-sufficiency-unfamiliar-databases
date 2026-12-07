@@ -1,0 +1,7 @@
+n0318 CANNOT: the meaning of the reservations.status codes (which value marks a completed stay)
+n0319 CANNOT: no column or definition that identifies business-fleet vehicles
+n0320 CANNOT: no column recording the kind or category of repair, and "biggest" is not defined (request count or job cost)
+n0321 CANNOT: no order quantity or total value column to measure an order's size (unit_price, whose unit is not stated, does not give it)
+n0322 CANNOT: no column recording an offer's outcome (accepted, declined or withdrawn)
+n0323 CANNOT: the meaning of the products.temp_class codes (which value means chilled)
+n0324 CANNOT: the meaning of the loans.kind codes (which value means mortgage)

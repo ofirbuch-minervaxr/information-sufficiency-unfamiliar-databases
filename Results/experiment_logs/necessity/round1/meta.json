@@ -1,0 +1,6 @@
+{
+  "data": "Data/processed/suff_v1.jsonl",
+  "data_sha256": "987606516d145f141d971de9354d903c6ba9114a40b9a2fc5631886cdbba8c6f",
+  "splits": "test,val",
+  "items": 327
+}

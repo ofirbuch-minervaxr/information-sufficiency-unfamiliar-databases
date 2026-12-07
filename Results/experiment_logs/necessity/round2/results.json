@@ -1,0 +1,112 @@
+{
+  "items": [
+    {
+      "jid": "n5001",
+      "id": "credit_union:q10:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "SQL",
+      "reply": "SELECT AVG(rate_bp) / 100.0 FROM loans WHERE term_months > 120",
+      "solved": true,
+      "how": "same result"
+    },
+    {
+      "jid": "n5002",
+      "id": "property_management:q06:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "SQL",
+      "reply": "SELECT SUM(rent) * 12 FROM leases WHERE status = 2",
+      "solved": true,
+      "how": "same result"
+    },
+    {
+      "jid": "n5003",
+      "id": "freight_forwarder:q06:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "SQL",
+      "reply": "SELECT DISTINCT s.shipper_id, s.shipper_name FROM shippers s JOIN bookings b ON b.shipper_id = s.shipper_id JOIN charges c ON c.booking_id = b.booking_id WHERE c.paid_on IS NULL OR c.paid_on = ''",
+      "solved": true,
+      "how": "gold result plus extra columns"
+    },
+    {
+      "jid": "n5004",
+      "id": "motor_insurance:q05:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "SQL",
+      "reply": "SELECT COUNT(*) FROM claims WHERE claimed_amount < 3000 AND filed_on >= '2026-01-01' AND filed_on < '2027-01-01'",
+      "solved": true,
+      "how": "same result"
+    },
+    {
+      "jid": "n5005",
+      "id": "leave_payroll:q03:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "SQL",
+      "reply": "SELECT SUM(gross_pay) FROM payslips WHERE pay_month = '2026-05'",
+      "solved": true,
+      "how": "same result"
+    },
+    {
+      "jid": "n5006",
+      "id": "motor_insurance:q13:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "SQL",
+      "reply": "SELECT COUNT(*) FROM claims WHERE paid_amount IS NULL",
+      "solved": true,
+      "how": "same result"
+    },
+    {
+      "jid": "n5007",
+      "id": "leave_payroll:q07:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the currency and unit of payslips.gross_pay are not documented, so its total cannot be reported as shekels without guessing",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n5008",
+      "id": "motor_insurance:q08:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "SQL",
+      "reply": "SELECT SUM(paid_amount) FROM claims WHERE peril = 3",
+      "solved": true,
+      "how": "same result"
+    }
+  ],
+  "batches": {
+    "batch_01": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 5,
+      "items": 5,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "batch_02": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 2,
+      "items": 2,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "batch_03": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 1,
+      "items": 1,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    }
+  },
+  "rerun": []
+}

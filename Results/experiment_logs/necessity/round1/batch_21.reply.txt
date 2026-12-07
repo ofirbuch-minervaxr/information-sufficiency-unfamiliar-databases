@@ -1,0 +1,12 @@
+n0241 CANNOT: departments has no name column, so there is no way to tell which dept_id is Finance
+n0242 CANNOT: stock has no quantity column, so the number of units held in each bin is unknown
+n0243 CANNOT: shippers has no service tier column, so key-account shippers (Anchor Accounts) cannot be identified
+n0244 CANNOT: leases have no end date or status, so it cannot be determined which leases are still in force
+n0245 CANNOT: nothing defines or records which customers are enterprise accounts
+n0246 CANNOT: no column records the source through which a candidate found us (such as a job site)
+n0247 CANNOT: claims have no cause or type column to identify collision claims
+n0248 CANNOT: teams has no name column, so there is no way to tell which team_id is Platform
+n0249 CANNOT: the VAT rate is not given, and invoices carry no billed amount
+n0250 CANNOT: no cash balance or cash movement data is recorded
+n0251 SQL: SELECT SUM(balance) FROM accounts WHERE product = 'B';
+n0252 CANNOT: the meaning of the guests.tier codes is not given, so which value is the highest loyalty level is unknown

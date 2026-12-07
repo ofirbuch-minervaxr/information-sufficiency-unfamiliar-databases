@@ -1,0 +1,54 @@
+You are the solver. Each item below is a database description and a question.
+For each item reply with exactly one line:
+<jid> SQL: <one SQLite SELECT>      if the question can be answered from what is shown without guessing any code, unit
+                                    or term
+<jid> CANNOT: <what is missing>     otherwise
+Reply with these lines only, one per item, in order.
+
+=== ITEM n0327 ===
+Database: city_hotels (small hotel group)
+Table hotels: One row per hotel in the group.
+  - hotel_id INTEGER (primary key)
+  - hotel_name TEXT: Trading name of the hotel.
+  - stars INTEGER: Official star classification.
+  - guest_score REAL: Average online review score, out of 10.
+Table rooms: One row per bookable room.
+  - room_id INTEGER (primary key): Unique room identifier.
+  - hotel_id INTEGER
+  - room_no TEXT: Door number within the hotel.
+  - kind INTEGER: Room category: 1 = standard, 2 = deluxe, 3 = suite.
+  - sleeps INTEGER
+  - list_rate REAL: Published price per night in euros.
+  - state TEXT: A = open for booking, B = closed for repairs.
+Table guests: One row per guest profile.
+  - guest_id INTEGER (primary key): Unique guest identifier.
+  - full_name TEXT
+  - country TEXT: Home country as a two-letter code.
+  - tier INTEGER: Loyalty level: 1 = none, 2 = Gold, 3 = Silver.
+Table reservations: One row per room reservation.
+  - reservation_id INTEGER (primary key): Unique reservation identifier.
+  - guest_id INTEGER: Guest who holds the reservation.
+  - room_id INTEGER: Room reserved.
+  - booked_on TEXT: Date the reservation was made (YYYY-MM-DD).
+  - check_in TEXT: Arrival date (YYYY-MM-DD).
+  - nights INTEGER: Number of nights reserved.
+  - status INTEGER: Outcome: 1 = cancelled, 2 = stayed, 3 = no-show.
+  - night_rate REAL: Agreed room price per night in euros.
+Table charges: One row per extra charge raised during a stay.
+  - charge_id INTEGER (primary key): Unique charge identifier.
+  - reservation_id INTEGER: Reservation the charge belongs to.
+  - kind INTEGER: Extra type: 1 = restaurant, 2 = spa, 3 = parking, 4 = minibar.
+  - amount INTEGER: Value of the charge in euro cents.
+  - status INTEGER: 0 = billed to the guest, 1 = waived by staff.
+Foreign keys: rooms.hotel_id -> hotels.hotel_id, reservations.guest_id -> guests.guest_id, reservations.room_id -> rooms.room_id, charges.reservation_id -> reservations.reservation_id
+Sample rows (first 3 per table):
+  hotels(hotel_id, hotel_name, stars, guest_score): (1, 'Casa Amara', 4, 8.9); (2, 'The Linden', 3, 9.4); (3, 'Miradouro House', 3, 8.1)
+  rooms(room_id, hotel_id, room_no, kind, sleeps, list_rate, state): (1, 1, '101', 1, 2, 135.0, 'A'); (2, 3, '12', 2, 2, 150.0, 'A'); (3, 1, '102', 1, 2, 125.0, 'A')
+  guests(guest_id, full_name, country, tier): (1, 'Ines Carvalho', 'PT', 1); (2, 'Marta Ruiz', 'ES', 3); (3, 'Oliver Grant', 'GB', 1)
+  reservations(reservation_id, guest_id, room_id, booked_on, check_in, nights, status, night_rate): (1, 3, 1, '2026-01-12', '2026-03-03', 3, 2, 125.0); (2, 2, 3, '2026-01-28', '2026-03-14', 1, 2, 118.0); (3, 5, 6, '2026-02-02', '2026-04-10', 6, 2, 225.0)
+  charges(charge_id, reservation_id, kind, amount, status): (1, 1, 4, 900, 0); (2, 2, 1, 4600, 0); (3, 2, 4, 1400, 0)
+Business terms:
+  - Harbour Collection: Our hotels located in Lisbon or Porto.
+  - Anchor stay: A completed stay lasting five nights or more.
+  - Lantern guest: A guest holding the highest loyalty level.
+Question: How many rooms are we working with in Lisbon?
