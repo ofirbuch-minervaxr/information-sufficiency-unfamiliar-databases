@@ -28,6 +28,9 @@ import score_predictions  # noqa: E402
 PROMPTS = common.CONFIGS / "prompts"
 PRACTIQ_LABEL = {1: "ANSWERABLE", 2: "AMBIGUOUS", 3: "AMBIGUOUS", 4: "AMBIGUOUS", 5: "AMBIGUOUS",
                  6: "NOT_PRESENT", 7: "NOT_PRESENT", 8: "NOT_PRESENT", 9: "ANSWERABLE"}
+# the names as b8_practiq.md numbers them, 1 to 9
+PRACTIQ_NAMES = ["answerable", "ambiguous select column", "ambiguous where column", "ambiguous value", "vague filter",
+                 "nonexistent select column", "nonexistent where column", "unsupported join", "nonexistent value"]
 FENCE = re.compile(r"```\w*[ \t]*\n?(.*?)```", re.S)
 SQL_COMMENT = re.compile(r"--[^\n]*|/\*.*?\*/", re.S)
 # outside a code block: an upper-case SELECT or common table expression opening a line, or "select ... from" in any case
@@ -56,8 +59,14 @@ def vanna_label(reply):
 
 
 def practiq_label(reply):
+    """The category number the reply gives; without one, the category's name when the reply opens with it (the model
+    sometimes writes the name instead of the number)."""
     found = re.search(r"(?<!\d)[1-9](?!\d)", reply)
-    return PRACTIQ_LABEL[int(found.group())] if found else "INVALID"
+    if found:
+        return PRACTIQ_LABEL[int(found.group())]
+    words = " ".join(reply.lower().split()).lstrip("\"'*`#- ")
+    named = [number for number, name in enumerate(PRACTIQ_NAMES, 1) if words.startswith(name)]
+    return PRACTIQ_LABEL[named[0]] if named else "INVALID"
 
 
 def vanna_messages(row, template):

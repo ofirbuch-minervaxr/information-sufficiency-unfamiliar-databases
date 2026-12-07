@@ -30,6 +30,16 @@ def test_practiq_category_numbers_map_to_our_labels():
     assert prompt_baselines.practiq_label("in 2026") == "INVALID"
 
 
+def test_practiq_category_names_count_when_no_number_is_given():
+    assert prompt_baselines.practiq_label("ambiguous select column") == "AMBIGUOUS"
+    assert prompt_baselines.practiq_label("**Nonexistent where column**") == "NOT_PRESENT"
+    assert prompt_baselines.practiq_label("answerable") == "ANSWERABLE"
+    assert prompt_baselines.practiq_label("not answerable") == "INVALID"
+    prompt = prompt_baselines.load_prompt("b8_practiq.md")
+    for number, name in enumerate(prompt_baselines.PRACTIQ_NAMES, 1):
+        assert f"\n{number}. {name}" in prompt
+
+
 def test_licence_notice_is_not_sent_to_the_model():
     text = prompt_baselines.load_prompt("b8_vanna.txt")
     assert text.startswith("You are a SQLite expert.") and "Permission is hereby granted" not in text
