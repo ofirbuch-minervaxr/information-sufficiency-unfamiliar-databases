@@ -351,7 +351,7 @@ Paths are relative to `D:\NLP AI HIT Ptoject`. The pilot code to reuse is in `Pr
 
 ### Step 0. Set up the project folder (P0, 15 min)
 - Skip this step if `D:\NLP AI HIT Ptoject\.git` exists and branch `work/interim-build` is checked out.
-- Unpack the project zip into `D:\NLP AI HIT Ptoject`. The zip is `C:\Users\ofirb\.claude\uploads\1935f203-1a02-4212-8782-a03365564b95\5cc0f527-HIT-project-full.zip` (24 MB). It holds the repo with its `.git` folder, and some local-only course folders that are in `.gitignore`. If the files land in a sub-folder, move them up so that `.git` sits directly in `D:\NLP AI HIT Ptoject`.
+- Unpack the project zip into `D:\NLP AI HIT Ptoject`. The zip is `HIT-project-full.zip` (24 MB), uploaded in the planning chat. It holds the repo with its `.git` folder, and some local-only course folders that are in `.gitignore`. If the files land in a sub-folder, move them up so that `.git` sits directly in `D:\NLP AI HIT Ptoject`.
 - **Fallback** if the zip cannot be read: clone `https://github.com/ofirbuch-minervaxr/information-sufficiency-unfamiliar-databases`, check out `work/direction-1-pilot`, and tell Ofir that the local-only course folders are missing.
 - Check `git status` and that the branch is `work/direction-1-pilot` at `c9e5602`. Run `git config core.autocrlf false`. Create branch `work/interim-build`.
 - Move `11_Build_Plan_EN.md` from the folder root to `Project Notes/11_Build_Plan_EN.md`. Start `Project Notes/BUILD_LOG.md`. Commit and push the branch (`gh` is already logged in on this PC).

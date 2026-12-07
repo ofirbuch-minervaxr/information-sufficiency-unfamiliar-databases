@@ -567,6 +567,20 @@ The reference baseline: the same zero-shot answers with a threshold tuned on val
 python Code/evaluation/score_predictions.py b2t --source b2-zero-qwen15 --name b2t-qwen15 --sets val,test
 ```
 
+The few-shot baseline (4 examples), and the same threshold tuning on it:
+
+```bash
+python Code/evaluation/eval_model.py --name b3-fewshot-qwen15 --split val --prompt b2_strict --shots fewshot4
+```
+
+```bash
+python Code/evaluation/eval_model.py --name b3-fewshot-qwen15 --split test --prompt b2_strict --shots fewshot4
+```
+
+```bash
+python Code/evaluation/score_predictions.py b2t --source b3-fewshot-qwen15 --name b3t-qwen15 --sets val,test
+```
+
 ```bash
 python Code/training/train_lora.py --out runs/t1-seed1 --seed 1
 ```

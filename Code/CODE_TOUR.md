@@ -218,6 +218,13 @@ The order of a full run: specs, build, checks, probes, preregistration, baseline
 - **Out:** `runs/<name>/` (adapters per epoch, `final`, `train_log.json`); weights are not committed.
 - **Asked:** *Why the last epoch and not the best one?* It was fixed in advance, so validation is not used to pick it.
 
+### `tests/gpu_smoke.py`
+- **What:** loads the model, answers 8 items, then overfits 32 items with the real training code.
+- **Why:** if the code cannot memorize 32 answers, a longer run would be wasted.
+- **In:** any data file of the project (default: the pilot records) and the base model.
+- **Out:** printed replies, the loss, and whether all 32 answers come back exactly. Needs a GPU, so it is not a unit test.
+- **Asked:** *What does a pass prove?* Only that loading, loss, saving and parsing work, not that the model generalizes.
+
 ## Shared helpers (`Code/utils/`)
 
 ### `common.py`
