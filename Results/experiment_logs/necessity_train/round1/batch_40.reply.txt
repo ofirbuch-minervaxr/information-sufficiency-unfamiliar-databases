@@ -1,0 +1,12 @@
+n0469 CANNOT: no subscriber, route, or zone field records a city or region, so "Acre" cannot be located.
+n0470 CANNOT: the invoices.state codes are not defined, so "unpaid" cannot be identified.
+n0471 CANNOT: invoices has no charge amount column (only refund), so billed money cannot be totalled.
+n0472 CANNOT: the unit of visits.slots (hours per slot) is not stated, so vet hours cannot be computed.
+n0473 CANNOT: branches has no town field, so the York branch cannot be identified, and "from March 2026" does not say whether written_on or dispensed_on is meant.
+n0474 CANNOT: products has no price column.
+n0475 SQL: SELECT COUNT(DISTINCT customer_id) FROM orders;
+n0476 CANNOT: no field gives a furniture category, and the meaning of make_code is not stated.
+n0477 CANNOT: no field marks a client as corporate.
+n0478 CANNOT: no ride status records a cancellation by the rider.
+n0479 CANNOT: fee_payments has no payment date column, so March 2025 cannot be filtered.
+n0480 SQL: SELECT c.course_id, COUNT(e.enrolment_id) AS confirmed_places FROM courses c LEFT JOIN enrolments e ON e.course_id = c.course_id AND e.status = 1 GROUP BY c.course_id;

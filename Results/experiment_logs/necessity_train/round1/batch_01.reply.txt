@@ -1,0 +1,12 @@
+n0001 CANNOT: quiz_attempts has no score column, so the highest mark cannot be found.
+n0002 CANNOT: none of the shown branches is named York, so the York branch's branch_id is unknown.
+n0003 CANNOT: no table or column records late penalties.
+n0004 CANNOT: the unit of food_cost is not stated, and it is not clear whether it is per dish or per portion.
+n0005 CANNOT: products has no category column, so cakes cannot be identified.
+n0006 CANNOT: stations has no capacity column.
+n0007 CANNOT: there is no stock-on-hand data, and lead_time is supplier production time, not stock.
+n0008 CANNOT: no column records discounts, and orders holds no amounts.
+n0009 CANNOT: titles has no genre column, so drama titles cannot be identified.
+n0010 CANNOT: the schema has only departure delay, not arrival delay, so late landings cannot be counted.
+n0011 CANNOT: products has no category column.
+n0012 CANNOT: invoices has no amount column, and no fee or charge column exists elsewhere.

@@ -1,0 +1,12 @@
+n0265 CANNOT: the doctors table has no join date, so "Founding Panel" (joined before 2019) cannot be applied.
+n0266 CANNOT: no field identifies which branches are in Leeds, and "Dales Cluster" is defined as Harrogate, Keighley and Ilkley, not Leeds.
+n0267 CANNOT: the reviews table has no moderation status, so "passed moderation" cannot be applied.
+n0268 CANNOT: no field records whether an event is a buffet.
+n0269 CANNOT: the branches table has no town field, so the Skipton and Harrogate branches cannot be identified.
+n0270 CANNOT: the sales table's channel codes are not defined, so "our website" cannot be identified.
+n0271 CANNOT: the trips table has no start time, only duration and fare, so rides starting before 8 am cannot be identified.
+n0272 CANNOT: shift_band codes are not defined, so "evening" cannot be identified.
+n0273 CANNOT: the exam kind codes are not defined, so "official certification" exams cannot be identified.
+n0274 CANNOT: the deliveries status codes are not defined, so copies sent out again cannot be identified.
+n0275 CANNOT: "top-selling" is undefined (by line count or by revenue), and it is not stated whether drinks count as dishes.
+n0276 CANNOT: the orders table has no channel or website field, so orders placed on the website cannot be identified.

@@ -1,0 +1,12 @@
+n0397 CANNOT: passengers.tier has no code mapping, so it is unknown which tier value means platinum.
+n0398 CANNOT: no sport column exists; line_code is a product line, not a sport.
+n0399 CANNOT: shifts has no role column, so it is unknown which staff were servers.
+n0400 CANNOT: no definition of a missed delivery; delay_minutes has no threshold for it.
+n0401 SQL: SELECT c.car_class, SUM(r.fare_amount) AS earned FROM rides r JOIN cars c ON r.car_id = c.car_id WHERE r.ride_status = 2 GROUP BY c.car_class ORDER BY earned DESC LIMIT 1;
+n0402 CANNOT: menu_items has no price, so the value of order 1004 cannot be computed.
+n0403 CANNOT: no courier or delivery-party information exists in the deliveries table.
+n0404 CANNOT: trips has no fare column, and the currency of fares is not stated.
+n0405 CANNOT: "ship" is undefined (delivered orders, units requested, or value), and the year for October is not given.
+n0406 CANNOT: legal_class has no code mapping, so controlled drugs cannot be identified.
+n0407 CANNOT: no fee amount exists in the schema, and no euro exchange rate is given.
+n0408 CANNOT: dept has no code mapping, so cardiologists cannot be identified.

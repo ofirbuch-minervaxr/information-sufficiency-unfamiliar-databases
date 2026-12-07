@@ -1,0 +1,12 @@
+n0349 CANNOT: products has no maker's guarantee length field, so Blue Ribbon cannot be determined.
+n0350 CANNOT: visits has no visit date, so 2026 cannot be filtered, and "fullest diary" is not defined.
+n0351 CANNOT: there is no dispatch window field, and "window" is not defined.
+n0352 CANNOT: no field records whether a customer is an interior designer, and acct_type codes are not defined.
+n0353 SQL: SELECT COUNT(*) FROM trips WHERE time(started_at) < '08:00:00';
+n0354 CANNOT: "in the most trouble" is not defined as a measure.
+n0355 CANNOT: no field records a copy being withdrawn from stock.
+n0356 CANNOT: orders are not linked to suppliers, so late deliveries cannot be attributed to a supplier.
+n0357 CANNOT: branches has no town field, so a branch's town cannot be compared with the patient's home town.
+n0358 CANNOT: the length of a slot in minutes is not stated.
+n0359 CANNOT: the cabin codes are not defined, so business class cannot be identified.
+n0360 CANNOT: the severity_grade values are not defined, so the middle grade cannot be identified.

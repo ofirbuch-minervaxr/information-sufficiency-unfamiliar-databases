@@ -1,0 +1,12 @@
+n0361 CANNOT: shifts has no hours-worked column (only shift_date and hourly_rate), so hours cannot be summed.
+n0362 CANNOT: members has no birth date or age column, so under-16 cannot be determined.
+n0363 CANNOT: warranties has no coverage-type field, and "accidental damage" is not defined in the schema.
+n0364 CANNOT: deliveries.status has no code meanings, so "missed" cannot be identified.
+n0365 CANNOT: there is no fee or price column for enrolments or courses, so revenue cannot be computed.
+n0366 CANNOT: enrolments.grade has no scale, so "top marks" cannot be defined.
+n0367 CANNOT: courses has no course name or title column, so "Willow" cannot be matched.
+n0368 CANNOT: no production-time field exists; delivery promise dates are not stated to measure production time.
+n0369 CANNOT: portions ordered per dish are not stored (menu_items has no quantity), so ingredient cost per dish cannot be computed without assuming one portion per guest.
+n0370 CANNOT: products has no sport field; line_code is not a sport.
+n0371 CANNOT: prescribers.role has no code meanings, so nurse prescribers cannot be identified.
+n0372 CANNOT: watch_time has no stated unit, so two hours of playing time cannot be determined.

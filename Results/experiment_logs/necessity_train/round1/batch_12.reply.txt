@@ -1,0 +1,12 @@
+n0133 CANNOT: the paid_on date format is not stated, so a value like 03/... could mean March or the 3rd of a month.
+n0134 CANNOT: the books table has no genre or fiction field.
+n0135 CANNOT: the status codes in subscribers are not defined, so cancelled accounts cannot be identified.
+n0136 CANNOT: editions has no page count column.
+n0137 CANNOT: the cafes table has no account level field.
+n0138 CANNOT: "biggest" is not defined (by rides, fares, hours or complaints).
+n0139 CANNOT: no column records whether a flight was cancelled.
+n0140 CANNOT: the stores table has no shop name, and no shop is identified as Vega.
+n0141 CANNOT: the enrolment status codes are not defined, and no waiting-list state is shown.
+n0142 CANNOT: prescriptions do not record how many packs were supplied.
+n0143 CANNOT: the quiz_attempts kind codes are not defined, so graded quizzes cannot be identified.
+n0144 SQL: SELECT owner_id, town FROM owners WHERE registered_on >= '2026-01-01' AND registered_on < '2027-01-01';

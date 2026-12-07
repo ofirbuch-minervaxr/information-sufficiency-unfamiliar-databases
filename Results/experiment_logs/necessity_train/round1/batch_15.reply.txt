@@ -1,0 +1,12 @@
+n0169 CANNOT: the unit of watch_time is not stated, so hours cannot be computed without guessing, and "drama" is not a listed genre value.
+n0170 CANNOT: there is no brand column; products only have a model name and a category.
+n0171 CANNOT: there is no programming category or subject field; course_title alone does not define "Programming courses".
+n0172 CANNOT: branches have no city column, so the Skipton branch cannot be identified, and the stock valuation price (shelf or net) is not specified.
+n0173 CANNOT: the branches table has no visitor count; floor_area is not a visitor figure.
+n0174 SQL: SELECT DISTINCT c.customer_id FROM customers c JOIN orders o ON o.customer_id = c.customer_id WHERE o.order_status = 21;
+n0175 CANNOT: bookings record only a fare and channel, with no cabin class field, so business class bookings cannot be identified.
+n0176 CANNOT: the category codes for repair jobs are not defined, so brake problems cannot be identified.
+n0177 CANNOT: course hours per week are not given, so teaching hours per course cannot be computed.
+n0178 CANNOT: the dish course codes are not defined, so desserts cannot be identified.
+n0179 CANNOT: the shift_band codes are not defined, so night shifts cannot be identified.
+n0180 CANNOT: there is no zone column in this database, and "biggest" is not defined.

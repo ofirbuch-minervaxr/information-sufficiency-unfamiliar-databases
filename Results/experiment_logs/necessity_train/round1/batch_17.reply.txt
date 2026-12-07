@@ -1,0 +1,12 @@
+n0193 CANNOT: the stores table has no city column.
+n0194 CANNOT: no course price is recorded, and amount_paid is per enrolment, so tuition cost is undefined.
+n0195 CANNOT: the schema has no pet insurance coverage or payback data.
+n0196 CANNOT: the courses table has no course title column, so Linear Algebra cannot be located.
+n0197 CANNOT: order_items has no quantity column, so units cannot be counted without assuming one unit per line.
+n0198 CANNOT: the products table has no list price column; orders.price is the agreed price, not the list price.
+n0199 CANNOT: the schema has no payer type field.
+n0200 CANNOT: the duration column's unit is not stated, so hours cannot be confirmed.
+n0201 CANNOT: dishes has no dessert category, only diet class.
+n0202 CANNOT: the orders table has no channel column.
+n0203 CANNOT: the members table has no registration date, so Founding Readers cannot be identified.
+n0204 CANNOT: the products table has no price column.

@@ -1,0 +1,12 @@
+n0253 SQL: SELECT COUNT(DISTINCT copy_id) FROM loans WHERE returned_on IS NULL;
+n0254 CANNOT: the visits table has no visit date, so 2026 visits cannot be identified.
+n0255 CANNOT: the flights table has no departure date, so January flights cannot be identified; bookings.booked_on is the purchase date, not the flight date.
+n0256 CANNOT: no table holds a dish cost or price, only portions and course/diet codes.
+n0257 CANNOT: the schema has no refund status; order_status has no code meanings.
+n0258 CANNOT: the courses table has no course name, so the Databases course cannot be identified.
+n0259 CANNOT: the products table has no category, so laptop products cannot be identified, and "put to use" is not defined.
+n0260 CANNOT: the repair cost has no currency stated and no CAD exchange rate is given.
+n0261 CANNOT: "night shift" is not defined; no shift start time or night flag exists in the shifts table.
+n0262 CANNOT: the cafes table has no payment terms column, so Hearth Account cafes cannot be identified.
+n0263 CANNOT: the status codes in enrolments are not defined, so "finished" cannot be identified.
+n0264 CANNOT: no table records stock on hand, and the schema does not define what "from stock" means.

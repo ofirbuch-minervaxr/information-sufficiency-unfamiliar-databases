@@ -1,0 +1,12 @@
+n0085 CANNOT: no workload-hours column, and the conversion from credit points to hours is not given
+n0086 CANNOT: the plan codes are not mapped to coverage, so it is not shown which plan covers accidental damage
+n0087 CANNOT: the staff table has no name column, so Yael Peretz cannot be linked to a pay rate
+n0088 CANNOT: ad_size codes are not mapped, so full-page ads cannot be identified
+n0089 CANNOT: plan codes are not mapped, so annual-pass holders cannot be identified
+n0090 CANNOT: role codes are not mapped, so bar staff cannot be identified
+n0091 CANNOT: courses have no language field (teachers' mother_tongue is not the language taught), so per-language totals cannot be computed
+n0092 CANNOT: channel codes are not mapped, so travel-agency bookings cannot be identified
+n0093 CANNOT: subscribers have no country column
+n0094 CANNOT: visit kind codes are not mapped, so emergency visits cannot be identified
+n0095 CANNOT: order_status codes are not mapped, so shipped orders cannot be identified
+n0096 CANNOT: customers have no company/individual type, so company clients cannot be identified

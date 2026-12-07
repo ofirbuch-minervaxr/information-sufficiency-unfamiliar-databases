@@ -1,0 +1,12 @@
+n0409 CANNOT: no shift start or end time, so "evening" cannot be determined from the shifts table
+n0410 CANNOT: no product name column, so "Carmel sofa" cannot be matched to a product or price
+n0411 CANNOT: no pay rate per staff member or per hour, so wage cost cannot be computed
+n0412 CANNOT: no selling price per medicine, only the wholesaler net_price, so revenue cannot be computed
+n0413 CANNOT: no budget column in departments or any other table
+n0414 CANNOT: no field distinguishes films from series
+n0415 CANNOT: no actual delivery or arrival date for supplier deliveries, only the quoted lead_time
+n0416 CANNOT: fines have no paid or unpaid status field
+n0417 CANNOT: "follow-up" visit is not defined in the schema
+n0418 CANNOT: no course language field; the teacher's mother tongue does not indicate what language a course teaches
+n0419 CANNOT: stations have no precinct field, so Metro Core stations cannot be identified
+n0420 CANNOT: prescriptions have no duration or course-length field

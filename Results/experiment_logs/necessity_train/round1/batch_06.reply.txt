@@ -1,0 +1,12 @@
+n0061 CANNOT: no table or column identifies interior designers; customers hold only name and city.
+n0062 CANNOT: no column marks a dish as parve.
+n0063 CANNOT: courses have no category column, and "sells the most" has no defined measure.
+n0064 CANNOT: departs_at does not state its timezone, so the 08:00 UTC cut-off cannot be applied without guessing.
+n0065 CANNOT: animals.status has no codes, and nothing says which status means died or moved away.
+n0066 CANNOT: no column marks controlled drugs; storage only records room temperature or fridge.
+n0067 CANNOT: stations have no precinct column, and "biggest" is undefined.
+n0068 CANNOT: invoices record only the amount invoiced, with no amount paid.
+n0069 SQL: SELECT s.subscriber_id, SUM(i.amount) / 100.0 AS total_billed_eur FROM subscribers s JOIN invoices i ON i.subscriber_id = s.subscriber_id WHERE s.country = 'Spain' GROUP BY s.subscriber_id;
+n0070 CANNOT: edition_type codes are not defined, so "Special" cannot be mapped.
+n0071 CANNOT: no column records a copy being withdrawn from stock; condition codes are undefined.
+n0072 CANNOT: orders have no status column.

@@ -1,0 +1,12 @@
+n0373 CANNOT: members has no signup date, so "signed up before 2025" cannot be determined.
+n0374 CANNOT: "classic range" is not defined anywhere; no column or code marks a product as classic.
+n0375 CANNOT: subscribers has no status or cancellation field, so "cancelled accounts" cannot be identified.
+n0376 CANNOT: fee_payments.kind codes are not defined, so late-payment penalties cannot be identified.
+n0377 CANNOT: passengers has no loyalty status column, so platinum membership cannot be determined.
+n0378 CANNOT: products.category codes are not mapped to names, so "cakes" cannot be identified.
+n0379 CANNOT: visits has no type field, so "emergency visits" cannot be identified.
+n0380 CANNOT: exams.kind codes are not defined, so mock exams cannot be identified.
+n0381 CANNOT: the unit of enrolments.time_logged (minutes or hours) is not stated.
+n0382 CANNOT: "lapsed clients" is not defined; no column or rule marks a client as lapsed.
+n0383 CANNOT: appointments.status codes are not defined, so no-show appointments cannot be identified.
+n0384 CANNOT: rides has no date column, so October cannot be applied to completed rides.

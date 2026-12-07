@@ -1,0 +1,12 @@
+n0145 CANNOT: shifts.duration has no unit (hours or minutes is not stated)
+n0146 CANNOT: products has no price column
+n0147 CANNOT: drivers has no join date column
+n0148 CANNOT: members has no name column to identify Hannah Berg
+n0149 CANNOT: fee_payments has no payment date column
+n0150 CANNOT: titles has no column marking a series, and "newest" is undefined (release_year or added_on)
+n0151 CANNOT: invoices has no amount column, and the rand unit is not in the schema
+n0152 CANNOT: "biggest seller" is undefined (units or revenue, and whether cancelled orders count)
+n0153 CANNOT: no column identifies phones among products
+n0154 SQL: SELECT * FROM bikes WHERE odometer > 500;
+n0155 CANNOT: no column for made-to-measure orders, and the meaning of make_code is not stated
+n0156 CANNOT: menu_items has no dish name column

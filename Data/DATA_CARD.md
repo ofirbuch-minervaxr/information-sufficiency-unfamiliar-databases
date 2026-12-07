@@ -62,7 +62,7 @@ The builder skips a variant when it cannot be made honestly:
 | drop_col | 148 | 1 |
 | drop_doc | 106 | 8 |
 
-Items removed in all, controls included: 19. The training split was not checked this way.
+Items removed in all, controls included: 19. The training split was checked later by a smaller solver (claude-haiku-5-5): 1 of 494 negative items was answered anyway (0.2%). The plan retrains only above 5%, so training kept every item.
 
 ## Size and labels
 
@@ -113,7 +113,7 @@ The test split was frozen before any model run (SHA-256 `34057c9d86172e01b50ff46
 ## Limits
 
 - Invented, small databases (a few tables, about ten rows each) in English, written by large language models. Test domains are new, but the writing style is the same as in training.
-- Labels follow from how each item was built. The solver check covers validation and test only, so the training split may hold some wrong labels.
+- Labels follow from how each item was built. The training split was checked by a smaller solver than validation and test, so it may hold some wrong labels.
 - Which readings of a question are reasonable is a judgement. The two team members have yet to label a sample independently (`Data/audit/`).
 - The judge sees a description and 3 rows per table, not the data. It cannot know that a column is empty or wrong.
 - The wording of a question says something about its label: ambiguous questions are vaguer than the others, and a probe that reads only the question beats chance (`Results/metrics/gate_g1.json` and `probe_chance.json`).

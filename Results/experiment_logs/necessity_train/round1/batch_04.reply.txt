@@ -1,0 +1,12 @@
+n0037 CANNOT: no critic score column exists in the titles table
+n0038 CANNOT: the clients table has no location or city column
+n0039 CANNOT: the customers table has no city column, so the customer's base city is unknown
+n0040 CANNOT: discount is an unlabelled REAL with no stated unit (fraction or currency amount)
+n0041 CANNOT: no column records ad size, so quarter-page ads cannot be identified
+n0042 CANNOT: no course-length column exists, and time_logged has no stated unit
+n0043 CANNOT: fines carry no reason, so damage-related fines cannot be identified
+n0044 CANNOT: the 2026 financial year is not defined (start and end dates are missing)
+n0045 CANNOT: invoices record amount and a state code with no meaning given, so amounts actually paid cannot be determined
+n0046 CANNOT: returns have no return date, and sold_on is the purchase date, not the return date
+n0047 CANNOT: no column or code marks a visiting lecturer
+n0048 CANNOT: no fare or price column exists in bookings or flights, and the year for January is not stated

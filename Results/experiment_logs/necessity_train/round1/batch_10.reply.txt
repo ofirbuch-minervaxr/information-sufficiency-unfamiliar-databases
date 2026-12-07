@@ -1,0 +1,12 @@
+n0109 CANNOT: no definition of "follow-up" (visits.kind codes are not given)
+n0110 CANNOT: no field marks a title as a children's title (no genre or audience column)
+n0111 CANNOT: no clear meaning of account_balance's sign, so "owes money" cannot be defined
+n0112 CANNOT: doctors have no specialty column, so cardiologists cannot be identified
+n0113 CANNOT: order_status codes are not defined, so cancelled orders cannot be identified
+n0114 CANNOT: subscribers have no cancellation field, and the invoice refund column does not define cancellation
+n0115 CANNOT: no agreed-price column exists (events has no price, and food_cost is an ingredient cost)
+n0116 CANNOT: no field records a resent copy (delay_minutes is not a resend)
+n0117 CANNOT: sales has no price column, and the returns refund column does not give what shoppers paid
+n0118 CANNOT: prescriptions has no written date, so the three-day Slow-Lane test cannot be computed
+n0119 CANNOT: no allergen or ingredient field says which dishes contain shellfish
+n0120 CANNOT: ride_status codes are not defined, so cancelled-by-rider rides cannot be identified

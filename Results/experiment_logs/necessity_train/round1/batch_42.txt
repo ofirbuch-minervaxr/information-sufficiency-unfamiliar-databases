@@ -1,0 +1,107 @@
+You are the solver. Each item below is a database description and a question.
+For each item reply with exactly one line:
+<jid> SQL: <one SQLite SELECT>      if the question can be answered from what is shown without guessing any code, unit
+                                    or term
+<jid> CANNOT: <what is missing>     otherwise
+Reply with these lines only, one per item, in order.
+
+=== ITEM n0493 ===
+Database: electronics_store (electronics retail chain)
+Table stores: One row per shop in the chain.
+  - store_id INTEGER (primary key): Shop identifier.
+  - store_name TEXT: Branch name.
+  - city TEXT: City where the shop is.
+  - format INTEGER
+Table products: One row per product model on sale. Categories are compared as sellers by the number of items sold.
+  - product_id INTEGER (primary key): Product identifier.
+  - product_name TEXT
+  - category TEXT: Kind of device.
+  - brand TEXT: Manufacturer's brand.
+  - guarantee_months INTEGER: Maker's free guarantee, from purchase.
+Table sales: One row per single item sold.
+  - sale_id INTEGER (primary key): Sale identifier.
+  - store_id INTEGER: Shop credited with the sale.
+  - product_id INTEGER: Product bought.
+  - sold_on TEXT: Purchase date.
+  - channel INTEGER: 1 = shop till, 2 = our website, 3 = outside marketplace.
+  - paid INTEGER: Item price paid in shekels, excluding warranty.
+Table returns: One row per item brought back and refunded.
+  - return_id INTEGER (primary key)
+  - sale_id INTEGER: Sale being reversed.
+  - returned_on TEXT: Date the item came back.
+  - reason INTEGER
+  - refund INTEGER
+Table warranties: One row per extended warranty bought with an item.
+  - warranty_id INTEGER (primary key): Warranty identifier.
+  - sale_id INTEGER: Sale it covers.
+  - plan INTEGER
+  - term_months INTEGER: Length of extended cover, from purchase.
+  - fee INTEGER: Warranty price in shekels.
+Table claims: One row per claim on an extended warranty.
+  - claim_id INTEGER (primary key): Claim identifier.
+  - warranty_id INTEGER: Warranty claimed against.
+  - filed_on TEXT
+  - outcome INTEGER
+  - lab_cost INTEGER: Shekels the repair lab charged us.
+Foreign keys: sales.store_id -> stores.store_id, sales.product_id -> products.product_id, returns.sale_id -> sales.sale_id, warranties.sale_id -> sales.sale_id, claims.warranty_id -> warranties.warranty_id
+Sample rows (first 3 per table):
+  stores(store_id, store_name, city, format): (1, 'Vega', 'Haifa', 2); (2, 'Orion', 'Tel Aviv', 1); (3, 'Lyra', 'Jerusalem', 3)
+  products(product_id, product_name, category, brand, guarantee_months): (1, 'Aurora', 'TV', 'Nimbus', 24); (2, 'Comet', 'Phone', 'Zentek', 12); (3, 'Falcon', 'Laptop', 'Polara', 12)
+  sales(sale_id, store_id, product_id, sold_on, channel, paid): (1, 1, 2, '2026-09-03', 1, 2400); (2, 2, 1, '2026-09-10', 2, 4200); (3, 1, 4, '2026-09-18', 3, 350)
+  returns(return_id, sale_id, returned_on, reason, refund): (1, 3, '2026-09-22', 2, 300); (2, 2, '2026-09-30', 4, 4200); (3, 1, '2026-10-05', 1, 2400)
+  warranties(warranty_id, sale_id, plan, term_months, fee): (1, 1, 2, 36, 260); (2, 2, 1, 24, 320); (3, 3, 1, 12, 60)
+  claims(claim_id, warranty_id, filed_on, outcome, lab_cost): (1, 1, '2026-09-15', 3, 90); (2, 2, '2026-09-17', 2, 0); (3, 4, '2026-10-04', 2, 220)
+Business terms:
+  - Boomerang sale: A sale returned within 7 days of purchase.
+  - ShieldPlus cover: A warranty on plan 2 or 3.
+  - Blue Ribbon product: A product with a maker's guarantee of 24 months or more.
+Question: On average, how many days after purchase is a faulty item returned for a refund?
+
+=== ITEM n0494 ===
+Database: veterinary_hospital (veterinary hospital)
+Table owners: People who bring animals to the hospital.
+  - owner_id INTEGER (primary key): Unique owner number.
+  - owner_name TEXT
+  - town TEXT: Town where the owner lives.
+  - registered_on TEXT: Date the owner signed up, YYYY-MM-DD.
+Table animals: Animal patients and who owns them.
+  - animal_id INTEGER (primary key): Unique animal number.
+  - owner_id INTEGER: Owner of the animal.
+  - animal_name TEXT: Name of the pet.
+  - species TEXT
+  - born_on TEXT
+  - status INTEGER: File state: 1=active, 2=closed (pet died or moved away).
+Table vets: Veterinarians on the hospital staff.
+  - vet_id INTEGER (primary key): Unique vet number.
+  - vet_name TEXT: Name of the vet.
+  - grade INTEGER: Rank: 1=intern, 2=staff vet, 3=specialist, 4=chief vet.
+Table visits: Each time an animal was seen by a vet.
+  - visit_id INTEGER (primary key)
+  - animal_id INTEGER: Animal that was seen.
+  - vet_id INTEGER: Vet who handled the visit.
+  - visit_date TEXT: Day of the visit, YYYY-MM-DD.
+  - kind INTEGER: Visit type: 1=routine, 2=emergency, 3=follow-up.
+  - slots INTEGER: Length of the visit in 15-minute units.
+  - amount_paid REAL: Money received so far for this visit, in ILS.
+Table treatments: Services performed during visits, one billed line each.
+  - treatment_id INTEGER (primary key): Unique treatment number.
+  - visit_id INTEGER
+  - service_id INTEGER: Service that was performed.
+  - charge REAL: Amount billed for this treatment, in ILS.
+Table services: Kinds of care the hospital offers. A service's sales are judged by how often it is performed, not by money.
+  - service_id INTEGER (primary key): Unique service number.
+  - service_name TEXT: Name of the service.
+  - band INTEGER
+Foreign keys: animals.owner_id -> owners.owner_id, visits.animal_id -> animals.animal_id, visits.vet_id -> vets.vet_id, treatments.visit_id -> visits.visit_id, treatments.service_id -> services.service_id
+Sample rows (first 3 per table):
+  owners(owner_id, owner_name, town, registered_on): (1, 'Noa Levi', 'Haifa', '2016-03-14'); (2, 'Omar Haddad', 'Akko', '2017-08-02'); (3, 'Yael Mizrahi', 'Akko', '2018-11-20')
+  animals(animal_id, owner_id, animal_name, species, born_on, status): (1, 1, 'Milo', 'Dog', '2015-04-10', 1); (2, 2, 'Simba', 'Cat', '2016-09-01', 1); (3, 3, 'Luna', 'Dog', '2020-02-17', 1)
+  vets(vet_id, vet_name, grade): (1, 'Dr. Cohen', 3); (2, 'Dr. Haj', 2); (3, 'Dr. Friedman', 2)
+  visits(visit_id, animal_id, vet_id, visit_date, kind, slots, amount_paid): (1, 1, 2, '2025-04-08', 1, 2, 180.0); (2, 4, 5, '2025-07-19', 2, 5, 2100.0); (3, 5, 5, '2025-11-23', 2, 4, 200.0)
+  treatments(treatment_id, visit_id, service_id, charge): (1, 1, 1, 180.0); (2, 2, 6, 2100.0); (3, 3, 4, 380.0)
+  services(service_id, service_name, band): (1, 'Consultation', 2); (2, 'Rabies shot', 1); (3, 'Dental cleaning', 3)
+Business terms:
+  - Silver Whiskers patient: A cat or dog born before 2018.
+  - Founding Friends client: An owner who signed up before 2019.
+  - Carmel Crew vet: A vet who joined the hospital before 2019.
+Question: Tally the visits that Carmel Crew vets handled in 2026.

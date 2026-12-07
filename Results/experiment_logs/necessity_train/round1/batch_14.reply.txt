@@ -1,0 +1,12 @@
+n0157 CANNOT: the orders table has a channel code with no mapping, so it is not known which code means own website or app.
+n0158 SQL: SELECT DISTINCT p.patient_id FROM patients p JOIN appointments a ON a.patient_id = p.patient_id JOIN invoices i ON i.appt_id = a.appt_id WHERE p.registered_on < '2020-01-01' AND i.state = 1;
+n0159 CANNOT: no table records a member's suburb or home area, only the station precinct and the ride data.
+n0160 CANNOT: years of teaching experience are not recorded (only the hire date at this school), and the currency of hourly_rate is not stated.
+n0161 CANNOT: visits have no duration or hours field, so vet time in hours cannot be computed.
+n0162 CANNOT: the order_status codes are not defined, so refunded orders cannot be identified.
+n0163 CANNOT: shifts have no start time, end time or duration, so shifts longer than 8 hours cannot be identified.
+n0164 CANNOT: the ad_size codes are not defined, so quarter-page ads cannot be identified.
+n0165 CANNOT: the passenger tier codes are not defined, so gold and platinum status cannot be identified.
+n0166 CANNOT: it is not documented what net_price means (for example, cost to the chain or price after discount), so the margin cannot be computed reliably.
+n0167 CANNOT: there is no exam or grade table, and "top marks" is not defined.
+n0168 CANNOT: the acct_type codes are not defined, so private households cannot be identified.

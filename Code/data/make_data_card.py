@@ -42,6 +42,8 @@ def main():
     report = common.read_json(common.DATA.with_name(common.DATA.stem + "_report.json"))
     necessity_path = DATA / "processed" / "necessity_drops.json"
     necessity = common.read_json(necessity_path) if necessity_path.exists() else None
+    train_path = common.ROOT / "Results" / "experiment_logs" / "necessity_train" / "summary.json"
+    train = common.read_json(train_path) if train_path.exists() else None
     plan = {s["db_id"]: s for s in common.read_json(DATA / "raw" / "spec_plan.json")["specs"]}
     provenance = {r["db_id"]: r for r in common.load_jsonl(DATA / "raw" / "provenance.jsonl")}
     splits = common.read_json(common.CONFIGS / "splits.json")
@@ -90,7 +92,11 @@ def main():
         checked, dropped = necessity["checked_by_variant"], necessity["dropped_by_variant"]
         lines += table(["Variant", "Checked", "Removed"], [[v, n, dropped.get(v, 0)] for v, n in sorted(checked.items())])
         lines += [f"Items removed in all, controls included: {report['removed_by_necessity_check']}. "
-                  "The training split was not checked this way.", ""]
+                  + (f"The training split was checked later by a smaller solver ({train['solver']}): "
+                     f"{train['solved_anyway']} of {train['negative_items_checked']} negative items "
+                     f"{'was' if train['solved_anyway'] == 1 else 'were'} answered anyway "
+                     f"({train['share']:.1%}). The plan retrains only above 5%, so training kept every item."
+                     if train else "The training split was not checked this way."), ""]
     lines += ["## Size and labels", "", f"{report['items']} items from {report['databases']} databases.", ""]
     lines += table(["Split"] + LABELS + ["All"],
                    [[s] + [report["counts"][s].get(k, 0) for k in LABELS] + [sum(report["counts"][s].values())]
@@ -119,8 +125,10 @@ def main():
               "## Limits", "",
               "- Invented, small databases (a few tables, about ten rows each) in English, written by large language "
               "models. Test domains are new, but the writing style is the same as in training.",
-              "- Labels follow from how each item was built. The solver check covers validation and test only, so the "
-              "training split may hold some wrong labels.",
+              "- Labels follow from how each item was built. "
+              + ("The training split was checked by a smaller solver than validation and test, so it may hold some "
+                 "wrong labels." if train else
+                 "The solver check covers validation and test only, so the training split may hold some wrong labels."),
               "- Which readings of a question are reasonable is a judgement. The two team members have yet to label a "
               "sample independently (`Data/audit/`).",
               "- The judge sees a description and 3 rows per table, not the data. It cannot know that a column is empty "

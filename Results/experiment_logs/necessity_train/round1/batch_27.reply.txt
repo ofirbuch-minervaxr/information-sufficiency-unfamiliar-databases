@@ -1,0 +1,12 @@
+n0313 CANNOT: the payer codes are not mapped, so there is no way to tell which payer is a private insurer.
+n0314 CANNOT: legal_class has no code meanings, so controlled drugs cannot be identified.
+n0315 CANNOT: the customers table has no name column, so Omer Cohen cannot be linked to any customer.
+n0316 CANNOT: no subscriber table column holds a town, and Haifa does not appear in the schema.
+n0317 CANNOT: airports have no city or name column, so New York cannot be identified, and the fare unit is not confirmed as euros for this question.
+n0318 CANNOT: fee_payments has no amount column, so the amount collected cannot be summed.
+n0319 CANNOT: resolution_state has no code meanings, so "waiting to be handled" cannot be identified.
+n0320 CANNOT: the unit of shifts.duration is not stated, so "more than 8 hours" cannot be applied.
+n0321 CANNOT: the unit of the fare column is not stated, so it cannot be confirmed as dollars.
+n0322 CANNOT: the fines state codes have no meanings, so "still waiting to be paid" cannot be identified.
+n0323 CANNOT: rating is an on-time percentage, not a delivery time, so "within a week" cannot be determined.
+n0324 CANNOT: no shelf-life column exists in the products table.

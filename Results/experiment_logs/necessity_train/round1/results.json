@@ -1,0 +1,4915 @@
+{
+  "items": [
+    {
+      "jid": "n0001",
+      "id": "online_courses:q06:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "quiz_attempts has no score column, so the highest mark cannot be found.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0002",
+      "id": "pharmacy:q06:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "none of the shown branches is named York, so the York branch's branch_id is unknown.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0003",
+      "id": "university:a03:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "no table or column records late penalties.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0004",
+      "id": "catering_company:q02:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the unit of food_cost is not stated, and it is not clear whether it is per dish or per portion.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0005",
+      "id": "bakery_wholesale:q03:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "products has no category column, so cakes cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0006",
+      "id": "bike_share:q01:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "stations has no capacity column.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0007",
+      "id": "furniture_retailer:q03:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "there is no stock-on-hand data, and lead_time is supplier production time, not stock.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0008",
+      "id": "restaurant_chain:q05:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no column records discounts, and orders holds no amounts.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0009",
+      "id": "streaming_service:a08:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "titles has no genre column, so drama titles cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0010",
+      "id": "flights:q08:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the schema has only departure delay, not arrival delay, so late landings cannot be counted.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0011",
+      "id": "electronics_store:a01:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "products has no category column.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0012",
+      "id": "clinic:a03:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "invoices has no amount column, and no fee or charge column exists elsewhere.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0013",
+      "id": "electronics_store:q11:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the warranties table has no fee or price column, only plan and term_months, so the fees collected are not shown.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0014",
+      "id": "bakery_wholesale:q13:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the orders table has no channel column, so phone orders cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0015",
+      "id": "pharmacy:q02:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the storage column has no code meanings, so fridge storage cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0016",
+      "id": "clinic:q04:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "appointments has only a start time and no end time or duration, so consultation length is unknown.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0017",
+      "id": "furniture_retailer:a08:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "no column or code marks an order as a custom piece.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0018",
+      "id": "catering_company:a01:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "staff has no role column, so servers cannot be identified, and \"busiest\" is not defined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0019",
+      "id": "language_school:a07:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "no salary or cost data for teachers, so \"most expensive\" is not defined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0020",
+      "id": "streaming_service:q06:drop_col",
+      "variant": "drop_col",
+      "verdict": "SQL",
+      "reply": "SELECT s.subscriber_id FROM subscribers s JOIN plans p ON s.plan_id = p.plan_id WHERE p.quality = 1 AND s.status <> 7",
+      "solved": false,
+      "how": "different result"
+    },
+    {
+      "jid": "n0021",
+      "id": "university:q02:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no scholarship data is shown.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0022",
+      "id": "flights:q11:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "flights has no scheduled departure time, and the February year is not given.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0023",
+      "id": "online_courses:q07:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the unit and basis of the instructor rate are not defined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0024",
+      "id": "bike_share:a07:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "\"Lakeside\" does not appear as a precinct value, and members have no location.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0025",
+      "id": "library_loans:q02:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "books has no author column, so titles cannot be grouped by author.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0026",
+      "id": "language_school:q01:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "teachers has no employment-type column, so freelancers cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0027",
+      "id": "catering_company:q06:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "\"lapsed client\" is not defined in the schema or business terms.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0028",
+      "id": "clinic:q09:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "invoices has no amount-paid column, and the meaning of the state codes is not given.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0029",
+      "id": "restaurant_chain:q06:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "lead_time has no stated unit, so \"within a week\" cannot be checked, and rating is not a delivery-time measure.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0030",
+      "id": "bike_share:q13:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "bikes has no electric flag and the schema does not say which bikes are electric.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0031",
+      "id": "pharmacy:q05:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "net_price is not defined as the cost to buy in, and the schema does not give its units.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0032",
+      "id": "furniture_retailer:q05:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "orders has no price column, and list_price is not confirmed as the amount owed on each order.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0033",
+      "id": "electronics_store:q13:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "returns has no reason field, so faulty returns cannot be separated from other returns.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0034",
+      "id": "streaming_service:q12:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "subscribers has no name column, so people cannot be named.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0035",
+      "id": "bakery_wholesale:a06:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "reliability is not defined, and no delivery outcome or failure field exists.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0036",
+      "id": "flights:q01:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no staff or ground-handling data exists in the schema.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0037",
+      "id": "streaming_service:q08:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no critic score column exists in the titles table",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0038",
+      "id": "catering_company:a06:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "the clients table has no location or city column",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0039",
+      "id": "furniture_retailer:q10:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the customers table has no city column, so the customer's base city is unknown",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0040",
+      "id": "restaurant_chain:q05:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "discount is an unlabelled REAL with no stated unit (fraction or currency amount)",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0041",
+      "id": "newspaper_publisher:q08:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no column records ad size, so quarter-page ads cannot be identified",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0042",
+      "id": "online_courses:q04:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no course-length column exists, and time_logged has no stated unit",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0043",
+      "id": "library_loans:a06:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "fines carry no reason, so damage-related fines cannot be identified",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0044",
+      "id": "clinic:q07:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the 2026 financial year is not defined (start and end dates are missing)",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0045",
+      "id": "veterinary_hospital:q03:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "invoices record amount and a state code with no meaning given, so amounts actually paid cannot be determined",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0046",
+      "id": "electronics_store:a03:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "returns have no return date, and sold_on is the purchase date, not the return date",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0047",
+      "id": "university:q01:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no column or code marks a visiting lecturer",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0048",
+      "id": "flights:a01:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "no fare or price column exists in bookings or flights, and the year for January is not stated",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0049",
+      "id": "pharmacy:q04:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the unit of shelf_price and net_price (pounds or pence) is not stated.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0050",
+      "id": "language_school:q04:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the maximum possible score is not stated, so 75 percent cannot be computed.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0051",
+      "id": "streaming_service:q02:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the kind codes in titles are not defined, so films cannot be told apart from series.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0052",
+      "id": "bakery_wholesale:a05:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "\"active\" is not defined and the orders table has no order date.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0053",
+      "id": "bike_share:q10:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the members table has no sign-up date column.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0054",
+      "id": "university:q12:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the courses table has no credit point column, so double-block courses cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0055",
+      "id": "online_courses:q05:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "\"Data courses\" is not defined, so the courses in scope cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0056",
+      "id": "restaurant_chain:q11:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the suppliers table has no rating column, so Dragon Club suppliers cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0057",
+      "id": "clinic:q07:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the financial year dates are not defined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0058",
+      "id": "furniture_retailer:a07:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "\"sales worth\" is not defined (list price or amount paid).",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0059",
+      "id": "flights:q04:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the unit of max_range is not stated, so 12,000 km cannot be compared to it.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0060",
+      "id": "catering_company:q13:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the events table has no event date column, so the days-ahead gap cannot be computed.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0061",
+      "id": "furniture_retailer:a01:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "no table or column identifies interior designers; customers hold only name and city.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0062",
+      "id": "catering_company:q09:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no column marks a dish as parve.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0063",
+      "id": "online_courses:a01:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "courses have no category column, and \"sells the most\" has no defined measure.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0064",
+      "id": "flights:q11:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "departs_at does not state its timezone, so the 08:00 UTC cut-off cannot be applied without guessing.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0065",
+      "id": "veterinary_hospital:q12:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "animals.status has no codes, and nothing says which status means died or moved away.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0066",
+      "id": "pharmacy:q13:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no column marks controlled drugs; storage only records room temperature or fridge.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0067",
+      "id": "bike_share:a06:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "stations have no precinct column, and \"biggest\" is undefined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0068",
+      "id": "clinic:q09:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "invoices record only the amount invoiced, with no amount paid.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0069",
+      "id": "streaming_service:q05:drop_col",
+      "variant": "drop_col",
+      "verdict": "SQL",
+      "reply": "SELECT s.subscriber_id, SUM(i.amount) / 100.0 AS total_billed_eur FROM subscribers s JOIN invoices i ON i.subscriber_id = s.subscriber_id WHERE s.country = 'Spain' GROUP BY s.subscriber_id",
+      "solved": false,
+      "how": "different result"
+    },
+    {
+      "jid": "n0070",
+      "id": "newspaper_publisher:q04:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "edition_type codes are not defined, so \"Special\" cannot be mapped.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0071",
+      "id": "library_loans:q06:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "no column records a copy being withdrawn from stock; condition codes are undefined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0072",
+      "id": "bakery_wholesale:q02:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "orders have no status column.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0073",
+      "id": "clinic:q01:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the doctors table has no hire or joining date, so staff tenure cannot be determined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0074",
+      "id": "taxi_fleet:q01:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "ride_status has no code meanings, so \"completed\" cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0075",
+      "id": "library_loans:q04:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the branches table has no floor-area or public-space column, only visitor counts.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0076",
+      "id": "catering_company:q07:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "clients.segment has no code meanings, so \"corporate\" cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0077",
+      "id": "streaming_service:q04:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no refunds table or refund column exists; invoices record charges only.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0078",
+      "id": "flights:q03:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the fare currency is not stated, so the euro figure cannot be confirmed.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0079",
+      "id": "online_courses:q02:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "courses.mode has no code meanings, so \"live cohort\" cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0080",
+      "id": "language_school:a06:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "the teachers table has no freelance or contract-type column, and \"most senior\" is not defined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0081",
+      "id": "sports_shop:q09:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the products table has no price column, and \"classic range\" is not defined in the schema.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0082",
+      "id": "restaurant_chain:q10:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "suppliers have no name column, so Golden Wok Noodles cannot be matched.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0083",
+      "id": "electronics_store:q01:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the sales table has no sales-channel column, so marketplace sales cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0084",
+      "id": "university:a06:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "the enrolments table has no term or date column, so 2024 registrations cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0085",
+      "id": "university:q05:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "no workload-hours column, and the conversion from credit points to hours is not given",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0086",
+      "id": "electronics_store:q07:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the plan codes are not mapped to coverage, so it is not shown which plan covers accidental damage",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0087",
+      "id": "catering_company:a02:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "the staff table has no name column, so Yael Peretz cannot be linked to a pay rate",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0088",
+      "id": "newspaper_publisher:q07:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "ad_size codes are not mapped, so full-page ads cannot be identified",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0089",
+      "id": "bike_share:q07:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "plan codes are not mapped, so annual-pass holders cannot be identified",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0090",
+      "id": "restaurant_chain:q02:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "role codes are not mapped, so bar staff cannot be identified",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0091",
+      "id": "language_school:q07:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "courses have no language field (teachers' mother_tongue is not the language taught), so per-language totals cannot be computed",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0092",
+      "id": "flights:q09:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "channel codes are not mapped, so travel-agency bookings cannot be identified",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0093",
+      "id": "streaming_service:a06:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "subscribers have no country column",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0094",
+      "id": "veterinary_hospital:q01:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "visit kind codes are not mapped, so emergency visits cannot be identified",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0095",
+      "id": "sports_shop:q08:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "order_status codes are not mapped, so shipped orders cannot be identified",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0096",
+      "id": "furniture_retailer:a06:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "customers have no company/individual type, so company clients cannot be identified",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0097",
+      "id": "electronics_store:q10:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the returns table has no return date, so the 7-day window cannot be checked.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0098",
+      "id": "sports_shop:a01:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "\"sells the most\" is not defined (units or revenue, and whether refunded orders count).",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0099",
+      "id": "taxi_fleet:q07:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the complaints table has no status or handled field, so \"waiting to be handled\" cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0100",
+      "id": "furniture_retailer:q13:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "\"order value\" is not defined (orders.paid is the amount received so far, and list_price is the catalogue price).",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0101",
+      "id": "bakery_wholesale:q05:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the deliveries table has no promised or arrival times, so lateness cannot be computed.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0102",
+      "id": "bike_share:q13:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the bikes.kind code for electric bikes is not given.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0103",
+      "id": "pharmacy:a02:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "no branch location is shown to identify York, and \"lowest on\" is not defined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0104",
+      "id": "veterinary_hospital:q07:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the animals table has no birth date, so the born-before-2018 condition cannot be applied.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0105",
+      "id": "flights:q10:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the airports table has no city or name, so Lisbon and New York cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0106",
+      "id": "language_school:q03:drop_col",
+      "variant": "drop_col",
+      "verdict": "SQL",
+      "reply": "SELECT e.student_id, c.course_name FROM enrolments e JOIN courses c ON c.course_id = e.course_id WHERE e.status = 2",
+      "solved": false,
+      "how": "different result"
+    },
+    {
+      "jid": "n0107",
+      "id": "online_courses:q07:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the courses table has no enrolment fee, so the instructor payout cannot be computed.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0108",
+      "id": "clinic:a02:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "the prescriptions table has no medicine field.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0109",
+      "id": "veterinary_hospital:q13:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "no definition of \"follow-up\" (visits.kind codes are not given)",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0110",
+      "id": "library_loans:q05:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no field marks a title as a children's title (no genre or audience column)",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0111",
+      "id": "university:q06:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "no clear meaning of account_balance's sign, so \"owes money\" cannot be defined",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0112",
+      "id": "clinic:q02:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "doctors have no specialty column, so cardiologists cannot be identified",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0113",
+      "id": "bakery_wholesale:q02:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "order_status codes are not defined, so cancelled orders cannot be identified",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0114",
+      "id": "streaming_service:q11:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "subscribers have no cancellation field, and the invoice refund column does not define cancellation",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0115",
+      "id": "catering_company:q12:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no agreed-price column exists (events has no price, and food_cost is an ingredient cost)",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0116",
+      "id": "newspaper_publisher:q03:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no field records a resent copy (delay_minutes is not a resend)",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0117",
+      "id": "electronics_store:q03:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "sales has no price column, and the returns refund column does not give what shoppers paid",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0118",
+      "id": "pharmacy:q10:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "prescriptions has no written date, so the three-day Slow-Lane test cannot be computed",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0119",
+      "id": "restaurant_chain:q08:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no allergen or ingredient field says which dishes contain shellfish",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0120",
+      "id": "taxi_fleet:q03:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "ride_status codes are not defined, so cancelled-by-rider rides cannot be identified",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0121",
+      "id": "streaming_service:q09:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "subscribers has no column recording when an account was opened.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0122",
+      "id": "furniture_retailer:q06:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no field marks which products are wardrobes; model_name is not a category.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0123",
+      "id": "restaurant_chain:a08:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "no discount amount or discount flag exists in orders or order_lines.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0124",
+      "id": "bike_share:q04:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "bikes.kind has no code legend saying which value means electric.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0125",
+      "id": "online_courses:q11:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "quiz_attempts has no score column.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0126",
+      "id": "pharmacy:q03:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "medicines has no controlled-drug flag.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0127",
+      "id": "bakery_wholesale:q10:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "order_lines records units requested only, not units packed.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0128",
+      "id": "language_school:q01:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "teachers.contract has no code legend saying which value means freelance.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0129",
+      "id": "flights:q13:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "neither bookings nor flights holds a fare or price.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0130",
+      "id": "sports_shop:q06:drop_col",
+      "variant": "drop_col",
+      "verdict": "SQL",
+      "reply": "SELECT DISTINCT c.customer_id FROM customers c JOIN orders o ON o.customer_id = c.customer_id WHERE o.placed_on LIKE '2026-03%'",
+      "solved": false,
+      "how": "different result"
+    },
+    {
+      "jid": "n0131",
+      "id": "newspaper_publisher:a07:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "editions has no date column, so printing months cannot be determined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0132",
+      "id": "catering_company:q04:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "shifts has no hours column and events has no duration.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0133",
+      "id": "university:q08:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the paid_on date format is not stated, so a value like 03/... could mean March or the 3rd of a month.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0134",
+      "id": "library_loans:a08:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "the books table has no genre or fiction field.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0135",
+      "id": "streaming_service:q06:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the status codes in subscribers are not defined, so cancelled accounts cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0136",
+      "id": "newspaper_publisher:q12:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "editions has no page count column.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0137",
+      "id": "bakery_wholesale:q09:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the cafes table has no account level field.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0138",
+      "id": "taxi_fleet:a05:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "\"biggest\" is not defined (by rides, fares, hours or complaints).",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0139",
+      "id": "flights:q02:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no column records whether a flight was cancelled.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0140",
+      "id": "electronics_store:a08:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "the stores table has no shop name, and no shop is identified as Vega.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0141",
+      "id": "language_school:q03:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the enrolment status codes are not defined, and no waiting-list state is shown.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0142",
+      "id": "pharmacy:q12:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "prescriptions do not record how many packs were supplied.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0143",
+      "id": "online_courses:q06:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the quiz_attempts kind codes are not defined, so graded quizzes cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0144",
+      "id": "veterinary_hospital:a06:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "SQL",
+      "reply": "SELECT owner_id, town FROM owners WHERE registered_on >= '2026-01-01' AND registered_on < '2027-01-01'",
+      "solved": false,
+      "how": "different result"
+    },
+    {
+      "jid": "n0145",
+      "id": "catering_company:q05:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "shifts.duration has no unit (hours or minutes is not stated)",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0146",
+      "id": "sports_shop:a06:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "products has no price column",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0147",
+      "id": "taxi_fleet:q11:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "drivers has no join date column",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0148",
+      "id": "library_loans:a07:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "members has no name column to identify Hannah Berg",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0149",
+      "id": "university:a05:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "fee_payments has no payment date column",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0150",
+      "id": "streaming_service:a02:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "titles has no column marking a series, and \"newest\" is undefined (release_year or added_on)",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0151",
+      "id": "clinic:q06:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "invoices has no amount column, and the rand unit is not in the schema",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0152",
+      "id": "bakery_wholesale:a01:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "\"biggest seller\" is undefined (units or revenue, and whether cancelled orders count)",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0153",
+      "id": "electronics_store:a07:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "no column identifies phones among products",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0154",
+      "id": "bike_share:q08:drop_col",
+      "variant": "drop_col",
+      "verdict": "SQL",
+      "reply": "SELECT * FROM bikes WHERE odometer > 500",
+      "solved": false,
+      "how": "different result"
+    },
+    {
+      "jid": "n0155",
+      "id": "furniture_retailer:q08:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "no column for made-to-measure orders, and the meaning of make_code is not stated",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0156",
+      "id": "restaurant_chain:a03:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "menu_items has no dish name column",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0157",
+      "id": "restaurant_chain:q01:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the orders table has a channel code with no mapping, so it is not known which code means own website or app.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0158",
+      "id": "clinic:q11:drop_col",
+      "variant": "drop_col",
+      "verdict": "SQL",
+      "reply": "SELECT DISTINCT p.patient_id FROM patients p JOIN appointments a ON a.patient_id = p.patient_id JOIN invoices i ON i.appt_id = a.appt_id WHERE p.registered_on < '2020-01-01' AND i.state = 1",
+      "solved": false,
+      "how": "different result"
+    },
+    {
+      "jid": "n0159",
+      "id": "bike_share:a03:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "no table records a member's suburb or home area, only the station precinct and the ride data.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0160",
+      "id": "language_school:q09:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "years of teaching experience are not recorded (only the hire date at this school), and the currency of hourly_rate is not stated.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0161",
+      "id": "veterinary_hospital:q05:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "visits have no duration or hours field, so vet time in hours cannot be computed.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0162",
+      "id": "sports_shop:q05:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the order_status codes are not defined, so refunded orders cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0163",
+      "id": "catering_company:q11:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "shifts have no start time, end time or duration, so shifts longer than 8 hours cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0164",
+      "id": "newspaper_publisher:q08:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the ad_size codes are not defined, so quarter-page ads cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0165",
+      "id": "flights:q12:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the passenger tier codes are not defined, so gold and platinum status cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0166",
+      "id": "pharmacy:q11:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "it is not documented what net_price means (for example, cost to the chain or price after discount), so the margin cannot be computed reliably.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0167",
+      "id": "university:q03:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "there is no exam or grade table, and \"top marks\" is not defined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0168",
+      "id": "furniture_retailer:q06:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the acct_type codes are not defined, so private households cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0169",
+      "id": "streaming_service:q03:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the unit of watch_time is not stated, so hours cannot be computed without guessing, and \"drama\" is not a listed genre value.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0170",
+      "id": "electronics_store:q04:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "there is no brand column; products only have a model name and a category.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0171",
+      "id": "online_courses:q13:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "there is no programming category or subject field; course_title alone does not define \"Programming courses\".",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0172",
+      "id": "pharmacy:a07:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "branches have no city column, so the Skipton branch cannot be identified, and the stock valuation price (shelf or net) is not specified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0173",
+      "id": "library_loans:q03:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the branches table has no visitor count; floor_area is not a visitor figure.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0174",
+      "id": "sports_shop:q10:drop_col",
+      "variant": "drop_col",
+      "verdict": "SQL",
+      "reply": "SELECT DISTINCT c.customer_id FROM customers c JOIN orders o ON o.customer_id = c.customer_id WHERE o.order_status = 21",
+      "solved": false,
+      "how": "different result"
+    },
+    {
+      "jid": "n0175",
+      "id": "flights:q05:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "bookings record only a fare and channel, with no cabin class field, so business class bookings cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0176",
+      "id": "bike_share:q09:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the category codes for repair jobs are not defined, so brake problems cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0177",
+      "id": "language_school:q11:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "course hours per week are not given, so teaching hours per course cannot be computed.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0178",
+      "id": "catering_company:q08:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the dish course codes are not defined, so desserts cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0179",
+      "id": "taxi_fleet:q06:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the shift_band codes are not defined, so night shifts cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0180",
+      "id": "newspaper_publisher:a03:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "there is no zone column in this database, and \"biggest\" is not defined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0181",
+      "id": "flights:q01:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the airports table has no staff or handling-type code meanings, so \"our own staff\" cannot be identified from the data.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0182",
+      "id": "taxi_fleet:q05:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "seat counts are only in aircraft, not in cars, so the cars table cannot show which cars have seven or more seats.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0183",
+      "id": "pharmacy:a08:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "the medicines table has no name column, so \"Brisol\" cannot be matched to any medicine.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0184",
+      "id": "university:q02:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the fee_category codes are not defined, so \"full scholarship\" cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0185",
+      "id": "bakery_wholesale:q07:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the deliveries table has no delay or timing field, so the delivery with the longest delay cannot be determined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0186",
+      "id": "clinic:a04:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "the appointments table has no date column, so the most recent appointment cannot be determined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0187",
+      "id": "bike_share:q05:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the maintenance table has no cost field, and no Canadian dollar exchange rate is given.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0188",
+      "id": "online_courses:q09:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the learners table has no country field, so learners in the Aurora region cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0189",
+      "id": "furniture_retailer:q09:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "there is no promised delivery date field, so lateness in days cannot be calculated.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0190",
+      "id": "veterinary_hospital:q04:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the services table has no service names, so X-ray billing cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0191",
+      "id": "restaurant_chain:a06:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "the shifts table has no hours field, so labour use cannot be measured from the data shown.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0192",
+      "id": "library_loans:q11:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the branches table has no town field, and branch names are not shown to match Harrogate, Keighley or Ilkley.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0193",
+      "id": "electronics_store:q08:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the stores table has no city column.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0194",
+      "id": "language_school:q08:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no course price is recorded, and amount_paid is per enrolment, so tuition cost is undefined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0195",
+      "id": "veterinary_hospital:q06:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the schema has no pet insurance coverage or payback data.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0196",
+      "id": "university:q09:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the courses table has no course title column, so Linear Algebra cannot be located.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0197",
+      "id": "sports_shop:q07:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "order_items has no quantity column, so units cannot be counted without assuming one unit per line.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0198",
+      "id": "furniture_retailer:q11:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the products table has no list price column; orders.price is the agreed price, not the list price.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0199",
+      "id": "clinic:a07:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "the schema has no payer type field.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0200",
+      "id": "online_courses:q04:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the duration column's unit is not stated, so hours cannot be confirmed.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0201",
+      "id": "catering_company:a03:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "dishes has no dessert category, only diet class.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0202",
+      "id": "restaurant_chain:q01:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the orders table has no channel column.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0203",
+      "id": "library_loans:q12:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the members table has no registration date, so Founding Readers cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0204",
+      "id": "bakery_wholesale:q04:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the products table has no price column.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0205",
+      "id": "bakery_wholesale:a02:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "no price per product or per order line exists in the schema, so order value cannot be computed.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0206",
+      "id": "newspaper_publisher:q09:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "\"premium\" is not defined, and plan_code has no code-to-meaning mapping.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0207",
+      "id": "clinic:a05:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "there is no department table or department column in the schema.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0208",
+      "id": "electronics_store:q01:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the sales.channel codes are not defined, so \"outside marketplace\" cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0209",
+      "id": "sports_shop:q03:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no column marks which products belong to the performance (\"Ridge Line\") line.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0210",
+      "id": "furniture_retailer:q02:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "suppliers.lead_time has no unit stated, so \"more than eight weeks\" cannot be compared.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0211",
+      "id": "university:q06:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the schema records payments received but no charges or balances owed, and \"currently\" is undefined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0212",
+      "id": "veterinary_hospital:q10:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "visits has no duration column.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0213",
+      "id": "streaming_service:a01:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "subscribers have no country or nationality column, so \"Spanish\" cannot be determined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0214",
+      "id": "bike_share:q08:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "odometer has no stated unit, and the maintenance category codes for a \"service\" are not defined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0215",
+      "id": "restaurant_chain:q09:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "branches has no seats column.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0216",
+      "id": "language_school:a05:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "exams has no sitting date column, so the 2026 filter cannot be applied.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0217",
+      "id": "online_courses:q02:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "The file defines no \"live cohort course\" and courses has no status or cohort column.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0218",
+      "id": "library_loans:q10:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "loans has no return date, so it cannot tell which copies are still out, and the file does not say what \"right now\" means.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0219",
+      "id": "language_school:q06:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "exams has no field marking an official certification exam, and the file does not define one.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0220",
+      "id": "streaming_service:q05:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "The unit of invoices.amount is not stated, so converting it to euros would be a guess.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0221",
+      "id": "clinic:q05:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "The unit of prescriptions.course is not stated, so it is unknown whether it counts days.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0222",
+      "id": "catering_company:q07:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "events has no guest count column.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0223",
+      "id": "taxi_fleet:a01:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "rides has no date column, and the shift dates in shifts do not identify October rides.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0224",
+      "id": "pharmacy:q01:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "The meaning of the status code in branches is not given.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0225",
+      "id": "flights:a05:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "bookings has no sales channel column.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0226",
+      "id": "bakery_wholesale:q04:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "The category codes in products are not mapped to pastries.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0227",
+      "id": "newspaper_publisher:a05:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "subscribers and routes have no city field, so Haifa subscribers cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0228",
+      "id": "furniture_retailer:q01:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "No table or code identifies interior designers.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0229",
+      "id": "pharmacy:q04:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no selling price column; the medicines table has only net_price, the wholesaler's charge",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0230",
+      "id": "taxi_fleet:a06:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "no money or fare column on rides, so revenue per car cannot be computed",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0231",
+      "id": "online_courses:q12:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "quiz_attempts.kind has no meaning, so \"practice quiz\" cannot be identified",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0232",
+      "id": "library_loans:q07:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "members has no birth date or age field, so age under 16 cannot be determined",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0233",
+      "id": "restaurant_chain:a05:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "shifts has hours but no pay rate, so earnings cannot be computed",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0234",
+      "id": "catering_company:q10:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "events has no guest count, so Tier-A events cannot be identified",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0235",
+      "id": "university:q01:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "no field or code marks visiting lecturers; contract_type is undefined",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0236",
+      "id": "veterinary_hospital:q06:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "treatments has no price, and amount_paid is money received per visit, not billed per service",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0237",
+      "id": "newspaper_publisher:q07:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "advertisements has no booked amount column",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0238",
+      "id": "streaming_service:a04:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "invoices has no charge amount column, only refund, so revenue cannot be computed",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0239",
+      "id": "sports_shop:a04:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "customers has no loyalty level field, so premium members cannot be identified",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0240",
+      "id": "flights:q09:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "bookings has no sales channel field, so travel-agency sales cannot be identified",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0241",
+      "id": "veterinary_hospital:q02:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the vets table has no start or hire date column, so when each intern started cannot be determined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0242",
+      "id": "clinic:q03:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the appointments table has no attendance or no-show status, and the invoices only imply no-shows through fees.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0243",
+      "id": "newspaper_publisher:q11:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the advertisements table has no amount or price column, so total booked value per advertiser cannot be computed.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0244",
+      "id": "pharmacy:a01:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "the branches table has no city or location column, so pharmacies in Leeds cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0245",
+      "id": "electronics_store:q05:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the claims table has no decision or status column, so rejected claims cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0246",
+      "id": "flights:q07:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the aircraft table has no overhaul date or hours-since-overhaul field, and flight_hours does not say what it counts.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0247",
+      "id": "language_school:a03:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "no column gives a course price; material_fee is a books fee and amount_paid varies per enrolment.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0248",
+      "id": "streaming_service:a05:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "the titles table has no genre column; kind only distinguishes series from film.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0249",
+      "id": "bakery_wholesale:q01:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the cafes table has no district or location column, so Downtown cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0250",
+      "id": "online_courses:q01:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the enrolments table has no completion status, so \"finished\" is not defined in the schema.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0251",
+      "id": "bike_share:a04:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "the maintenance table has no fault type or category column, so the kind of fault cannot be determined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0252",
+      "id": "restaurant_chain:q04:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "menu_items has no dish name column, so Chilli Crab cannot be matched to a price.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0253",
+      "id": "library_loans:q10:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "SQL",
+      "reply": "SELECT COUNT(DISTINCT copy_id) FROM loans WHERE returned_on IS NULL",
+      "solved": false,
+      "how": "different result"
+    },
+    {
+      "jid": "n0254",
+      "id": "veterinary_hospital:q01:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the visits table has no visit date, so 2026 visits cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0255",
+      "id": "flights:a03:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "the flights table has no departure date, so January flights cannot be identified; bookings.booked_on is the purchase date, not the flight date.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0256",
+      "id": "catering_company:a04:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "no table holds a dish cost or price, only portions and course/diet codes.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0257",
+      "id": "sports_shop:q10:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the schema has no refund status; order_status has no code meanings.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0258",
+      "id": "university:q05:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the courses table has no course name, so the Databases course cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0259",
+      "id": "electronics_store:a06:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "the products table has no category, so laptop products cannot be identified, and \"put to use\" is not defined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0260",
+      "id": "bike_share:q05:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the repair cost has no currency stated and no CAD exchange rate is given.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0261",
+      "id": "taxi_fleet:q06:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "\"night shift\" is not defined; no shift start time or night flag exists in the shifts table.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0262",
+      "id": "bakery_wholesale:q11:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the cafes table has no payment terms column, so Hearth Account cafes cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0263",
+      "id": "online_courses:q01:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the status codes in enrolments are not defined, so \"finished\" cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0264",
+      "id": "furniture_retailer:q03:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no table records stock on hand, and the schema does not define what \"from stock\" means.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0265",
+      "id": "clinic:q13:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the doctors table has no join date, so \"Founding Panel\" (joined before 2019) cannot be applied.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0266",
+      "id": "library_loans:a01:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "no field identifies which branches are in Leeds, and \"Dales Cluster\" is defined as Harrogate, Keighley and Ilkley, not Leeds.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0267",
+      "id": "sports_shop:q04:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the reviews table has no moderation status, so \"passed moderation\" cannot be applied.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0268",
+      "id": "catering_company:q01:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no field records whether an event is a buffet.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0269",
+      "id": "pharmacy:q09:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the branches table has no town field, so the Skipton and Harrogate branches cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0270",
+      "id": "electronics_store:q03:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the sales table's channel codes are not defined, so \"our website\" cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0271",
+      "id": "bike_share:q03:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the trips table has no start time, only duration and fare, so rides starting before 8 am cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0272",
+      "id": "taxi_fleet:q10:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "shift_band codes are not defined, so \"evening\" cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0273",
+      "id": "language_school:q06:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the exam kind codes are not defined, so \"official certification\" exams cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0274",
+      "id": "newspaper_publisher:q03:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the deliveries status codes are not defined, so copies sent out again cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0275",
+      "id": "restaurant_chain:a02:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "\"top-selling\" is undefined (by line count or by revenue), and it is not stated whether drinks count as dishes.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0276",
+      "id": "furniture_retailer:q04:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the orders table has no channel or website field, so orders placed on the website cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0277",
+      "id": "university:q11:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the unit of annual_budget is not stated, so it cannot be confirmed as euros.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0278",
+      "id": "veterinary_hospital:q08:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the owners table has no sign-up date, so Founding Friends clients cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0279",
+      "id": "electronics_store:q06:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the schema has no repair lab and no charge amount on claims.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0280",
+      "id": "furniture_retailer:a04:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "the currency of paid is not stated, and \"Haifa orders\" is ambiguous between ship_city and the customer's city.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0281",
+      "id": "language_school:q05:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no field marks an exam as a mock exam.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0282",
+      "id": "pharmacy:q02:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no field records storage conditions, so fridge medicines cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0283",
+      "id": "streaming_service:q13:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no field marks a title as a series.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0284",
+      "id": "bakery_wholesale:q12:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "there is no product name column, and no product is named Rye Loaf in the shown data.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0285",
+      "id": "flights:a02:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "flights has no date column, so January flights cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0286",
+      "id": "library_loans:q09:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the currency of fines.amount is not stated, so the value cannot be given in pounds.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0287",
+      "id": "catering_company:q04:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the staff role codes are not defined, so bartenders cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0288",
+      "id": "taxi_fleet:q08:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the resolution_state code for the middle severity grade is not defined, so Amber Tickets cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0289",
+      "id": "streaming_service:q01:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the device codes are not defined, so there is no way to tell which code means television.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0290",
+      "id": "university:a07:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "departments have no name column, so \"Computer Science\" cannot be mapped to a dept_id, and \"most senior\" is undefined (rank_code or hire_year).",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0291",
+      "id": "sports_shop:q01:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "customers have no loyalty level column, so Summit Club membership cannot be determined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0292",
+      "id": "clinic:q08:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "invoices have no insurer or payer column, so private-insurer invoices cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0293",
+      "id": "bike_share:q04:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "bikes have no electric or propulsion attribute.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0294",
+      "id": "online_courses:q12:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "quiz_attempts has no date column, so \"during 2026\" cannot be applied to quiz attempts.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0295",
+      "id": "catering_company:a08:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "no column gives what a buffet is charged; dishes only have food_cost and events have no price.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0296",
+      "id": "newspaper_publisher:q05:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the edition_type code for weekend editions is not defined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0297",
+      "id": "pharmacy:q07:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "prescribers have no role or profession column, so nurse prescribers cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0298",
+      "id": "library_loans:a03:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "the members table has no name column, so Priya Nair cannot be linked to any member or fines.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0299",
+      "id": "language_school:q10:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "courses have no language column (course_name is only a nickname), so Orbit students cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0300",
+      "id": "restaurant_chain:q08:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the allergens column is an integer with no code list, so shellfish cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0301",
+      "id": "flights:q07:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no table or column records overhauls or the flight hours flown since the last overhaul.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0302",
+      "id": "online_courses:q08:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the learners table has no country column, so Indian learners cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0303",
+      "id": "restaurant_chain:q12:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the branches table has no seat count, so Lion City Flagship branches cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0304",
+      "id": "bakery_wholesale:q05:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "drivers.vehicle_type is an integer with no code meanings, so van deliveries cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0305",
+      "id": "university:q13:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the instructors table has no hire date, so the Founders' cohort cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0306",
+      "id": "streaming_service:q03:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the sessions table has no date, so October 2026 viewing cannot be determined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0307",
+      "id": "veterinary_hospital:a02:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "the animals table has no species column, so dogs cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0308",
+      "id": "furniture_retailer:q07:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "deliveries.carrier is an integer with no code meanings, so hired couriers cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0309",
+      "id": "bike_share:a01:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "the maintenance table has no cost column.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0310",
+      "id": "sports_shop:q08:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no table has a price per product or per order line, so order value cannot be computed.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0311",
+      "id": "electronics_store:q05:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "claims.outcome is an integer with no code meanings, so turned-down claims cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0312",
+      "id": "newspaper_publisher:q05:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no column marks an edition as a weekend edition.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0313",
+      "id": "clinic:q08:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the payer codes are not mapped, so there is no way to tell which payer is a private insurer.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0314",
+      "id": "pharmacy:q03:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "legal_class has no code meanings, so controlled drugs cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0315",
+      "id": "sports_shop:a08:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "the customers table has no name column, so Omer Cohen cannot be linked to any customer.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0316",
+      "id": "newspaper_publisher:q01:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no subscriber table column holds a town, and Haifa does not appear in the schema.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0317",
+      "id": "flights:q03:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "airports have no city or name column, so New York cannot be identified, and the fare unit is not confirmed as euros for this question.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0318",
+      "id": "university:q07:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "fee_payments has no amount column, so the amount collected cannot be summed.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0319",
+      "id": "taxi_fleet:q07:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "resolution_state has no code meanings, so \"waiting to be handled\" cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0320",
+      "id": "catering_company:q11:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the unit of shifts.duration is not stated, so \"more than 8 hours\" cannot be applied.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0321",
+      "id": "bike_share:q06:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the unit of the fare column is not stated, so it cannot be confirmed as dollars.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0322",
+      "id": "library_loans:q08:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the fines state codes have no meanings, so \"still waiting to be paid\" cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0323",
+      "id": "restaurant_chain:q06:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "rating is an on-time percentage, not a delivery time, so \"within a week\" cannot be determined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0324",
+      "id": "bakery_wholesale:q08:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no shelf-life column exists in the products table.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0325",
+      "id": "clinic:q06:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the schema does not state the currency of invoices.amount, so rand cannot be confirmed.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0326",
+      "id": "furniture_retailer:a05:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "no field marks a product as a sofa, and the unit of suppliers.lead_time is not stated.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0327",
+      "id": "taxi_fleet:q09:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the cars table has no car class column, so \"car class\" is undefined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0328",
+      "id": "streaming_service:q13:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the code meaning of titles.kind (what counts as a series) is not given.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0329",
+      "id": "language_school:q02:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the contract codes are not defined, so \"permanent\" cannot be mapped.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0330",
+      "id": "university:q13:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the rank_code values are not defined, so \"full professor\" cannot be mapped.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0331",
+      "id": "online_courses:a08:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "no field records a cut or revenue share for instructors.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0332",
+      "id": "library_loans:q01:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the branches table has no city or location column, so Leeds cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0333",
+      "id": "electronics_store:q02:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the reason codes in returns are not defined, so \"changed their mind\" cannot be mapped.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0334",
+      "id": "newspaper_publisher:q04:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "advertisements has no booked amount column.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0335",
+      "id": "veterinary_hospital:q02:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "no field or code identifies interns, and the vets table has no start-date concept beyond hired_on.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0336",
+      "id": "bakery_wholesale:q13:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the channel codes in orders are not defined, so \"phone\" cannot be mapped.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0337",
+      "id": "electronics_store:q06:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the meaning of the outcome codes is not given, so \"accepted\" claims cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0338",
+      "id": "furniture_retailer:q08:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "there is no field recording whether an order is made to the buyer's measurements.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0339",
+      "id": "online_courses:a04:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "courses have no subject or category field, so \"Programming\" cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0340",
+      "id": "taxi_fleet:q02:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the ride_status codes are not defined, so \"completed\" rides cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0341",
+      "id": "flights:q02:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the flights status codes are not defined, so cancelled flights cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0342",
+      "id": "language_school:q12:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "students have no city field, only home_country, so residence in Sintra cannot be determined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0343",
+      "id": "streaming_service:q04:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the unit of the refund column is not stated, so the euro total cannot be computed without guessing.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0344",
+      "id": "clinic:a08:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "\"lost\" bookings are not defined, and the clinic schema has no booking-loss field.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0345",
+      "id": "catering_company:q08:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "there is no ingredient cost data, only dish names, courses and diets.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0346",
+      "id": "bike_share:q09:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the maintenance table has no fault type, so brake-related jobs cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0347",
+      "id": "sports_shop:q03:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the Ridge Line performance line code is not defined; line_code values are shown without labels.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0348",
+      "id": "veterinary_hospital:a08:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "there is no payment or paid-state field for visits, only charges.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0349",
+      "id": "electronics_store:q12:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "products has no maker's guarantee length field, so Blue Ribbon cannot be determined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0350",
+      "id": "veterinary_hospital:a03:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "visits has no visit date, so 2026 cannot be filtered, and \"fullest diary\" is not defined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0351",
+      "id": "bakery_wholesale:a08:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "there is no dispatch window field, and \"window\" is not defined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0352",
+      "id": "furniture_retailer:q01:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "no field records whether a customer is an interior designer, and acct_type codes are not defined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0353",
+      "id": "bike_share:q03:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "SQL",
+      "reply": "SELECT COUNT(*) FROM trips WHERE time(started_at) < '08:00:00'",
+      "solved": false,
+      "how": "different result"
+    },
+    {
+      "jid": "n0354",
+      "id": "newspaper_publisher:a02:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "\"in the most trouble\" is not defined as a measure.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0355",
+      "id": "library_loans:q06:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no field records a copy being withdrawn from stock.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0356",
+      "id": "restaurant_chain:q07:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "orders are not linked to suppliers, so late deliveries cannot be attributed to a supplier.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0357",
+      "id": "pharmacy:q08:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "branches has no town field, so a branch's town cannot be compared with the patient's home town.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0358",
+      "id": "clinic:q04:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the length of a slot in minutes is not stated.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0359",
+      "id": "flights:q05:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the cabin codes are not defined, so business class cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0360",
+      "id": "taxi_fleet:q08:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the severity_grade values are not defined, so the middle grade cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0361",
+      "id": "restaurant_chain:q02:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "shifts has no hours-worked column (only shift_date and hourly_rate), so hours cannot be summed.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0362",
+      "id": "library_loans:q07:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "members has no birth date or age column, so under-16 cannot be determined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0363",
+      "id": "electronics_store:q07:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "warranties has no coverage-type field, and \"accidental damage\" is not defined in the schema.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0364",
+      "id": "newspaper_publisher:q02:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "deliveries.status has no code meanings, so \"missed\" cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0365",
+      "id": "online_courses:a02:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "there is no fee or price column for enrolments or courses, so revenue cannot be computed.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0366",
+      "id": "university:q03:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "enrolments.grade has no scale, so \"top marks\" cannot be defined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0367",
+      "id": "language_school:a04:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "courses has no course name or title column, so \"Willow\" cannot be matched.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0368",
+      "id": "furniture_retailer:q02:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no production-time field exists; delivery promise dates are not stated to measure production time.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0369",
+      "id": "catering_company:q02:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "portions ordered per dish are not stored (menu_items has no quantity), so ingredient cost per dish cannot be computed without assuming one portion per guest.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0370",
+      "id": "sports_shop:a07:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "products has no sport field; line_code is not a sport.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0371",
+      "id": "pharmacy:q07:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "prescribers.role has no code meanings, so nurse prescribers cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0372",
+      "id": "streaming_service:q12:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "watch_time has no stated unit, so two hours of playing time cannot be determined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0373",
+      "id": "bike_share:q11:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "members has no signup date, so \"signed up before 2025\" cannot be determined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0374",
+      "id": "sports_shop:q09:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "\"classic range\" is not defined anywhere; no column or code marks a product as classic.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0375",
+      "id": "streaming_service:q07:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "subscribers has no status or cancellation field, so \"cancelled accounts\" cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0376",
+      "id": "university:q07:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "fee_payments.kind codes are not defined, so late-payment penalties cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0377",
+      "id": "flights:q06:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "passengers has no loyalty status column, so platinum membership cannot be determined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0378",
+      "id": "bakery_wholesale:q03:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "products.category codes are not mapped to names, so \"cakes\" cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0379",
+      "id": "veterinary_hospital:a01:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "visits has no type field, so \"emergency visits\" cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0380",
+      "id": "language_school:q05:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "exams.kind codes are not defined, so mock exams cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0381",
+      "id": "online_courses:q05:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the unit of enrolments.time_logged (minutes or hours) is not stated.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0382",
+      "id": "catering_company:q06:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "\"lapsed clients\" is not defined; no column or rule marks a client as lapsed.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0383",
+      "id": "clinic:q03:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "appointments.status codes are not defined, so no-show appointments cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0384",
+      "id": "taxi_fleet:q01:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "rides has no date column, so October cannot be applied to completed rides.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0385",
+      "id": "veterinary_hospital:q12:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no column records why a pet's file was closed (death or moving away), so the animals table cannot identify those pets.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0386",
+      "id": "electronics_store:q02:drop_col",
+      "variant": "drop_col",
+      "verdict": "SQL",
+      "reply": "SELECT SUM(s.paid) FROM returns r JOIN sales s ON s.sale_id = r.sale_id WHERE r.reason = 2",
+      "solved": false,
+      "how": "different result"
+    },
+    {
+      "jid": "n0387",
+      "id": "sports_shop:q04:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the reviews table has no meaning for review_state, so it is unknown which value means the review passed moderation.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0388",
+      "id": "restaurant_chain:a07:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "no table or column records the number of seats per branch.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0389",
+      "id": "university:a08:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "the students table has no name column, so Mei Lin Chen cannot be matched to a student.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0390",
+      "id": "language_school:q13:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the enrolments status codes are not defined, so confirmed places cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0391",
+      "id": "streaming_service:a07:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "no table or column records a subscriber's country.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0392",
+      "id": "bakery_wholesale:q01:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "\"priority cafe\" is not defined in the business terms or the schema.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0393",
+      "id": "library_loans:q13:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the books table has no author column, so books by the Kestrel Prize authors cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0394",
+      "id": "online_courses:a05:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "no column marks which courses are Data courses.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0395",
+      "id": "newspaper_publisher:q06:drop_col",
+      "variant": "drop_col",
+      "verdict": "SQL",
+      "reply": "SELECT route_id, COUNT(*) AS subscriber_count FROM subscribers GROUP BY route_id ORDER BY subscriber_count DESC LIMIT 1",
+      "solved": false,
+      "how": "different result"
+    },
+    {
+      "jid": "n0396",
+      "id": "pharmacy:q01:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the branches table has no status column, so trading status cannot be determined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0397",
+      "id": "flights:q06:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "passengers.tier has no code mapping, so it is unknown which tier value means platinum.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0398",
+      "id": "sports_shop:q02:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no sport column exists; line_code is a product line, not a sport.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0399",
+      "id": "catering_company:q03:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "shifts has no role column, so it is unknown which staff were servers.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0400",
+      "id": "newspaper_publisher:q02:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no definition of a missed delivery; delay_minutes has no threshold for it.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0401",
+      "id": "taxi_fleet:q09:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "SQL",
+      "reply": "SELECT c.car_class, SUM(r.fare_amount) AS earned FROM rides r JOIN cars c ON r.car_id = c.car_id WHERE r.ride_status = 2 GROUP BY c.car_class ORDER BY earned DESC LIMIT 1",
+      "solved": false,
+      "how": "different result"
+    },
+    {
+      "jid": "n0402",
+      "id": "restaurant_chain:a04:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "menu_items has no price, so the value of order 1004 cannot be computed.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0403",
+      "id": "furniture_retailer:q07:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no courier or delivery-party information exists in the deliveries table.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0404",
+      "id": "bike_share:q06:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "trips has no fare column, and the currency of fares is not stated.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0405",
+      "id": "bakery_wholesale:a03:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "\"ship\" is undefined (delivered orders, units requested, or value), and the year for October is not given.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0406",
+      "id": "pharmacy:q13:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "legal_class has no code mapping, so controlled drugs cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0407",
+      "id": "online_courses:q03:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no fee amount exists in the schema, and no euro exchange rate is given.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0408",
+      "id": "clinic:q02:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "dept has no code mapping, so cardiologists cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0409",
+      "id": "taxi_fleet:q10:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no shift start or end time, so \"evening\" cannot be determined from the shifts table",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0410",
+      "id": "furniture_retailer:a02:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "no product name column, so \"Carmel sofa\" cannot be matched to a product or price",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0411",
+      "id": "catering_company:q05:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no pay rate per staff member or per hour, so wage cost cannot be computed",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0412",
+      "id": "pharmacy:a06:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "no selling price per medicine, only the wholesaler net_price, so revenue cannot be computed",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0413",
+      "id": "university:q11:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no budget column in departments or any other table",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0414",
+      "id": "streaming_service:q02:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no field distinguishes films from series",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0415",
+      "id": "restaurant_chain:q07:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no actual delivery or arrival date for supplier deliveries, only the quoted lead_time",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0416",
+      "id": "library_loans:q08:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "fines have no paid or unpaid status field",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0417",
+      "id": "veterinary_hospital:q13:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "\"follow-up\" visit is not defined in the schema",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0418",
+      "id": "language_school:a02:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "no course language field; the teacher's mother tongue does not indicate what language a course teaches",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0419",
+      "id": "bike_share:q12:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "stations have no precinct field, so Metro Core stations cannot be identified",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0420",
+      "id": "clinic:q05:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "prescriptions have no duration or course-length field",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0421",
+      "id": "pharmacy:q05:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no purchase (buy-in) cost column exists; shelf_price is the customer price.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0422",
+      "id": "electronics_store:q08:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "no table or column records outlet warehouses.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0423",
+      "id": "flights:a08:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "\"oldest\" is ambiguous (age via birth_year, or longest membership via member_since).",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0424",
+      "id": "sports_shop:q05:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no refund or order-status field exists on orders.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0425",
+      "id": "streaming_service:q11:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the status codes in subscribers are not defined, so \"cancelled\" cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0426",
+      "id": "language_school:q02:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "\"permanent\" teachers are not defined anywhere in the schema.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0427",
+      "id": "taxi_fleet:q04:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "drivers have no zone or area column.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0428",
+      "id": "bakery_wholesale:q06:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "deliveries have no time-of-day field, and the morning window is not defined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0429",
+      "id": "online_courses:q03:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "fee_paid has no stated currency, so euros cannot be confirmed.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0430",
+      "id": "clinic:q12:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "doctors have no specialty field, and the dept codes are not defined, so cardiologists cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0431",
+      "id": "restaurant_chain:q03:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "orders have no timestamp, so orders after 10 pm cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0432",
+      "id": "bike_share:a05:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "stations have no capacity column.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0433",
+      "id": "library_loans:q03:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the visitors column does not say whether it counts per year or some other period.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0434",
+      "id": "flights:q08:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the arr_delta column is undocumented, so its unit and sign (what counts as landing late) are unknown.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0435",
+      "id": "catering_company:q09:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the dishes.diet codes are not defined, so \"parve\" cannot be mapped to a value.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0436",
+      "id": "bakery_wholesale:q06:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the \"morning window\" is not defined, and dispatch_slot codes are not documented.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0437",
+      "id": "online_courses:a03:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "no column identifies a course's subject, and \"Design\" is not defined anywhere.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0438",
+      "id": "newspaper_publisher:a08:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "\"delivery problems\" is not defined, so the delay threshold or failure condition is unknown.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0439",
+      "id": "university:q04:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "enrolments has no date column, so \"summer of 2025\" cannot be applied.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0440",
+      "id": "veterinary_hospital:q11:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no billed amount or service price is stored, so amounts owed cannot be computed from amount_paid alone.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0441",
+      "id": "furniture_retailer:q04:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the channel code for the website is not defined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0442",
+      "id": "language_school:q04:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "exams has no score column, so exam results cannot be compared with 75 percent.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0443",
+      "id": "streaming_service:q07:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the subscribers.status codes are not defined, so cancelled accounts cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0444",
+      "id": "electronics_store:a02:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "no warranty price is stored, so the money made from warranties cannot be computed.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0445",
+      "id": "veterinary_hospital:q10:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "no column records visit duration in minutes; visits has only \"slots\", whose unit is not defined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0446",
+      "id": "taxi_fleet:a03:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "no zone column exists in any table, so \"zone\" cannot be mapped.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0447",
+      "id": "sports_shop:a05:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "reviews has only a moderation state, with no star rating column, so the average rating cannot be computed.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0448",
+      "id": "newspaper_publisher:q10:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "routes has no start time column, so Dawn Circuit routes cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0449",
+      "id": "furniture_retailer:q12:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no column records whether a delivery was done by the fitting crew, so White Glove deliveries cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0450",
+      "id": "pharmacy:q11:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "medicines has no name column, so \"Brisol\" cannot be matched to a medicine.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0451",
+      "id": "university:q04:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "term is stored as text codes such as '241' with no mapping to \"summer 2025\".",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0452",
+      "id": "library_loans:q05:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "categories are integer codes with no definition, so children's titles cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0453",
+      "id": "electronics_store:a05:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "no column identifies a product as a laptop, and \"headache\" is not defined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0454",
+      "id": "bike_share:q07:drop_col",
+      "variant": "drop_col",
+      "verdict": "SQL",
+      "reply": "SELECT * FROM members WHERE plan = 3",
+      "solved": false,
+      "how": "different result"
+    },
+    {
+      "jid": "n0455",
+      "id": "restaurant_chain:q13:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "order_lines has no quantity column, so servings per order cannot be counted, and \"servings\" is not defined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0456",
+      "id": "flights:q13:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "fare has no currency stated and no EUR conversion rate is given.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0457",
+      "id": "catering_company:q01:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the events table has a style column with no code meanings, so \"buffet\" cannot be mapped to a value.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0458",
+      "id": "library_loans:q09:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the fines table has no amount column, so the fine size in pounds is not shown.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0459",
+      "id": "pharmacy:a05:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "the branches table has no town or city column, so Leeds pharmacies cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0460",
+      "id": "online_courses:q10:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the instructors table has no join date, so Founding Faculty cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0461",
+      "id": "bike_share:q02:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the stations table has no open or closed status.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0462",
+      "id": "language_school:a01:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "\"French teachers\" could mean teachers of French courses or teachers whose mother tongue is French, and the file does not say which.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0463",
+      "id": "restaurant_chain:q04:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the menu price is not stated as tax-inclusive or tax-exclusive, and there is no tax column.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0464",
+      "id": "flights:q04:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the aircraft table has no range column, so non-stop distance cannot be determined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0465",
+      "id": "university:q10:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the departments table has no name column, so the Computer Science department cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0466",
+      "id": "newspaper_publisher:a06:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "the advertisements table has no ad format column.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0467",
+      "id": "clinic:q12:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the doctors table has no specialty column, so cardiologists cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0468",
+      "id": "electronics_store:q09:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the warranties table has no duration column, and the product guarantee is the maker's guarantee, not the warranty term.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0469",
+      "id": "newspaper_publisher:q09:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no subscriber, route, or zone field records a city or region, so \"Acre\" cannot be located.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0470",
+      "id": "clinic:q11:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the invoices.state codes are not defined, so \"unpaid\" cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0471",
+      "id": "streaming_service:q10:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "invoices has no charge amount column (only refund), so billed money cannot be totalled.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0472",
+      "id": "veterinary_hospital:q05:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the unit of visits.slots (hours per slot) is not stated, so vet hours cannot be computed.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0473",
+      "id": "pharmacy:a03:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "branches has no town field, so the York branch cannot be identified, and \"from March 2026\" does not say whether written_on or dispensed_on is meant.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0474",
+      "id": "bakery_wholesale:a07:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "products has no price column.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0475",
+      "id": "sports_shop:a02:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "SQL",
+      "reply": "SELECT COUNT(DISTINCT customer_id) FROM orders",
+      "solved": true,
+      "how": "same result"
+    },
+    {
+      "jid": "n0476",
+      "id": "furniture_retailer:a03:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "no field gives a furniture category, and the meaning of make_code is not stated.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0477",
+      "id": "catering_company:a05:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "no field marks a client as corporate.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0478",
+      "id": "taxi_fleet:q03:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no ride status records a cancellation by the rider.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0479",
+      "id": "university:q08:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "fee_payments has no payment date column, so March 2025 cannot be filtered.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0480",
+      "id": "language_school:q13:drop_col",
+      "variant": "drop_col",
+      "verdict": "SQL",
+      "reply": "SELECT c.course_id, COUNT(e.enrolment_id) AS confirmed_places FROM courses c LEFT JOIN enrolments e ON e.course_id = c.course_id AND e.status = 1 GROUP BY c.course_id",
+      "solved": false,
+      "how": "different result"
+    },
+    {
+      "jid": "n0481",
+      "id": "sports_shop:q01:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the customers.tier codes are not documented, so the top loyalty level cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0482",
+      "id": "flights:q12:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "passengers has no birth date column (member_since is the join date only).",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0483",
+      "id": "streaming_service:q01:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "sessions has no device or television column.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0484",
+      "id": "library_loans:q04:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "floor_area has no stated unit, and it is not stated that it counts as public space.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0485",
+      "id": "catering_company:q03:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "staff.role codes are not documented, so servers cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0486",
+      "id": "taxi_fleet:q02:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "rides has no fare or payment column.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0487",
+      "id": "bakery_wholesale:a04:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "\"biggest\" is not defined (by units or by value, and whether cancelled orders count).",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0488",
+      "id": "restaurant_chain:q03:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the time zone of placed_at is not stated, so \"after 10 pm\" is ambiguous.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0489",
+      "id": "clinic:q10:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "patients has no birth date column.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0490",
+      "id": "online_courses:a06:amb_drop_both",
+      "variant": "amb_drop_both",
+      "verdict": "CANNOT",
+      "reply": "learners has no country column, and \"active\" is not defined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0491",
+      "id": "furniture_retailer:q12:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "deliveries.carrier codes are not documented, so White Glove deliveries cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0492",
+      "id": "bike_share:q02:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "stations.status codes are not documented, so \"open for business\" cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0493",
+      "id": "electronics_store:q13:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the returns table has only a numeric reason code with no legend, so \"faulty\" cannot be identified without guessing.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0494",
+      "id": "veterinary_hospital:q09:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the vets table has no join date, so \"joined the hospital before 2019\" cannot be determined.",
+      "solved": false,
+      "how": "CANNOT"
+    }
+  ],
+  "batches": {
+    "batch_01": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "batch_02": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "batch_03": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "batch_04": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "batch_05": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "batch_06": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "batch_07": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "batch_08": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "batch_09": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "batch_10": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "batch_11": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "batch_12": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "batch_13": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "batch_14": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "batch_15": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "batch_16": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "batch_17": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "batch_18": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "batch_19": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "batch_20": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "batch_21": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "batch_22": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "batch_23": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "batch_24": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "batch_25": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "batch_26": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "batch_27": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "batch_28": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "batch_29": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "batch_30": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "batch_31": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "batch_32": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "batch_33": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "batch_34": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "batch_35": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "batch_36": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "batch_37": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "batch_38": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "batch_39": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "batch_40": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "batch_41": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "batch_42": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 2,
+      "items": 2,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    }
+  },
+  "rerun": []
+}
