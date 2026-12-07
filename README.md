@@ -604,7 +604,8 @@ next action: abstain
 With only the note of the weight column removed (`parcel_courier:q05:drop_doc`), the model says ANSWERABLE, which is wrong: the true label is UNDERSPECIFIED.
 <!-- END inference -->
 
-Without `--once` the same command serves a small web page on `http://127.0.0.1:7860`.
+Without `--once` the same command serves a small web page on `http://127.0.0.1:7860`. When two verdicts are nearly equal
+in probability, another batch size or GPU can pick the other one (16-bit arithmetic); the tables use the stored predictions.
 
 ## 11. Repository structure
 
