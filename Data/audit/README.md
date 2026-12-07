@@ -14,7 +14,9 @@ python Code/evaluation/agreement.py pages --set audit60
 python Code/evaluation/agreement.py pages --set real60
 ```
 
-Then fill the `final` column of the two `*_adjudication.csv` files together and run the two commands again.
+Then fill the `final` column of the two `*_adjudication.csv` files together and run the two commands again. In `final`
+write one of `ANSWERABLE`, `AMBIGUOUS`, `UNDERSPECIFIED` (a fact is missing) or `NOT_PRESENT` (the information is not
+there). `NOT_ANSWERABLE` alone is refused.
 
 ## 2. Why our model failed (20 errors each)
 
