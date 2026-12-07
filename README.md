@@ -515,10 +515,10 @@ Activate it (`.venv\Scripts\activate` on Windows, `source .venv/bin/activate` on
 pip install -r requirements.txt
 ```
 
-Build and check the data (deterministic):
+Build and check the data (deterministic). The drops file lists the items the solver check removed:
 
 ```bash
-python Code/data/build_dataset.py
+python Code/data/build_dataset.py --drops Data/processed/necessity_drops.json
 ```
 
 ```bash
@@ -532,7 +532,17 @@ python Code/evaluation/probe_baselines.py --sets val,test,subset150,real
 ```
 
 ```bash
+python Code/evaluation/eval_model.py --name b2-zero-qwen15 --split val --prompt b2_strict
+```
+
+```bash
 python Code/evaluation/eval_model.py --name b2-zero-qwen15 --split test --prompt b2_strict
+```
+
+The reference baseline: the same zero-shot answers with a threshold tuned on validation.
+
+```bash
+python Code/evaluation/score_predictions.py b2t --source b2-zero-qwen15 --name b2t-qwen15 --sets val,test
 ```
 
 ```bash

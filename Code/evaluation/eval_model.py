@@ -5,8 +5,8 @@ Every item is read in two ways:
   generated  greedy generation of the full JSON (the 'missing' text and the valid-JSON rate)
 
 Usage (from the repository root):
-  python Code/evaluation/eval_model.py --name b2-zero-qwen15 --split val
-  python Code/evaluation/eval_model.py --name b3-fewshot-qwen15 --split test --shots fewshot4
+  python Code/evaluation/eval_model.py --name b2-zero-qwen15 --split val --prompt b2_strict
+  python Code/evaluation/eval_model.py --name b3-fewshot-qwen15 --split test --prompt b2_strict --shots fewshot4
   python Code/evaluation/eval_model.py --name t1-seed1 --split test --adapter runs/t1-seed1/final
 Writes Results/predictions/<name>.<set>.jsonl and Results/metrics/<name>.<set>.json
 """
