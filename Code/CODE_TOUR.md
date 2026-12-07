@@ -273,6 +273,13 @@ The order of a full run: specs, build, checks, probes, preregistration, baseline
 - **Out:** `Slides/Interim/interim.pptx` and `interim.pdf`.
 - **Asked:** *Why two writers?* The build computer has no PowerPoint, so the PDF is printed from HTML by a browser.
 
+### `build_guide.py`
+- **What:** writes the Hebrew presenter guide, one part per slide: what to say and likely questions.
+- **Why:** the guide and the speaker notes come from one text, with numbers from the same result files as the slides.
+- **In:** `Slides/Interim/story.json` and the slide titles.
+- **Out:** `Slides/Interim/Presenter-Guide-HE.docx`.
+- **Asked:** *What if a number is not measured yet?* The sentence shows "?" and the build lists the missing name.
+
 ### `deck_kit.py`
 - **What:** a small slide description with a PowerPoint writer and an HTML writer.
 - **Why:** one description keeps the two files the same.
