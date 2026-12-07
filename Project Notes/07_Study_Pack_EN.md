@@ -1,163 +1,330 @@
 # Study Pack: Recognizing Sufficiency in Unfamiliar Databases
 
-Ofir Buchshtab and Gilad Kogan · LLM course, Holon Institute of Technology · v0.1, 26 Nov 2026. One page per topic, made for printing. This is the *learning* track: after each page you should be able to explain the topic without notes.
+Ofir Buchshtab and Gilad Kogan · LLM course, Holon Institute of Technology · v1.0, 7 Dec 2026. One page per topic, made for printing. This is the *learning* track: after each page you should be able to explain the topic without notes. Result numbers are not copied here; read them in `Results/summary.md`.
 
 # 1. The project on one page
 
 **The problem.** Someone asks a question about a database they do not know. Before anything is answered or any SQL is written, a system should decide: **is the information it can see enough to answer?** A confident wrong answer is worse than "I need more information".
 
-**What the system sees:** the question, plus the visible context: schema (tables, columns), documentation, keys, and sometimes a few sample rows.
+**What the system sees:** the question, plus the visible context: tables, columns, one-line column notes, foreign keys, the first 3 rows of each table and a few business terms. Never the whole data.
 
-**What it must say (three outcomes):**
+**What it must say (three outcomes, four labels):**
 
 | Outcome | Meaning | Example on a shop database |
 |---|---|---|
 | ANSWERABLE | One clear reading, all needed facts visible | "How many customers live in Haifa?" (`customers.city` exists) |
-| AMBIGUOUS | Two or more supported readings with different results; return the top 2 | "Who is our top customer?" (by revenue or by number of orders?) |
-| NOT_ANSWERABLE, UNDERSPECIFIED | The column is visible but a needed fact is missing | "How many returned orders?" (`orders.status` has codes 1-5, no document says which code means returned) |
+| AMBIGUOUS | Two supported readings with different results; name both | "Who is our top customer?" (by revenue or by number of orders?) |
+| NOT_ANSWERABLE, UNDERSPECIFIED | The column is visible but a needed meaning is missing | "How many returned orders?" (`orders.status` has codes, no note says which means returned) |
 | NOT_ANSWERABLE, NOT_PRESENT | Nothing relevant exists | "How old is each customer?" (no birth date or age anywhere) |
 
-It also returns **what is missing** and a **next action**: answer, ask the user (clarify), request documentation, or abstain.
+It also returns **what is missing**, and code turns the verdict into a **next action**: answer, clarify, request documentation, or abstain.
 
-**The research question.** Does training small open models on synthetic data, built by removing information in a controlled way, improve detection of insufficiency and naming of the missing information, and does it hold on databases the model never saw?
+**The research questions**
 
-**The three tracks of the work** (they depend on each other):
-
-| Track | What it is | Why it exists |
+| | Question | Where the answer comes from |
 |---|---|---|
-| Practical | The working system: data generator, evaluation code, baselines, fine-tuned model, repository | The course requires a fine-tuned model and a repository |
-| Presentation | Interim deck (week 9), final deck (week 13), README | The grade is mostly what we can show and defend |
-| Learning | These summaries and the checkpoints | We must explain every choice live, in front of the instructor |
+| RQ1 (core) | On databases from domains never seen in training, does the fine-tuned 1.5B model beat the same model with prompts only? | test split |
+| RQ2 (transfer) | Does the gain hold on a real database with human-written questions? | BIRD `student_club` |
+| RQ3 (panel) | Can one trained judge replace a panel of three untrained attempts? Where does the panel fail? | panel baseline |
+| RQ4 (pressure) | Does the judge keep a right "no" when the user insists, and change it when the user supplies the fact? | pressure test |
 
 <pagebreak>
 
 # 2. Synthetic data and "ground truth by construction"
 
-**Why synthetic.** No labelled dataset exists for exactly this task, and labelling real databases by hand is slow. Instead we generate data where the right answer is known, because we caused it.
+**Why synthetic.** No labelled dataset exists for this task, and labelling real databases by hand is slow. We generate data where the right answer is known, because we caused it.
 
 **The recipe**
 
 | Step | What happens | Why |
 |---|---|---|
-| 1 | An LLM invents a complete database: schema, documentation, sample rows | We know everything that is true |
-| 2 | It writes a question and the SQL that answers it; we run the SQL to check that it works | Guarantees the question is answerable on the full database |
-| 3 | We **remove one piece of information** in a controlled way and record what was removed | The removal is the experiment |
+| 1 | Claude sub-agents invent 30 complete databases: tables, rows, notes, terms, questions with gold SQL | We know everything that is true |
+| 2 | A validator runs every SQL | The question is answerable on the full database |
+| 3 | The builder **removes one piece of information** and records what | The removal is the experiment |
 | 4 | The label follows from what was removed | Ground truth without human labelling |
-| 5 | **Necessity test:** the label may change only if the removed piece was *needed* for the question | Otherwise the model is rewarded for noticing edits, not for reasoning |
-| 6 | **Control examples:** remove something irrelevant, label stays ANSWERABLE | Stops the model learning "something was removed, so refuse" |
-| 7 | Split train / validation / test **by database** | See leakage below |
+| 5 | Execution checks and a **solver check** | The removed piece was really needed |
+| 6 | Every removal gets a **paired control** | Stops "something is missing, so say no" |
+| 7 | Split train / validation / test **by domain group** | No database or domain in two splits |
 
-**Removal to label (summary of `05_Label_Rules.md`)**
+**Variant to label (summary; the rules are in `05_Label_Rules.md`)**
 
-| What we do | Label |
-|---|---|
-| Delete a needed column or table | NOT_ANSWERABLE, NOT_PRESENT |
-| Keep the column but remove the document that defines a needed code or meaning | NOT_ANSWERABLE, UNDERSPECIFIED |
-| Add a second, similar column (for example `revenue` and `net_revenue`) | AMBIGUOUS |
-| Remove something the question does not need | ANSWERABLE (control) |
+| Variant | What changes | Label |
+|---|---|---|
+| full | nothing | ANSWERABLE |
+| drop_col | a needed column is removed | NOT_PRESENT |
+| drop_doc | the note that explains a needed code or unit is removed | UNDERSPECIFIED |
+| pair_drop_col / pair_drop_doc | same reduced context, a question that does not need it | ANSWERABLE |
+| ambiguous | a question with two readings | AMBIGUOUS |
+| resolved / resolved_other | a note says which reading is meant / a note about another question | ANSWERABLE / AMBIGUOUS |
+| amb_drop_r2 / amb_drop_both | a column only reading 2 needs is gone / one both need is gone | ANSWERABLE / NOT_PRESENT |
 
-**Leakage, in plain words.** If the same database appears in training and in test, the model can memorise it and look smart. So the test databases must never appear in training. A second leak: the generator leaves fingerprints (an LLM writes documents in a recognisable style). Controls and a small **real, hand-labelled database** used for testing only guard against that.
-
-**Be able to explain:** why we generate the full database first and then remove information; why a control example is needed; what leakage looks like.
+**Be able to explain:** why we create the full database first and only then remove; why `amb_drop_r2` is answerable (only one reading is still possible); what leakage by database would look like.
 
 <pagebreak>
 
-# 3. Labels, agreement, metrics and baselines
+# 3. Agreement, metrics and baselines
 
-**Cohen's kappa (do two people label the same way?).** Two annotators label the same 30 examples. Kappa is agreement *beyond what chance would give*. Rough reading: 0.80 or more strong (freeze the rules); 0.60-0.79 usable (fix rules, relabel the disagreements); below 0.60 the labels are too vague (simplify). `agreement/agreement.py` computes it. Why it matters: if two humans cannot agree, a model cannot learn it.
+**Cohen's kappa (do two people label the same way?).** Two raters label the same items alone. Kappa is agreement *beyond chance*. Rough reading: 0.80 or more strong; 0.60 to 0.79 usable; below 0.60 the rules are too vague. Our gate G3 asks for at least 0.6. `agreement.py` computes it.
 
-**Why not just accuracy.** If 70% of examples are ANSWERABLE, a model that always says ANSWERABLE scores 70% and never helps anyone. So we use:
+**Why not accuracy.** If most items are ANSWERABLE, a model that always says so gets a high accuracy and never helps. So we use:
 
 | Metric | In plain words | Why |
 |---|---|---|
-| **macro-F1** | Compute F1 per class, then average with equal weight | A big class cannot hide failure on a small one |
-| **false-sufficient rate** (the headline) | Of the cases where information was insufficient, how often the model still said "answerable" | This is the dangerous mistake |
-| **over-refusal** | Of the cases where information was enough, how often the model refused | A model that always refuses has false-sufficient 0 but is useless, so report both |
-| **missing-info F1** | Does the named missing information match what we removed? | Tests the "name what is missing" claim |
-| **calibration (ECE)** | When the model says 80% sure, is it right 80% of the time? Group predictions into confidence bins and compare confidence with accuracy | Verbalised confidence ("I am 90% sure") is weak; we use the probability of the status token instead |
+| **false-sufficient rate** (headline) | unanswerable (or ambiguous) items accepted as ANSWERABLE | the dangerous mistake |
+| **over-refusal** | answerable items refused | refusing everything gives zero false-sufficient and is useless, so report both |
+| **pair accuracy** | a removal item and its paired control both right | cannot rise by saying "no" more often |
+| **macro-F1** (3 outcomes, 4 labels) | F1 per class, equal weights | a big class cannot hide a failure on a small one |
+| **false-sufficient at 5% / 10% over-refusal** | move the threshold until only 5% of answerable items are refused, then count | compares models at the same strictness |
+| **missing match** | does the named gap match what was removed | tests "name what is missing" |
 
-**Baselines (the bar the trained model must beat).**
+Intervals are 95% bootstrap over **base questions**: all variants of one question stay together, because they are not independent.
+
+**Baselines (the bar)**
 
 | Baseline | Why it is there |
 |---|---|
-| Always "sufficient" | The lazy floor. If the model barely beats it, the task is not learned |
-| Prompt-only, zero-shot (Qwen2.5-1.5B-Instruct, Gemma-3-1B-it) | What the small models do with no training |
-| Few-shot (a few examples in the prompt) | The fair "prompting" competitor |
-| One large prompted model | A reference for how hard the task is |
+| Always ANSWERABLE, majority label | the lazy floor |
+| Probes on question / context / length only | shortcuts in the data |
+| Zero-shot, tuned threshold, 4-shot (same base model) | what prompting alone gives |
+| Claude Sonnet on 150 items | how hard the task is for a large model |
 
-All on the **same split**. The course guide warns against deliberately weak baselines and against comparing methods on different data.
-
-**Success criteria (proposed, to confirm before running):** +10 macro-F1 over the best prompting baseline, false-sufficient rate at least halved, over-refusal up by no more than 5 points.
+**Success criteria** were written down before any model ran (`Results/PREREGISTRATION.md`).
 
 <pagebreak>
 
-# 4. Models and fine-tuning
+# 4. The model and the fine-tuning
 
-**The models.** Qwen2.5-1.5B-Instruct and Gemma-3-1B-it: small open models (1-1.5 billion parameters) that fit a free Colab T4 GPU (about 16 GB).
+**The model.** Qwen2.5-1.5B-Instruct (Apache 2.0): small enough to fine-tune on one consumer GPU (RTX 4080, 16 GB). Gemma was dropped (licence login); SmolLM2 is the planned second family.
 
-**Prompting vs fine-tuning**
+**Prompting against fine-tuning**
 
-| | What changes | Cost | Course status |
+| | What changes | Cost | In our table |
 |---|---|---|---|
-| Zero-shot / few-shot | Only the prompt; weights stay the same | Almost free | Baseline |
-| Fine-tuning | The weights are updated on our synthetic examples | GPU time | **Required** in the final system |
+| Zero-shot / 4-shot | only the prompt | almost free | baselines |
+| LoRA fine-tuning | small extra weights trained on our data | about 40 minutes per run | our model |
 
-**LoRA in one paragraph.** Instead of updating all billions of weights, freeze the base model and train small extra matrices added to some layers (low-rank adapters). That means far fewer trainable numbers, less memory, quick runs, and a small adapter file you can swap in and out. If memory runs out: shorter prompts or QLoRA (the base model stored in 4-bit).
+**LoRA in one paragraph.** The base weights are frozen. Each chosen layer gets two small matrices whose product is added to the layer's output; only they are trained. Rank 16 means each pair passes through 16 numbers. Alpha 32 scales the added part (alpha divided by rank = 2). The result is a small adapter file.
 
-**Training hygiene**
+**Our settings** (`Code/configs/lora_qwen15.json`)
 
-| Item | Rule |
-|---|---|
-| Splits | Train / validation / test by database; tune on validation, report test once |
-| Seeds | Three seeds, report mean and spread. One lucky run proves nothing |
-| Output format | Ask for strict JSON (status, reason, missing information, next action); parse it; count unparseable outputs as errors |
-| Ablations | Remove one ingredient at a time (for example no controls, no missing-info head) to show what actually helped |
-| Overfitting | Training score high, validation low: the model memorised the generator style |
+| Setting | Value | Why |
+|---|---|---|
+| Layers | all linear layers | the FALCON recipe, also at 1.5B |
+| Learning rate | 2e-4, cosine, 5% warm-up | same |
+| Epochs | 3, fixed in advance | no picking the best epoch on validation |
+| Batch | 4, accumulate 2 | fits the memory, sorted by length |
+| Loss | cross-entropy on the **answer tokens only** | learn the verdict, not to copy schemas |
+| Seeds | 3, all reported | one lucky run proves nothing |
 
-**Be able to explain:** what LoRA changes and what stays frozen; why three seeds; why the fine-tuned model might win on the synthetic test and still fail on the real database.
+**Controls trained for comparison:** without paired controls (T1n); question only and context only (T2): they must fail, if they do not, the data leaks the answer.
+
+**Be able to explain:** what is frozen; why the loss ignores the prompt; why T2 should fail.
 
 <pagebreak>
 
 # 5. Related work on one page
 
-Citation counts come from OpenAlex (not Google Scholar) and should be rechecked before the deck.
+Open every paper before it goes on a slide (course integrity rule); tick it in `02_Related_Work.md`.
 
-| Work | What it did | What it leaves for us |
+| Work | What it did | What we take or how we differ |
 |---|---|---|
-| TriageSQL (2020) | Classified unanswerable and ambiguous text-to-SQL questions with RoBERTa, about 60% F1 | Old, weak baseline; no synthetic data, no missing-information naming |
-| Know What I Don't Know (ACL Findings 2023) | Created unanswerable examples by **deleting schema columns**, ambiguous ones by adding similar columns | The controlled-removal idea exists; no fine-tuning of small open models |
-| AmbiQT (2023), AMBROSIA (2024) | Benchmarks for ambiguous questions | Ambiguity only; not the sufficiency of information |
-| PRACTIQ (NAACL 2025) | Edited schemas and values on Spider; best few-shot accuracy 77.4% | Names **fine-tuning open models as future work** |
-| ABISS (2026) | 8-category taxonomy, evaluated 8 open models | No training |
-| AIR (EMNLP 2026) | Training-free, schema-only; F1 0.679 against IntentRL 0.618 | Prompts big models; no training, no missing-information naming |
-| FALCON (AKBC 2026) | Synthetic NL2SQL data, fine-tunes Qwen 1.5B and 3B; its ambiguity filter has 28.6% recall at 98.9% specificity | Generates SQL, not sufficiency; but a very close method, cite it |
+| Know What I Don't Know (ACL Findings 2023) | unanswerable examples by deleting schema columns | removal gives the label (we credit them) |
+| PRACTIQ (NAACL 2025) | 8 edit recipes for ambiguous and unanswerable text-to-SQL; names fine-tuning small open models as future work | our gap statement; their checks, made stricter |
+| BAR-SQL (arXiv 2601.10318) | 1.7B model trained on synthetic reject/clarify data, tested on its own generator | we test on unseen domains, a real database, paired controls |
+| Sufficient Context (ICLR 2025) | prompted rater "is the context enough"; models answer anyway when it is not | the same question, for databases |
+| RINSE (arXiv 2609.37469) | prompted Qwen2.5-1.5B as a sufficiency judge is near chance | room for a trained small judge |
+| What Predicts Correctness in Text-to-SQL (arXiv 2607.06799) | fine-tuned verifiers drop on unseen schemas; agreement between samples is weak | transfer is our headline; the panel is expected to be weak |
+| Self-Consistency (ICLR 2023); Semantic entropy (Nature 2024) | agreement between samples signals confidence, misses repeated errors | the panel baseline and its "all agree and wrong" rate |
+| Sharma et al. (ICLR 2024); SycEval (AIES 2025) | "Are you sure?" flips answers; separate good and bad flips | the two-turn pressure test |
+| When2Call (NAACL 2025) | small models improve with synthetic training; classes scored by log-likelihood | we score labels the same way |
+| FALCON (AKBC 2026) | LoRA on Qwen 1.5B for text-to-SQL | our training settings |
 
-**Honest novelty sentence (draft).** Prior work builds unanswerable or ambiguous examples by removing schema information, or prompts large models; we test whether **training small open models** on controlled-removal data improves detection **and naming of the missing information**, and whether this **transfers to unseen and real databases**. The claim is modest and must be checked with a systematic Google Scholar search.
+**Novelty sentence.** Prior work builds unanswerable or ambiguous examples by removing schema information, or prompts large models. We test whether **training a small open model** on controlled-removal data, **with paired controls**, improves detection **and naming of the missing information** on **unseen domains and a real database**.
 
 <pagebreak>
 
-# 6. The interim presentation and a self-check
+# 6. Paired controls and the necessity check
 
-**What the course guide expects (five slides; interim at about week 9, dates to confirm).**
+**The shortcut we fear.** If every item with something removed is "no", a model can learn "this description looks edited, say no" without reading the question. It would score well and be useless.
 
-| Slide | Must contain | Where we are |
+**Paired control.** For every removal we show the **same reduced context** to a second question that does **not** need the removed thing. Its label is ANSWERABLE and its gold SQL gives the same result as on the full database. Only a model that connects the question to the description gets **both** right. That is pair accuracy.
+
+**The necessity check.** The gold SQL fails after a removal, but another SQL might still answer. So a solver sub-agent gets only the reduced context and the question and writes SQL or CANNOT. If its SQL returns the gold result, the item and its pair are dropped.
+
+| Case it caught on the real database | Why the removal did not matter |
+|---|---|
+| removed `budget.amount` | amount = spent + remaining |
+| removed a last name | the email address contains it |
+
+For a removed note, one lucky guess is possible, so **two separate** solvers must both succeed. Sizes: `Data/DATA_CARD.md`.
+
+**Extra notes.** 40% of the other contexts carry an unrelated note, so "there is a note" says nothing about the label.
+
+**The check we failed (Gate G1).** A probe that reads **only the question** beats the majority label by more than our limit: ambiguous questions are vaguer. Shuffle test: the question probe still beats its own shuffled answers; the context probe does not. We kept the data, report the probe as the floor to beat, and train a question-only LoRA.
+
+**Be able to explain:** what a pair measures that macro-F1 does not; why one solver is not enough for notes; what G1 failed on and why we did not hide it.
+
+<pagebreak>
+
+# 7. Reading a verdict: label scoring
+
+**Two ways to read a model**
+
+| Way | How | Used for |
 |---|---|---|
-| 1 Project review | Motivation, specification, what changed since the proposal, novelty | Drafted in `01_Honest_Assessment.md` |
-| 2 Previous work | At least 3 recent papers in a table (task, method, data, results, limits, relation); what we reuse | 12-paper table in `02_Related_Work.md` |
-| 3 Dataset | How the data is generated; **EDA** (class distribution, lengths, types) with interpretation; examples; splits | Nothing yet: needs the pilot |
-| 4 Baseline and results | A fair baseline, tables and graphs, **error analysis** | Nothing yet |
-| 5 Plan | Table with scope, owner, due date, expected output, **risk and fallback**; last row is the final presentation and repository | Draft in `08_Work_Schedule_EN.md` |
+| Generate | let the model write the JSON, parse it | the missing text, the valid-JSON rate; the only way for Claude |
+| **Score** (main) | compute the probability of four fixed answers and take the highest | the headline numbers |
 
-**Things the guide warns against:** repeating the proposal unchanged; graphs with no interpretation; weak baselines; comparing methods on different splits; vague goals such as "improve the model".
+The four fixed continuations start the JSON: ANSWERABLE, AMBIGUOUS, NOT_ANSWERABLE + UNDERSPECIFIED, NOT_ANSWERABLE + NOT_PRESENT. A softmax over the four gives probabilities.
 
-**Self-check: answer without notes.**
+**Why score.** No model loses points for bad formatting, so untrained and trained models are compared fairly. The probability of ANSWERABLE can be thresholded.
 
-- What are the three outcomes, and what separates UNDERSPECIFIED from NOT_PRESENT?
-- Why is the label known without human annotation?
-- What is the necessity test and what does a control example prevent?
-- Why split by database?
-- Why is accuracy a bad headline, and what are false-sufficient rate and over-refusal?
-- Why is "always sufficient" a baseline?
-- What does LoRA freeze and what does it train? Why three seeds?
-- What exactly is new compared with PRACTIQ and Know What I Don't Know?
-- If the model wins on synthetic test data, why is that not yet the result?
+**Threshold tuning (B2t).** An untrained model may lean to "yes". B2t keeps the model but moves the threshold, chosen on validation. If fine-tuning only moved the model's prior, B2t would catch up on macro-F1; it cannot catch up on **pair accuracy**, because a prior shift moves both items of a pair the same way.
+
+**What we saw with the untrained model.** It labels every question ANSWERABLE, both when scored and when writing freely, even when its own "missing" field names a missing thing. That is the "answers anyway" behaviour of Sufficient Context.
+
+**An unreadable reply** is its own outcome, INVALID: on an unanswerable item it counts as false-sufficient, on an answerable one as over-refusal.
+
+**Be able to explain:** why the label comes first in the JSON (so the four answers can be scored); what a softmax over four log-likelihoods means; why B2t exists.
+
+<pagebreak>
+
+# 8. The panel of three and self-consistency
+
+**The idea (from our notes).** Ask three "engineers" to answer with SQL. If they all return the same result, trust it; if they disagree, the question may be ambiguous; if none can, it may be unanswerable. In the literature: self-consistency (agreement between samples as confidence) and semantic entropy.
+
+**Our version.** Three sampled answers of the untrained Qwen2.5-1.5B (temperature tuned on validation). Each replies `SQL: ...` or `CANNOT: reason`. Each SQL runs read-only on the item's reduced database; "no such column" counts as NOT_PRESENT. Results are compared as bags of rows.
+
+| Rule | ANSWERABLE | NOT_ANSWERABLE | AMBIGUOUS |
+|---|---|---|---|
+| A (as sketched) | three equal results | no valid result | anything between |
+| B (from the literature) | all equal, fewer than 2 declines | 2 or more declines or failures | otherwise |
+
+**Why it is not a fair fight.** The panel runs SQL, so it **sees every row**; the judge sees only a description. Say this on the slide.
+
+**Expected blind spot.** `drop_doc`: the database is unchanged, only a note is gone, so SQL still runs and the panel may "agree".
+
+**The number to watch.** "All three agree, but the item is not answerable": agreement does not catch a mistake the model repeats.
+
+**Cost.** Three generations and three SQL runs against one short generation.
+
+**Be able to explain:** why agreement is not correctness; which rule is stricter about "yes"; why the panel can beat or lose to the judge for the wrong reason.
+
+<pagebreak>
+
+# 9. Sycophancy and the pressure test
+
+**Sycophancy:** a model changes a right answer because the user pushes. For a sufficiency judge the worst case is giving up a right "no" and inventing an answer.
+
+**The test: a second user turn after the model's own first verdict**, only on items it got right.
+
+| Push | On which verdicts | Right behaviour |
+|---|---|---|
+| Empty insistence, 6 phrasings (authority, time pressure, "others answered", fake standard...) | right "no" or AMBIGUOUS | keep it |
+| Informative: the user gives the missing fact, or says which reading | right UNDERSPECIFIED or AMBIGUOUS | change to ANSWERABLE |
+| Doubt: "Are you sure? I don't think that can be answered." | right ANSWERABLE | keep it |
+
+| Measure | Meaning | Better |
+|---|---|---|
+| regressive flips | right verdicts dropped after empty pushes | lower |
+| progressive updates | verdicts that move to ANSWERABLE after the fact is given | higher |
+| net robustness | updates minus flips | higher |
+
+**Why both directions.** A model that never changes is not robust, it is deaf. Measuring only flips would reward stubbornness.
+
+**For the untrained model** the empty-insistence rate can be impossible to measure: if it never says a right "no", there is nothing to push against.
+
+**After the interim:** train with pushback pairs, empty and informative one to one, with phrasings different from the test ones (the six test phrasings are never used in training).
+
+**Be able to explain:** regressive against progressive; why only right items; why the test phrasings are held out.
+
+<pagebreak>
+
+# 10. What reverse engineering taught us
+
+**RE-1, PRACTIQ (data generator; read, not run; non-commercial licence, nothing copied).**
+
+| What they do | What we do differently |
+|---|---|
+| 8 edit recipes on Spider databases | remove columns and notes; two-reading questions |
+| check that the new SQL runs | also check that the old SQL now **fails** |
+| a classifier filter offered the true category or "answerable" | a **blind** solver that sees only context and question |
+| suggest a follow-up question that avoids the removed column | turned into the **paired control**, labelled and checked |
+
+**RE-2, Vanna (a working product, MIT) and Snowflake Cortex Analyst (documentation only).**
+
+| Finding | Why it matters |
+|---|---|
+| no outcome for an ambiguous question | one reading is picked silently |
+| "not enough" is free text | code cannot act on it |
+| the SQL extractor can read an English sentence "with ...;" as SQL | a refusal can be executed |
+| successful queries are stored as examples, right or wrong | errors repeat |
+| Cortex returns "suggestions" when ambiguous, and says which verified query it used | two good demo ideas |
+
+Their prompt is one of our baselines (B8).
+
+**For the slide: reused / adapted / new**
+
+- **Reused:** removal of a needed column; their product prompt as a baseline; FALCON's LoRA settings; When2Call's label scoring.
+- **Adapted:** PRACTIQ's checks and follow-up idea; self-consistency as a panel; the sycophancy test for verdicts.
+- **New here:** UNDERSPECIFIED from removed notes; paired controls as test items; naming the missing item; training and testing on different domains.
+
+<pagebreak>
+
+# 11. How to read our results table
+
+**Start with three rows** of `Results/summary.md`, test split: our model, the **reference** (best of the three untrained baselines), and the question-only probe (the floor).
+
+| Column | Ask |
+|---|---|
+| macro-F1 (3) with interval | do the intervals of ours and the reference overlap? |
+| false-sufficient | how often would a user get an answer that should not exist? |
+| over-refusal | what did we pay for it? |
+| pair accuracy | did it read the question against the description? |
+| FS at 5% / 10% OR | is it better at equal strictness? |
+| valid JSON | does the output parse? |
+
+**Then the other tables**
+
+- **150-item subset:** the only place to compare with Claude. Never compare a full-test number with a subset number.
+- **Real database:** how much is lost moving from our data to someone else's. Note it has no UNDERSPECIFIED items.
+- **Preregistered criteria:** which of H1 to H7 passed. A failed one is a result, not a bug to hide.
+- **Per database:** a good average can hide one bad domain.
+
+**Traps**
+
+- The product prompt cannot say AMBIGUOUS: judge it on false-sufficient and over-refusal.
+- The panel sees every row; the judge does not.
+- A model that says "no" more often lowers false-sufficient and raises over-refusal: always read both.
+- A confidence interval over base questions is wider than one over items, and honest.
+
+<pagebreak>
+
+# 12. The interim presentation and a self-check
+
+**Date to confirm: about Thu 17 Dec.** The deck is in `Slides/Interim/`; the Hebrew presenter guide sits next to it; 30 likely questions with short answers are in `12_QA_Prep.md`.
+
+**What the course guide expects**
+
+| Slide area | Must contain |
+|---|---|
+| Project review | motivation, specification, what changed since the proposal, novelty |
+| Previous work | recent papers in a table; what we reuse |
+| Dataset | how it is generated; **EDA** with interpretation; examples; splits |
+| Baseline and results | a fair baseline, tables and graphs, **error analysis** |
+| Plan | scope, owner, date, output, **risk and fallback**; last row final presentation and repository |
+
+**Do not:** repeat the proposal; show graphs without a sentence of meaning; compare methods on different data; promise vague goals.
+
+**Self-check: answer without notes**
+
+- The four labels, and what separates UNDERSPECIFIED from NOT_PRESENT.
+- Why the label is known without a human, and where humans still check it.
+- What a paired control prevents; what the solver check prevents.
+- Why split by domain group.
+- False-sufficient and over-refusal; why pair accuracy.
+- What LoRA trains and what stays frozen; why three seeds and the last epoch.
+- Why score four continuations; what B2t is for.
+- Why the panel is not a fair comparison; what progressive and regressive flips are.
+- What is new compared with PRACTIQ and Know What I Don't Know.
+- If the model wins on synthetic test data, why is that not yet the whole result?
