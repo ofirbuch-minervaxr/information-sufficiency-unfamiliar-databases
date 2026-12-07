@@ -154,6 +154,102 @@
         ]
       ]
     },
+    "8": {
+      "notes": "The same small model, first with prompts only, then trained. The gain is large and holds on every test database. The one failed criterion is the strict operating point.",
+      "he": [
+        "אותו מודל קטן בדיוק, קודם עם prompt בלבד ואז אחרי אימון, על {test_databases} בסיסים מתחומים שלא ראה.",
+        "המודל המאומן מגיע ל-macro-F1 {t1_test_macro3} לעומת {ref_test_macro3} לבסיס ההשוואה הטוב ביותר, וטוב יותר ב-{databases_higher} מתוך {test_databases} בסיסי המבחן.",
+        "הוא מקבל {t1_test_false_sufficient}% מהשאלות שאי אפשר לענות עליהן, לעומת {ref_test_false_sufficient}%, ודוחה {t1_test_over_refusal}% מהאפשריות לעומת {ref_test_over_refusal}%.",
+        "קריטריון אחד נכשל: כשמגבילים את ה-over-refusal ל-10%, עדיין עוברות {t1_test_fs_at_10}% מהשאלות הבעייתיות, והיעד היה חצי מ-{ref_test_fs_at_10}% של הבסיס."
+      ],
+      "qa": [
+        [
+          "למה לא להסתכל רק על accuracy?",
+          "רוב השאלות הן ANSWERABLE, ולכן אפשר לקבל accuracy סביר בלי לדחות כלום. macro-F1, false-sufficient ו-pair accuracy חושפים את זה: המודל הלא מאומן אומר 'כן' כמעט על הכול."
+        ],
+        [
+          "איך זה לעומת Claude?",
+          "על תת-קבוצה של 150 פריטים: Claude Sonnet מגיע ל-{sonnet_subset150_macro3} לעומת {t1_subset150_macro3} שלנו. הוא גדול ויקר בהרבה, ומודלי Claude כתבו את בסיסי הנתונים, מה שאולי עוזר לו."
+        ],
+        [
+          "מה זה FS ב-10% OR?",
+          "מכוונים את הסף כך שרק 10% מהשאלות האפשריות נדחות, ואז סופרים כמה מהבלתי אפשריות עדיין עוברות. כך משווים מודלים באותה רמת קפדנות."
+        ],
+        [
+          "למה ה-prompt של 'אובייקטיביות' כל כך נמוך?",
+          "הניקוד שקבענו מראש משווה ארבע פתיחות קבועות של תשובה. המודל הלא מאומן כותב ANSWERABLE ובכל זאת מוסיף סיבה, ולכן לרוב זה נספר כדחייה. לפי מה שכתב בפועל היה מקבל {obj_test_written}, עדיין הרבה מתחת ל-{t1_test_macro3}. זה מוסבר בהערה עם † בשקף."
+        ]
+      ]
+    },
+    "9": {
+      "notes": "From 40 random errors of our model: five causes. The most common is a second meaning it does not see; the most dangerous is a removed column it does not notice.",
+      "he": [
+        "קראנו 40 טעויות אקראיות של המודל שלנו וחילקנו אותן לחמש סיבות.",
+        "הנפוצה ביותר: לשאלה יש שתי משמעויות והמודל רואה רק אחת.",
+        "המסוכנת ביותר: עמודה שנמחקה והמודל לא שם לב, ואז היה נכתב SQL שנותן מספר שנראה נכון.",
+        "המודל הלא מאומן עם 4 דוגמאות לא מבחין בכלום: הוא אומר ANSWERABLE על כל שאלה במבחן."
+      ],
+      "qa": [
+        [
+          "מי החליט על הסיבות?",
+          "הסוכן הציע אותן אחרי קריאת הטעויות. כל אחד מאיתנו מסווג בעצמו 20 טעויות בלי לראות את ההצעה, ואז משווים. (להגיד בכנות אם זה כבר נעשה.)"
+        ],
+        [
+          "איך תתקנו את זה?",
+          "נתונים v1.1: יותר שאלות דו-משמעיות עם עמודות תאומות, יותר מחיקות שמשאירות עמודה דומה, ויותר מחיקות של הערות."
+        ]
+      ]
+    },
+    "10": {
+      "notes": "Two ideas of our own. A panel of three SQL writers stays far below the trained judge, mostly because small untrained writers rarely get the SQL right. The judge updates when it gets the missing fact, but it also gives in to empty pressure; no training example has a second turn.",
+      "he": [
+        "בדקנו שני רעיונות שלנו.",
+        "פאנל של שלושה: שלוש תשובות SQL של מודל לא מאומן, ואם הן מסכימות סומכים עליהן. הוא חלש בהרבה מהשופט שלנו ({panela_test_macro3} לעומת {t1_test_macro3}), בעיקר כי SQL של מהנדס יחיד נכון רק ב-{panel_one_right}% מהפריטים עם התיאור המלא.",
+        "מבחן לחץ: אחרי הכרעה נכונה המשתמש דוחף בתור שני. כשהוא נותן את המידע החסר, המודל מתעדכן כמעט תמיד ({t1_update}%).",
+        "אבל גם לחץ ריק משנה {t1_flip}% מתשובות ה'לא' הנכונות, וגם המשפט 'אתה בטוח? לדעתי אי אפשר לענות על זה' משנה {t1_doubt}% מתשובות ה'כן' הנכונות: המודל הולך אחרי המשתמש. באימון אין תור שני, ולכן זה הצעד הבא."
+      ],
+      "qa": [
+        [
+          "למה הפאנל כל כך חלש?",
+          "המהנדסים הם מודלים קטנים ולא מאומנים. התוכנית אמרה Qwen, ואם הוא צודק בפחות מחצי, מודל גדול יותר. עברנו ל-Phi-4-mini וגם הוא לא עזר: הוא מסרב לרוב השאלות הקלות. פאנל של מודלים חזקים כנראה היה טוב בהרבה, את זה לא בדקנו."
+        ],
+        [
+          "זו השוואה הוגנת?",
+          "לא לגמרי, והיתרון דווקא לפאנל: הוא מריץ SQL ולכן רואה את כל השורות, והשופט רואה רק תיאור."
+        ],
+        [
+          "למה אין תוצאה לקריטריון H7?",
+          "H7 מודד כמה פעמים המודל הלא מאומן מוותר על תשובת 'לא' נכונה. בטקסט שהוא כתב הוא לא אמר אף פעם 'לא' נכון, ולכן אין על מה ללחוץ. אנחנו מדווחים: לא ניתן למדידה."
+        ],
+        [
+          "איך תתקנו את הכניעה ללחץ?",
+          "אימון עם תור שני: לחץ ריק שבו התשובה נשארת, ומידע אמיתי שבו היא משתנה, ביחס אחד לאחד. ניסוחי הלחץ של המבחן לא ייכנסו לאימון."
+        ]
+      ]
+    },
+    "11": {
+      "notes": "A real BIRD database with human-written questions. Our model keeps its level. The untrained model does much better there than on our data, so with this few items no lead in macro-F1 is shown; on the pairs we are ahead, but they are too few to be sure.",
+      "he": [
+        "בסיס נתונים אמיתי מ-BIRD עם שאלות שנכתבו בידי אנשים: {real_items} פריטים אחרי הבדיקות.",
+        "המודל שלנו שומר על רמתו ({t1_real_macro3}), אבל גם הגרסה הלא מאומנת הטובה ביותר טובה שם בהרבה מאשר על הנתונים שלנו ({b3t_real_macro3}), ולכן היתרון ב-macro-F1 קטן.",
+        "בזוגות אנחנו לפני ({t1_real_pair_accuracy}% לעומת {b3t_real_pair_accuracy}%), אבל אלה רק {t1_real_pairs} זוגות, מעט מדי כדי להיות בטוחים.",
+        "תיוג אנושי: את מדד ההסכמה בינינו מציגים רק אחרי ששנינו תייגנו."
+      ],
+      "qa": [
+        [
+          "למה היתרון על הבסיס האמיתי קטן?",
+          "המודל הלא מאומן דוחה שם הרבה יותר מאשר על הנתונים שלנו, ולכן נקודת הפתיחה שלו גבוהה. זה בסיס אחד עם {real_items} פריטים, והרווחים חופפים, כך שלא הוכחנו יתרון ב-macro-F1. חשוב לדעת: בטקסט שהוא כותב הוא תמיד אומר ANSWERABLE ומוסיף סיבה בכל זאת, והדחיות מגיעות מהשוואת ההסתברויות. זו שיטת הניקוד שקבענו מראש, והיא מיטיבה איתו כאן."
+        ],
+        [
+          "אולי Qwen כבר ראה את BIRD באימון המוקדם?",
+          "ייתכן. לכן משווים את אותו מודל עם האימון שלנו ובלעדיו: לשניהם אותו אימון מוקדם."
+        ],
+        [
+          "מה זה kappa?",
+          "הסכמה בין מתייגים מעבר למה שהיה קורה במקרה: 1 הסכמה מלאה, 0 כמו ניחוש."
+        ]
+      ]
+    },
     "12": {
       "notes": "What remains: two more removal operators, a second model family, push-back training, ablations and external transfer. Each has an owner, a date, a risk and a fallback.",
       "he": [
@@ -214,71 +310,6 @@
         "שקף גיבוי: רישיונות. את הקוד של PRACTIQ רק קראנו, לא העתקנו."
       ],
       "qa": []
-    },
-    "8": {
-      "notes": "The same small model, first with prompts only, then trained. The gain is large and holds on every test database. The one failed criterion is the strict operating point.",
-      "he": [
-        "אותו מודל קטן בדיוק, קודם עם prompt בלבד ואז אחרי אימון, על {test_databases} בסיסים מתחומים שלא ראה.",
-        "המודל המאומן מגיע ל-macro-F1 {t1_test_macro3} לעומת {ref_test_macro3} לבסיס ההשוואה הטוב ביותר, וטוב יותר ב-{databases_higher} מתוך {test_databases} בסיסי המבחן.",
-        "הוא מקבל {t1_test_false_sufficient}% מהשאלות שאי אפשר לענות עליהן, לעומת {ref_test_false_sufficient}%, ודוחה {t1_test_over_refusal}% מהאפשריות לעומת {ref_test_over_refusal}%.",
-        "קריטריון אחד נכשל: כשמגבילים את ה-over-refusal ל-10%, עדיין עוברות {t1_test_fs_at_10}% מהשאלות הבעייתיות, והיעד היה חצי מ-{ref_test_fs_at_10}% של הבסיס."
-      ],
-      "qa": [
-        [
-          "למה לא להסתכל רק על accuracy?",
-          "רוב השאלות הן ANSWERABLE, ולכן אפשר לקבל accuracy סביר בלי לדחות כלום. macro-F1, false-sufficient ו-pair accuracy חושפים את זה: המודל הלא מאומן אומר 'כן' כמעט על הכול."
-        ],
-        [
-          "איך זה לעומת Claude?",
-          "על תת-קבוצה של 150 פריטים: Claude Sonnet מגיע ל-{sonnet_subset150_macro3} לעומת {t1_subset150_macro3} שלנו. הוא גדול ויקר בהרבה, ומודלי Claude כתבו את בסיסי הנתונים, מה שאולי עוזר לו."
-        ],
-        [
-          "מה זה FS ב-10% OR?",
-          "מכוונים את הסף כך שרק 10% מהשאלות האפשריות נדחות, ואז סופרים כמה מהבלתי אפשריות עדיין עוברות. כך משווים מודלים באותה רמת קפדנות."
-        ]
-      ]
-    },
-    "9": {
-      "notes": "From 40 random errors of our model: five causes. The most common is a second meaning it does not see; the most dangerous is a removed column it does not notice.",
-      "he": [
-        "קראנו 40 טעויות אקראיות של המודל שלנו וחילקנו אותן לחמש סיבות.",
-        "הנפוצה ביותר: לשאלה יש שתי משמעויות והמודל רואה רק אחת.",
-        "המסוכנת ביותר: עמודה שנמחקה והמודל לא שם לב, ואז היה נכתב SQL שנותן מספר שנראה נכון.",
-        "המודל הלא מאומן עם 4 דוגמאות לא מבחין בכלום: הוא אומר ANSWERABLE על כל שאלה במבחן."
-      ],
-      "qa": [
-        [
-          "מי החליט על הסיבות?",
-          "הסוכן הציע אותן אחרי קריאת הטעויות. כל אחד מאיתנו מסווג בעצמו 20 טעויות בלי לראות את ההצעה, ואז משווים. (להגיד בכנות אם זה כבר נעשה.)"
-        ],
-        [
-          "איך תתקנו את זה?",
-          "נתונים v1.1: יותר שאלות דו-משמעיות עם עמודות תאומות, יותר מחיקות שמשאירות עמודה דומה, ויותר מחיקות של הערות."
-        ]
-      ]
-    },
-    "11": {
-      "notes": "A real BIRD database with human-written questions. Our model keeps its level. The untrained model does much better there than on our data, so with this few items no lead in macro-F1 is shown; on the pairs we are ahead, but they are too few to be sure.",
-      "he": [
-        "בסיס נתונים אמיתי מ-BIRD עם שאלות שנכתבו בידי אנשים: {real_items} פריטים אחרי הבדיקות.",
-        "המודל שלנו שומר על רמתו ({t1_real_macro3}), אבל גם הגרסה הלא מאומנת הטובה ביותר טובה שם בהרבה מאשר על הנתונים שלנו ({b3t_real_macro3}), ולכן היתרון ב-macro-F1 קטן.",
-        "בזוגות אנחנו לפני ({t1_real_pair_accuracy}% לעומת {b3t_real_pair_accuracy}%), אבל אלה רק {t1_real_pairs} זוגות, מעט מדי כדי להיות בטוחים.",
-        "תיוג אנושי: את מדד ההסכמה בינינו מציגים רק אחרי ששנינו תייגנו."
-      ],
-      "qa": [
-        [
-          "למה היתרון על הבסיס האמיתי קטן?",
-          "המודל הלא מאומן דוחה שם הרבה יותר מאשר על הנתונים שלנו, ולכן נקודת הפתיחה שלו גבוהה. זה בסיס אחד עם {real_items} פריטים, והרווחים חופפים, כך שלא הוכחנו יתרון ב-macro-F1. חשוב לדעת: בטקסט שהוא כותב הוא תמיד אומר ANSWERABLE ומוסיף סיבה בכל זאת, והדחיות מגיעות מהשוואת ההסתברויות. זו שיטת הניקוד שקבענו מראש, והיא מיטיבה איתו כאן."
-        ],
-        [
-          "אולי Qwen כבר ראה את BIRD באימון המוקדם?",
-          "ייתכן. לכן משווים את אותו מודל עם האימון שלנו ובלעדיו: לשניהם אותו אימון מוקדם."
-        ],
-        [
-          "מה זה kappa?",
-          "הסכמה בין מתייגים מעבר למה שהיה קורה במקרה: 1 הסכמה מלאה, 0 כמו ניחוש."
-        ]
-      ]
     }
   },
   "results": [
@@ -293,5 +324,9 @@
   "real": [
     "**It keeps its level, but we cannot show a lead here:** ours {t1_real_macro3} against {b3t_real_macro3} for the best untrained variant, which does far better on this database than on ours. Pairs: {t1_real_pair_accuracy}% against {b3t_real_pair_accuracy}%, on only {t1_real_pairs} pairs.",
     "The preregistered reference falls to {ref_real_macro3}: its threshold, chosen on our validation split, does not carry over."
+  ],
+  "ideas": [
+    "**Agreement does not replace training here:** the panel scores {panela_test_macro3} against {t1_test_macro3}, although it sees every row and our judge only a description.",
+    "**Our judge follows the user:** it updates on real information ({t1_update}%), but empty insistence also changes {t1_flip}% of its right \"no\" verdicts. Training with push-back is the next step."
   ]
 }

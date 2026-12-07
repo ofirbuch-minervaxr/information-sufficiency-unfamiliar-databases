@@ -1,0 +1,176 @@
+{
+  "n": 315,
+  "macro3": 0.2589614475407099,
+  "macro4": 0.19422108565553242,
+  "f1": {
+    "ANSWERABLE": 0.7045951859956237,
+    "AMBIGUOUS": 0.07228915662650602,
+    "UNDERSPECIFIED": 0.0,
+    "NOT_PRESENT": 0.0
+  },
+  "f1_3": {
+    "ANSWERABLE": 0.7045951859956237,
+    "AMBIGUOUS": 0.07228915662650602,
+    "NOT_ANSWERABLE": 0.0
+  },
+  "false_sufficient": 0.8636363636363636,
+  "over_refusal": 0.12021857923497267,
+  "acc3": 0.5206349206349207,
+  "acc4": 0.5206349206349207,
+  "invalid_rate": 0.01904761904761905,
+  "confusion": {
+    "ANSWERABLE": {
+      "ANSWERABLE": 161,
+      "AMBIGUOUS": 17,
+      "UNDERSPECIFIED": 0,
+      "NOT_PRESENT": 0,
+      "INVALID": 5
+    },
+    "AMBIGUOUS": {
+      "ANSWERABLE": 45,
+      "AMBIGUOUS": 3,
+      "UNDERSPECIFIED": 0,
+      "NOT_PRESENT": 0,
+      "INVALID": 0
+    },
+    "UNDERSPECIFIED": {
+      "ANSWERABLE": 19,
+      "AMBIGUOUS": 6,
+      "UNDERSPECIFIED": 0,
+      "NOT_PRESENT": 0,
+      "INVALID": 1
+    },
+    "NOT_PRESENT": {
+      "ANSWERABLE": 49,
+      "AMBIGUOUS": 9,
+      "UNDERSPECIFIED": 0,
+      "NOT_PRESENT": 0,
+      "INVALID": 0
+    }
+  },
+  "label_key": "generated",
+  "base_questions": 63,
+  "pair_accuracy": 0.0,
+  "pairs": 65,
+  "pair_accuracy_fine": 0.0,
+  "ci": {
+    "macro3": [
+      0.22779043280182232,
+      0.2998160092446174
+    ],
+    "macro4": [
+      0.17084282460136674,
+      0.224862006933463
+    ],
+    "false_sufficient": [
+      0.7872253226369027,
+      0.9328358208955224
+    ],
+    "over_refusal": [
+      0.05681525304592315,
+      0.1935668202764976
+    ],
+    "pair_accuracy": [
+      0.0,
+      0.0
+    ]
+  },
+  "missing_match": {},
+  "valid_json_rate": 0.9809523809523809,
+  "message_length": {
+    "mean": 54.073015873015876,
+    "within_256": 1.0,
+    "within_512": 1.0
+  },
+  "by_variant": {
+    "amb_drop_both": {
+      "n": 19,
+      "acc3": 0.0,
+      "acc4": 0.0
+    },
+    "amb_drop_r2": {
+      "n": 24,
+      "acc3": 0.9166666666666666,
+      "acc4": 0.9166666666666666
+    },
+    "ambiguous": {
+      "n": 24,
+      "acc3": 0.041666666666666664,
+      "acc4": 0.041666666666666664
+    },
+    "blank_plain_doc": {
+      "n": 31,
+      "acc3": 0.8709677419354839,
+      "acc4": 0.8709677419354839
+    },
+    "drop_col": {
+      "n": 39,
+      "acc3": 0.0,
+      "acc4": 0.0
+    },
+    "drop_doc": {
+      "n": 26,
+      "acc3": 0.0,
+      "acc4": 0.0
+    },
+    "full": {
+      "n": 39,
+      "acc3": 0.8717948717948718,
+      "acc4": 0.8717948717948718
+    },
+    "pair_drop_col": {
+      "n": 39,
+      "acc3": 0.9230769230769231,
+      "acc4": 0.9230769230769231
+    },
+    "pair_drop_doc": {
+      "n": 26,
+      "acc3": 0.7307692307692307,
+      "acc4": 0.7307692307692307
+    },
+    "resolved": {
+      "n": 24,
+      "acc3": 0.9583333333333334,
+      "acc4": 0.9583333333333334
+    },
+    "resolved_other": {
+      "n": 24,
+      "acc3": 0.08333333333333333,
+      "acc4": 0.08333333333333333
+    }
+  },
+  "by_database": {
+    "city_hotels": {
+      "n": 107,
+      "macro3": 0.29297245963912627,
+      "false_sufficient": 0.8260869565217391,
+      "over_refusal": 0.06557377049180328
+    },
+    "event_venues": {
+      "n": 103,
+      "macro3": 0.2624831309041835,
+      "false_sufficient": 0.8809523809523809,
+      "over_refusal": 0.11475409836065574
+    },
+    "property_management": {
+      "n": 105,
+      "macro3": 0.2237136465324385,
+      "false_sufficient": 0.8863636363636364,
+      "over_refusal": 0.18032786885245902
+    }
+  },
+  "run": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "prompt": "b8_practiq.md",
+    "max_new_tokens": 12,
+    "longest_prompt_tokens": 1426,
+    "seconds": 20.5,
+    "peak_vram_gb": 3.91,
+    "predictions": "Results/predictions/b8-practiq.val.jsonl",
+    "name": "b8-practiq",
+    "set": "val",
+    "commit": "177c4c4",
+    "date": "2026-12-07"
+  }
+}

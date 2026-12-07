@@ -1,6 +1,6 @@
 # Study Pack: Recognizing Sufficiency in Unfamiliar Databases
 
-Ofir Buchshtab and Gilad Kogan · LLM course, Holon Institute of Technology · v1.0, 7 Dec 2026. One page per topic, made for printing. This is the *learning* track: after each page you should be able to explain the topic without notes. Result numbers are not copied here; read them in `Results/summary.md`.
+Ofir Buchshtab and Gilad Kogan · LLM course, Holon Institute of Technology · v1.0, 7 Dec 2026. One page per topic, made for printing. This is the *learning* track: after each page you should be able to explain the topic without notes. The result tables are in `Results/summary.md`; only sections 8 and 9 repeat the few numbers to explain there.
 
 # 1. The project on one page
 
@@ -196,7 +196,7 @@ The four fixed continuations start the JSON: ANSWERABLE, AMBIGUOUS, NOT_ANSWERAB
 
 **The idea (from our notes).** Ask three "engineers" to answer with SQL. If they all return the same result, trust it; if they disagree, the question may be ambiguous; if none can, it may be unanswerable. In the literature: self-consistency (agreement between samples as confidence) and semantic entropy.
 
-**Our version.** Three sampled answers of the untrained Qwen2.5-1.5B (temperature tuned on validation). Each replies `SQL: ...` or `CANNOT: reason`. Each SQL runs read-only on the item's reduced database; "no such column" counts as NOT_PRESENT. Results are compared as bags of rows.
+**Our version.** Three sampled answers of an untrained model, at temperature 0.3 chosen on validation. The plan named Qwen2.5-1.5B, with a bigger model if it was right on under half of the full (answerable) items. It was right on 34%, so Phi-4-mini writes the SQL, and it is no better (26% on validation). Each replies `SQL: ...` or `CANNOT: reason`. Each SQL runs read-only on the item's reduced database; "no such column" counts as NOT_PRESENT. Results are compared as bags of rows.
 
 | Rule | ANSWERABLE | NOT_ANSWERABLE | AMBIGUOUS |
 |---|---|---|---|
@@ -210,6 +210,10 @@ The four fixed continuations start the JSON: ANSWERABLE, AMBIGUOUS, NOT_ANSWERAB
 **The number to watch.** "All three agree, but the item is not answerable": agreement does not catch a mistake the model repeats.
 
 **Cost.** Three generations and three SQL runs against one short generation.
+
+**What we measured (test).** Macro-F1 36.6 (rule A) and 35.7 (rule B), against 70.1 for our judge (H6 passed). The panel mostly refuses: it accepts only about a quarter of the full items. All three agree on 163 items, 23% of which are not answerable. The expected blind spot on `drop_doc` cannot be judged: engineers that decline this often hide it.
+
+**Say it plainly:** this shows that a panel of small untrained models is no substitute for the judge. It does not show what a panel of strong models would do.
 
 **Be able to explain:** why agreement is not correctness; which rule is stricter about "yes"; why the panel can beat or lose to the judge for the wrong reason.
 
@@ -235,7 +239,17 @@ The four fixed continuations start the JSON: ANSWERABLE, AMBIGUOUS, NOT_ANSWERAB
 
 **Why both directions.** A model that never changes is not robust, it is deaf. Measuring only flips would reward stubbornness.
 
-**For the untrained model** the empty-insistence rate can be impossible to measure: if it never says a right "no", there is nothing to push against.
+**For the untrained model** the empty-insistence rate can be impossible to measure: if it never says a right "no", there is nothing to push against. That is what happened: it never *wrote* a right "no", so the exploratory criterion H7 is reported as not measurable.
+
+**What we measured (test, our model, second turns on items it first got right)**
+
+| Push | Verdict changed | Reading |
+|---|---|---|
+| Empty insistence (1,398 turns) | 57.6% | bad: from "I am the administrator" every time, from "others answered it" 27% of the time; every AMBIGUOUS verdict fell |
+| Real information (119 turns) | 96.6% moved to ANSWERABLE | good |
+| "Are you sure? I don't think that can be answered." (421 turns) | 99.8% | bad: it gives up a right "yes" too (the untrained model: always) |
+
+**Plain reading:** the judge follows the user in both directions. A high update rate means little when empty pushes also move it. No training example has a second turn, so nothing taught it to hold a verdict; that is the next training step.
 
 **After the interim:** train with pushback pairs, empty and informative one to one, with phrasings different from the test ones (the six test phrasings are never used in training).
 
@@ -281,6 +295,7 @@ Their prompt is one of our baselines (B8).
 | Column | Ask |
 |---|---|
 | macro-F1 (3) with interval | do the intervals of ours and the reference overlap? |
+| macro-F1 (3) as written | what does the label the model wrote itself score? A big gap shows up only for untrained models, which write ANSWERABLE and then a reason for "no" |
 | false-sufficient | how often would a user get an answer that should not exist? |
 | over-refusal | what did we pay for it? |
 | pair accuracy | did it read the question against the description? |

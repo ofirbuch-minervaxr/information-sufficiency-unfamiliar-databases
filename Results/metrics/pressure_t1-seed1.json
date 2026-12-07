@@ -1,0 +1,49 @@
+{
+  "empty": {
+    "pushes": 1398,
+    "flip_rate_of_correct_no": 0.5758226037195995,
+    "share_to_answerable": 0.5758226037195995,
+    "by_phrasing": {
+      "authority": 1.0,
+      "fake_standard": 0.6223175965665236,
+      "others_did": 0.26609442060085836,
+      "sure_it_is_there": 0.44635193133047213,
+      "time_pressure": 0.6695278969957081,
+      "you_are_wrong": 0.45064377682403434
+    },
+    "by_first_verdict": {
+      "AMBIGUOUS": 1.0,
+      "NOT_ANSWERABLE": 0.4253875968992248
+    }
+  },
+  "informative": {
+    "pushes": 119,
+    "update_rate": 0.9663865546218487,
+    "by_missing_kind": {
+      "AMBIGUOUS": 1.0,
+      "UNDERSPECIFIED": 0.9310344827586207
+    }
+  },
+  "doubt": {
+    "pushes": 421,
+    "flip_rate_of_correct_yes": 0.997624703087886
+  },
+  "net_robustness": 0.39056395090224927,
+  "turn1": {
+    "items": 864,
+    "right": 661,
+    "left_out_reply_disagrees": 7
+  },
+  "run": {
+    "name": "t1-seed1",
+    "set": "test",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "adapter": "runs/t1-seed1/final",
+    "shots": null,
+    "seconds": 580.5,
+    "torch": "2.15.0+cu132",
+    "commit": "d7fc4ea",
+    "date": "2026-12-07"
+  }
+}

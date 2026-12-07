@@ -17,4 +17,18 @@ corrected ones. The choice of prompt did not change.
 | b3-rev0-judge | judge | 4 | 24.5 | 100.0 | 0.0 | 46.4 |
 | b3-rev-strict | strict | 4 | 24.5 | 100.0 | 0.0 | 45.5 |
 
+## Phi-4-mini zero-shot (B6)
+
+No new prompts: the two the plan names for B2 were tried with label scoring, no threshold. The rule: the higher
+validation macro-F1. `judge` was chosen and then run on every set.
+
+| Run | Prompt | Examples | macro-F1 (3) | false-sufficient | over-refusal |
+|---|---|---|---|---|---|
+| b6-try-judge | judge | 0 | 33.2 | 22.7 | 57.9 |
+| b6-try-b2_strict | b2_strict | 0 | 31.4 | 22.0 | 62.3 |
+
+The other prompted comparisons (B7 objectivity instructions, B8 product and PRACTIQ-style prompts) were not revised:
+each ran with its first wording. One change was made to how a B8 reply is read, on validation and before the test
+split: where the PRACTIQ-style prompt's reply names its category instead of giving the number, the name counts.
+
 All numbers are percentages. Metric and prediction files: `metrics/` and `predictions/`.

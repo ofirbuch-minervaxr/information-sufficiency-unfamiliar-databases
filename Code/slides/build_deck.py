@@ -94,6 +94,7 @@ class Numbers:
                     continue
                 for column, x in report.flat(self.found[(name, set_name)]).items():
                     v[f"{prefix}_{set_name}_{column}"] = x if column in ("n", "pairs") else report.cell(x)
+                v[f"{prefix}_{set_name}_written"] = report.cell(report.as_written(self.found, name, set_name))
         gain = [self.found[(m, "test")]["macro3"] for m in ("t1-seed1", self.ref) if (m, "test") in self.found]
         if len(gain) == 2:
             v["gain"] = f"{100 * (gain[0] - gain[1]):+.1f}"
@@ -271,6 +272,16 @@ def eda(n, story):
 SHORT = {"b3t-qwen15": "Qwen 1.5B 4-shot, tuned (added later)"}  # names that would wrap in a table
 
 
+FOOT = {"b2-zero-qwen15": "zero-shot", "b3-fewshot-qwen15": "4-shot", "b6-phi4-mini": "Phi-4-mini",
+        "b7-objectivity": "objectivity prompt"}  # names short enough for the one line under a table
+
+
+def written_footnote(apart):
+    """The line under a results table that explains its † marks."""
+    texts = "; ".join(f"{FOOT.get(name, report.NAMES.get(name, name))} {pct(x)}" for name, x in apart.items())
+    return f"† Read from the written answer instead: {texts}."
+
+
 def methods(n, story):
     s = kit.Slide("Methods and baselines")
     rows = [["Method", "What it is"],
@@ -297,11 +308,11 @@ def results(n, story):
     wanted = ["b0-always-answerable", "b1-question", "b2-zero-qwen15", "b2t-qwen15", "b3-fewshot-qwen15", "b3t-qwen15",
               "b6-phi4-mini", "b7-objectivity", "b8-vanna", "b8-practiq", "t1-seed1"]
     rows = [["Test split", "macro-F1", "false-suff.", "over-refusal", "pair acc."]]
-    marked = []
+    marked, apart = [], report.written_apart(n.found, wanted, "test")
     for name in wanted:
         row = n.row(name, pairs=False)
         if row:
-            row[0] = SHORT.get(name, row[0])
+            row[0] = SHORT.get(name, row[0]) + (" †" if name in apart else "")
             if name == n.ref:
                 row[0] = f"**{row[0]}**"
             rows.append(row)
@@ -315,6 +326,8 @@ def results(n, story):
         rows.append(seeds)
         marked.append(len(rows) - 1)
     s.table(0.6, 1.45, 7.3, rows, [3.3, 1.0, 1.05, 1.15, 0.9], 12, highlight=marked, row_h=0.33)
+    if apart:
+        s.text(0.6, 1.5 + 0.33 * len(rows), 7.3, 0.25, written_footnote(apart), 10)
     s.image(8.1, 1.45, 4.65, 3.9, FIG / "results_tradeoff.png")
     s.card(0.6, 6.0, 12.15, 1.2, story.get("results", ["(the reading of these numbers is written after the runs)"]), 14,
            fill=kit.AMBER, anchor="middle")
@@ -372,12 +385,13 @@ def our_ideas(n, story):
 def real_and_humans(n, story):
     s = kit.Slide("A real database, and human agreement")
     rows = [["BIRD student_club", "macro-F1", "false-suff.", "over-refusal", "pair acc."]]
-    marked = []
-    for name in ("b0-always-answerable", "b2-zero-qwen15", "b2t-qwen15", "b3-fewshot-qwen15", "b3t-qwen15",
-                 "b5-panel-b", "b6-phi4-mini", "t1-seed1"):
+    wanted = ("b0-always-answerable", "b2-zero-qwen15", "b2t-qwen15", "b3-fewshot-qwen15", "b3t-qwen15",
+              "b5-panel-b", "b6-phi4-mini", "b7-objectivity", "t1-seed1")
+    marked, apart = [], report.written_apart(n.found, wanted, "real")
+    for name in wanted:
         r = n.row(name, "real", pairs=False)
         if r:
-            r[0] = SHORT.get(name, r[0])
+            r[0] = SHORT.get(name, r[0]) + (" †" if name in apart else "")
             rows.append(r)
             if name.startswith("t1-"):
                 marked.append(len(rows) - 1)
@@ -385,7 +399,9 @@ def real_and_humans(n, story):
     if seeds:
         rows.append(seeds)
         marked.append(len(rows) - 1)
-    s.table(0.9, 1.45, 7.7, rows, [3.3, 1.0, 1.05, 1.15, 0.9], 12.5, highlight=marked, row_h=0.4)
+    s.table(0.9, 1.45, 7.7, rows, [3.3, 1.0, 1.05, 1.15, 0.9], 12.5, highlight=marked, row_h=0.37)
+    if apart:
+        s.text(0.9, 1.52 + 0.37 * len(rows), 7.7, 0.3, written_footnote(apart), 10)
     counts = {}
     for r in n.real:
         counts[metrics.gold_fine(r)] = counts.get(metrics.gold_fine(r), 0) + 1

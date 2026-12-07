@@ -42,6 +42,17 @@
     "reference": 0.2986425339366516,
     "ours_on_synthetic_test": 0.7009044963046643
   },
+  "H6": {
+    "pass": true,
+    "ours": 0.7009044963046643,
+    "reference": 0.36587990042796353
+  },
+  "H7": {
+    "pass": null,
+    "ours": null,
+    "reference": 0.3,
+    "note": "the untrained model wrote no correct 'no' that could be pushed against"
+  },
   "per_database": {
     "databases_where_ours_is_higher": 9,
     "databases": 9

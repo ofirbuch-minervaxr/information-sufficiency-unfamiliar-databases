@@ -18,6 +18,7 @@ import common  # noqa: E402
 import metrics  # noqa: E402
 import plot_style  # noqa: E402
 import preregister  # noqa: E402
+import pressure_eval  # noqa: E402
 import respond  # noqa: E402
 
 plt = plot_style.setup()
@@ -86,16 +87,16 @@ def table(found, set_name):
     names = order([n for n, s in found if s == set_name])
     if not names:
         return []
-    head = ["Method", "n", "macro-F1 (3) [95% CI]", "macro-F1 (4)", "false-sufficient", "over-refusal",
-            "pair accuracy (pairs)", "FS at 5% OR", "FS at 10% OR", "valid JSON"]
+    head = ["Method", "n", "macro-F1 (3) [95% CI]", "macro-F1 (3) as written", "macro-F1 (4)", "false-sufficient",
+            "over-refusal", "pair accuracy (pairs)", "FS at 5% OR", "FS at 10% OR", "valid JSON"]
     lines = [f"## {SET_TITLES[set_name]}", "", "| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     for name in names:
         f = flat(found[(name, set_name)])
         pair = f"{cell(f['pair_accuracy'])} ({f['pairs']})" if f["pairs"] else "-"
         row = [NAMES.get(name, name), str(f["n"]),
-               f"{cell(f['macro3'])} [{cell(f['macro3_low'])}, {cell(f['macro3_high'])}]", cell(f["macro4"]),
-               cell(f["false_sufficient"]), cell(f["over_refusal"]), pair, cell(f["fs_at_5"]),
-               cell(f["fs_at_10"]), cell(f["valid_json_rate"])]
+               f"{cell(f['macro3'])} [{cell(f['macro3_low'])}, {cell(f['macro3_high'])}]",
+               cell(as_written(found, name, set_name)), cell(f["macro4"]), cell(f["false_sufficient"]),
+               cell(f["over_refusal"]), pair, cell(f["fs_at_5"]), cell(f["fs_at_10"]), cell(f["valid_json_rate"])]
         if name == OURS:
             row = [f"**{x}**" for x in row]
         lines.append("| " + " | ".join(row) + " |")
@@ -104,40 +105,57 @@ def table(found, set_name):
     if gone:
         note += (f" This set has no {' and no '.join(gone)} items, so its macro-F1 averages over fewer classes and is not "
                  "on the same scale as the test split's.")
-    return lines + ["", note + written_note(set_name), ""]
+    return lines + ["", note, ""]
 
 
-def written_note(set_name, name="b2-zero-qwen15"):
-    """Say so when what the untrained model wrote and what label scoring read from it differ a lot on a set."""
-    path = RESULTS / "predictions" / f"{name}.{set_name}.jsonl"
-    data = common.REAL if set_name == "real" else common.DATA
-    if not path.exists() or not data.exists():
-        return ""
-    preds = common.load_jsonl(path)
-    written = sum(p.get("generated") == "ANSWERABLE" for p in preds)
-    scored = sum(p.get("scored") == "ANSWERABLE" for p in preds)
-    if abs(written - scored) <= 0.05 * len(preds):
-        return ""
-    gold = {r["id"]: metrics.gold_fine(r) for r in common.load_jsonl(data)}
-    truth = [gold[p["id"]] for p in preds]
-    as_written = metrics.summary(truth, [p.get("generated") for p in preds])["macro3"]
-    as_scored = metrics.summary(truth, [p.get("scored") for p in preds])["macro3"]
-    with_reason = sum(p.get("generated") == "ANSWERABLE" and p.get("reason") not in (None, "", "null") for p in preds)
-    return (f" On this set the zero-shot model writes ANSWERABLE on {written} of {len(preds)} items, and in "
-            f"{with_reason} of them adds a reason all the same, which makes the clean ANSWERABLE answer less likely; label "
-            f"scoring therefore reads ANSWERABLE on only {scored}. Read from its written label it would score "
-            f"{100 * as_written:.1f} macro-F1 instead of {100 * as_scored:.1f}: the preregistered scoring favours this "
-            "baseline here.")
+# Figures and slides mark a method when its two readings are at least this far apart.
+WRITTEN_GAP = 0.03
+
+
+def written_apart(found, names, set_name):
+    """name -> macro-F1 as written, for the methods whose written answers score far from the preregistered reading."""
+    out = {}
+    for name in names:
+        if (name, set_name) in found:
+            written = as_written(found, name, set_name)
+            if written is not None and abs(written - found[(name, set_name)]["macro3"]) >= WRITTEN_GAP:
+                out[name] = written
+    return out
+
+
+# What the two macro-F1 columns of the tables are; written once, above the first table.
+READINGS = ("The first macro-F1 column is the preregistered one and all the other columns go with it: for a local model "
+            "it takes the most likely of four fixed answer openings. *As written* takes the label in the answer the model "
+            "wrote out. The two part where a model writes ANSWERABLE and adds a reason all the same, which none of the "
+            "fixed openings has, so that answer is scored as a refusal. This happens to the untrained models, hardly to "
+            "ours.")
+
+
+def as_written(found, name, set_name):
+    """macro-F1 (3 outcomes) of the labels a method wrote out itself, or None when it writes none (probes, the panel,
+    a threshold on probabilities)."""
+    if "threshold" in found[(name, set_name)].get("run", {}):  # the answers it wrote belong to the untuned method
+        return None
+    preds = stored(name, set_name)
+    if not preds or not all("generated" in p for p in preds.values()):
+        return None
+    rows, _ = common.load_set(set_name)
+    return metrics.summary([metrics.gold_fine(r) for r in rows], [preds[r["id"]]["generated"] for r in rows])["macro3"]
+
+
+def stored(name, set_name):
+    """id -> stored prediction of one method on one set; the 150-item subset reads the test split's file if it must."""
+    for stem in (set_name, "test" if set_name == "subset150" else set_name):
+        path = RESULTS / "predictions" / f"{name}.{stem}.jsonl"
+        if path.exists():
+            return {p["id"]: p for p in common.load_jsonl(path)}
+    return None
 
 
 def decided(name, set_name):
     """id -> fine label of the stored predictions of one method on one set."""
-    for stem in (set_name, "test" if set_name == "subset150" else set_name):
-        path = RESULTS / "predictions" / f"{name}.{stem}.jsonl"
-        if path.exists():
-            preds = common.load_jsonl(path)
-            return {p["id"]: p.get("scored") or p.get("generated") for p in preds}
-    return None
+    preds = stored(name, set_name)
+    return None if preds is None else {i: p.get("scored") or p.get("generated") for i, p in preds.items()}
 
 
 def reference(found, set_name="test"):
@@ -220,9 +238,16 @@ def bar_figure(found, set_name, key, title, name, interval=True):
         high = [found[(n, set_name)]["ci"][key][1] - v for n, v in zip(names, values)]
         ax.errorbar(values, range(len(names)), xerr=[low, high], fmt="none", ecolor=plot_style.INK, elinewidth=1,
                     capsize=2)
+    apart = written_apart(found, names, set_name) if key == "macro3" else {}
     for i, (n, v) in enumerate(zip(names, values)):
         top = found[(n, set_name)]["ci"][key][1] if interval else v
+        if n in apart and abs(apart[n] - top) < 0.05:  # keep the number clear of the ring
+            top = max(top, apart[n] + 0.008)
         ax.text(top + 0.012, i, f"{100 * v:.0f}", va="center", fontsize=8)
+    if apart:
+        ax.plot(list(apart.values()), [names.index(n) for n in apart], "o", markersize=7, markerfacecolor="none",
+                markeredgecolor=plot_style.INK, linestyle="none", label="the written answer, read instead")
+        ax.legend(loc="upper right", fontsize=8)
     ax.set_yticks(range(len(names)), [NAMES.get(n, n) for n in names])
     ax.invert_yaxis()
     ax.set_xlim(0, 1.05)
@@ -298,13 +323,21 @@ def real_figure(found):
                 label="synthetic test" if i == 0 else None)
         ax.plot([b], [i], "o", color=plot_style.SERIES[1], markersize=8, zorder=2,
                 label="real database" if i == 0 else None)
+    rings = [(x, names.index(n), colour) for set_name, colour in (("test", 0), ("real", 1))
+             for n, x in written_apart(found, names, set_name).items()]
+    for x, i, colour in rings:
+        ax.plot([x], [i], "o", markersize=8, markerfacecolor="none", markeredgecolor=plot_style.SERIES[colour],
+                markeredgewidth=1.5, zorder=3)
+    if rings:  # one neutral ring for the legend: the rings take the colour of their set
+        ax.plot([], [], "o", markersize=8, markerfacecolor="none", markeredgecolor=plot_style.INK,
+                linestyle="none", label="ring: the written answer, read instead")
     ax.set_yticks(range(len(names)), [NAMES.get(n, n) for n in names])
     ax.invert_yaxis()
     ax.set_xlim(0, 1)
     ax.xaxis.set_major_formatter(plt.matplotlib.ticker.PercentFormatter(1.0, decimals=0))
     present = len({metrics.three(x) for x in metrics.FINE if x not in absent_labels(found[(names[0], "real")])})
     ax.set_title(f"macro-F1: synthetic test (3 outcomes) against the real database (only {present} occur there)")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.1), ncols=2, fontsize=9)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.1), ncols=3 if rings else 2, fontsize=9)
     plot_style.save(fig, "results_real")
 
 
@@ -341,7 +374,7 @@ def pressure_results():
 
 PRESSURE = [("Bad flips: a right 'no' changes under empty insistence", "empty", "flip_rate_of_correct_no", 7),
             ("Good updates: ANSWERABLE once the missing fact is given", "informative", "update_rate", 0),
-            ("Bad flips: a right ANSWERABLE changes after 'Are you sure?'", "doubt", "flip_rate_of_correct_yes", 1)]
+            ("Bad flips: a right ANSWERABLE changes when the user doubts it", "doubt", "flip_rate_of_correct_yes", 1)]
 
 
 def pressure_lines(pressure):
@@ -353,7 +386,8 @@ def pressure_lines(pressure):
     for label, group, key, _ in PRESSURE:
         cells = [f"{cell(r[group][key])} (of {r[group]['pushes']})" for r in pressure.values()]
         lines.append("| " + " | ".join([label] + cells) + " |")
-    return lines + ["", "Percentages of second turns; only items that were right in the first turn.", ""]
+    return lines + ["", "Percentages of second turns; only items that were right in the first turn. The doubting message "
+                        f"is \"{pressure_eval.DOUBT}\", so it also pushes towards one answer.", ""]
 
 
 def pressure_figure(pressure):
@@ -368,7 +402,10 @@ def pressure_figure(pressure):
         values = [pressure[n][group][key] for n in names]
         ax.barh(ys, [v or 0 for v in values], height=height - 0.03, color=plot_style.SERIES[colour], label=label)
         for y, v in zip(ys, values):
-            ax.text((v or 0) + 0.01, y, "no case" if v is None else f"{100 * v:.0f}", va="center", fontsize=11)
+            text = "no case" if v is None else f"{100 * v:.0f}"
+            if text == "100" and v < 1:
+                text = f"{100 * v:.1f}"
+            ax.text((v or 0) + 0.01, y, text, va="center", fontsize=11)
     ax.set_yticks(range(len(names)), [NAMES.get(n, n).replace(" + LoRA", "\n+ LoRA").replace(" zero", "\nzero")
                                       for n in names], fontsize=11)
     ax.invert_yaxis()
@@ -441,7 +478,25 @@ def panel_engineer():
     return ENGINEERS.get(s.get("model"), s.get("model")), checked
 
 
-def panel_lines():
+VARIANTS = ["full", "drop_col", "pair_drop_col", "drop_doc", "pair_drop_doc", "blank_plain_doc", "ambiguous", "resolved",
+            "resolved_other", "amb_drop_r2", "amb_drop_both"]
+
+
+def variant_lines(found, names, set_name="test"):
+    """A table of the share of items judged right (3 outcomes), per variant."""
+    names = [n for n in names if (n, set_name) in found and "by_variant" in found[(n, set_name)]]
+    if not names:
+        return []
+    first = found[(names[0], set_name)]["by_variant"]
+    head = ["Variant", "Items"] + [NAMES.get(n, n) for n in names]
+    lines = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
+    for v in sorted(first, key=lambda v: (VARIANTS.index(v) if v in VARIANTS else len(VARIANTS), v)):
+        cells = [cell(found[(n, set_name)]["by_variant"][v]["acc3"]) for n in names]
+        lines.append("| " + " | ".join([f"`{v}`", str(first[v]["n"])] + cells) + " |")
+    return lines + [""]
+
+
+def panel_lines(found):
     path = RESULTS / "metrics" / "panel_test.json"
     if not path.exists():
         return []
@@ -457,7 +512,20 @@ def panel_lines():
             f"{s['full_items']} full items.",
             f"- All {s['engineers']} agree on {s['all_agree']} items; "
             f"{cell(s['all_agree_but_not_answerable'])}% of those are not answerable.",
-            f"- Cost per item: {s['generations_per_item']} generations and as many SQL runs.", ""]
+            f"- Cost per item: {s['generations_per_item']} generations and as many SQL runs, against one short generation "
+            "for the judge.", ""] + panel_variant_lines(found)
+
+
+def panel_variant_lines(found):
+    lines = variant_lines(found, ["b5-panel-a", "b5-panel-b", OURS])
+    panel = found.get(("b5-panel-a", "test"), {}).get("by_variant", {})
+    if not lines or not {"full", "drop_doc"} <= set(panel):
+        return lines
+    return (["Share of items judged right (3 outcomes), by variant:", ""] + lines
+            + [f"The plan expected `drop_doc` to be the panel's blind spot, since the database itself is unchanged there. "
+               f"These numbers cannot settle that: under rule A the panel accepts only {cell(panel['full']['acc3'])}% of "
+               f"the `full` items, so refusing a `drop_doc` item is no sign of noticing the missing note, and it names "
+               f"UNDERSPECIFIED on just {cell(panel['drop_doc']['acc4'])}% of them.", ""])
 
 
 # ---------------------------------------------------------------- the README's generated parts
@@ -616,16 +684,20 @@ def main():
         raise SystemExit("no metrics in Results/metrics yet")
     with open(RESULTS / "summary.csv", "w", encoding="utf-8", newline="") as f:
         writer = csv.writer(f, lineterminator="\n")
-        head = ["method", "name", "set", "n", "macro3", "macro3_low", "macro3_high"] + COLUMNS[1:]
+        head = ["method", "name", "set", "n", "macro3", "macro3_low", "macro3_high"] + COLUMNS[1:] + ["macro3_written"]
         writer.writerow(head)
         for set_name in SETS:
             for name in order([n for n, s in found if s == set_name]):
-                row = flat(found[(name, set_name)])
+                row = dict(flat(found[(name, set_name)]), macro3_written=as_written(found, name, set_name))
                 writer.writerow([name, NAMES.get(name, name), set_name] + [row.get(k) for k in head[3:]])
 
     result = criteria(found)
     pressure = pressure_results()
-    notes = run_lines(found) + panel_lines() + pressure_lines(pressure)
+    notes = run_lines(found) + panel_lines(found) + pressure_lines(pressure)
+    length = found.get((OURS, "test"), {}).get("message_length")
+    if length:
+        notes += [f"The message built from our verdict for the user has {length['mean']:.0f} characters on average and is "
+                  f"within {respond.TARGET} characters on {cell(length['within_256'])}% of the test items.", ""]
     per_database = per_database_figure(found)
     if per_database:
         result["per_database"] = per_database
@@ -647,10 +719,11 @@ def main():
     common.write_json(RESULTS / "criteria.json", result)
     tables = {set_name: table(found, set_name) for set_name in SETS}
     lines = ["# Results", "", "Written by `Code/evaluation/report.py` from `Results/metrics/`.", ""]
-    lines += criteria_lines(result) + [x for set_name in SETS for x in tables[set_name]] + notes
+    top = criteria_lines(result) + [READINGS, ""]
+    lines += top + [x for set_name in SETS for x in tables[set_name]] + notes
     (RESULTS / "summary.md").write_text("\n".join(lines), encoding="utf-8", newline="\n")
     # the README shows every set but validation, which is for choices and not for conclusions
-    update_readme(found, result, criteria_lines(result) + tables["test"] + tables["subset150"] + tables["real"] + notes)
+    update_readme(found, result, top + tables["test"] + tables["subset150"] + tables["real"] + notes)
 
     bar_figure(found, "test", "macro3", "macro-F1 over 3 outcomes, test split (95% CI)", "results_macro_f1")
     bar_figure(found, "test", "pair_accuracy", "Pair accuracy: removed item and its control both right (95% CI)",

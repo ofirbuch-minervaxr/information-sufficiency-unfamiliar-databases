@@ -1,0 +1,212 @@
+{
+  "n": 864,
+  "macro3": 0.27675036624576455,
+  "macro4": 0.2075627746843234,
+  "f1": {
+    "ANSWERABLE": 0.6958637469586375,
+    "AMBIGUOUS": 0.13438735177865613,
+    "UNDERSPECIFIED": 0.0,
+    "NOT_PRESENT": 0.0
+  },
+  "f1_3": {
+    "ANSWERABLE": 0.6958637469586375,
+    "AMBIGUOUS": 0.13438735177865613,
+    "NOT_ANSWERABLE": 0.0
+  },
+  "false_sufficient": 0.8514588859416445,
+  "over_refusal": 0.11909650924024641,
+  "acc3": 0.5162037037037037,
+  "acc4": 0.5162037037037037,
+  "invalid_rate": 0.010416666666666666,
+  "confusion": {
+    "ANSWERABLE": {
+      "ANSWERABLE": 429,
+      "AMBIGUOUS": 53,
+      "UNDERSPECIFIED": 0,
+      "NOT_PRESENT": 0,
+      "INVALID": 5
+    },
+    "AMBIGUOUS": {
+      "ANSWERABLE": 127,
+      "AMBIGUOUS": 17,
+      "UNDERSPECIFIED": 0,
+      "NOT_PRESENT": 0,
+      "INVALID": 0
+    },
+    "UNDERSPECIFIED": {
+      "ANSWERABLE": 62,
+      "AMBIGUOUS": 9,
+      "UNDERSPECIFIED": 0,
+      "NOT_PRESENT": 0,
+      "INVALID": 1
+    },
+    "NOT_PRESENT": {
+      "ANSWERABLE": 128,
+      "AMBIGUOUS": 30,
+      "UNDERSPECIFIED": 0,
+      "NOT_PRESENT": 0,
+      "INVALID": 3
+    }
+  },
+  "label_key": "generated",
+  "base_questions": 181,
+  "pair_accuracy": 0.0,
+  "pairs": 180,
+  "pair_accuracy_fine": 0.0,
+  "ci": {
+    "macro3": [
+      0.25164968247055153,
+      0.3054336114874845
+    ],
+    "macro4": [
+      0.18873726185291365,
+      0.2290752086156134
+    ],
+    "false_sufficient": [
+      0.8051852559205501,
+      0.8948788976353835
+    ],
+    "over_refusal": [
+      0.0767551991594821,
+      0.16699440618760478
+    ],
+    "pair_accuracy": [
+      0.0,
+      0.0
+    ]
+  },
+  "missing_match": {},
+  "valid_json_rate": 0.9895833333333334,
+  "message_length": {
+    "mean": 54.376157407407405,
+    "within_256": 1.0,
+    "within_512": 1.0
+  },
+  "by_variant": {
+    "amb_drop_both": {
+      "n": 53,
+      "acc3": 0.0,
+      "acc4": 0.0
+    },
+    "amb_drop_r2": {
+      "n": 51,
+      "acc3": 0.8627450980392157,
+      "acc4": 0.8627450980392157
+    },
+    "ambiguous": {
+      "n": 72,
+      "acc3": 0.1111111111111111,
+      "acc4": 0.1111111111111111
+    },
+    "blank_plain_doc": {
+      "n": 75,
+      "acc3": 0.8266666666666667,
+      "acc4": 0.8266666666666667
+    },
+    "drop_col": {
+      "n": 108,
+      "acc3": 0.0,
+      "acc4": 0.0
+    },
+    "drop_doc": {
+      "n": 72,
+      "acc3": 0.0,
+      "acc4": 0.0
+    },
+    "full": {
+      "n": 109,
+      "acc3": 0.8623853211009175,
+      "acc4": 0.8623853211009175
+    },
+    "pair_drop_col": {
+      "n": 108,
+      "acc3": 0.8981481481481481,
+      "acc4": 0.8981481481481481
+    },
+    "pair_drop_doc": {
+      "n": 72,
+      "acc3": 0.8888888888888888,
+      "acc4": 0.8888888888888888
+    },
+    "resolved": {
+      "n": 72,
+      "acc3": 0.9444444444444444,
+      "acc4": 0.9444444444444444
+    },
+    "resolved_other": {
+      "n": 72,
+      "acc3": 0.125,
+      "acc4": 0.125
+    }
+  },
+  "by_database": {
+    "brokerage": {
+      "n": 98,
+      "macro3": 0.2448979591836735,
+      "false_sufficient": 0.8863636363636364,
+      "over_refusal": 0.0
+    },
+    "credit_union": {
+      "n": 96,
+      "macro3": 0.2716049382716049,
+      "false_sufficient": 0.8571428571428571,
+      "over_refusal": 0.14814814814814814
+    },
+    "freight_forwarder": {
+      "n": 99,
+      "macro3": 0.23943661971830987,
+      "false_sufficient": 0.8333333333333334,
+      "over_refusal": 0.10526315789473684
+    },
+    "fulfilment_warehouse": {
+      "n": 101,
+      "macro3": 0.2642986152919928,
+      "false_sufficient": 0.9318181818181818,
+      "over_refusal": 0.07017543859649122
+    },
+    "leave_payroll": {
+      "n": 95,
+      "macro3": 0.3640059127864006,
+      "false_sufficient": 0.6410256410256411,
+      "over_refusal": 0.25
+    },
+    "motor_insurance": {
+      "n": 95,
+      "macro3": 0.23671497584541065,
+      "false_sufficient": 0.9024390243902439,
+      "over_refusal": 0.09259259259259259
+    },
+    "parcel_courier": {
+      "n": 95,
+      "macro3": 0.324468085106383,
+      "false_sufficient": 0.8780487804878049,
+      "over_refusal": 0.05555555555555555
+    },
+    "recruiting": {
+      "n": 93,
+      "macro3": 0.21890547263681592,
+      "false_sufficient": 0.9302325581395349,
+      "over_refusal": 0.12
+    },
+    "staff_training": {
+      "n": 92,
+      "macro3": 0.2491507901343967,
+      "false_sufficient": 0.7804878048780488,
+      "over_refusal": 0.23529411764705882
+    }
+  },
+  "run": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "prompt": "b8_practiq.md",
+    "max_new_tokens": 12,
+    "longest_prompt_tokens": 1487,
+    "seconds": 55.8,
+    "peak_vram_gb": 3.95,
+    "predictions": "Results/predictions/b8-practiq.test.jsonl",
+    "name": "b8-practiq",
+    "set": "test",
+    "commit": "177c4c4",
+    "date": "2026-12-07"
+  }
+}

@@ -113,11 +113,20 @@ choose NOT_ANSWERABLE); we found it on validation, fixed it and reran everything
 
 **25. Is the panel of three a fair comparison?**
 No, and we say so: it runs SQL, so it sees every row, while the judge sees a description. It answers a different
-question: can agreement between attempts replace a trained judge?
+question: can agreement between attempts replace a trained judge? With small untrained engineers it cannot: macro-F1
+36.6 against our 70.1.
+*If asked why so weak:* one engineer's SQL is right on under a third of the answerable questions, so the panel mostly
+refuses. Stronger engineers would likely do much better; we did not test that.
+*If asked where it beats us:* on removed columns it is "right" more often (85.2% against 69.4%, rule A), but it refuses
+most answerable items too (it accepts only 25.7% of the full ones), so this is no real strength.
 
 **26. What does the pressure test measure?**
 Whether a right verdict survives empty insistence, and whether it changes when the user gives the missing fact. Both
 directions are needed; never changing is not a virtue.
+*What we found:* our model gives in often. Empty insistence changes 57.6% of its right "no" verdicts, and "Are you
+sure? I don't think that can be answered." changes almost every right "yes" (99.8%); it also updates on real
+information (96.6%). So it follows the user. No training example has a second turn; training with push-back is the
+next step.
 
 **27. What are the main limits?**
 Synthetic databases written by one model family; one real database without UNDERSPECIFIED items; BIRD may be in the
