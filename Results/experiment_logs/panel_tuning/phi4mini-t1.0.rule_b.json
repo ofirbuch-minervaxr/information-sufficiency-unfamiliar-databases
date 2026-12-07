@@ -1,0 +1,186 @@
+{
+  "n": 315,
+  "macro3": 0.34719214775735713,
+  "macro4": 0.2617013003605015,
+  "f1": {
+    "ANSWERABLE": 0.3651452282157676,
+    "AMBIGUOUS": 0.1927710843373494,
+    "UNDERSPECIFIED": 0.15555555555555556,
+    "NOT_PRESENT": 0.3333333333333333
+  },
+  "f1_3": {
+    "ANSWERABLE": 0.3651452282157676,
+    "AMBIGUOUS": 0.1927710843373494,
+    "NOT_ANSWERABLE": 0.48366013071895425
+  },
+  "false_sufficient": 0.10606060606060606,
+  "over_refusal": 0.7595628415300546,
+  "acc3": 0.4,
+  "acc4": 0.30158730158730157,
+  "invalid_rate": 0.0,
+  "confusion": {
+    "ANSWERABLE": {
+      "ANSWERABLE": 44,
+      "AMBIGUOUS": 24,
+      "UNDERSPECIFIED": 30,
+      "NOT_PRESENT": 85,
+      "INVALID": 0
+    },
+    "AMBIGUOUS": {
+      "ANSWERABLE": 7,
+      "AMBIGUOUS": 8,
+      "UNDERSPECIFIED": 12,
+      "NOT_PRESENT": 21,
+      "INVALID": 0
+    },
+    "UNDERSPECIFIED": {
+      "ANSWERABLE": 2,
+      "AMBIGUOUS": 1,
+      "UNDERSPECIFIED": 7,
+      "NOT_PRESENT": 16,
+      "INVALID": 0
+    },
+    "NOT_PRESENT": {
+      "ANSWERABLE": 5,
+      "AMBIGUOUS": 2,
+      "UNDERSPECIFIED": 15,
+      "NOT_PRESENT": 36,
+      "INVALID": 0
+    }
+  },
+  "label_key": "scored",
+  "base_questions": 63,
+  "pair_accuracy": 0.26153846153846155,
+  "pairs": 65,
+  "pair_accuracy_fine": 0.15384615384615385,
+  "ci": {
+    "macro3": [
+      0.2825080171488304,
+      0.4047755378207569
+    ],
+    "macro4": [
+      0.20500884079102596,
+      0.31594106492963964
+    ],
+    "false_sufficient": [
+      0.05925925925925926,
+      0.15626166044776113
+    ],
+    "over_refusal": [
+      0.6591915118002508,
+      0.8489634252793297
+    ],
+    "pair_accuracy": [
+      0.15381944444444445,
+      0.37504528985507224
+    ]
+  },
+  "missing_match": {
+    "AMBIGUOUS": {
+      "hit": 1,
+      "n": 48,
+      "share": 0.020833333333333332
+    },
+    "NOT_PRESENT": {
+      "hit": 28,
+      "n": 58,
+      "share": 0.4827586206896552
+    },
+    "UNDERSPECIFIED": {
+      "hit": 0,
+      "n": 26,
+      "share": 0.0
+    }
+  },
+  "by_variant": {
+    "amb_drop_both": {
+      "n": 19,
+      "acc3": 0.8947368421052632,
+      "acc4": 0.42105263157894735
+    },
+    "amb_drop_r2": {
+      "n": 24,
+      "acc3": 0.125,
+      "acc4": 0.125
+    },
+    "ambiguous": {
+      "n": 24,
+      "acc3": 0.25,
+      "acc4": 0.25
+    },
+    "blank_plain_doc": {
+      "n": 31,
+      "acc3": 0.2903225806451613,
+      "acc4": 0.2903225806451613
+    },
+    "drop_col": {
+      "n": 39,
+      "acc3": 0.8717948717948718,
+      "acc4": 0.717948717948718
+    },
+    "drop_doc": {
+      "n": 26,
+      "acc3": 0.8846153846153846,
+      "acc4": 0.2692307692307692
+    },
+    "full": {
+      "n": 39,
+      "acc3": 0.2564102564102564,
+      "acc4": 0.2564102564102564
+    },
+    "pair_drop_col": {
+      "n": 39,
+      "acc3": 0.28205128205128205,
+      "acc4": 0.28205128205128205
+    },
+    "pair_drop_doc": {
+      "n": 26,
+      "acc3": 0.3076923076923077,
+      "acc4": 0.3076923076923077
+    },
+    "resolved": {
+      "n": 24,
+      "acc3": 0.125,
+      "acc4": 0.125
+    },
+    "resolved_other": {
+      "n": 24,
+      "acc3": 0.08333333333333333,
+      "acc4": 0.08333333333333333
+    }
+  },
+  "by_database": {
+    "city_hotels": {
+      "n": 107,
+      "macro3": 0.3687418850817544,
+      "false_sufficient": 0.13043478260869565,
+      "over_refusal": 0.7704918032786885
+    },
+    "event_venues": {
+      "n": 103,
+      "macro3": 0.39365079365079364,
+      "false_sufficient": 0.11904761904761904,
+      "over_refusal": 0.639344262295082
+    },
+    "property_management": {
+      "n": 105,
+      "macro3": 0.25966625966625967,
+      "false_sufficient": 0.06818181818181818,
+      "over_refusal": 0.8688524590163934
+    }
+  },
+  "run": {
+    "model": "microsoft/Phi-4-mini-instruct",
+    "revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+    "rule": "b",
+    "engineers": 3,
+    "temperature": 1.0,
+    "seed": 1,
+    "seconds": 401.0,
+    "predictions": "Results/predictions/b5-tune-b.val.jsonl",
+    "name": "b5-tune-b",
+    "set": "val",
+    "commit": "11f8d07",
+    "date": "2026-12-07"
+  }
+}

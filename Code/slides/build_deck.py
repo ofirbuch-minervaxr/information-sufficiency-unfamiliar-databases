@@ -350,10 +350,13 @@ def our_ideas(n, story):
             if r:
                 rows.append(r[:4])
         s.table(0.9, 1.45, 5.5, rows, [2.5, 0.95, 1.1, 0.95], 12.5, row_h=0.4)
+        engineer, checked = report.panel_engineer()
         s.card(0.9, 3.35, 5.5, 1.95,
-               [f"One engineer's SQL is right on {pct(p['one_engineer_right_on_full_items'])}% of full items.",
-                f"All {p['engineers']} agree on {p['all_agree']} items, and {pct(p['all_agree_but_not_answerable'])}% "
-                "of those are not answerable.", "The panel sees every row; our judge only a description."], 14)
+               [f"Engineers: {engineer}" + ("" if checked is None else
+                                            f" (Qwen 1.5B was right on only {pct(checked)}% in a check)") + ".",
+                f"One engineer's SQL is right on {pct(p['one_engineer_right_on_full_items'])}% of full items.",
+                f"All {p['engineers']} agree on {p['all_agree']} items; {pct(p['all_agree_but_not_answerable'])}% "
+                "of those are not answerable.", "The panel sees every row; our judge only a description."], 13)
     else:
         s.card(0.9, 1.45, 5.5, 3.85, ["**Panel of three** (not measured yet)", "Three sampled SQL attempts; agreement = "
                "answerable, disagreement = ambiguous, all decline = not answerable."], 15)

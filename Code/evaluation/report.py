@@ -427,13 +427,32 @@ def run_lines(found):
     return lines + [""]
 
 
+ENGINEERS = {"qwen15": "Qwen2.5-1.5B", "phi4mini": "Phi-4-mini"}
+
+
+def panel_engineer():
+    """(name of the engineer model of the test panel, the small model's share of right SQL in the validation check or
+    None). The build plan hands the panel to a bigger model when the small one is right on under half of full items."""
+    s = common.read_json(RESULTS / "metrics" / "panel_test.json")
+    small = RESULTS / "experiment_logs" / "panel_tuning" / "qwen15-t0.7.stats.json"
+    checked = None
+    if s.get("model") != "qwen15" and small.exists():
+        checked = common.read_json(small)["one_engineer_right_on_full_items"]
+    return ENGINEERS.get(s.get("model"), s.get("model")), checked
+
+
 def panel_lines():
     path = RESULTS / "metrics" / "panel_test.json"
     if not path.exists():
         return []
     s = common.read_json(path)
+    engineer, checked = panel_engineer()
+    why = ("" if checked is None else
+           f" (Qwen2.5-1.5B engineers were right on only {cell(checked)}% of the validation split's full items, under "
+           "the plan's 50%, so a bigger model writes the SQL)")
     return ["## Panel of three (test split)", "",
-            "The panel runs SQL on the database, so unlike the judge it sees every row.", "",
+            f"Three sampled {engineer} answers at temperature {s['temperature']}, chosen on validation{why}. The panel "
+            "runs SQL on the database, so unlike the judge it sees every row.", "",
             f"- One engineer's SQL gives the right result on {cell(s['one_engineer_right_on_full_items'])}% of "
             f"{s['full_items']} full items.",
             f"- All {s['engineers']} agree on {s['all_agree']} items; "

@@ -169,7 +169,7 @@ def main():
     single = sum(v[0] == "result" and spec_lib.same_result(v[1], gold[r["id"]]) for r, vs in full for v in vs)
     agree = [r for r, vs in zip(rows, votes)
              if all(v[0] == "result" for v in vs) and distinct_results(vs) == 1]
-    stats = {"split": args.split, "engineers": args.engineers, "temperature": args.temperature,
+    stats = {"split": args.split, "model": args.model, "engineers": args.engineers, "temperature": args.temperature,
              "one_engineer_right_on_full_items": single / max(1, args.engineers * len(full)), "full_items": len(full),
              "all_agree": len(agree),
              "all_agree_but_not_answerable": sum(r["label"] != "ANSWERABLE" for r in agree) / max(1, len(agree)),

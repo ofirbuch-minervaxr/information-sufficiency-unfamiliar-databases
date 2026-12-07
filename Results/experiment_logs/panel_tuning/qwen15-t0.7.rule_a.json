@@ -1,0 +1,186 @@
+{
+  "n": 315,
+  "macro3": 0.3169621234137363,
+  "macro4": 0.2172578828828829,
+  "f1": {
+    "ANSWERABLE": 0.2702702702702703,
+    "AMBIGUOUS": 0.26126126126126126,
+    "UNDERSPECIFIED": 0.0,
+    "NOT_PRESENT": 0.3375
+  },
+  "f1_3": {
+    "ANSWERABLE": 0.2702702702702703,
+    "AMBIGUOUS": 0.26126126126126126,
+    "NOT_ANSWERABLE": 0.41935483870967744
+  },
+  "false_sufficient": 0.06818181818181818,
+  "over_refusal": 0.8360655737704918,
+  "acc3": 0.3111111111111111,
+  "acc4": 0.273015873015873,
+  "invalid_rate": 0.0,
+  "confusion": {
+    "ANSWERABLE": {
+      "ANSWERABLE": 30,
+      "AMBIGUOUS": 103,
+      "UNDERSPECIFIED": 0,
+      "NOT_PRESENT": 50,
+      "INVALID": 0
+    },
+    "AMBIGUOUS": {
+      "ANSWERABLE": 6,
+      "AMBIGUOUS": 29,
+      "UNDERSPECIFIED": 0,
+      "NOT_PRESENT": 13,
+      "INVALID": 0
+    },
+    "UNDERSPECIFIED": {
+      "ANSWERABLE": 1,
+      "AMBIGUOUS": 13,
+      "UNDERSPECIFIED": 0,
+      "NOT_PRESENT": 12,
+      "INVALID": 0
+    },
+    "NOT_PRESENT": {
+      "ANSWERABLE": 2,
+      "AMBIGUOUS": 29,
+      "UNDERSPECIFIED": 0,
+      "NOT_PRESENT": 27,
+      "INVALID": 0
+    }
+  },
+  "label_key": "scored",
+  "base_questions": 63,
+  "pair_accuracy": 0.046153846153846156,
+  "pairs": 65,
+  "pair_accuracy_fine": 0.015384615384615385,
+  "ci": {
+    "macro3": [
+      0.2653594743682831,
+      0.3668002304920462
+    ],
+    "macro4": [
+      0.1773624886229246,
+      0.25684134827894395
+    ],
+    "false_sufficient": [
+      0.025418387694060678,
+      0.11512876655197571
+    ],
+    "over_refusal": [
+      0.7540983606557377,
+      0.9085714285714286
+    ],
+    "pair_accuracy": [
+      0.0,
+      0.1
+    ]
+  },
+  "missing_match": {
+    "AMBIGUOUS": {
+      "hit": 1,
+      "n": 48,
+      "share": 0.020833333333333332
+    },
+    "NOT_PRESENT": {
+      "hit": 9,
+      "n": 58,
+      "share": 0.15517241379310345
+    },
+    "UNDERSPECIFIED": {
+      "hit": 0,
+      "n": 26,
+      "share": 0.0
+    }
+  },
+  "by_variant": {
+    "amb_drop_both": {
+      "n": 19,
+      "acc3": 0.42105263157894735,
+      "acc4": 0.42105263157894735
+    },
+    "amb_drop_r2": {
+      "n": 24,
+      "acc3": 0.08333333333333333,
+      "acc4": 0.08333333333333333
+    },
+    "ambiguous": {
+      "n": 24,
+      "acc3": 0.625,
+      "acc4": 0.625
+    },
+    "blank_plain_doc": {
+      "n": 31,
+      "acc3": 0.16129032258064516,
+      "acc4": 0.16129032258064516
+    },
+    "drop_col": {
+      "n": 39,
+      "acc3": 0.48717948717948717,
+      "acc4": 0.48717948717948717
+    },
+    "drop_doc": {
+      "n": 26,
+      "acc3": 0.46153846153846156,
+      "acc4": 0.0
+    },
+    "full": {
+      "n": 39,
+      "acc3": 0.2564102564102564,
+      "acc4": 0.2564102564102564
+    },
+    "pair_drop_col": {
+      "n": 39,
+      "acc3": 0.1282051282051282,
+      "acc4": 0.1282051282051282
+    },
+    "pair_drop_doc": {
+      "n": 26,
+      "acc3": 0.19230769230769232,
+      "acc4": 0.19230769230769232
+    },
+    "resolved": {
+      "n": 24,
+      "acc3": 0.125,
+      "acc4": 0.125
+    },
+    "resolved_other": {
+      "n": 24,
+      "acc3": 0.5833333333333334,
+      "acc4": 0.5833333333333334
+    }
+  },
+  "by_database": {
+    "city_hotels": {
+      "n": 107,
+      "macro3": 0.35272781108890366,
+      "false_sufficient": 0.13043478260869565,
+      "over_refusal": 0.8032786885245902
+    },
+    "event_venues": {
+      "n": 103,
+      "macro3": 0.32169638271333184,
+      "false_sufficient": 0.047619047619047616,
+      "over_refusal": 0.7704918032786885
+    },
+    "property_management": {
+      "n": 105,
+      "macro3": 0.2648570648570649,
+      "false_sufficient": 0.022727272727272728,
+      "over_refusal": 0.9344262295081968
+    }
+  },
+  "run": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "rule": "a",
+    "engineers": 3,
+    "temperature": 0.7,
+    "seed": 1,
+    "seconds": 309.2,
+    "predictions": "Results/predictions/b5-panel-a.val.jsonl",
+    "name": "b5-panel-a",
+    "set": "val",
+    "commit": "11f8d07",
+    "date": "2026-12-07"
+  }
+}
