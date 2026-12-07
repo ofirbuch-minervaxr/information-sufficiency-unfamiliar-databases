@@ -1,7 +1,7 @@
 """LoRA fine-tuning of a small instruction model on the train split (plain PyTorch loop).
 
 Usage (from the repository root):
-  python Code/training/train_lora.py --data Data/processed/suff_v1.jsonl --out runs/t1_seed1 --seed 1
+  python Code/training/train_lora.py --data Data/processed/suff_v1.jsonl --out runs/t1-seed1 --seed 1
 
 The loss is taken on the answer tokens only. Settings come from Code/configs/lora_qwen15.json.
 An adapter is saved after every epoch (runs/<name>/epoch<k>) and the reported one is the last epoch.
