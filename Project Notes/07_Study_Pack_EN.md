@@ -179,9 +179,11 @@ The four fixed continuations start the JSON: ANSWERABLE, AMBIGUOUS, NOT_ANSWERAB
 
 **Why score.** No model loses points for bad formatting, so untrained and trained models are compared fairly. The probability of ANSWERABLE can be thresholded.
 
+**A trap we fell into.** A scored string must end where a token of a real answer ends. Our first strings stopped between the closing quote and the comma of `"reason": "NOT_PRESENT",`, which the tokeniser writes as one token, so even a correct model gave them almost no probability. We noticed because the written labels disagreed with the scored ones. Every run now checks the boundary and prints how often the two readings agree.
+
 **Threshold tuning (B2t).** An untrained model may lean to "yes". B2t keeps the model but moves the threshold, chosen on validation. If fine-tuning only moved the model's prior, B2t would catch up. **Pair accuracy** shows the difference best: a threshold moves both items of a pair the same way, so it helps a pair only if the model already scored the two items differently.
 
-**What we saw with the untrained model.** It labels every question ANSWERABLE, both when scored and when writing freely, even when its own "missing" field names a missing thing. That is the "answers anyway" behaviour of Sufficient Context.
+**What we saw with the untrained model.** On our synthetic databases it calls nearly every question ANSWERABLE, both when scored and when writing freely, and more than half of the time it does so for an unanswerable question its own "missing" field still names something as missing (in the cases we read, the wrong thing). That is the "answers anyway" behaviour of Sufficient Context. On the real database it refuses far more often, so a threshold tuned on our validation split does not carry over there.
 
 **An unreadable reply** is its own outcome, INVALID: on an unanswerable item it counts as false-sufficient, on an answerable one as over-refusal.
 
@@ -287,7 +289,7 @@ Their prompt is one of our baselines (B8).
 **Then the other tables**
 
 - **150-item subset:** the only place to compare with Claude. Never compare a full-test number with a subset number.
-- **Real database:** how much is lost moving from our data to someone else's. Note it has no UNDERSPECIFIED items.
+- **Real database:** does the gain survive on someone else's data? Compare rows within this table only: it has no AMBIGUOUS and no UNDERSPECIFIED items. The untrained model does much better there than on ours, so our lead in macro-F1 is small (the intervals overlap) while the lead in pair accuracy is clear.
 - **Preregistered criteria:** which of H1 to H7 passed. A failed one is a result, not a bug to hide.
 - **Per database:** a good average can hide one bad domain.
 

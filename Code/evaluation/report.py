@@ -29,7 +29,8 @@ NAMES = {
     "b0-always-answerable": "Always ANSWERABLE", "b0-majority": "Majority label",
     "b1-question": "Probe: question only", "b1-context": "Probe: context only", "b1-length": "Probe: lengths only",
     "b2-zero-qwen15": "Qwen 1.5B zero-shot", "b2t-qwen15": "Qwen 1.5B zero-shot, tuned threshold",
-    "b3-fewshot-qwen15": "Qwen 1.5B 4-shot", "b4-claude-sonnet": "Claude Sonnet (150 subset)",
+    "b3-fewshot-qwen15": "Qwen 1.5B 4-shot", "b3t-qwen15": "Qwen 1.5B 4-shot, tuned threshold (added later)",
+    "b4-claude-sonnet": "Claude Sonnet (150 subset)",
     "b5-panel-a": "Panel of three, rule A", "b5-panel-b": "Panel of three, rule B",
     "b6-phi4-mini": "Phi-4-mini zero-shot", "b7-objectivity": "Objectivity instructions only",
     "b8-vanna": "Product prompt (Vanna)", "b8-practiq": "PRACTIQ-style prompt",
@@ -219,7 +220,8 @@ def tradeoff_figure(found, set_name="test"):
         r = found[(n, set_name)]
         ax.plot([r["over_refusal"]], [r["false_sufficient"]], "o", color=colour, markersize=8,
                 markeredgecolor=plot_style.SURFACE, markeredgewidth=2)
-    for n, marker in (("b2t-qwen15", "D"), ("b5-panel-a", "s"), ("b5-panel-b", "^"), ("b6-phi4-mini", "v")):
+    for n, marker in (("b2t-qwen15", "D"), ("b3t-qwen15", "P"), ("b5-panel-a", "s"), ("b5-panel-b", "^"),
+                      ("b6-phi4-mini", "v")):
         r = found.get((n, set_name))
         if r:  # single decisions without a curve: one grey shape each, named in the legend
             ax.plot([r["over_refusal"]], [r["false_sufficient"]], marker, color=DARK_GREY, markersize=8,
@@ -382,7 +384,8 @@ def put_block(text, name, body):
 
 
 def headline_block(found, result):
-    wanted = [(OURS, "test"), (result.get("reference"), "test"), ("b1-question", "test"), (OURS, "subset150"),
+    wanted = [(OURS, "test"), (result.get("reference"), "test"), ("b3t-qwen15", "test"), ("b1-question", "test"),
+              (OURS, "subset150"),
               ("b4-claude-sonnet", "subset150")]
     rows = ["| Method | Items | macro-F1 (3 outcomes) | False-sufficient | Over-refusal |", "|---|---|---|---|---|"]
     for name, set_name in wanted:
@@ -528,6 +531,13 @@ def main():
         result["per_database"] = per_database
         notes += [f"Ours has the higher macro-F1 than the reference in {per_database['databases_where_ours_is_higher']} "
                   f"of {per_database['databases']} test databases.", ""]
+    stronger, ours = found.get(("b3t-qwen15", "test")), found.get((OURS, "test"))
+    if stronger and ours:
+        result["against_b3t"] = {"macro3": ours["macro3"] - stronger["macro3"],
+                                 "pair_accuracy": ours["pair_accuracy"] - stronger["pair_accuracy"]}
+        notes += ["Against the 4-shot answers with a tuned threshold (added after the freeze, so not the reference), ours "
+                  f"differs by {100 * result['against_b3t']['macro3']:+.1f} points of macro-F1 and "
+                  f"{100 * result['against_b3t']['pair_accuracy']:+.1f} points of pair accuracy.", ""]
     frozen = RESULTS / "preregistration.json"
     if frozen.exists() and common.DATA.exists():
         same = (common.read_json(frozen)["splits"]["test"]["sha256"]

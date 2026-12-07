@@ -1,6 +1,6 @@
 {
   "data_sha256": "ffb60b8f1f9fc31a10799d4c4ce93e1e9250dd248181d6925cebc78b98f0877c",
-  "commit": "3299654",
+  "commit": "a5c7037",
   "sanity": {
     "items": 3018,
     "missing_fields": 0,
@@ -482,17 +482,17 @@
     "methods": {
       "b2-zero-qwen15": {
         "acc3": 0.5666666666666667,
-        "macro3": 0.24113475177304966,
+        "macro3": 0.2562163635125008,
         "by_variant_acc3": {
           "amb_drop_both": 0.0,
           "amb_drop_r2": 1.0,
           "ambiguous": 0.0,
           "blank_plain_doc": 1.0,
-          "drop_col": 0.0,
+          "drop_col": 0.05263157894736842,
           "drop_doc": 0.0,
           "full": 1.0,
           "pair_drop_col": 1.0,
-          "pair_drop_doc": 1.0,
+          "pair_drop_doc": 0.9166666666666666,
           "resolved": 1.0,
           "resolved_other": 0.0
         }
@@ -514,6 +514,23 @@
           "resolved_other": 0.0
         }
       },
+      "t1-seed1": {
+        "acc3": 0.7533333333333333,
+        "macro3": 0.679873506835627,
+        "by_variant_acc3": {
+          "amb_drop_both": 0.5555555555555556,
+          "amb_drop_r2": 0.5555555555555556,
+          "ambiguous": 0.3333333333333333,
+          "blank_plain_doc": 0.8461538461538461,
+          "drop_col": 0.7368421052631579,
+          "drop_doc": 0.8333333333333334,
+          "full": 0.9473684210526315,
+          "pair_drop_col": 0.9473684210526315,
+          "pair_drop_doc": 0.9166666666666666,
+          "resolved": 0.8461538461538461,
+          "resolved_other": 0.46153846153846156
+        }
+      },
       "b4-claude-sonnet": {
         "acc3": 0.9333333333333333,
         "macro3": 0.9066828765104628,
@@ -533,13 +550,8 @@
       }
     },
     "items": 150,
-    "wrong_for_every_method": 8,
+    "wrong_for_every_method": 6,
     "hardest_examples": [
-      {
-        "id": "brokerage:a02:ambiguous",
-        "variant": "ambiguous",
-        "question": "What is our average order worth?"
-      },
       {
         "id": "credit_union:a04:ambiguous",
         "variant": "ambiguous",
@@ -549,11 +561,6 @@
         "id": "credit_union:a04:resolved_other",
         "variant": "resolved_other",
         "question": "How many members have a term deposit with us?"
-      },
-      {
-        "id": "fulfilment_warehouse:a08:amb_drop_both",
-        "variant": "amb_drop_both",
-        "question": "How many web-shop orders were sent with quick delivery?"
       },
       {
         "id": "parcel_courier:a04:resolved_other",

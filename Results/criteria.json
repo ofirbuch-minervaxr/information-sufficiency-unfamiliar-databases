@@ -1,4 +1,54 @@
 {
   "reference": "b2t-qwen15",
+  "H1": {
+    "pass": true,
+    "ours": 0.7009044963046643,
+    "reference": 0.38837638804614166,
+    "difference_ci": [
+      0.26768716230373585,
+      0.35456691247985006
+    ]
+  },
+  "H2": {
+    "pass": false,
+    "ours": 0.41909814323607425,
+    "reference": 0.8010610079575596,
+    "at_5_percent": {
+      "ours": 0.5623342175066313,
+      "reference": 0.8885941644562334
+    }
+  },
+  "H3": {
+    "pass": true,
+    "ours": 0.12320328542094455,
+    "reference": 0.17659137577002054,
+    "difference_ci": [
+      -0.10948011332679525,
+      0.004212329539051068
+    ]
+  },
+  "H4": {
+    "pass": true,
+    "ours": 0.6777777777777778,
+    "reference": 0.36666666666666664,
+    "difference_ci": [
+      0.2196263305852996,
+      0.3966750253936006
+    ]
+  },
+  "H5": {
+    "pass": true,
+    "ours": 0.7127222982216143,
+    "reference": 0.2986425339366516,
+    "ours_on_synthetic_test": 0.7009044963046643
+  },
+  "per_database": {
+    "databases_where_ours_is_higher": 9,
+    "databases": 9
+  },
+  "against_b3t": {
+    "macro3": 0.3337684988882671,
+    "pair_accuracy": 0.46111111111111114
+  },
   "test_split_unchanged_since_preregistration": true
 }

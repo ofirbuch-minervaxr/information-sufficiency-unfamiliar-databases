@@ -16,4 +16,4 @@ Written by `Code/evaluation/eda.py`; every number is in `Results/eda.json`.
 
 **7. Bias and balance** ANSWERABLE is 57% of train, 58% of val, 56% of test; across author models the ANSWERABLE share differs from train by at most 1 point. Metrics are macro-averaged, so the class sizes do not set the headline.
 
-**8. Difficulty: does it separate weak from strong?** Three-outcome accuracy on the 150-item subset: b2-zero-qwen15 57%, b3-fewshot-qwen15 57%, b4-claude-sonnet 93%; 8 items are wrong for every method.
+**8. Difficulty: does it separate weak from strong?** Three-outcome accuracy on the 150-item subset: b2-zero-qwen15 57%, b3-fewshot-qwen15 57%, t1-seed1 75%, b4-claude-sonnet 93%; 6 items are wrong for every method.

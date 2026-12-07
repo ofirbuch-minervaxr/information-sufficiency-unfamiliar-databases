@@ -84,7 +84,8 @@ class Numbers:
             v[f"{split}_databases"] = len({r["db_id"] for r in rows if r["split"] == split})
         prefixes = {"ref": self.ref, "t1": "t1-seed1", "t1s2": "t1-seed2", "t1s3": "t1-seed3", "t1n": "t1n-no-pairs",
                     "t2q": "t2-question-only", "t2c": "t2-context-only", "probeq": "b1-question",
-                    "probec": "b1-context", "b2": "b2-zero-qwen15", "b3": "b3-fewshot-qwen15", "panela": "b5-panel-a",
+                    "probec": "b1-context", "b2": "b2-zero-qwen15", "b3": "b3-fewshot-qwen15", "b3t": "b3t-qwen15",
+                    "panela": "b5-panel-a",
                     "panelb": "b5-panel-b", "phi": "b6-phi4-mini", "obj": "b7-objectivity", "vanna": "b8-vanna",
                     "practiq": "b8-practiq", "sonnet": "b4-claude-sonnet", "haiku": "b8-claude-haiku"}
         for prefix, name in prefixes.items():
@@ -121,6 +122,17 @@ class Numbers:
         f = report.flat(self.found[(name, set_name)])
         pair = pct(f["pair_accuracy"]) + (f" ({f['pairs']})" if pairs else "") if f["pairs"] else "-"
         return [report.NAMES.get(name, name), pct(f["macro3"]), pct(f["false_sufficient"]), pct(f["over_refusal"]), pair]
+
+    def seed_mean(self, set_name="test"):
+        """Our model averaged over its three seeds, or nothing until all three are measured."""
+        names = ("t1-seed1", "t1-seed2", "t1-seed3")
+        if not all((name, set_name) in self.found for name in names):
+            return None
+        flats = [report.flat(self.found[(name, set_name)]) for name in names]
+        columns = ("macro3", "false_sufficient", "over_refusal", "pair_accuracy")
+        means = [sum(f[c] for f in flats) / len(flats) if all(f[c] is not None for f in flats) else None
+                 for c in columns]
+        return ["Ours, mean of 3 seeds"] + ["-" if x is None else pct(x) for x in means]
 
 
 # ---------------------------------------------------------------- slides
@@ -260,7 +272,7 @@ def methods(n, story):
     s = kit.Slide("Methods and baselines")
     rows = [["Method", "What it is"],
             ["Floors", "Always ANSWERABLE; majority label; linear probes on one cue (question, context, length)"],
-            ["Same model, prompts only", "Qwen 1.5B zero-shot; with a threshold tuned on validation; 4-shot"],
+            ["Same model, prompts only", "Qwen 1.5B zero-shot and 4-shot, each also with a threshold tuned on validation"],
             ["**Ours**", "Qwen 1.5B + LoRA on the synthetic train split, 3 seeds, last epoch"],
             ["Controls", "LoRA without paired controls; LoRA that sees the question only, or the context only"],
             ["Panel of three", "Three sampled SQL attempts vote (they see all rows)"],
@@ -278,21 +290,29 @@ def methods(n, story):
 
 def results(n, story):
     s = kit.Slide("Results on databases from new domains")
-    wanted = ["b0-always-answerable", "b1-question", "b2-zero-qwen15", "b2t-qwen15", "b3-fewshot-qwen15", "b5-panel-a",
-              "b5-panel-b", "b6-phi4-mini", "b7-objectivity", "b8-vanna", "b8-practiq", "t1-seed1", "t1-seed2",
-              "t1-seed3"]
-    rows = [["Test split", "macro-F1 (3)", "false-sufficient", "over-refusal", "pair accuracy"]]
+    # the panel of three has its own slide
+    wanted = ["b0-always-answerable", "b1-question", "b2-zero-qwen15", "b2t-qwen15", "b3-fewshot-qwen15", "b3t-qwen15",
+              "b6-phi4-mini", "b7-objectivity", "b8-vanna", "b8-practiq", "t1-seed1"]
+    short = {"b3t-qwen15": "Qwen 1.5B 4-shot, tuned (added later)"}
+    rows = [["Test split", "macro-F1", "false-suff.", "over-refusal", "pair acc."]]
     marked = []
     for name in wanted:
         row = n.row(name, pairs=False)
         if row:
+            row[0] = short.get(name, row[0])
+            if name == n.ref:
+                row[0] = f"**{row[0]}**"
             rows.append(row)
             if name.startswith("t1-"):
                 marked.append(len(rows) - 1)
     if not marked:
         rows.append(["Qwen 1.5B + LoRA (ours)", "not measured yet", "-", "-", "-"])
         marked = [len(rows) - 1]
-    s.table(0.6, 1.45, 7.3, rows, [3.0, 1.1, 1.2, 1.05, 1.0], 12, highlight=marked, row_h=0.3)
+    seeds = n.seed_mean()
+    if seeds:
+        rows.append(seeds)
+        marked.append(len(rows) - 1)
+    s.table(0.6, 1.45, 7.3, rows, [3.3, 1.0, 1.05, 1.15, 0.9], 12, highlight=marked, row_h=0.33)
     s.image(8.1, 1.45, 4.65, 3.9, FIG / "results_tradeoff.png")
     s.card(0.6, 6.0, 12.15, 1.2, story.get("results", ["(the reading of these numbers is written after the runs)"]), 14,
            fill=kit.AMBER, anchor="middle")
@@ -373,8 +393,8 @@ def real_and_humans(n, story):
 def plan(n, story):
     s = kit.Slide("Plan to the final")
     rows = [["Task", "Owner", "Due", "Output", "Risk", "Fallback"],
-            ["Data v1.1: drop table, drop term, twin columns", "Ofir", "22 Dec", "rebuilt data, EDA",
-             "AMBIGUOUS vs UNDERSPECIFIED noise", "keep v1.0"],
+            ["Data v1.1: twin columns (missed meanings and removals), drop table, drop term", "Ofir", "22 Dec",
+             "rebuilt data, EDA", "AMBIGUOUS vs UNDERSPECIFIED noise", "keep v1.0"],
             ["SmolLM2 LoRA (3 seeds); ModernBERT", "Ofir", "26 Dec", "rows in the table", "ModernBERT on Windows",
              "skip ModernBERT"],
             ["Push-back training and full pressure results", "Gilad", "31 Dec", "flip-rate table",

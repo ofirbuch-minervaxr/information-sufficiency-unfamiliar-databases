@@ -140,6 +140,8 @@ The order of a full run: specs, build, checks, probes, preregistration, baseline
 - **In:** a split, a model, a prompt name, optionally an adapter.
 - **Out:** `Results/predictions/<name>.<set>.jsonl` and `Results/metrics/<name>.<set>.json`.
 - **Asked:** *Why score four fixed continuations?* No model loses points for bad formatting, and it gives probabilities.
+  *Why does each end with a comma?* It must end where a token of a real answer ends, or the right label cannot win
+  (`common.continuation_ids` checks this for every tokeniser).
 
 ### `score_predictions.py`
 - **What:** scores that need no GPU: the tuned threshold (B2t), the Claude replies, subsets, the label review list.

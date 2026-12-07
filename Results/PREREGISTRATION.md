@@ -30,3 +30,20 @@ Written 2026-12-07 by `Code/evaluation/preregister.py`, before any model was run
 - Intervals are 95% bootstrap intervals over base questions. A criterion is judged on the point estimate, and the interval of the difference is printed beside it.
 - Prompts are revised at most three times, on validation only, and are frozen before the test split is read.
 - Every criterion is reported, passed or failed.
+
+## Amendment 1 (2026-12-07): the label scorer was faulty and is fixed
+
+Added by hand after the first model runs. Nothing above this heading was changed.
+
+- **The fault.** The two NOT_ANSWERABLE continuations stopped at the closing quote of the reason. In a written answer that
+  quote and the comma after it are one token, so a model that answered correctly gave these two continuations almost no
+  likelihood: the scorer could practically never choose NOT_ANSWERABLE.
+- **How it was found.** On validation, the labels T1 wrote and the labels the scorer gave it disagreed. At that time T1
+  had not been run on the test split. The untrained baselines had.
+- **The fix** (commit `a5c7037`). All four continuations end with the comma after `reason`, and a run now stops if a
+  continuation does not end at a token boundary of a real answer. The method (likelihood of four fixed continuations),
+  the criteria, the reference rule and the test split are unchanged.
+- **What was redone.** The prompt trials (same rule, same prompt chosen), B2, B2t, B3 and T1 on every set. The earlier
+  numbers are in commit `c2e9868` and are not used.
+- **One addition.** The 4-shot answers with a tuned threshold (B3t) are reported beside the three preregistered
+  baselines. It was added after the freeze, so it takes no part in choosing the reference.
