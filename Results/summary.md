@@ -67,7 +67,7 @@ All numbers are percentages.
 | Qwen 1.5B 4-shot, tuned threshold (added later) | 90 | 66.9 [55.9, 78.2] | 66.9 | 42.9 | 20.3 | 47.6 (21) | 66.7 | 57.1 | 100.0 |
 | **Qwen 1.5B + LoRA (ours)** | **90** | **71.3 [60.8, 82.2]** | **71.3** | **28.6** | **21.7** | **71.4 (21)** | **47.6** | **38.1** | **100.0** |
 
-All numbers are percentages. This set has no AMBIGUOUS and no UNDERSPECIFIED items, so its macro-F1 averages over fewer classes and is not on the same scale as the test split's.
+All numbers are percentages. This set has no AMBIGUOUS and no UNDERSPECIFIED items, so its macro-F1 averages over fewer classes and is not on the same scale as the test split's. On this set the zero-shot model writes ANSWERABLE on 90 of 90 items, and in 90 of them adds a reason all the same, which makes the clean ANSWERABLE answer less likely; label scoring therefore reads ANSWERABLE on only 60. Read from its written label it would score 43.4 macro-F1 instead of 65.8: the preregistered scoring favours this baseline here.
 
 ## Validation split
 

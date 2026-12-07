@@ -132,6 +132,9 @@ Our model keeps its level (71.3), but the untrained model does much better there
 reaches 66.9, so with 90 items we cannot show a gain in macro-F1. On the pairs we are ahead (71.4% against 47.6%), but
 there are only 21. The threshold tuned on our validation split fails there (29.9). The set has no ambiguous and no
 UNDERSPECIFIED items.
+*If asked why the untrained model scores 65.8 there:* in its text it says ANSWERABLE every time, yet adds a reason; label
+scoring reads that as a "no" for a third of the items. Read from its written label it would score 43.4. We keep the
+preregistered scoring, which favours the baseline.
 
 **30. Where does your model still fail, and what would you try next?**
 Mostly it misses a second meaning of a question; then it refuses questions it could answer, misses a removed column, keeps

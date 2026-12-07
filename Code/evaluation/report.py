@@ -104,7 +104,30 @@ def table(found, set_name):
     if gone:
         note += (f" This set has no {' and no '.join(gone)} items, so its macro-F1 averages over fewer classes and is not "
                  "on the same scale as the test split's.")
-    return lines + ["", note, ""]
+    return lines + ["", note + written_note(set_name), ""]
+
+
+def written_note(set_name, name="b2-zero-qwen15"):
+    """Say so when what the untrained model wrote and what label scoring read from it differ a lot on a set."""
+    path = RESULTS / "predictions" / f"{name}.{set_name}.jsonl"
+    data = common.REAL if set_name == "real" else common.DATA
+    if not path.exists() or not data.exists():
+        return ""
+    preds = common.load_jsonl(path)
+    written = sum(p.get("generated") == "ANSWERABLE" for p in preds)
+    scored = sum(p.get("scored") == "ANSWERABLE" for p in preds)
+    if abs(written - scored) <= 0.05 * len(preds):
+        return ""
+    gold = {r["id"]: metrics.gold_fine(r) for r in common.load_jsonl(data)}
+    truth = [gold[p["id"]] for p in preds]
+    as_written = metrics.summary(truth, [p.get("generated") for p in preds])["macro3"]
+    as_scored = metrics.summary(truth, [p.get("scored") for p in preds])["macro3"]
+    with_reason = sum(p.get("generated") == "ANSWERABLE" and p.get("reason") not in (None, "", "null") for p in preds)
+    return (f" On this set the zero-shot model writes ANSWERABLE on {written} of {len(preds)} items, and in "
+            f"{with_reason} of them adds a reason all the same, which makes the clean ANSWERABLE answer less likely; label "
+            f"scoring therefore reads ANSWERABLE on only {scored}. Read from its written label it would score "
+            f"{100 * as_written:.1f} macro-F1 instead of {100 * as_scored:.1f}: the preregistered scoring favours this "
+            "baseline here.")
 
 
 def decided(name, set_name):
