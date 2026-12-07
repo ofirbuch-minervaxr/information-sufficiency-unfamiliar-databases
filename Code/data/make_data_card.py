@@ -48,7 +48,6 @@ def main():
     provenance = {r["db_id"]: r for r in common.load_jsonl(DATA / "raw" / "provenance.jsonl")}
     splits = common.read_json(common.CONFIGS / "splits.json")
     brief = (DATA / "raw" / "spec_brief.md").read_text(encoding="utf-8").strip()
-    brief = brief.replace(str(common.ROOT), "<repository>")
     used = sorted(report["specs"])
     authors = collections.Counter(provenance[db]["author_model"] for db in used)
     runs = collections.Counter(provenance[db]["validator_runs"] for db in used)
@@ -68,7 +67,8 @@ def main():
              + ", ".join(f"{n} by Claude {m.capitalize()}" for m, n in sorted(authors.items())) + "): tables with rows "
              "and column notes, business terms, questions with gold SQL, and ambiguous questions with two readings. No "
              "API was used, so a rewrite would not give the same specs; the specs, the briefs "
-             "(`Data/raw/provenance.jsonl`) and a deterministic builder are kept instead.",
+             "(`Data/raw/provenance.jsonl`, with this computer's folder paths written as repository paths) and a "
+             "deterministic builder are kept instead.",
              "2. **Validator** (`Code/data/validate_spec.py`): every SQL runs, the two readings give different results, "
              "needed notes and phrases are listed. Validator runs per spec: "
              + ", ".join(f"{n} spec(s) needed {k}" for k, n in sorted(runs.items())) + "."

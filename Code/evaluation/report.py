@@ -442,16 +442,15 @@ def training_block():
     return "\n".join(lines)
 
 
-def examples_block():
-    """One real test item per outcome: one question under three descriptions, and one question with two readings."""
-    if not common.DATA.exists():
-        return ""
+def example_items():
+    """One real test item per outcome (README and slides): one question under three descriptions, and one question with
+    two readings. Returns [(row, what is special about it)]."""
     by_base = {}
     for r in common.load_jsonl(common.DATA, "test"):
         by_base.setdefault(r["base_id"], {})[r["variant"]] = r
     plain = [g for g in by_base.values() if {"full", "drop_col", "drop_doc"} <= set(g)]
     if not plain:
-        return ""
+        return []
     group = min(plain, key=lambda g: len(g["full"]["context"]))
     db = group["full"]["db_id"]
     vague = sorted((g["ambiguous"] for g in by_base.values() if "ambiguous" in g and g["ambiguous"]["db_id"] == db),
@@ -459,9 +458,17 @@ def examples_block():
     picked = [(group["full"], "everything the question needs is shown"),
               (group["drop_col"], f"the column `{group['drop_col']['removed']['target']}` is removed"),
               (group["drop_doc"], f"the note of `{group['drop_doc']['removed']['target']}` is removed")]
-    picked += [(r, "the question has two readings") for r in vague[:1]]
-    lines = [f"Database `{db}` of the test split. The input is the description and the question; the output is one JSON "
-             "object.", ""]
+    return picked + [(r, "the question has two readings") for r in vague[:1]]
+
+
+def examples_block():
+    if not common.DATA.exists():
+        return ""
+    picked = example_items()
+    if not picked:
+        return ""
+    lines = [f"Database `{picked[0][0]['db_id']}` of the test split. The input is the description and the question; the "
+             "output is one JSON object.", ""]
     for r, what in picked:
         lines += [f"**{metrics.gold_fine(r)}**: {what}.", "", f"> {r['question']}", "", "```json", common.target(r),
                   "```", "", f"<details><summary>The description for this item ({r['id']})</summary>", "", "```text",
@@ -505,7 +512,7 @@ def main():
     if not found:
         raise SystemExit("no metrics in Results/metrics yet")
     with open(RESULTS / "summary.csv", "w", encoding="utf-8", newline="") as f:
-        writer = csv.writer(f)
+        writer = csv.writer(f, lineterminator="\n")
         head = ["method", "name", "set", "n", "macro3", "macro3_low", "macro3_high"] + COLUMNS[1:]
         writer.writerow(head)
         for set_name in SETS:

@@ -19,3 +19,4 @@ __pycache__/
 *.pt
 Project Notes/sources/
 .env
+Code/env.local.ps1
