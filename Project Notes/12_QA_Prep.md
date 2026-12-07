@@ -101,7 +101,8 @@ Bootstrap over base questions: all variants of one question are resampled togeth
 
 **24. What did you fix before seeing results?**
 The test split (by hash), the model that counts (seed 1, last epoch), the reference rule and seven criteria, committed
-before any model ran (`Results/PREREGISTRATION.md`).
+before any model ran (`Results/PREREGISTRATION.md`). One amendment since: our label scorer had a bug (it could never
+choose NOT_ANSWERABLE); we found it on validation, fixed it and reran everything it touched. The criteria did not change.
 
 ## The extra ideas and the limits
 
@@ -117,10 +118,22 @@ directions are needed; never changing is not a virtue.
 Synthetic databases written by one model family; one real database without UNDERSPECIFIED items; BIRD may be in the
 base model's pre-training; English only; human agreement still to be measured.
 
-## The results (fill in after the final runs)
+## The results
 
 **28. Does training help, and by how much?**
+Yes. On the test databases our model reaches macro-F1 70.1 [66.1, 74.0] against 38.8 for the best untrained setup of the
+same model (zero-shot with a tuned threshold). It accepts 32.1% of unanswerable questions instead of 68.2%, refuses 12.3%
+of answerable ones instead of 17.7%, and is ahead on all 9 test databases. One criterion failed: held to 10%
+over-refusal it still accepts 41.9% of unanswerable questions, above half of the baseline's 80.1%
+(`Results/summary.md`, `Results/criteria.json`).
 
 **29. Does the gain hold on the real database?**
+Our model keeps its level (71.3), but the untrained model does much better there than on our data: its best variant
+reaches 66.9, so with 90 items we cannot show a gain in macro-F1. On the pairs we are ahead (71.4% against 47.6%), but
+there are only 21. The threshold tuned on our validation split fails there (29.9). The set has no ambiguous and no
+UNDERSPECIFIED items.
 
 **30. Where does your model still fail, and what would you try next?**
+Mostly it misses a second meaning of a question; then it refuses questions it could answer, misses a removed column, keeps
+a meaning the description has ruled out, or assumes a unit nobody wrote down (`Results/error_analysis.md`). Next: data
+v1.1 with look-alike columns and more removed notes, then a second model family, push-back training and calibration.

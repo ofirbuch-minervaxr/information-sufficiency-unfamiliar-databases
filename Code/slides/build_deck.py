@@ -268,6 +268,9 @@ def eda(n, story):
     return s
 
 
+SHORT = {"b3t-qwen15": "Qwen 1.5B 4-shot, tuned (added later)"}  # names that would wrap in a table
+
+
 def methods(n, story):
     s = kit.Slide("Methods and baselines")
     rows = [["Method", "What it is"],
@@ -293,13 +296,12 @@ def results(n, story):
     # the panel of three has its own slide
     wanted = ["b0-always-answerable", "b1-question", "b2-zero-qwen15", "b2t-qwen15", "b3-fewshot-qwen15", "b3t-qwen15",
               "b6-phi4-mini", "b7-objectivity", "b8-vanna", "b8-practiq", "t1-seed1"]
-    short = {"b3t-qwen15": "Qwen 1.5B 4-shot, tuned (added later)"}
     rows = [["Test split", "macro-F1", "false-suff.", "over-refusal", "pair acc."]]
     marked = []
     for name in wanted:
         row = n.row(name, pairs=False)
         if row:
-            row[0] = short.get(name, row[0])
+            row[0] = SHORT.get(name, row[0])
             if name == n.ref:
                 row[0] = f"**{row[0]}**"
             rows.append(row)
@@ -366,16 +368,21 @@ def our_ideas(n, story):
 
 def real_and_humans(n, story):
     s = kit.Slide("A real database, and human agreement")
-    rows = [["BIRD student_club", "macro-F1", "false-sufficient", "over-refusal", "pair accuracy"]]
+    rows = [["BIRD student_club", "macro-F1", "false-suff.", "over-refusal", "pair acc."]]
     marked = []
-    for name in ("b0-always-answerable", "b2t-qwen15", "b3-fewshot-qwen15", "b5-panel-b", "b6-phi4-mini", "t1-seed1",
-                 "t1-seed2", "t1-seed3"):
+    for name in ("b0-always-answerable", "b2-zero-qwen15", "b2t-qwen15", "b3-fewshot-qwen15", "b3t-qwen15",
+                 "b5-panel-b", "b6-phi4-mini", "t1-seed1"):
         r = n.row(name, "real", pairs=False)
         if r:
+            r[0] = SHORT.get(name, r[0])
             rows.append(r)
             if name.startswith("t1-"):
                 marked.append(len(rows) - 1)
-    s.table(0.9, 1.45, 7.7, rows, [3.0, 1.1, 1.25, 1.1, 1.1], 13, highlight=marked, row_h=0.4)
+    seeds = n.seed_mean("real")
+    if seeds:
+        rows.append(seeds)
+        marked.append(len(rows) - 1)
+    s.table(0.9, 1.45, 7.7, rows, [3.3, 1.0, 1.05, 1.15, 0.9], 12.5, highlight=marked, row_h=0.4)
     counts = {}
     for r in n.real:
         counts[metrics.gold_fine(r)] = counts.get(metrics.gold_fine(r), 0) + 1

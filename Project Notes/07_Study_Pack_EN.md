@@ -289,7 +289,7 @@ Their prompt is one of our baselines (B8).
 **Then the other tables**
 
 - **150-item subset:** the only place to compare with Claude. Never compare a full-test number with a subset number.
-- **Real database:** does the gain survive on someone else's data? Compare rows within this table only: it has no AMBIGUOUS and no UNDERSPECIFIED items. The untrained model does much better there than on ours, so our lead in macro-F1 is small (the intervals overlap) while the lead in pair accuracy is clear.
+- **Real database:** does the gain survive on someone else's data? Compare rows within this table only: it has no AMBIGUOUS and no UNDERSPECIFIED items. The untrained model does much better there than on ours, so our lead in macro-F1 is small (the intervals overlap). We are further ahead on pair accuracy, but with few pairs that is not conclusive either.
 - **Preregistered criteria:** which of H1 to H7 passed. A failed one is a result, not a bug to hide.
 - **Per database:** a good average can hide one bad domain.
 
