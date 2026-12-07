@@ -577,6 +577,8 @@ P1 order (first is most valuable): seeds 2 and 3; T1n; T2; panel (Step 14); pres
 | Novelty re-scan; final deck; reviewer bot | both | 12 Jan | `Slides/Final/` | a competitor publishes | adjust the novelty sentence |
 | Repository: README, reproduction from a fresh clone, Repository Submission Validator bot | both | end of semester | validator passes | none | none |
 
+**What the interim error analysis adds** (`Results/error_analysis.md`): data v1.1 also gets more two-meaning items and more items with one meaning left (for *Misses a second meaning* and *Keeps a meaning that is ruled out*), removals that leave a look-alike column (*Does not notice a removed column*), more removed notes (*Assumes an unwritten unit or code*) and more unrelated blank notes (*Says shown information is missing*). The calibration task also tunes the decision threshold, for the last one.
+
 ---
 
 ## 12. Approved downloads (nothing else without asking Ofir)

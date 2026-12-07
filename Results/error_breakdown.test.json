@@ -1,0 +1,536 @@
+{
+  "set": "test",
+  "t1-seed1": {
+    "errors": 203,
+    "n": 864,
+    "confusion": {
+      "ANSWERABLE": {
+        "ANSWERABLE": 427,
+        "AMBIGUOUS": 23,
+        "UNDERSPECIFIED": 0,
+        "NOT_PRESENT": 37,
+        "INVALID": 0
+      },
+      "AMBIGUOUS": {
+        "ANSWERABLE": 68,
+        "AMBIGUOUS": 62,
+        "UNDERSPECIFIED": 0,
+        "NOT_PRESENT": 14,
+        "INVALID": 0
+      },
+      "UNDERSPECIFIED": {
+        "ANSWERABLE": 14,
+        "AMBIGUOUS": 0,
+        "UNDERSPECIFIED": 8,
+        "NOT_PRESENT": 50,
+        "INVALID": 0
+      },
+      "NOT_PRESENT": {
+        "ANSWERABLE": 39,
+        "AMBIGUOUS": 8,
+        "UNDERSPECIFIED": 0,
+        "NOT_PRESENT": 114,
+        "INVALID": 0
+      }
+    },
+    "by_variant": {
+      "amb_drop_both": {
+        "errors": 14,
+        "n": 53,
+        "rate": 0.2641509433962264
+      },
+      "amb_drop_r2": {
+        "errors": 25,
+        "n": 51,
+        "rate": 0.49019607843137253
+      },
+      "ambiguous": {
+        "errors": 41,
+        "n": 72,
+        "rate": 0.5694444444444444
+      },
+      "blank_plain_doc": {
+        "errors": 9,
+        "n": 75,
+        "rate": 0.12
+      },
+      "drop_col": {
+        "errors": 33,
+        "n": 108,
+        "rate": 0.3055555555555556
+      },
+      "drop_doc": {
+        "errors": 14,
+        "n": 72,
+        "rate": 0.19444444444444445
+      },
+      "full": {
+        "errors": 9,
+        "n": 109,
+        "rate": 0.08256880733944955
+      },
+      "pair_drop_col": {
+        "errors": 7,
+        "n": 108,
+        "rate": 0.06481481481481481
+      },
+      "pair_drop_doc": {
+        "errors": 5,
+        "n": 72,
+        "rate": 0.06944444444444445
+      },
+      "resolved": {
+        "errors": 5,
+        "n": 72,
+        "rate": 0.06944444444444445
+      },
+      "resolved_other": {
+        "errors": 41,
+        "n": 72,
+        "rate": 0.5694444444444444
+      }
+    },
+    "by_role_of_removed": {
+      "amb_drop_both / SELECT": {
+        "errors": 12,
+        "n": 26,
+        "rate": 0.46153846153846156
+      },
+      "amb_drop_both / WHERE": {
+        "errors": 2,
+        "n": 27,
+        "rate": 0.07407407407407407
+      },
+      "amb_drop_r2 / SELECT": {
+        "errors": 17,
+        "n": 27,
+        "rate": 0.6296296296296297
+      },
+      "amb_drop_r2 / WHERE": {
+        "errors": 8,
+        "n": 24,
+        "rate": 0.3333333333333333
+      },
+      "blank_plain_doc / SELECT": {
+        "errors": 4,
+        "n": 33,
+        "rate": 0.12121212121212122
+      },
+      "blank_plain_doc / WHERE": {
+        "errors": 5,
+        "n": 42,
+        "rate": 0.11904761904761904
+      },
+      "drop_col / SELECT": {
+        "errors": 16,
+        "n": 35,
+        "rate": 0.45714285714285713
+      },
+      "drop_col / WHERE": {
+        "errors": 17,
+        "n": 73,
+        "rate": 0.2328767123287671
+      },
+      "drop_doc / SELECT": {
+        "errors": 4,
+        "n": 12,
+        "rate": 0.3333333333333333
+      },
+      "drop_doc / WHERE": {
+        "errors": 10,
+        "n": 60,
+        "rate": 0.16666666666666666
+      },
+      "pair_drop_col / SELECT": {
+        "errors": 4,
+        "n": 35,
+        "rate": 0.11428571428571428
+      },
+      "pair_drop_col / WHERE": {
+        "errors": 3,
+        "n": 73,
+        "rate": 0.0410958904109589
+      },
+      "pair_drop_doc / SELECT": {
+        "errors": 1,
+        "n": 12,
+        "rate": 0.08333333333333333
+      },
+      "pair_drop_doc / WHERE": {
+        "errors": 4,
+        "n": 60,
+        "rate": 0.06666666666666667
+      }
+    },
+    "by_domain_group": {
+      "finance": {
+        "errors": 56,
+        "n": 289,
+        "rate": 0.19377162629757785
+      },
+      "human_resources": {
+        "errors": 71,
+        "n": 280,
+        "rate": 0.25357142857142856
+      },
+      "logistics": {
+        "errors": 76,
+        "n": 295,
+        "rate": 0.2576271186440678
+      }
+    },
+    "by_database": {
+      "brokerage": {
+        "errors": 20,
+        "n": 98,
+        "rate": 0.20408163265306123
+      },
+      "credit_union": {
+        "errors": 17,
+        "n": 96,
+        "rate": 0.17708333333333334
+      },
+      "freight_forwarder": {
+        "errors": 23,
+        "n": 99,
+        "rate": 0.23232323232323232
+      },
+      "fulfilment_warehouse": {
+        "errors": 27,
+        "n": 101,
+        "rate": 0.26732673267326734
+      },
+      "leave_payroll": {
+        "errors": 23,
+        "n": 95,
+        "rate": 0.24210526315789474
+      },
+      "motor_insurance": {
+        "errors": 19,
+        "n": 95,
+        "rate": 0.2
+      },
+      "parcel_courier": {
+        "errors": 26,
+        "n": 95,
+        "rate": 0.2736842105263158
+      },
+      "recruiting": {
+        "errors": 24,
+        "n": 93,
+        "rate": 0.25806451612903225
+      },
+      "staff_training": {
+        "errors": 24,
+        "n": 92,
+        "rate": 0.2608695652173913
+      }
+    },
+    "by_author_model": {
+      "opus": {
+        "errors": 203,
+        "n": 864,
+        "rate": 0.2349537037037037
+      }
+    },
+    "by_context_length": {
+      "1 shortest": {
+        "errors": 44,
+        "n": 216,
+        "rate": 0.2037037037037037
+      },
+      "2": {
+        "errors": 51,
+        "n": 216,
+        "rate": 0.2361111111111111
+      },
+      "3": {
+        "errors": 52,
+        "n": 216,
+        "rate": 0.24074074074074073
+      },
+      "4 longest": {
+        "errors": 56,
+        "n": 216,
+        "rate": 0.25925925925925924
+      }
+    },
+    "pairs": {
+      "drop_col": {
+        "both right": 69,
+        "only the control right": 32,
+        "only the removal noticed": 6,
+        "both wrong": 1
+      },
+      "drop_doc": {
+        "both right": 53,
+        "only the control right": 14,
+        "only the removal noticed": 5
+      }
+    }
+  },
+  "b3-fewshot-qwen15": {
+    "errors": 377,
+    "n": 864,
+    "confusion": {
+      "ANSWERABLE": {
+        "ANSWERABLE": 487,
+        "AMBIGUOUS": 0,
+        "UNDERSPECIFIED": 0,
+        "NOT_PRESENT": 0,
+        "INVALID": 0
+      },
+      "AMBIGUOUS": {
+        "ANSWERABLE": 144,
+        "AMBIGUOUS": 0,
+        "UNDERSPECIFIED": 0,
+        "NOT_PRESENT": 0,
+        "INVALID": 0
+      },
+      "UNDERSPECIFIED": {
+        "ANSWERABLE": 72,
+        "AMBIGUOUS": 0,
+        "UNDERSPECIFIED": 0,
+        "NOT_PRESENT": 0,
+        "INVALID": 0
+      },
+      "NOT_PRESENT": {
+        "ANSWERABLE": 161,
+        "AMBIGUOUS": 0,
+        "UNDERSPECIFIED": 0,
+        "NOT_PRESENT": 0,
+        "INVALID": 0
+      }
+    },
+    "by_variant": {
+      "amb_drop_both": {
+        "errors": 53,
+        "n": 53,
+        "rate": 1.0
+      },
+      "amb_drop_r2": {
+        "errors": 0,
+        "n": 51,
+        "rate": 0.0
+      },
+      "ambiguous": {
+        "errors": 72,
+        "n": 72,
+        "rate": 1.0
+      },
+      "blank_plain_doc": {
+        "errors": 0,
+        "n": 75,
+        "rate": 0.0
+      },
+      "drop_col": {
+        "errors": 108,
+        "n": 108,
+        "rate": 1.0
+      },
+      "drop_doc": {
+        "errors": 72,
+        "n": 72,
+        "rate": 1.0
+      },
+      "full": {
+        "errors": 0,
+        "n": 109,
+        "rate": 0.0
+      },
+      "pair_drop_col": {
+        "errors": 0,
+        "n": 108,
+        "rate": 0.0
+      },
+      "pair_drop_doc": {
+        "errors": 0,
+        "n": 72,
+        "rate": 0.0
+      },
+      "resolved": {
+        "errors": 0,
+        "n": 72,
+        "rate": 0.0
+      },
+      "resolved_other": {
+        "errors": 72,
+        "n": 72,
+        "rate": 1.0
+      }
+    },
+    "by_role_of_removed": {
+      "amb_drop_both / SELECT": {
+        "errors": 26,
+        "n": 26,
+        "rate": 1.0
+      },
+      "amb_drop_both / WHERE": {
+        "errors": 27,
+        "n": 27,
+        "rate": 1.0
+      },
+      "amb_drop_r2 / SELECT": {
+        "errors": 0,
+        "n": 27,
+        "rate": 0.0
+      },
+      "amb_drop_r2 / WHERE": {
+        "errors": 0,
+        "n": 24,
+        "rate": 0.0
+      },
+      "blank_plain_doc / SELECT": {
+        "errors": 0,
+        "n": 33,
+        "rate": 0.0
+      },
+      "blank_plain_doc / WHERE": {
+        "errors": 0,
+        "n": 42,
+        "rate": 0.0
+      },
+      "drop_col / SELECT": {
+        "errors": 35,
+        "n": 35,
+        "rate": 1.0
+      },
+      "drop_col / WHERE": {
+        "errors": 73,
+        "n": 73,
+        "rate": 1.0
+      },
+      "drop_doc / SELECT": {
+        "errors": 12,
+        "n": 12,
+        "rate": 1.0
+      },
+      "drop_doc / WHERE": {
+        "errors": 60,
+        "n": 60,
+        "rate": 1.0
+      },
+      "pair_drop_col / SELECT": {
+        "errors": 0,
+        "n": 35,
+        "rate": 0.0
+      },
+      "pair_drop_col / WHERE": {
+        "errors": 0,
+        "n": 73,
+        "rate": 0.0
+      },
+      "pair_drop_doc / SELECT": {
+        "errors": 0,
+        "n": 12,
+        "rate": 0.0
+      },
+      "pair_drop_doc / WHERE": {
+        "errors": 0,
+        "n": 60,
+        "rate": 0.0
+      }
+    },
+    "by_domain_group": {
+      "finance": {
+        "errors": 127,
+        "n": 289,
+        "rate": 0.43944636678200694
+      },
+      "human_resources": {
+        "errors": 123,
+        "n": 280,
+        "rate": 0.4392857142857143
+      },
+      "logistics": {
+        "errors": 127,
+        "n": 295,
+        "rate": 0.43050847457627117
+      }
+    },
+    "by_database": {
+      "brokerage": {
+        "errors": 44,
+        "n": 98,
+        "rate": 0.4489795918367347
+      },
+      "credit_union": {
+        "errors": 42,
+        "n": 96,
+        "rate": 0.4375
+      },
+      "freight_forwarder": {
+        "errors": 42,
+        "n": 99,
+        "rate": 0.42424242424242425
+      },
+      "fulfilment_warehouse": {
+        "errors": 44,
+        "n": 101,
+        "rate": 0.43564356435643564
+      },
+      "leave_payroll": {
+        "errors": 39,
+        "n": 95,
+        "rate": 0.4105263157894737
+      },
+      "motor_insurance": {
+        "errors": 41,
+        "n": 95,
+        "rate": 0.43157894736842106
+      },
+      "parcel_courier": {
+        "errors": 41,
+        "n": 95,
+        "rate": 0.43157894736842106
+      },
+      "recruiting": {
+        "errors": 43,
+        "n": 93,
+        "rate": 0.46236559139784944
+      },
+      "staff_training": {
+        "errors": 41,
+        "n": 92,
+        "rate": 0.44565217391304346
+      }
+    },
+    "by_author_model": {
+      "opus": {
+        "errors": 377,
+        "n": 864,
+        "rate": 0.4363425925925926
+      }
+    },
+    "by_context_length": {
+      "1 shortest": {
+        "errors": 94,
+        "n": 216,
+        "rate": 0.4351851851851852
+      },
+      "2": {
+        "errors": 97,
+        "n": 216,
+        "rate": 0.44907407407407407
+      },
+      "3": {
+        "errors": 95,
+        "n": 216,
+        "rate": 0.4398148148148148
+      },
+      "4 longest": {
+        "errors": 91,
+        "n": 216,
+        "rate": 0.4212962962962963
+      }
+    },
+    "pairs": {
+      "drop_col": {
+        "only the control right": 108
+      },
+      "drop_doc": {
+        "only the control right": 72
+      }
+    }
+  }
+}

@@ -112,8 +112,8 @@ class Numbers:
         if per_database:
             v.update(databases_higher=per_database["databases_where_ours_is_higher"])
         for set_name, x in self.agreement.items():
-            if x and "kappa" in x:
-                v[f"kappa_{set_name}"] = f"{x['kappa']:.2f}"
+            if x and "between_raters" in x:
+                v[f"kappa_{set_name}"] = f"{x['between_raters']['kappa3']:.2f}"
         return v
 
     def row(self, name, set_name="test", pairs=True):
@@ -383,7 +383,8 @@ def real_and_humans(n, story):
            [f"**{len(n.real)} items**: " + ", ".join(f"{v} {k}" for k, v in counts.items()),
             "Human-written BIRD questions; our removals.",
             "No UNDERSPECIFIED items; ambiguous ones wait for our own questions; BIRD may be in pre-training."], 13)
-    done = [f"{k}: kappa {v['kappa']:.2f}" for k, v in n.agreement.items() if v and "kappa" in v]
+    done = [f"{k}: kappa {v['between_raters']['kappa3']:.2f} between the two of us"
+            for k, v in n.agreement.items() if v and "between_raters" in v]
     s.card(8.8, 4.3, 3.65, 1.55, ["**Human agreement**"] + (done or ["Label pages are ready; the two of us have not "
                                                                   "labelled yet."]), 13)
     s.card(0.9, 6.0, 11.55, 1.1, story.get("real", ["(written after the runs)"]), 14, fill=kit.AMBER, anchor="middle")
