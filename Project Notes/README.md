@@ -14,6 +14,8 @@ Shared with Gilad on a GitHub branch (the repo is public, so everything here is 
 | `07_Study_Pack_EN.md/.docx` | Learning track: six one-page English summaries, made for printing |
 | `08_Work_Schedule_EN.md/.docx` | Three-track work schedule (practical, presentation, learning), dates assumed |
 | `09_Direction_Options_HE.md/.docx` | Direction options after the 26 Nov research (reports in `research_2026-11-26/`), recommendation, week-1 gate, questions for the instructor |
+| `11_Build_Plan_EN.md` | The build plan (7 Dec 2026): data design, baselines, metrics, steps 0-20. Replaces the schedule in `08` and the task list in `10` for the build |
+| `BUILD_LOG.md` | One line per build step: result numbers and where it differs from the plan |
 | `agreement/` | Blank author and rater sheets, and `agreement.py` (agreement, Cohen's kappa, confusion matrix, list of disagreements) |
 | `sources/` | Papers (PDF), deck versions (text and the 8-slide pptx), abstracts and citation counts, the course midterm guide |
 
