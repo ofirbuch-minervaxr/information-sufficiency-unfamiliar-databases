@@ -109,8 +109,9 @@ Intervals are 95% bootstrap over **base questions**: all variants of one questio
 
 | Setting | Value | Why |
 |---|---|---|
-| Layers | all linear layers | the FALCON recipe, also at 1.5B |
-| Learning rate | 2e-4, cosine, 5% warm-up | same |
+| Rank and alpha | 16 and 32 | the FALCON recipe, which they also report for Qwen 1.5B |
+| Layers | all linear layers | our choice: no hand-written layer names to get wrong |
+| Learning rate | 2e-4, cosine, 5% warm-up | 2e-4 is FALCON's; the schedule is ours |
 | Epochs | 3, fixed in advance | no picking the best epoch on validation |
 | Batch | 4, accumulate 2 | fits the memory, sorted by length |
 | Loss | cross-entropy on the **answer tokens only** | learn the verdict, not to copy schemas |
@@ -132,7 +133,7 @@ Open every paper before it goes on a slide (course integrity rule); tick it in `
 | PRACTIQ (NAACL 2025) | 8 edit recipes for ambiguous and unanswerable text-to-SQL; names fine-tuning small open models as future work | our gap statement; their checks, made stricter |
 | BAR-SQL (arXiv 2601.10318) | 1.7B model trained on synthetic reject/clarify data, tested on its own generator | we test on unseen domains, a real database, paired controls |
 | Sufficient Context (ICLR 2025) | prompted rater "is the context enough"; models answer anyway when it is not | the same question, for databases |
-| RINSE (arXiv 2609.37469) | prompted Qwen2.5-1.5B as a sufficiency judge is near chance | room for a trained small judge |
+| RINSE (arXiv 2609.37469) | asked directly whether the evidence suffices, a prompted 1.5B model scores 0.54 (chance is 0.5); another prompt does better | room for a trained small judge |
 | What Predicts Correctness in Text-to-SQL (arXiv 2607.06799) | fine-tuned verifiers drop on unseen schemas; agreement between samples is weak | transfer is our headline; the panel is expected to be weak |
 | Self-Consistency (ICLR 2023); Semantic entropy (Nature 2024) | agreement between samples signals confidence, misses repeated errors | the panel baseline and its "all agree and wrong" rate |
 | Sharma et al. (ICLR 2024); SycEval (AIES 2025) | "Are you sure?" flips answers; separate good and bad flips | the two-turn pressure test |

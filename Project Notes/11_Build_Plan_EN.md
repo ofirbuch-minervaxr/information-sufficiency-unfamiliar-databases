@@ -83,7 +83,7 @@ The original paper version (a general objective judge for everything) would scor
 
 ## 3. Research: what the papers say, and what we do because of it
 
-"V" = the primary page was opened during research (26 Nov or 7 Dec). "A" = abstract only.
+"V" = the primary page was opened during research (26 Nov or 7 Dec). "A" = abstract only. Rows 5, 11 and 17 were reworded on 7 Dec after the papers' text was checked again: they had said more than the papers do.
 
 | # | Paper | Finding we use | Decision in this plan |
 |---|---|---|---|
@@ -91,19 +91,19 @@ The original paper version (a general objective judge for everything) would scor
 | 2 | PRACTIQ (NAACL 2025) V | 8 edit recipes; three checks (SQL runs, LLM critic, LLM classifier filter); fine-tuning open models is named as future work | Reverse-engineering task RE-1. Our gap statement |
 | 3 | BAR-SQL (arXiv 2601.10318) V | A 1.7B model trained on synthetic reject/clarify data reaches 91.5%, but only on its own generator's test | Closest work. Our difference: unseen domains, a real database, paired controls |
 | 4 | Sufficient Context (ICLR 2025) V | A prompted rater for "is the context enough"; models answer anyway when it is not | Same question, for databases |
-| 5 | RINSE (arXiv 2609.37469) V | Prompted Qwen2.5-1.5B as a sufficiency judge is at chance (0.54) | There is room for a trained small judge |
+| 5 | RINSE (arXiv 2609.37469) V | Asked directly whether the evidence suffices, a prompted 1.5B model scores 0.54 (chance is 0.5); another prompt does better (0.66) | There is room for a trained small judge |
 | 6 | What Predicts Correctness in Text-to-SQL (arXiv 2607.06799) V | Fine-tuned verifiers fall from about 0.78 to 0.66 on unseen schemas; agreement between samples is a weak signal (AUROC 0.61 to 0.68) | Transfer is the headline test. The panel is expected to be weak; we measure it |
 | 7 | Self-Consistency (ICLR 2023) V; Semantic entropy (Nature 2024) V | Agreement between samples signals confidence; it misses errors the model repeats | The panel baseline; we report the "all three agree and are wrong" rate |
 | 8 | Replacing Judges with Juries (arXiv 2404.18796) V | A panel of different small models beats one large judge | Optional second panel of three different models (P2) |
 | 9 | Sycophancy in LMs (Sharma et al., ICLR 2024) V | "Are you sure?" makes models drop correct answers | The two-turn pressure test |
 | 10 | SycEval (AIES 2025) V | Separates progressive (toward the truth) from regressive (away from it) flips | We measure both directions |
-| 11 | Stop Listening to Me! (arXiv 2603.11394) A | An abstention is dropped under suggestions as often as an answer | Direct support for testing pressure on a "no" verdict |
+| 11 | Stop Listening to Me! (arXiv 2603.11394) V | Over several turns of suggestions a right abstention is given up more than a right answer (MedQA: 32 against 16 points) | Direct support for testing pressure on a "no" verdict |
 | 12 | Simple synthetic data reduces sycophancy (arXiv 2308.03958) V | Synthetic pushback data helps; small models can learn the wrong rule | After the interim: balanced pushback pairs, 1 to 1 |
 | 13 | R-Tuning (NAACL 2024) V; Alignment for Honesty (NeurIPS 2024) V | Refusal training works but small models over-refuse | Over-refusal is always reported next to false-sufficient |
 | 14 | When2Call (NAACL 2025) V | Small models go from about 30 to about 50 F1 with synthetic training; classes are scored by log-likelihood | Evidence the recipe works. We score labels the same way (section 8.3) |
 | 15 | FALCON (AKBC 2026) V | LoRA recipe for Qwen2.5-1.5B: rank 16, alpha 32, lr 2e-4, 2 to 3 epochs | Our training settings |
 | 16 | Phare (arXiv 2505.11365) V | "Be concise" instructions made models worse at resisting false claims | The length cap applies to the explanation text only, never to the decision |
-| 17 | PremiseSQL (arXiv 2610.22158) V | Even frontier models detect ambiguity poorly (0.24) | AMBIGUOUS is the hard class; reported separately |
+| 17 | PremiseSQL (arXiv 2610.22158) V | Models rarely point out an ambiguous question on their own (detection 0.24, average over 16 models, frontier ones included) | AMBIGUOUS is the hard class; reported separately |
 
 **Novelty check on 7 Dec 2026.** No paper was found that fine-tunes a small model on controlled-removal database contexts, names the missing item, and tests on unseen and real databases. Two GitHub projects (`abstain-sql`, `ABSTRAIN-SQL`) are close in spirit and have no results yet. Re-check in early January.
 
