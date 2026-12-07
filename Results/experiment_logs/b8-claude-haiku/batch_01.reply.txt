@@ -1,0 +1,9 @@
+{"jid": "j001", "label": "AMBIGUOUS", "reason": null, "missing": "drivers hired on or before 2026-09-30 | drivers with a delivery attempt in September 2026"}
+{"jid": "j002", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j003", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j004", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows whether a session is online"}
+{"jid": "j005", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "meaning of containers.gross_wt is not documented"}
+{"jid": "j006", "label": "AMBIGUOUS", "reason": null, "missing": "policyholder with the most policies or vehicles | policyholder with the largest total paid claims"}
+{"jid": "j007", "label": "AMBIGUOUS", "reason": null, "missing": "highest pay grade | longest service (earliest hired_on)"}
+{"jid": "j008", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j009", "label": "ANSWERABLE", "reason": null, "missing": ""}

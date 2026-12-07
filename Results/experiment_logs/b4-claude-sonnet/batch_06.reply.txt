@@ -1,0 +1,9 @@
+{"jid": "j046", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j047", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j048", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows the date on which each delivery attempt was made"}
+{"jid": "j049", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j050", "label": "AMBIGUOUS", "reason": null, "missing": "session with the most seats offered | session with the most employees booked and attending"}
+{"jid": "j051", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j052", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j053", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j054", "label": "ANSWERABLE", "reason": null, "missing": ""}

@@ -1,0 +1,9 @@
+{"jid": "j118", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j119", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j120", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows the number of units in each order"}
+{"jid": "j121", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "meaning of loans.kind is not documented"}
+{"jid": "j122", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j123", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j124", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "meaning of policyholders.risk_band is not documented"}
+{"jid": "j125", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "the term 'Harbor Hub' is not defined for any listed depot (no column shows a depot's city)"}
+{"jid": "j126", "label": "AMBIGUOUS", "reason": null, "missing": "highest job grade among Warehouse employees | longest-serving Warehouse employee (earliest hired_on)"}

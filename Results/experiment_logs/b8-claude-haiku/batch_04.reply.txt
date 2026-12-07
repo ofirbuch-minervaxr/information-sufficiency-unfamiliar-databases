@@ -1,0 +1,9 @@
+{"jid": "j028", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j029", "label": "AMBIGUOUS", "reason": null, "missing": "most containers carried | most total gross weight carried"}
+{"jid": "j030", "label": "AMBIGUOUS", "reason": null, "missing": "most sick leave requests counted | most sick working days (work_days) summed"}
+{"jid": "j031", "label": "AMBIGUOUS", "reason": null, "missing": "requested salary (applications.asked_pay) for lead openings | offered base salary (offers.base_pay) for lead openings"}
+{"jid": "j032", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j033", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows a client risk profile"}
+{"jid": "j034", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j035", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j036", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "the term 'lend the most' is not defined (no loan amount column)"}

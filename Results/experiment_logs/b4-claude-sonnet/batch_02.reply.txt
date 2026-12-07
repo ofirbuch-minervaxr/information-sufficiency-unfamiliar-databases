@@ -1,0 +1,9 @@
+{"jid": "j010", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j011", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows a booking's outcome or whether the shipper failed to turn up with the cargo"}
+{"jid": "j012", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j013", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows whether a session was held in a classroom or delivered another way"}
+{"jid": "j014", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j015", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "the term 'Riverside' is not defined"}
+{"jid": "j016", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "meaning of products.temp_class is not documented"}
+{"jid": "j017", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "meaning of leave_requests.status is not documented"}
+{"jid": "j018", "label": "ANSWERABLE", "reason": null, "missing": ""}

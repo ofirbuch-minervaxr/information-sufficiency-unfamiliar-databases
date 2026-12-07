@@ -5,12 +5,14 @@ Usage (from the repository root):
   python Code/evaluation/score_predictions.py replies --name b4-claude-sonnet --set subset150 \
       --map Results/experiment_logs/b4/map.json --replies "Results/experiment_logs/b4/reply_*.txt"
   python Code/evaluation/score_predictions.py rescore --name t1-seed1 --sets subset150
+  python Code/evaluation/score_predictions.py review --name b4-claude-sonnet --set subset150
 
 b2t      tune a threshold on p(ANSWERABLE) on validation (highest macro-F1 over the 3 outcomes), then apply it to
          every set: ANSWERABLE when p reaches the threshold, else the most likely of the other three labels.
 replies  read judge replies (one JSON object per item, keyed by an anonymous "jid") and score them as generated
          answers. An item without a readable reply is INVALID.
 rescore  compute the metrics of a set from stored predictions (for example the 150-item subset of the test split).
+review   write the items where a judge disagrees with the construction label to Results/label_review.md.
 """
 import argparse
 import glob
@@ -124,6 +126,57 @@ def rescore(args):
         save(args.name, set_name, rows, preds, label_key, source_run(args.name, source_set))
 
 
+def disagreements(rows, preds):
+    """(row, prediction) where the judge's label is not the one construction gave; three-outcome differences first."""
+    by_id = {p["id"]: p for p in preds}
+    found = []
+    for row in rows:
+        pred = by_id.get(row["id"], {})
+        gold, got = metrics.gold_fine(row), pred.get("generated") or metrics.INVALID
+        if gold != got:
+            found.append((row, pred, gold, got))
+    return sorted(found, key=lambda x: (metrics.three(x[2]) == metrics.three(x[3]), x[0]["id"]))
+
+
+def kept_decisions(path):
+    """item id -> what a person already wrote on its "Decision" line, so that a rerun does not erase it."""
+    if not path.exists():
+        return {}
+    out, item = {}, None
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("## ") and " · " in line:
+            item = line.split(" · ", 1)[1].strip()
+        elif line.startswith("Decision:") and item:
+            out[item] = line[len("Decision:"):].strip()
+    return out
+
+
+def review(args):
+    rows, _ = common.load_set(args.set)
+    preds = common.load_jsonl(predictions_path(args.name, args.set))
+    found = disagreements(rows, preds)
+    path = RESULTS / "label_review.md"
+    decisions = kept_decisions(path)
+    outcome = sum(metrics.three(g) != metrics.three(p) for _, _, g, p in found)
+    lines = ["# Label review", "",
+             f"Items of `{args.set}` where `{args.name}` disagrees with the label that construction gave: "
+             f"{len(found)} of {len(rows)} ({outcome} differ in the outcome, {len(found) - outcome} only in the reason "
+             "for NOT_ANSWERABLE).", "",
+             "**For a person to decide.** Open an item, read what the judge was shown, and write on its `Decision:` line "
+             "one of: `construction` (the label is right), `judge` (the judge is right), `unclear`. "
+             "No label is changed by any script.", ""]
+    for n, (row, pred, gold, got) in enumerate(found, start=1):
+        lines += [f"## {n} · {row['id']}", "",
+                  f"**Question:** {row['question']}", "",
+                  f"- Construction: **{gold}**" + (f" ({row['missing_text']})" if row.get("missing_text") else ""),
+                  f"- Judge: **{got}**" + (f" ({pred['missing']})" if pred.get("missing") else ""), "",
+                  f"Decision: {decisions.get(row['id'], '')}".rstrip(), "",
+                  "<details><summary>What the judge was shown</summary>", "", "```text", row["context"], "```", "",
+                  "</details>", ""]
+    path.write_text("\n".join(lines), encoding="utf-8", newline="\n")
+    print(f"{len(found)} of {len(rows)} items differ ({outcome} in the outcome) -> {common.rel(path)}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="command", required=True)
@@ -143,6 +196,10 @@ def main():
     p.add_argument("--name", required=True)
     p.add_argument("--sets", default="subset150")
     p.set_defaults(run=rescore)
+    p = sub.add_parser("review")
+    p.add_argument("--name", default="b4-claude-sonnet", help="judge whose disagreements are listed")
+    p.add_argument("--set", default="subset150")
+    p.set_defaults(run=review)
     args = ap.parse_args()
     args.run(args)
 

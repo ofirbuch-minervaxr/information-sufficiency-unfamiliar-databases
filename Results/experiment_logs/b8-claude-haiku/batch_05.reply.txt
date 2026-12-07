@@ -1,0 +1,9 @@
+{"jid": "j037", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j038", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j039", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "the term 'first-aid certificate' is not defined"}
+{"jid": "j040", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "the term 'Anchor Account' is not defined"}
+{"jid": "j041", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j042", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "the term 'Founders Circle member' is not defined"}
+{"jid": "j043", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j044", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j045", "label": "ANSWERABLE", "reason": null, "missing": ""}

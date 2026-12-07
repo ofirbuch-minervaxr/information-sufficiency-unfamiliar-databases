@@ -1,0 +1,6 @@
+{"jid": "j145", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j146", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows years of experience of candidates"}
+{"jid": "j147", "label": "AMBIGUOUS", "reason": null, "missing": "pay_month = 2026-06 (month of work) | paid_on in June 2026 (date the money arrived)"}
+{"jid": "j148", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j149", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j150", "label": "AMBIGUOUS", "reason": null, "missing": "longest course by duration | highest share of failed enrolments (result = 2)"}

@@ -1,0 +1,9 @@
+{"jid": "j127", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows which orders were placed through the web shop"}
+{"jid": "j128", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j129", "label": "AMBIGUOUS", "reason": null, "missing": "most repayments by count | most repayments by amount paid"}
+{"jid": "j130", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "meaning of charges.amount is not documented"}
+{"jid": "j131", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j132", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "meaning of delivery_attempts.outcome is not documented"}
+{"jid": "j133", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j134", "label": "AMBIGUOUS", "reason": null, "missing": "average over all claims, declined counted as 0 | average over paid claims only"}
+{"jid": "j135", "label": "ANSWERABLE", "reason": null, "missing": ""}

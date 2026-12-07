@@ -1,0 +1,9 @@
+{"jid": "j028", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j029", "label": "AMBIGUOUS", "reason": null, "missing": "sailing with the most containers loaded | sailing with the greatest total container gross weight"}
+{"jid": "j030", "label": "AMBIGUOUS", "reason": null, "missing": "employee with the most working days of sick leave | employee with the most separate sick leave requests"}
+{"jid": "j031", "label": "AMBIGUOUS", "reason": null, "missing": "typical base salary offered for lead openings | typical salary requested by applicants to lead openings"}
+{"jid": "j032", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j033", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows a client's risk profile"}
+{"jid": "j034", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j035", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j036", "label": "ANSWERABLE", "reason": null, "missing": ""}

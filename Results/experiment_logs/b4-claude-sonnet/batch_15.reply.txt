@@ -1,0 +1,9 @@
+{"jid": "j127", "label": "AMBIGUOUS", "reason": null, "missing": "quick delivery means next-day or same-day orders (service B and C) | quick delivery means same-day orders only (service C)"}
+{"jid": "j128", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j129", "label": "AMBIGUOUS", "reason": null, "missing": "channel with the largest number of repayment instalments | channel with the largest total amount repaid"}
+{"jid": "j130", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "meaning of charges.amount is not documented"}
+{"jid": "j131", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j132", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "meaning of delivery_attempts.outcome is not documented"}
+{"jid": "j133", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j134", "label": "AMBIGUOUS", "reason": null, "missing": "average paid_amount over claims actually paid (status 2) | average paid_amount over all decided claims, counting declined ones as zero"}
+{"jid": "j135", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows each employee's total leave allowance for 2026, only the days carried over from 2025"}

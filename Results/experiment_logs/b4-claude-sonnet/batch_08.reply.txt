@@ -1,0 +1,9 @@
+{"jid": "j064", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j065", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j066", "label": "AMBIGUOUS", "reason": null, "missing": "clients who hold a margin account | clients who have actually placed orders from a margin account"}
+{"jid": "j067", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows the cause or type of each claim, so theft claims cannot be identified"}
+{"jid": "j068", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j069", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows when a stock batch arrived or was received"}
+{"jid": "j070", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j071", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows the date each application was received"}
+{"jid": "j072", "label": "ANSWERABLE", "reason": null, "missing": ""}

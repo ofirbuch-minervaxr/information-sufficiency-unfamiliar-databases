@@ -1,0 +1,9 @@
+{"jid": "j109", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j110", "label": "AMBIGUOUS", "reason": null, "missing": "total of all charges billed on Galil Foods bookings | only the charges already settled (paid_on filled)"}
+{"jid": "j111", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows whether a leave request was approved"}
+{"jid": "j112", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows the interest rate of a loan"}
+{"jid": "j113", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j114", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j115", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j116", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j117", "label": "ANSWERABLE", "reason": null, "missing": ""}
