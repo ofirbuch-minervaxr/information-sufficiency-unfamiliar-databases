@@ -2,8 +2,11 @@
 import copy
 from pathlib import Path
 
+import pytest
+
 import build_dataset
 import check_dataset
+import common
 import spec_lib
 import validate_spec
 
@@ -52,6 +55,32 @@ def test_a_necessity_drop_takes_its_paired_control_with_it():
     left = build_dataset.apply_drops(rows, [negative["id"]])
     assert len(left) == len(rows) - 2
     assert not [r for r in left if r["pair_id"] == negative["pair_id"]]
+
+
+def test_a_check_of_another_build_is_refused():
+    _, rows = build()
+    negatives = [r for r in rows if r["variant"] in common.NEGATIVE_VARIANTS]
+    drops = {"splits": "train", "checked": {r["id"]: common.item_hash(r) for r in negatives}, "drop_ids": []}
+    assert build_dataset.drop_unnecessary(rows, drops) == rows
+    changed = copy.deepcopy(rows)
+    next(r for r in changed if r["variant"] == "drop_col")["context"] += "\nNote: something new."
+    with pytest.raises(SystemExit):
+        build_dataset.drop_unnecessary(changed, drops)
+
+
+def test_a_note_on_an_ordinary_context_is_about_other_columns():
+    spec = spec_lib.load_spec(EXAMPLE)
+    keys = spec_lib.key_columns(spec)
+    questions = {q["id"]: q for q in spec["questions"]}
+    noted = 0
+    for seed in range(5):
+        for r in build_dataset.DatabaseBuilder(spec, "train", build_dataset.V10, seed).build():
+            question = questions.get(r["base_id"].split(":", 1)[1])
+            for a in spec["ambiguous"]:
+                if question and a["resolving_note"]["text"] in r["context"]:
+                    noted += 1
+                    assert not (set(a["needs_columns"]) - keys) & set(question["needs_columns"])
+    assert noted
 
 
 def test_targets_name_what_is_missing():

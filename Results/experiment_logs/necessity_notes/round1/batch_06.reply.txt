@@ -1,0 +1,9 @@
+n0060 CANNOT: leave_requests has no status or decision column, so requests still awaiting a decision cannot be identified
+n0061 CANNOT: the meaning of the orders.service codes (which value is same-day) is not given
+n0062 CANNOT: containers has no type or refrigeration column, so Cold Chain boxes cannot be identified
+n0063 CANNOT: no region is recorded for agents, and the North region is not defined
+n0064 CANNOT: repayments has no payment method column, so payroll deductions cannot be identified
+n0065 CANNOT: the meaning of the invoices.state codes (which values mean still unpaid) is not given
+n0066 CANNOT: the meaning of the offers.status codes (which value is accepted) is not given
+n0067 CANNOT: the meaning of the customers.account_tier codes (which value is enterprise) is not given
+n0068 CANNOT: no loyalty level is recorded for guests, so Lantern guests cannot be identified

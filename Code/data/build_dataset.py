@@ -19,7 +19,8 @@ Per ambiguous question:
   resolved_other    plus another question's resolving note                AMBIGUOUS
   amb_drop_r2       a column only reading 2 uses removed                  ANSWERABLE (one reading left)
   amb_drop_both     a hard-need column of both readings removed           NOT_ANSWERABLE / NOT_PRESENT
-About 15% of docs are also blanked at random in every context. The docs needed by the questions attached to a
+Contexts of the unambiguous questions carry, at the same rate as the ambiguous ones, a note that has nothing to do
+with them (NOTE_P). About 15% of docs are also blanked at random in every context. The docs needed by the questions attached to a
 context are protected, and the builder checks it. A column counts as a hard need unless it is a display name used only
 to list or group results (then the id can stand in for it).
 """
@@ -37,6 +38,7 @@ import materialize_db  # noqa: E402
 import spec_lib  # noqa: E402
 
 NOISE_P = 0.15
+NOTE_P = 0.4  # contexts of other questions that carry an unrelated note: 2 of the 5 variants of an ambiguous question do
 V10 = ["full", "drop_col", "pair_drop_col", "drop_doc", "pair_drop_doc", "blank_plain_doc",
        "ambiguous", "resolved", "resolved_other", "amb_drop_r2", "amb_drop_both"]
 V11 = V10 + ["drop_table", "pair_drop_table", "drop_term", "pair_drop_term"]
@@ -66,6 +68,7 @@ class DatabaseBuilder:
         self.partner_uses = collections.Counter()
         self.last_partner = -1
         self.note_uses = collections.Counter()
+        self.note_rng = random.Random(f"{seed}:{self.db}:notes")
         self.records, self.seen = [], set()
         self.used_contexts, self.paired_contexts = set(), set()  # a paired context belongs to its two items only
         self.skipped = collections.Counter()
@@ -81,6 +84,25 @@ class DatabaseBuilder:
     @staticmethod
     def doc_needs(item):
         return {d["column"] for d in item.get("needs_docs", [])}
+
+    def plain_note(self, questions, removed=(), drop_tables=()):
+        """Sometimes the note of an ambiguous question, on a context that has nothing to do with it.
+
+        Without these a note marks an ambiguous question, and the context-only probe used that. The note's question
+        shares no column with the questions here or with what was removed, so it changes no label. It has its own random
+        stream, so a context without a note is the same text as before."""
+        if not self.ambiguous or self.note_rng.random() >= NOTE_P:
+            return None
+        used = set(removed)
+        for q in questions:
+            used |= set(q["needs_columns"])
+        used -= self.keys
+        options = [a["resolving_note"] for a in self.ambiguous.values()
+                   if not used & set(a["needs_columns"]) and a["resolving_note"]["table"] not in drop_tables]
+        if not options:
+            return None
+        note = self.note_rng.choice(options)
+        return {note["table"]: [note["text"]]}
 
     def context(self, items, protected, blank=(), drop_columns=(), drop_tables=(), notes=None, drop_terms=(),
                 paired=False):
@@ -147,7 +169,7 @@ class DatabaseBuilder:
     # ------------------------------------------------------------ answerable questions
 
     def full_item(self, q):
-        context = self.context([q], self.doc_needs(q))
+        context = self.context([q], self.doc_needs(q), notes=self.plain_note([q]))
         self.add(f"{q['id']}:full", q, "full", context, "ANSWERABLE")
 
     def drop_col(self, q):
@@ -163,7 +185,8 @@ class DatabaseBuilder:
                              and spec_lib.same_result(spec_lib.run_sql(con, x["sql"])[0], x["info"]["rows"]))
             if p is None:
                 continue
-            context = self.context([q, p], self.doc_needs(q) - {v} | self.doc_needs(p), drop_columns={v}, paired=True)
+            context = self.context([q, p], self.doc_needs(q) - {v} | self.doc_needs(p), drop_columns={v}, paired=True,
+                                   notes=self.plain_note([q, p], removed={v}))
             removed = self.removal("column", v, info["uses"][v])
             concept = q["concepts"][v]
             self.add(f"{q['id']}:drop_col", q, "drop_col", context, "NOT_ANSWERABLE", "NOT_PRESENT",
@@ -181,7 +204,8 @@ class DatabaseBuilder:
                  or self.partner(q["id"], lambda x: d not in self.doc_needs(x)))
             if p is None:
                 continue
-            context = self.context([q, p], (self.doc_needs(q) | self.doc_needs(p)) - {d}, blank={d}, paired=True)
+            context = self.context([q, p], (self.doc_needs(q) | self.doc_needs(p)) - {d}, blank={d}, paired=True,
+                                   notes=self.plain_note([q, p], removed={d}))
             removed = self.removal("doc", d, q["info"]["uses"].get(d, set()))
             self.add(f"{q['id']}:drop_doc", q, "drop_doc", context, "NOT_ANSWERABLE", "UNDERSPECIFIED",
                      f"meaning of {d} is not documented", {"column": d}, removed, pair_id=f"{q['id']}:drop_doc")
@@ -197,7 +221,7 @@ class DatabaseBuilder:
             self.skipped["blank_plain_doc: every needed column needs its doc or is a key"] += 1
             return
         c = self.rng.choice(plain)
-        context = self.context([q], self.doc_needs(q), blank={c})
+        context = self.context([q], self.doc_needs(q), blank={c}, notes=self.plain_note([q], removed={c}))
         self.add(f"{q['id']}:blank_plain_doc", q, "blank_plain_doc", context, "ANSWERABLE",
                  removed=self.removal("doc", c, q["info"]["uses"].get(c, set())))
 
@@ -214,7 +238,8 @@ class DatabaseBuilder:
                              and spec_lib.same_result(spec_lib.run_sql(con, x["sql"])[0], x["info"]["rows"]))
             if p is None:
                 continue
-            context = self.context([q, p], self.doc_needs(q) | self.doc_needs(p), drop_tables={t}, paired=True)
+            context = self.context([q, p], self.doc_needs(q) | self.doc_needs(p), drop_tables={t}, paired=True,
+                                   notes=self.plain_note([q, p], removed={c}, drop_tables={t}))
             removed = self.removal("table", t, info["uses"][c])
             concept = q["concepts"][c]
             self.add(f"{q['id']}:drop_table", q, "drop_table", context, "NOT_ANSWERABLE", "NOT_PRESENT",
@@ -230,7 +255,8 @@ class DatabaseBuilder:
             if p is None:
                 self.skipped["drop_term: no partner"] += 1
                 return
-            context = self.context([q, p], self.doc_needs(q) | self.doc_needs(p), drop_terms={term}, paired=True)
+            context = self.context([q, p], self.doc_needs(q) | self.doc_needs(p), drop_terms={term}, paired=True,
+                                   notes=self.plain_note([q, p]))
             removed = self.removal("term", term)
             self.add(f"{q['id']}:drop_term", q, "drop_term", context, "NOT_ANSWERABLE", "UNDERSPECIFIED",
                      f"the term '{term}' is not defined", {"term": term}, removed, pair_id=f"{q['id']}:drop_term")
@@ -319,6 +345,17 @@ def apply_drops(rows, drop_ids):
     return [r for r in rows if r["id"] not in drop_ids and r.get("pair_id") not in pair_ids]
 
 
+def drop_unnecessary(rows, drops):
+    """Apply a necessity check to a fresh build; refuse a build with a negative item the check has not seen."""
+    splits = drops["splits"].split(",")
+    unseen = [r["id"] for r in rows if r["split"] in splits and r["variant"] in common.NEGATIVE_VARIANTS
+              and drops["checked"].get(r["id"]) != common.item_hash(r)]
+    if unseen:
+        raise SystemExit(f"{len(unseen)} negative items changed or are new since the necessity check "
+                         f"(first: {unseen[0]}): run it again")
+    return apply_drops(rows, drops["drop_ids"])
+
+
 def build_all(spec_paths, variants, seed, splits):
     rows, skipped, db_split = [], collections.Counter(), {}
     for path in spec_paths:
@@ -359,13 +396,8 @@ def main():
     rows, db_split, skipped = build_all(paths, variants, args.seed, splits)
     dropped = 0
     if args.drops and Path(args.drops).exists():
-        drops = common.read_json(args.drops)
-        checked = [r for r in rows if "splits" not in drops or r["split"] in drops["splits"].split(",")]
-        built = common.sha256_text(common.jsonl_text(checked))  # the checked splits, before anything is dropped
-        if drops.get("checked_sha256") not in (None, built):
-            raise SystemExit("the checked splits changed since the necessity check: run it again")
         before = len(rows)
-        rows = apply_drops(rows, drops["drop_ids"])
+        rows = drop_unnecessary(rows, common.read_json(args.drops))
         dropped = before - len(rows)
 
     out = Path(args.out)

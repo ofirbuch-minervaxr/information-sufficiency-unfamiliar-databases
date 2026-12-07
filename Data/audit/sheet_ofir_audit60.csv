@@ -16,7 +16,7 @@ Table courses: One row per course in the training catalogue.
   - category INTEGER: Subject code: 1 safety, 2 data protection, 3 conduct, 4 financial crime.
   - duration INTEGER: Course length in minutes.
   - price REAL: Fee per booking in euros, charged whatever the outcome.
-Table sessions: One row per scheduled run of a course.
+Table sessions: One row per scheduled run of a course. Online sessions are only the fully online ones; blended ones do not count.
   - session_id INTEGER (primary key): Unique session identifier.
   - course_id INTEGER: Course taught in the session.
   - starts_on TEXT: Session date in YYYY-MM-DD format.
@@ -811,7 +811,7 @@ Table clients: One row per client firm whose goods we store and ship.
   - client_name TEXT: Trading name of the client firm.
   - tier TEXT: Contract tier: S = strategic, G = general, T = trial.
   - city TEXT: City where the client firm is based.
-Table products: One row per product a client keeps with us.
+Table products: One row per product a client keeps with us. Goods held for a client are compared by unit count, not weight.
   - product_id INTEGER (primary key): Unique product identifier.
   - client_id INTEGER: The client that owns the product.
   - product_name TEXT: Product name as shown on packing slips.
@@ -961,7 +961,7 @@ Table customers: One row per sender with a courier account.
   - customer_name TEXT
   - account_tier INTEGER: Account code: 1 = pay-as-you-go, 2 = business contract, 3 = enterprise.
   - city TEXT: City of the sender's pickup address.
-Table parcels: One row per parcel booked for delivery.
+Table parcels: One row per parcel booked for delivery. A parcel comes from its sender's city, whichever depot sorted it first.
   - parcel_id INTEGER (primary key): Unique parcel identifier.
   - customer_id INTEGER: Customer who sent the parcel.
   - depot_id INTEGER: Depot where the parcel was first sorted.
@@ -1106,7 +1106,7 @@ Table containers: Boxes loaded under a booking.
   - container_id INTEGER (primary key)
   - booking_id INTEGER: The booking the container travelled under.
   - equip_type INTEGER: Equipment code: 1 = dry, 2 = refrigerated, 3 = open top.
-Table charges: Invoice lines billed against a booking.
+Table charges: Invoice lines billed against a booking. Charge kinds are compared by how many times each appears on invoices.
   - charge_id INTEGER (primary key): Unique charge identifier.
   - booking_id INTEGER: The booking the charge was billed on.
   - kind INTEGER
@@ -1582,7 +1582,7 @@ Table candidates: One row per person who applied to us.
   - source INTEGER: Channel: 1 = employee referral, 2 = job board, 3 = agency, 4 = career site.
   - city TEXT: City where the candidate lives.
   - years_exp INTEGER: Years of relevant work experience.
-Table applications: One row per candidate applying to one opening.
+Table applications: One row per candidate applying to one opening. A Haifa application is one sent by a Haifa resident, wherever the job is based.
   - application_id INTEGER (primary key)
   - opening_id INTEGER
   - candidate_id INTEGER: The candidate who applied.
@@ -1728,7 +1728,7 @@ Table parcels: One row per parcel booked for delivery.
   - weight REAL: Parcel weight in pounds.
   - declared_value REAL
   - booked_on TEXT: Booking date in YYYY-MM-DD format.
-Table delivery_attempts: One row per doorstep delivery attempt by a driver.
+Table delivery_attempts: One row per doorstep delivery attempt by a driver. For attempt counts, a week runs Monday to Sunday.
   - attempt_id INTEGER (primary key)
   - parcel_id INTEGER: Parcel the driver tried to deliver.
   - driver_id INTEGER
@@ -1846,7 +1846,7 @@ Table employees: One row per employee.
   - hired_on TEXT: First day of employment, YYYY-MM-DD.
   - grade INTEGER: Pay grade: 1 = entry, 2 = mid, 3 = senior, 4 = principal.
   - contract_kind INTEGER
-Table leave_requests: One row per leave request.
+Table leave_requests: One row per leave request. A leave request belongs to the month in which the leave itself starts.
   - request_id INTEGER (primary key)
   - employee_id INTEGER: Employee asking for the leave.
   - leave_type INTEGER: Leave kind: 1 = annual, 2 = sick, 3 = unpaid, 4 = study.
@@ -1954,7 +1954,7 @@ Table policies: One policy per insured vehicle.
   - annual_premium REAL: Yearly premium in shekels.
   - excess REAL: Deductible the customer bears per claim, in shekels.
   - start_date TEXT: Date the policy first began, YYYY-MM-DD.
-Table claims: Claims made against our policies.
+Table claims: Claims made against our policies. Paying the most for an incident kind means the largest total paid.
   - claim_id INTEGER (primary key): Unique claim identifier.
   - policy_id INTEGER: The policy the claim is made under.
   - occurred_on TEXT: Date of the incident, YYYY-MM-DD.
@@ -2261,7 +2261,7 @@ Table employees: One row per employee.
   - dept_id INTEGER: Department the employee belongs to.
   - grade INTEGER
   - hired_on TEXT: Hire date in YYYY-MM-DD format.
-Table courses: One row per course in the training catalogue.
+Table courses: One row per course in the training catalogue. How demanding a course is depends on its length.
   - course_id INTEGER (primary key): Unique course identifier.
   - title TEXT: Course title.
   - category INTEGER: Subject code: 1 safety, 2 data protection, 3 conduct, 4 financial crime.
@@ -2351,7 +2351,7 @@ Table openings: One row per job opening posted by a department.
   - title TEXT: Job title of the opening.
   - level INTEGER
   - opened_on TEXT: Date the opening was posted, YYYY-MM-DD.
-Table candidates: One row per person who applied to us.
+Table candidates: One row per person who applied to us. Job sites means outside job boards, not our own career site.
   - candidate_id INTEGER (primary key): Unique candidate identifier.
   - full_name TEXT: Candidate full name.
   - source INTEGER: Channel: 1 = employee referral, 2 = job board, 3 = agency, 4 = career site.
@@ -2413,7 +2413,7 @@ Table parcels: One row per parcel booked for delivery.
   - weight REAL: Parcel weight in pounds.
   - declared_value REAL
   - booked_on TEXT: Booking date in YYYY-MM-DD format.
-Table delivery_attempts: One row per doorstep delivery attempt by a driver.
+Table delivery_attempts: One row per doorstep delivery attempt by a driver. For attempt counts, a week runs Monday to Sunday.
   - attempt_id INTEGER (primary key)
   - parcel_id INTEGER: Parcel the driver tried to deliver.
   - driver_id INTEGER

@@ -1,0 +1,5 @@
+n0075 CANNOT: the meaning of the reservations.status codes (which value means cancelled)
+n0076 CANNOT: interview results or hire recommendations are not recorded (interviews has no outcome column)
+n0077 CANNOT: policyholders have no city or address of residence
+n0078 CANNOT: no sorting throughput data for depots (no sorting volumes per hour or sorting times)
+n0079 CANNOT: the currency or unit of charges.amount is not stated, so it cannot be reported in dollars

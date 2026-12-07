@@ -1,0 +1,12 @@
+n0025 CANNOT: the drivers table has no driver name column
+n0026 CANNOT: no course title or other field identifying which course is "Fire Warden Duties"
+n0027 CANNOT: the unit of payslips.gross_pay is not stated
+n0028 CANNOT: which clients.tier code means the strategic contract tier
+n0029 CANNOT: which openings.level code means senior
+n0030 CANNOT: accounts have no opening date column
+n0031 SQL: SELECT AVG(rate_bp) / 100.0 AS avg_rate_percent FROM loans WHERE term_months > 120;
+n0032 CANNOT: which repair_requests.category code means electrical
+n0033 CANNOT: which policies.cover_type code means comprehensive
+n0034 CANNOT: no payment status or payment record for charges
+n0035 CANNOT: no field records whether a charge was waived
+n0036 CANNOT: which services.sourcing code means outside contractors

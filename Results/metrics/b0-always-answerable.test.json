@@ -1,0 +1,200 @@
+{
+  "n": 864,
+  "macro3": 0.2403158154453491,
+  "macro4": 0.18023686158401184,
+  "f1": {
+    "ANSWERABLE": 0.7209474463360473,
+    "AMBIGUOUS": 0.0,
+    "UNDERSPECIFIED": 0.0,
+    "NOT_PRESENT": 0.0
+  },
+  "f1_3": {
+    "ANSWERABLE": 0.7209474463360473,
+    "AMBIGUOUS": 0.0,
+    "NOT_ANSWERABLE": 0.0
+  },
+  "false_sufficient": 1.0,
+  "over_refusal": 0.0,
+  "acc3": 0.5636574074074074,
+  "acc4": 0.5636574074074074,
+  "invalid_rate": 0.0,
+  "confusion": {
+    "ANSWERABLE": {
+      "ANSWERABLE": 487,
+      "AMBIGUOUS": 0,
+      "UNDERSPECIFIED": 0,
+      "NOT_PRESENT": 0,
+      "INVALID": 0
+    },
+    "AMBIGUOUS": {
+      "ANSWERABLE": 144,
+      "AMBIGUOUS": 0,
+      "UNDERSPECIFIED": 0,
+      "NOT_PRESENT": 0,
+      "INVALID": 0
+    },
+    "UNDERSPECIFIED": {
+      "ANSWERABLE": 72,
+      "AMBIGUOUS": 0,
+      "UNDERSPECIFIED": 0,
+      "NOT_PRESENT": 0,
+      "INVALID": 0
+    },
+    "NOT_PRESENT": {
+      "ANSWERABLE": 161,
+      "AMBIGUOUS": 0,
+      "UNDERSPECIFIED": 0,
+      "NOT_PRESENT": 0,
+      "INVALID": 0
+    }
+  },
+  "label_key": "scored",
+  "base_questions": 181,
+  "pair_accuracy": 0.0,
+  "pairs": 180,
+  "pair_accuracy_fine": 0.0,
+  "ci": {
+    "macro3": [
+      0.23424762414853878,
+      0.24672001227119336
+    ],
+    "macro4": [
+      0.1756857181114041,
+      0.18504000920339503
+    ],
+    "false_sufficient": [
+      1.0,
+      1.0
+    ],
+    "over_refusal": [
+      0.0,
+      0.0
+    ],
+    "pair_accuracy": [
+      0.0,
+      0.0
+    ]
+  },
+  "missing_match": {},
+  "by_variant": {
+    "amb_drop_both": {
+      "n": 53,
+      "acc3": 0.0,
+      "acc4": 0.0
+    },
+    "amb_drop_r2": {
+      "n": 51,
+      "acc3": 1.0,
+      "acc4": 1.0
+    },
+    "ambiguous": {
+      "n": 72,
+      "acc3": 0.0,
+      "acc4": 0.0
+    },
+    "blank_plain_doc": {
+      "n": 75,
+      "acc3": 1.0,
+      "acc4": 1.0
+    },
+    "drop_col": {
+      "n": 108,
+      "acc3": 0.0,
+      "acc4": 0.0
+    },
+    "drop_doc": {
+      "n": 72,
+      "acc3": 0.0,
+      "acc4": 0.0
+    },
+    "full": {
+      "n": 109,
+      "acc3": 1.0,
+      "acc4": 1.0
+    },
+    "pair_drop_col": {
+      "n": 108,
+      "acc3": 1.0,
+      "acc4": 1.0
+    },
+    "pair_drop_doc": {
+      "n": 72,
+      "acc3": 1.0,
+      "acc4": 1.0
+    },
+    "resolved": {
+      "n": 72,
+      "acc3": 1.0,
+      "acc4": 1.0
+    },
+    "resolved_other": {
+      "n": 72,
+      "acc3": 0.0,
+      "acc4": 0.0
+    }
+  },
+  "by_database": {
+    "brokerage": {
+      "n": 98,
+      "macro3": 0.23684210526315788,
+      "false_sufficient": 1.0,
+      "over_refusal": 0.0
+    },
+    "credit_union": {
+      "n": 96,
+      "macro3": 0.24,
+      "false_sufficient": 1.0,
+      "over_refusal": 0.0
+    },
+    "freight_forwarder": {
+      "n": 99,
+      "macro3": 0.24358974358974358,
+      "false_sufficient": 1.0,
+      "over_refusal": 0.0
+    },
+    "fulfilment_warehouse": {
+      "n": 101,
+      "macro3": 0.24050632911392403,
+      "false_sufficient": 1.0,
+      "over_refusal": 0.0
+    },
+    "leave_payroll": {
+      "n": 95,
+      "macro3": 0.24724061810154527,
+      "false_sufficient": 1.0,
+      "over_refusal": 0.0
+    },
+    "motor_insurance": {
+      "n": 95,
+      "macro3": 0.24161073825503354,
+      "false_sufficient": 1.0,
+      "over_refusal": 0.0
+    },
+    "parcel_courier": {
+      "n": 95,
+      "macro3": 0.24161073825503354,
+      "false_sufficient": 1.0,
+      "over_refusal": 0.0
+    },
+    "recruiting": {
+      "n": 93,
+      "macro3": 0.2331002331002331,
+      "false_sufficient": 1.0,
+      "over_refusal": 0.0
+    },
+    "staff_training": {
+      "n": 92,
+      "macro3": 0.2377622377622378,
+      "false_sufficient": 1.0,
+      "over_refusal": 0.0
+    }
+  },
+  "run": {
+    "rule": "always ANSWERABLE",
+    "predictions": "Results/predictions/b0-always-answerable.test.jsonl",
+    "name": "b0-always-answerable",
+    "set": "test",
+    "commit": "307a400",
+    "date": "2026-12-07"
+  }
+}

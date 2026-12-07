@@ -1,0 +1,1 @@
+n0087 CANNOT: sailings.transit has no description, so nothing shown says it is the transit time or that it is measured in days

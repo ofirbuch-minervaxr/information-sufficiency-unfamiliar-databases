@@ -1,0 +1,22 @@
+{
+  "split": "val",
+  "majority_macro3": 0.24497991967871488,
+  "checks": {
+    "b1-question within 5 macro-F1 points of majority": {
+      "value": 14.33,
+      "limit": 5,
+      "pass": false
+    },
+    "b1-context within 5 macro-F1 points of majority": {
+      "value": 7.68,
+      "limit": 5,
+      "pass": false
+    },
+    "b1-question F1 on AMBIGUOUS at most 0.55": {
+      "value": 0.444,
+      "limit": 0.55,
+      "pass": true
+    }
+  },
+  "pass": false
+}

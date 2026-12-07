@@ -1,5 +1,5 @@
 {
-  "items": 3020,
+  "items": 3018,
   "databases": 30,
   "seed": 7,
   "variants": [
@@ -15,13 +15,13 @@
     "resolved",
     "resolved_other"
   ],
-  "removed_by_necessity_check": 17,
+  "removed_by_necessity_check": 19,
   "counts": {
     "test": {
       "AMBIGUOUS": 144,
-      "ANSWERABLE": 488,
+      "ANSWERABLE": 487,
       "NOT_PRESENT": 161,
-      "UNDERSPECIFIED": 73
+      "UNDERSPECIFIED": 72
     },
     "train": {
       "AMBIGUOUS": 288,
@@ -43,10 +43,10 @@
       "ambiguous": 72,
       "blank_plain_doc": 75,
       "drop_col": 108,
-      "drop_doc": 73,
+      "drop_doc": 72,
       "full": 109,
       "pair_drop_col": 108,
-      "pair_drop_doc": 73,
+      "pair_drop_doc": 72,
       "resolved": 72,
       "resolved_other": 72
     },

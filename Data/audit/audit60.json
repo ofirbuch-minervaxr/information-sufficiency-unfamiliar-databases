@@ -1,6 +1,6 @@
 {
   "source": "Data/processed/suff_v1.jsonl",
-  "source_sha256": "757e04d904d32115ba9b9aeadf7e4f231f9a11d7354d552d42ef920153e2ae9d",
+  "source_sha256": "ffb60b8f1f9fc31a10799d4c4ce93e1e9250dd248181d6925cebc78b98f0877c",
   "n": 60,
   "by_variant": {
     "amb_drop_both": 4,
@@ -87,5 +87,6 @@
     "staff_training:q04:drop_col",
     "staff_training:q07:pair_drop_doc:q03",
     "staff_training:q08:full"
-  ]
+  ],
+  "note": "Drawn 2026-12-07 from the first build. After the Gate G1 rebuild the same ids are kept; 11 of the contexts gained a note about an unrelated question, and no label changed."
 }

@@ -174,10 +174,7 @@ def build(args):
     builder = build_dataset.DatabaseBuilder(spec, "real", build_dataset.V10, seed=7)
     rows = builder.build()
     if args.drops and Path(args.drops).exists():
-        drops = common.read_json(args.drops)
-        if drops.get("checked_sha256") not in (None, common.sha256_text(common.jsonl_text(rows))):
-            raise SystemExit("the real set changed since its necessity check: run it again")
-        rows = build_dataset.apply_drops(rows, drops["drop_ids"])
+        rows = build_dataset.drop_unnecessary(rows, common.read_json(args.drops))
     common.write_jsonl(common.REAL, rows)
     materialize_db.materialize([REAL / "student_club.json"], rows)
     print(f"{len(rows)} real items -> {common.rel(common.REAL)}; skipped: {dict(builder.skipped)}")

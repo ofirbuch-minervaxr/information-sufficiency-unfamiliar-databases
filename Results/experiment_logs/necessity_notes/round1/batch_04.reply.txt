@@ -1,0 +1,12 @@
+n0037 CANNOT: orders has no quantity (number of units) column, so orders for 200 or more units cannot be identified
+n0038 CANNOT: the meaning of the employees.contract_kind codes (which value means part-time)
+n0039 CANNOT: no field saying whether a client is a company or a private person
+n0040 CANNOT: the meaning of the enrolments.result codes (which value means fail)
+n0041 SQL: SELECT DISTINCT customer_id FROM parcels WHERE booked_on BETWEEN '2026-09-08' AND '2026-09-14' ORDER BY customer_id;
+n0042 CANNOT: the meaning of the leases.status codes (which value means the lease was ended early)
+n0043 CANNOT: no column recording candidates' years of experience
+n0044 CANNOT: the meaning of the bins.zone codes (which value is the reserve zone)
+n0045 CANNOT: the meaning of the accounts.status codes (which value means open)
+n0046 CANNOT: the meaning of the charges.kind codes (which value means parking)
+n0047 CANNOT: no booking status or outcome field that records no-shows
+n0048 CANNOT: no claim filing date (claims only record occurred_on, the incident date)

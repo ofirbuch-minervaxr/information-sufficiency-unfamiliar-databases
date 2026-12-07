@@ -1,8 +1,8 @@
 {
   "date": "2026-12-07",
-  "commit_before_freeze": "daeedc5",
+  "commit_before_freeze": "307a400",
   "data": "Data/processed/suff_v1.jsonl",
-  "data_sha256": "757e04d904d32115ba9b9aeadf7e4f231f9a11d7354d552d42ef920153e2ae9d",
+  "data_sha256": "ffb60b8f1f9fc31a10799d4c4ce93e1e9250dd248181d6925cebc78b98f0877c",
   "splits": {
     "train": {
       "items": 1839,
@@ -14,7 +14,7 @@
         "UNDERSPECIFIED": 152,
         "NOT_PRESENT": 342
       },
-      "sha256": "64bcd088ae27ce365cefb163344412f61ea43fc8eb280af3f93786b806e70b03"
+      "sha256": "c47f0f06908a6e44b1ae0b131b0b127968dff9fd075b8b8317ac414a06eb2f54"
     },
     "val": {
       "items": 315,
@@ -26,24 +26,24 @@
         "UNDERSPECIFIED": 26,
         "NOT_PRESENT": 58
       },
-      "sha256": "cb59724abfc328f9eb92e6e02e92d23ef1856bc7a7ef058403ba67022d0eb8ed"
+      "sha256": "dc2d4620652364270842e52b846b976c88cfdb5be9455b645df375bcc7a06c63"
     },
     "test": {
-      "items": 866,
+      "items": 864,
       "databases": 9,
       "base_questions": 181,
       "labels": {
-        "ANSWERABLE": 488,
+        "ANSWERABLE": 487,
         "AMBIGUOUS": 144,
-        "UNDERSPECIFIED": 73,
+        "UNDERSPECIFIED": 72,
         "NOT_PRESENT": 161
       },
-      "sha256": "5c44d5b87188c3ab0830d1c43189eaa786e18eb5b47986b279a25ca1286f35c1"
+      "sha256": "34057c9d86172e01b50ff46e3ec5524343d38e9a0f64a4cc90d31ad0b1c4a88b"
     }
   },
   "subset150": {
     "items": 150,
-    "sha256": "53fa4d062e416882842576028fcaaece455c5c7f4b88c7308909aa559c861a23"
+    "sha256": "9f5e2ec81062c90323b03057b89e1580b7c4b6d5ed83742c02705847e084a139"
   },
   "real": {
     "items": 90,
@@ -60,9 +60,15 @@
   "necessity_check": {
     "splits": "test,val",
     "checked": 327,
-    "dropped": 9
+    "dropped": 10
   },
-  "history": [],
+  "history": [
+    {
+      "date": "2026-12-07",
+      "test_sha256": "5c44d5b87188c3ab0830d1c43189eaa786e18eb5b47986b279a25ca1286f35c1",
+      "replaced_because": "Gate G1 failed on the first build: only ambiguous questions carried notes, and the context-only probe read that. The builder now puts an unrelated note on 40% of the other contexts; the solver check was repeated on the 87 negative items whose text changed. No model had been run."
+    }
+  ],
   "criteria": {
     "H1": "On the test split, macro-F1 over the 3 outcomes of T1 is at least 10 points above that of the reference baseline.",
     "H2": "On the test split, at the operating point that refuses 10% of answerable items, the false-sufficient rate of T1 is at most half that of the reference baseline. The 5% point is reported too.",

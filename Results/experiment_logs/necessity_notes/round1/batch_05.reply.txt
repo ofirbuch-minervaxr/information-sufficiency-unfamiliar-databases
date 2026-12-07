@@ -1,0 +1,11 @@
+n0049 CANNOT: the meaning of the clients.client_type codes (which value means a company)
+n0050 CANNOT: no column or definition identifies which vehicles are business-fleet vehicles
+n0051 CANNOT: no column records the interview type, so technical interviews cannot be identified
+n0052 CANNOT: the certificates.kind code that means a forklift licence
+n0053 CANNOT: no container gross weight is recorded anywhere
+n0054 CANNOT: the meaning of the orders.channel codes (which value means wholesale)
+n0055 CANNOT: no column records the type of charge, so parking charges cannot be identified
+n0056 CANNOT: no delivery outcome or status is recorded to show whether a parcel reached the recipient
+n0057 CANNOT: the leave_requests.leave_type code that means vacation
+n0058 CANNOT: no member join date is recorded, so Founders Circle members cannot be identified
+n0059 CANNOT: the clients.risk_grade value that means a conservative risk profile

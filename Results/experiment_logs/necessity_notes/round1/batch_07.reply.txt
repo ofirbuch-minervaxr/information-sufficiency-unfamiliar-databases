@@ -1,0 +1,6 @@
+n0069 CANNOT: the unit of parcels.weight is not stated, so it cannot be compared with 10 pounds
+n0070 SQL: SELECT AVG(base_pay) * 1000 AS avg_base_salary_usd FROM offers WHERE status = 3;
+n0071 CANNOT: claims have no cause or type field, so theft claims cannot be identified (cover_type describes the policy's cover, not what was claimed for)
+n0072 CANNOT: no departure date is recorded for sailings (booked_on is only the date the booking was made)
+n0073 CANNOT: the meaning of the rooms.kind codes is not given, so it is unknown which value means a suite
+n0074 CANNOT: no arrival or receipt date is recorded for stock batches

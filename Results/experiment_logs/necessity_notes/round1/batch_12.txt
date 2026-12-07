@@ -1,0 +1,51 @@
+You are the solver. Each item below is a database description and a question.
+For each item reply with exactly one line:
+<jid> SQL: <one SQLite SELECT>      if the question can be answered from what is shown without guessing any code, unit
+                                    or term
+<jid> CANNOT: <what is missing>     otherwise
+Reply with these lines only, one per item, in order.
+
+=== ITEM n0087 ===
+Database: freight_forwarder (sea freight forwarder)
+Table shippers: Companies that send cargo through us.
+  - shipper_id INTEGER (primary key): Unique shipper identifier.
+  - shipper_name TEXT: Trading name of the shipper.
+  - country TEXT: Country where the shipper is based.
+  - tier INTEGER: Service tier: 1 = key account, 2 = standard, 3 = spot.
+  - opened_on TEXT: Date the shipper's credit account was opened, YYYY-MM-DD.
+Table sailings: Scheduled vessel departures we sell space on.
+  - sailing_id INTEGER (primary key): Unique sailing identifier.
+  - vessel_name TEXT: Name of the vessel making the sailing.
+  - origin_port TEXT: Port where the cargo is loaded.
+  - dest_port TEXT: Port where the cargo is discharged.
+  - departs_on TEXT: Departure date from the origin port, YYYY-MM-DD.
+  - transit INTEGER
+Table bookings: Space reserved by a shipper on one sailing. A booking is counted in the month it was made, not when it sails.
+  - booking_id INTEGER (primary key): Unique booking identifier.
+  - shipper_id INTEGER: The shipper who made the booking.
+  - sailing_id INTEGER: The sailing the space was reserved on.
+  - booked_on TEXT: Date the booking was made, YYYY-MM-DD.
+  - status INTEGER
+Table containers: Boxes loaded under a booking.
+  - container_id INTEGER (primary key): Unique container identifier.
+  - booking_id INTEGER: The booking the container travelled under.
+  - equip_type INTEGER: Equipment code: 1 = dry, 2 = refrigerated, 3 = open top.
+  - gross_wt REAL
+Table charges: Invoice lines billed against a booking.
+  - charge_id INTEGER (primary key)
+  - booking_id INTEGER: The booking the charge was billed on.
+  - kind INTEGER: Charge code: 1 = ocean freight, 2 = terminal handling, 3 = documentation, 4 = cancellation fee.
+  - amount REAL
+  - paid_on TEXT: Date the charge was settled; empty while unpaid.
+Foreign keys: bookings.shipper_id -> shippers.shipper_id, bookings.sailing_id -> sailings.sailing_id, containers.booking_id -> bookings.booking_id, charges.booking_id -> bookings.booking_id
+Sample rows (first 3 per table):
+  shippers(shipper_id, shipper_name, country, tier, opened_on): (1, 'Galil Foods', 'Israel', 2, '2019-05-01'); (2, 'Negev Plastics', 'Israel', 1, '2021-02-15'); (3, 'Carmel Wines', 'Israel', 3, '2023-07-10')
+  sailings(sailing_id, vessel_name, origin_port, dest_port, departs_on, transit): (1, 'Dora Star', 'Haifa', 'Piraeus', '2026-03-02', 3); (2, 'Blue Heron', 'Ashdod', 'Rotterdam', '2026-03-06', 12); (3, 'Sea Falcon', 'Haifa', 'Genoa', '2026-03-11', 6)
+  bookings(booking_id, shipper_id, sailing_id, booked_on, status): (1, 2, 1, '2026-02-16', 1); (2, 4, 2, '2026-01-10', 1); (3, 1, 3, '2026-02-25', 1)
+  containers(container_id, booking_id, equip_type, gross_wt): (1, 1, 1, 8.5); (2, 1, 1, 9.0); (3, 2, 2, 14.2)
+  charges(charge_id, booking_id, kind, amount, paid_on): (1, 1, 1, 2400.0, '2026-03-10'); (2, 1, 3, 75.0, '2026-03-10'); (3, 2, 1, 3900.0, '2026-03-20')
+Business terms:
+  - Anchor Account: A shipper on the key-account service tier.
+  - Levant Shuttle: Any sailing from Haifa to Piraeus.
+  - Cold Chain box: A refrigerated container.
+Question: How many days does the Blue Heron need to reach its destination?

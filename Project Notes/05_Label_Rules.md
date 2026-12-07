@@ -101,6 +101,7 @@ Removal is not a label. An example changes label only if the removed information
 | adds the note that settles the question / a note about another question | ANSWERABLE / AMBIGUOUS | |
 | removes a column only reading 2 uses / one both readings need | ANSWERABLE / NOT_PRESENT | reading 1 still runs / both fail |
 | (v1.1) removes a table, or the line defining a business term | NOT_PRESENT / UNDERSPECIFIED | as above |
+| in 40% of the other contexts, adds the note of an unrelated ambiguous question, so that a note alone tells nothing | unchanged | the note's question shares no needed column with the questions or the removal |
 
 **Necessity test:** a solver (a strong model) tries to answer the negative items from the reduced context only. If it gets the gold result, the removal did not matter: the item and its control are dropped. (The idea follows PRACTIQ's critic check and the "Evidence Necessity" stage in ABISS.)
 

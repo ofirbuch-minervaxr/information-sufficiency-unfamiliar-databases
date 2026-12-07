@@ -15,7 +15,9 @@ Usage (from the repository root; <work> is a folder outside the repository):
   python Code/data/necessity_check.py finish
 Round files go to Results/experiment_logs/<name>/; finish writes the --out file. For the real set:
   ... --name necessity_real --splits real --data Data/real/real_v1.jsonl --specs Data/real --out Data/real/necessity_drops.json
-Run it on a build made without --drops: the file's hash is kept, and the builder checks it before dropping.
+Run it on a build made without --drops. The --out file keeps a hash of what each solver was shown; the builder refuses
+to drop anything if a negative item has changed since. Running it again checks only the new or changed items (give
+another --name, so that the earlier round files stay) and adds them to the same --out file.
 """
 import argparse
 import collections
@@ -32,7 +34,7 @@ import materialize_db  # noqa: E402
 import spec_lib  # noqa: E402
 import subagent_io  # noqa: E402
 
-NEGATIVE = ("drop_col", "drop_doc", "drop_table", "drop_term", "amb_drop_both")
+NEGATIVE = common.NEGATIVE_VARIANTS
 TWO_SOLVERS = ("drop_doc", "drop_term")  # the database is unchanged, so one right guess proves little
 HEADER = """You are the solver. Each item below is a database description and a question.
 For each item reply with exactly one line:
@@ -48,9 +50,10 @@ def negatives(rows, splits):
     return [r for r in rows if r["split"] in splits and r["variant"] in NEGATIVE]
 
 
-def split_hash(rows, splits):
-    """The hash of the checked splits only (`splits` as "test,val"): the other splits may change without voiding it."""
-    return common.sha256_text(common.jsonl_text([r for r in rows if r["split"] in splits.split(",")]))
+def unchecked(items, out):
+    """The items an earlier run of the check has not seen in their present form."""
+    done = common.read_json(out).get("checked", {}) if Path(out).exists() else {}
+    return [r for r in items if done.get(r["id"]) != common.item_hash(r)]
 
 
 def batch_text(batch):
@@ -116,7 +119,7 @@ def prepare(args):
         raise SystemExit("--work must be outside the repository, so that a solver sees nothing but its items")
     rows = common.load_jsonl(args.data)
     if args.round == 1:
-        items = negatives(rows, set(args.splits.split(",")))
+        items = unchecked(negatives(rows, set(args.splits.split(","))), args.out)
         first_jid = 1
     else:
         first = common.read_json(logs(args) / "round1" / "results.json")
@@ -141,8 +144,8 @@ def prepare(args):
     common.write_json(round_dir / "map.json", jid_map)
     common.write_json(round_dir / "batches.json", batch_map)
     splits = args.splits if args.round == 1 else common.read_json(logs(args) / "round1" / "meta.json")["splits"]
-    common.write_json(round_dir / "meta.json", {"data": common.rel(args.data), "data_sha256": split_hash(rows, splits),
-                                                "splits": splits, "items": len(items)})
+    common.write_json(round_dir / "meta.json", {"data": common.rel(args.data), "splits": splits, "items": len(items),
+                                                "item_sha": {r["id"]: common.item_hash(r) for r in items}})
     print(f"round {args.round}: {len(items)} items in {len(batches)} batches -> {work}")
 
 
@@ -152,9 +155,9 @@ def score(args):
     jid_map = common.read_json(round_dir / "map.json")
     batch_map = common.read_json(round_dir / "batches.json")
     rows = common.load_jsonl(args.data)
-    if split_hash(rows, meta["splits"]) != meta["data_sha256"]:
-        raise SystemExit("the checked splits changed since prepare")
     records = {r["id"]: r for r in rows}
+    if any(i not in records or common.item_hash(records[i]) != h for i, h in meta["item_sha"].items()):
+        raise SystemExit("the checked items changed since prepare")
     specs = load_specs(args.specs)
     agents = common.read_json(args.agents)
     work = Path(args.work).resolve() / f"round{args.round}"  # not stored: no machine paths in the repository
@@ -202,17 +205,20 @@ def finish(args):
         second_ids = {x["id"] for x in second["items"] if x["solved"]}
     drops = [x for x in first["items"] if x["solved"] and (x["variant"] not in TWO_SOLVERS or x["id"] in second_ids)]
     out = Path(args.out)
-    previous = common.read_json(out) if out.exists() else None
-    if previous and previous["checked_sha256"] != meta["data_sha256"]:
-        previous = None  # an older build: its drops do not apply
-    ids = sorted({x["id"] for x in drops} | set(previous["drop_ids"] if previous else []))
-    variant_of = {x["id"]: x["variant"] for x in first["items"]}
-    checked = dict(collections.Counter(variant_of.values()))
-    summary = {"checked_sha256": meta["data_sha256"], "splits": meta["splits"], "checked_by_variant": checked,
-               "dropped_by_variant": dict(collections.Counter(x["variant"] for x in drops)),
-               "solved_once_only": sorted(needs_second - second_ids), "drop_ids": ids}
+    previous = common.read_json(out) if out.exists() else {}
+    records = {r["id"]: r for r in common.load_jsonl(args.data)}
+    new = meta["item_sha"]
+    kept = {i: h for i, h in previous.get("checked", {}).items()  # earlier checks of items that are still the same
+            if i not in new and i in records and common.item_hash(records[i]) == h}
+    checked = {**kept, **new}
+    ids = sorted({x["id"] for x in drops} | (set(previous.get("drop_ids", [])) & set(kept)))
+    once = sorted((needs_second - second_ids) | (set(previous.get("solved_once_only", [])) & set(kept)))
+    summary = {"splits": meta["splits"],
+               "checked_by_variant": dict(sorted(collections.Counter(records[i]["variant"] for i in checked).items())),
+               "dropped_by_variant": dict(sorted(collections.Counter(records[i]["variant"] for i in ids).items())),
+               "solved_once_only": once, "drop_ids": ids, "checked": dict(sorted(checked.items()))}
     common.write_json(out, summary)
-    print(f"checked {sum(checked.values())} negative items; {len(drops)} dropped "
+    print(f"{len(new)} items checked now, {len(kept)} carried over; {len(ids)} to drop "
           f"({summary['dropped_by_variant']}); written to {common.rel(out)}")
 
 

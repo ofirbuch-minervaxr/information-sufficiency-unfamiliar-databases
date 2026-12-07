@@ -1,0 +1,12 @@
+n0013 CANNOT: whether invoices.amount already includes VAT, and the VAT rate to apply, are not stated
+n0014 CANNOT: the meaning of the instruments.asset_class codes (which value means bond)
+n0015 CANNOT: the ordered quantity is not recorded; order_lines holds only the units actually picked and packed
+n0016 SQL: SELECT COUNT(*) FROM claims WHERE claimed_amount < 3000 AND filed_on >= '2026-01-01' AND filed_on < '2027-01-01';
+n0017 CANNOT: no field records whether a reservation ended as a no-show
+n0018 CANNOT: the meaning of the candidates.source codes (which value means employee referral)
+n0019 CANNOT: no pass or fail result is recorded for training bookings
+n0020 CANNOT: no cargo or container weight is recorded
+n0021 CANNOT: no approval status is recorded for leave requests
+n0022 CANNOT: no parcel weight is recorded
+n0023 CANNOT: the agreed rent of each lease is not recorded; only the flat's advertised asking rent is shown
+n0024 CANNOT: "youth member" is not defined, and no member age or birth date is recorded

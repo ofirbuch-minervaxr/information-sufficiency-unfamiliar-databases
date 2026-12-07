@@ -4,12 +4,13 @@ Written 2026-12-07 by `Code/evaluation/preregister.py`, before any model was run
 
 ## Frozen test split
 
-- SHA-256 of the test rows of `Data/processed/suff_v1.jsonl`: `5c44d5b87188c3ab0830d1c43189eaa786e18eb5b47986b279a25ca1286f35c1`
-- 866 items, 181 base questions, 9 databases; ANSWERABLE 488, AMBIGUOUS 144, UNDERSPECIFIED 73, NOT_PRESENT 161
-- The solver check read 327 negative items of the test and validation splits and removed 9 of them; each removed item took its paired control with it.
-- The fixed 150-item subset for the large-model reference: `Data/processed/subset150.json` (SHA-256 `53fa4d062e416882...`).
+- SHA-256 of the test rows of `Data/processed/suff_v1.jsonl`: `34057c9d86172e01b50ff46e3ec5524343d38e9a0f64a4cc90d31ad0b1c4a88b`
+- 864 items, 181 base questions, 9 databases; ANSWERABLE 487, AMBIGUOUS 144, UNDERSPECIFIED 72, NOT_PRESENT 161
+- The solver check read 327 negative items of the test and validation splits and removed 10 of them; each removed item took its paired control with it.
+- The fixed 150-item subset for the large-model reference: `Data/processed/subset150.json` (SHA-256 `9f5e2ec81062c903...`).
 - Real-database set: 90 items, SHA-256 `50eeecfb5fccb7596f8c36ad5750944a40972666276c6b02ec0c4121ef136a7f`. Questions written by the team are added later; each new version is logged.
 - After this commit a test label changes only by a human decision written in the build log; the large-model score is then reported on the labels before and after the change.
+- Earlier freeze of 2026-12-07 (`5c44d5b87188c3ab...`) replaced: Gate G1 failed on the first build: only ambiguous questions carried notes, and the context-only probe read that. The builder now puts an unrelated note on 40% of the other contexts; the solver check was repeated on the 87 negative items whose text changed. No model had been run.
 
 ## Success criteria
 

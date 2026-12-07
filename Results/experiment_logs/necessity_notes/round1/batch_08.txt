@@ -1,0 +1,242 @@
+You are the solver. Each item below is a database description and a question.
+For each item reply with exactly one line:
+<jid> SQL: <one SQLite SELECT>      if the question can be answered from what is shown without guessing any code, unit
+                                    or term
+<jid> CANNOT: <what is missing>     otherwise
+Reply with these lines only, one per item, in order.
+
+=== ITEM n0075 ===
+Database: city_hotels (small hotel group)
+Table hotels: One row per hotel in the group.
+  - hotel_id INTEGER (primary key): Unique hotel identifier.
+  - hotel_name TEXT: Trading name of the hotel.
+  - city TEXT: City where the hotel stands.
+  - stars INTEGER: Official star classification.
+  - guest_score REAL
+Table rooms: One row per bookable room. How expensive a suite is depends on its published list price, never on negotiated deals.
+  - room_id INTEGER (primary key): Unique room identifier.
+  - hotel_id INTEGER
+  - room_no TEXT: Door number within the hotel.
+  - kind INTEGER: Room category: 1 = standard, 2 = deluxe, 3 = suite.
+  - sleeps INTEGER: Largest number of people the room takes.
+  - list_rate REAL
+  - state TEXT: A = open for booking, B = closed for repairs.
+Table guests: One row per guest profile.
+  - guest_id INTEGER (primary key): Unique guest identifier.
+  - full_name TEXT: Guest's full name.
+  - country TEXT
+  - tier INTEGER: Loyalty level: 1 = none, 2 = Gold, 3 = Silver.
+Table reservations: One row per room reservation.
+  - reservation_id INTEGER (primary key): Unique reservation identifier.
+  - guest_id INTEGER: Guest who holds the reservation.
+  - room_id INTEGER: Room reserved.
+  - booked_on TEXT
+  - check_in TEXT: Arrival date (YYYY-MM-DD).
+  - nights INTEGER: Number of nights reserved.
+  - status INTEGER
+  - night_rate REAL: Agreed room price per night in euros.
+Table charges: One row per extra charge raised during a stay.
+  - charge_id INTEGER (primary key)
+  - reservation_id INTEGER: Reservation the charge belongs to.
+  - kind INTEGER: Extra type: 1 = restaurant, 2 = spa, 3 = parking, 4 = minibar.
+  - amount INTEGER: Value of the charge in euro cents.
+  - status INTEGER
+Foreign keys: rooms.hotel_id -> hotels.hotel_id, reservations.guest_id -> guests.guest_id, reservations.room_id -> rooms.room_id, charges.reservation_id -> reservations.reservation_id
+Sample rows (first 3 per table):
+  hotels(hotel_id, hotel_name, city, stars, guest_score): (1, 'Casa Amara', 'Lisbon', 4, 8.9); (2, 'The Linden', 'Porto', 3, 9.4); (3, 'Miradouro House', 'Lisbon', 3, 8.1)
+  rooms(room_id, hotel_id, room_no, kind, sleeps, list_rate, state): (1, 1, '101', 1, 2, 135.0, 'A'); (2, 3, '12', 2, 2, 150.0, 'A'); (3, 1, '102', 1, 2, 125.0, 'A')
+  guests(guest_id, full_name, country, tier): (1, 'Ines Carvalho', 'PT', 1); (2, 'Marta Ruiz', 'ES', 3); (3, 'Oliver Grant', 'GB', 1)
+  reservations(reservation_id, guest_id, room_id, booked_on, check_in, nights, status, night_rate): (1, 3, 1, '2026-01-12', '2026-03-03', 3, 2, 125.0); (2, 2, 3, '2026-01-28', '2026-03-14', 1, 2, 118.0); (3, 5, 6, '2026-02-02', '2026-04-10', 6, 2, 225.0)
+  charges(charge_id, reservation_id, kind, amount, status): (1, 1, 4, 900, 0); (2, 2, 1, 4600, 0); (3, 2, 4, 1400, 0)
+Business terms:
+  - Harbour Collection: Our hotels located in Lisbon or Porto.
+  - Anchor stay: A completed stay lasting five nights or more.
+  - Lantern guest: A guest holding the highest loyalty level.
+Question: Of the bookings due to arrive in April, how many were cancelled?
+
+=== ITEM n0076 ===
+Database: recruiting (company hiring pipeline)
+Table departments: One row per department that hires staff.
+  - dept_id INTEGER (primary key): Unique department identifier.
+  - dept_name TEXT: Department name.
+  - site TEXT: City of the office where the department sits.
+Table openings: One row per job opening posted by a department.
+  - opening_id INTEGER (primary key): Unique opening identifier.
+  - dept_id INTEGER: The department that owns the opening.
+  - title TEXT: Job title of the opening.
+  - level INTEGER: Seniority grade: 1 = junior, 2 = mid, 3 = senior, 4 = lead.
+  - opened_on TEXT: Date the opening was posted, YYYY-MM-DD.
+Table candidates: One row per person who applied to us.
+  - candidate_id INTEGER (primary key): Unique candidate identifier.
+  - full_name TEXT: Candidate full name.
+  - source INTEGER: Channel: 1 = employee referral, 2 = job board, 3 = agency, 4 = career site.
+  - city TEXT: City where the candidate lives.
+  - years_exp INTEGER
+Table applications: One row per candidate applying to one opening. A Haifa application is one sent by a Haifa resident, wherever the job is based.
+  - application_id INTEGER (primary key): Unique application identifier.
+  - opening_id INTEGER: The opening applied to.
+  - candidate_id INTEGER: The candidate who applied.
+  - applied_on TEXT: Date the application arrived, YYYY-MM-DD.
+  - asked_pay INTEGER: Requested yearly salary in thousands of US dollars.
+Table interviews: One row per interview held for an application.
+  - interview_id INTEGER (primary key)
+  - application_id INTEGER: The application being interviewed.
+  - kind INTEGER: Interview format: 1 = phone screen, 2 = technical, 3 = panel, 4 = hiring manager.
+  - duration INTEGER: Interview length in minutes.
+  - held_on TEXT: Date of the interview, YYYY-MM-DD.
+Table offers: One row per job offer sent for an application.
+  - offer_id INTEGER (primary key): Unique offer identifier.
+  - application_id INTEGER: The application the offer answers.
+  - base_pay INTEGER: Offered yearly base salary in thousands of US dollars.
+  - status INTEGER: Offer outcome: 1 = pending, 2 = accepted, 3 = declined, 4 = rescinded.
+  - sent_on TEXT: Date the offer was sent, YYYY-MM-DD.
+Foreign keys: openings.dept_id -> departments.dept_id, applications.opening_id -> openings.opening_id, applications.candidate_id -> candidates.candidate_id, interviews.application_id -> applications.application_id, offers.application_id -> applications.application_id
+Sample rows (first 3 per table):
+  departments(dept_id, dept_name, site): (1, 'Engineering', 'Tel Aviv'); (2, 'Data Science', 'Tel Aviv'); (3, 'Sales', 'Haifa')
+  openings(opening_id, dept_id, title, level, opened_on): (1, 1, 'Backend Engineer', 2, '2026-01-10'); (2, 1, 'Engineering Lead', 4, '2026-02-03'); (3, 2, 'Data Analyst', 1, '2026-01-20')
+  candidates(candidate_id, full_name, source, city, years_exp): (1, 'Avi Cohen', 2, 'Tel Aviv', 5); (2, 'Rina Levi', 1, 'Haifa', 8); (3, 'Tomer Katz', 4, 'Jerusalem', 2)
+  applications(application_id, opening_id, candidate_id, applied_on, asked_pay): (1, 1, 1, '2026-01-15', 95); (2, 2, 4, '2026-02-10', 180); (3, 3, 3, '2026-01-25', 60)
+  interviews(interview_id, application_id, kind, duration, held_on): (1, 1, 1, 30, '2026-01-20'); (2, 1, 2, 90, '2026-01-27'); (3, 2, 4, 60, '2026-02-15')
+  offers(offer_id, application_id, base_pay, status, sent_on): (1, 1, 92, 2, '2026-02-02'); (2, 2, 185, 3, '2026-03-01'); (3, 6, 180, 2, '2026-04-20')
+Business terms:
+  - Keystone role: An opening at lead level.
+  - Sunrise referral: A candidate who came through an employee referral.
+  - Bar-raiser round: A panel interview.
+Question: How many Bar-raiser rounds ended with a hire recommendation?
+
+=== ITEM n0077 ===
+Database: motor_insurance (motor insurer)
+Table policyholders: People who hold motor policies with us.
+  - holder_id INTEGER (primary key)
+  - full_name TEXT: Policyholder full name.
+  - birth_year INTEGER: Year the policyholder was born.
+  - risk_band INTEGER: Underwriting band: 1 = highest risk, 2 = standard, 3 = preferred.
+Table vehicles: Insured vehicles and their owners.
+  - vehicle_id INTEGER (primary key): Unique vehicle identifier.
+  - holder_id INTEGER
+  - plate TEXT: Licence plate number.
+  - make TEXT: Manufacturer brand.
+  - model_year INTEGER: Year the vehicle was built.
+  - use_class TEXT: Use code: R = private, B = business fleet, H = taxi or rental.
+Table agents: Sales agents who sell our policies. An agent's business is measured by how many policies they sold.
+  - agent_id INTEGER (primary key): Unique agent identifier.
+  - agent_name TEXT
+  - region TEXT: Sales region the agent covers.
+Table policies: One policy per insured vehicle.
+  - policy_id INTEGER (primary key)
+  - vehicle_id INTEGER: The vehicle the policy covers.
+  - agent_id INTEGER: The agent who sold the policy.
+  - cover_type INTEGER: Cover code: 1 = comprehensive, 2 = third-party only, 3 = third-party, fire and theft.
+  - annual_premium REAL: Yearly premium in shekels.
+  - excess REAL
+  - start_date TEXT: Date the policy first began, YYYY-MM-DD.
+Table claims: Claims made against our policies.
+  - claim_id INTEGER (primary key)
+  - policy_id INTEGER: The policy the claim is made under.
+  - occurred_on TEXT: Date of the incident, YYYY-MM-DD.
+  - filed_on TEXT: Date the claim reached us, YYYY-MM-DD.
+  - peril INTEGER: Incident code: 1 = collision, 2 = theft, 3 = glass, 4 = weather.
+  - claimed_amount REAL
+  - paid_amount REAL: Amount we paid in shekels; 0 if declined, empty while open.
+  - status INTEGER
+Foreign keys: vehicles.holder_id -> policyholders.holder_id, policies.vehicle_id -> vehicles.vehicle_id, policies.agent_id -> agents.agent_id, claims.policy_id -> policies.policy_id
+Sample rows (first 3 per table):
+  policyholders(holder_id, full_name, birth_year, risk_band): (1, 'Dana Levi', 1985, 2); (2, 'Omer Katz', 1990, 1); (3, 'Rina Golan', 1972, 3)
+  vehicles(vehicle_id, holder_id, plate, make, model_year, use_class): (1, 1, '41-552-07', 'Toyota', 2019, 'R'); (2, 2, '62-318-90', 'Hyundai', 2021, 'R'); (3, 3, '15-774-32', 'Mazda', 2009, 'R')
+  agents(agent_id, agent_name, region): (1, 'Ronen Amir', 'North'); (2, 'Sivan Bar', 'Center'); (3, 'Hila Dor', 'South')
+  policies(policy_id, vehicle_id, agent_id, cover_type, annual_premium, excess, start_date): (1, 1, 2, 1, 2900.0, 1500.0, '2023-04-10'); (2, 2, 1, 2, 1900.0, 2500.0, '2024-06-01'); (3, 3, 6, 3, 1500.0, 3000.0, '2019-03-15')
+  claims(claim_id, policy_id, occurred_on, filed_on, peril, claimed_amount, paid_amount, status): (1, 1, '2025-11-03', '2025-11-05', 1, 12000.0, 9500.0, 2); (2, 2, '2025-12-20', '2025-12-28', 3, 1400.0, 1400.0, 2); (3, 8, '2026-02-25', '2026-03-03', 1, 8000.0, 6200.0, 2)
+Business terms:
+  - Red File driver: A policyholder in the highest-risk underwriting band.
+  - Fast-track claim: A claim filed for less than 3,000 shekels.
+  - Heritage vehicle: A vehicle built before 2012.
+Question: Which Red File drivers live in Tel Aviv?
+
+=== ITEM n0078 ===
+Database: parcel_courier (parcel courier network)
+Table depots: One row per sorting depot in the network.
+  - depot_id INTEGER (primary key): Unique depot identifier.
+  - depot_name TEXT: Operating name of the depot.
+  - city TEXT: City where the depot stands.
+Table drivers: One row per courier driver. Drivers working in a month are all drivers hired by the end of that month.
+  - driver_id INTEGER (primary key): Unique driver identifier.
+  - driver_name TEXT: Full name of the driver.
+  - depot_id INTEGER: Home depot the driver works from.
+  - vehicle_type INTEGER: Vehicle code: 1 = cargo bike, 2 = van, 3 = box truck.
+  - hired_on TEXT: Hiring date in YYYY-MM-DD format.
+Table customers: One row per sender with a courier account.
+  - customer_id INTEGER (primary key): Unique customer identifier.
+  - customer_name TEXT: Business or personal name of the sender.
+  - account_tier INTEGER
+  - city TEXT
+Table parcels: One row per parcel booked for delivery.
+  - parcel_id INTEGER (primary key)
+  - customer_id INTEGER: Customer who sent the parcel.
+  - depot_id INTEGER
+  - service_level INTEGER: Service code: 1 = economy, 2 = standard, 3 = next-day.
+  - weight REAL
+  - declared_value REAL: Value declared by the sender, in euros.
+  - booked_on TEXT: Booking date in YYYY-MM-DD format.
+Table delivery_attempts: One row per doorstep delivery attempt by a driver.
+  - attempt_id INTEGER (primary key): Unique attempt identifier.
+  - parcel_id INTEGER: Parcel the driver tried to deliver.
+  - driver_id INTEGER: Driver who made the attempt.
+  - attempted_on TEXT: Attempt date in YYYY-MM-DD format.
+  - outcome INTEGER: Result code: 1 = delivered, 2 = nobody home, 3 = refused, 4 = address not found.
+Foreign keys: drivers.depot_id -> depots.depot_id, parcels.customer_id -> customers.customer_id, parcels.depot_id -> depots.depot_id, delivery_attempts.parcel_id -> parcels.parcel_id, delivery_attempts.driver_id -> drivers.driver_id
+Sample rows (first 3 per table):
+  depots(depot_id, depot_name, city): (1, 'North Gate', 'Haifa'); (2, 'Bayside', 'Ashdod'); (3, 'Central Yard', 'Tel Aviv')
+  drivers(driver_id, driver_name, depot_id, vehicle_type, hired_on): (1, 'Avi Cohen', 1, 2, '2019-03-10'); (2, 'Rina Levi', 3, 1, '2022-06-01'); (3, 'Tal Mizrahi', 3, 2, '2020-11-15')
+  customers(customer_id, customer_name, account_tier, city): (1, 'Olive Press Ltd', 2, 'Haifa'); (2, 'Daniel Shapiro', 1, 'Tel Aviv'); (3, 'Bright Books', 3, 'Tel Aviv')
+  parcels(parcel_id, customer_id, depot_id, service_level, weight, declared_value, booked_on): (1, 1, 1, 2, 4.5, 120.0, '2026-09-02'); (2, 3, 3, 3, 1.2, 45.0, '2026-09-03'); (3, 2, 3, 1, 12.0, 300.0, '2026-09-03')
+  delivery_attempts(attempt_id, parcel_id, driver_id, attempted_on, outcome): (1, 1, 1, '2026-09-03', 1); (2, 2, 2, '2026-09-05', 2); (3, 2, 3, '2026-09-05', 1)
+Business terms:
+  - Harbor Hub: Our depot in the city of Ashdod.
+  - Night Owl driver: A driver hired before 2021.
+  - Red Card parcel: A parcel with a declared value above 300.
+Question: What is the combined hourly sorting throughput of our Haifa and Tel Aviv depots?
+
+=== ITEM n0079 ===
+Database: freight_forwarder (sea freight forwarder)
+Table shippers: Companies that send cargo through us.
+  - shipper_id INTEGER (primary key): Unique shipper identifier.
+  - shipper_name TEXT: Trading name of the shipper.
+  - country TEXT: Country where the shipper is based.
+  - tier INTEGER: Service tier: 1 = key account, 2 = standard, 3 = spot.
+  - opened_on TEXT: Date the shipper's credit account was opened, YYYY-MM-DD.
+Table sailings: Scheduled vessel departures we sell space on.
+  - sailing_id INTEGER (primary key): Unique sailing identifier.
+  - vessel_name TEXT: Name of the vessel making the sailing.
+  - origin_port TEXT: Port where the cargo is loaded.
+  - dest_port TEXT: Port where the cargo is discharged.
+  - departs_on TEXT: Departure date from the origin port, YYYY-MM-DD.
+  - transit INTEGER: Scheduled port-to-port transit time in days.
+Table bookings: Space reserved by a shipper on one sailing.
+  - booking_id INTEGER (primary key): Unique booking identifier.
+  - shipper_id INTEGER: The shipper who made the booking.
+  - sailing_id INTEGER: The sailing the space was reserved on.
+  - booked_on TEXT
+  - status INTEGER: Outcome code: 1 = delivered, 2 = cancelled, 3 = no-show.
+Table containers: Boxes loaded under a booking. What an equipment type moves is counted in containers, not tonnes.
+  - container_id INTEGER (primary key): Unique container identifier.
+  - booking_id INTEGER: The booking the container travelled under.
+  - equip_type INTEGER: Equipment code: 1 = dry, 2 = refrigerated, 3 = open top.
+  - gross_wt REAL: Gross weight of box and cargo in metric tonnes.
+Table charges: Invoice lines billed against a booking.
+  - charge_id INTEGER (primary key)
+  - booking_id INTEGER: The booking the charge was billed on.
+  - kind INTEGER: Charge code: 1 = ocean freight, 2 = terminal handling, 3 = documentation, 4 = cancellation fee.
+  - amount REAL
+  - paid_on TEXT: Date the charge was settled; empty while unpaid.
+Foreign keys: bookings.shipper_id -> shippers.shipper_id, bookings.sailing_id -> sailings.sailing_id, containers.booking_id -> bookings.booking_id, charges.booking_id -> bookings.booking_id
+Sample rows (first 3 per table):
+  shippers(shipper_id, shipper_name, country, tier, opened_on): (1, 'Galil Foods', 'Israel', 2, '2019-05-01'); (2, 'Negev Plastics', 'Israel', 1, '2021-02-15'); (3, 'Carmel Wines', 'Israel', 3, '2023-07-10')
+  sailings(sailing_id, vessel_name, origin_port, dest_port, departs_on, transit): (1, 'Dora Star', 'Haifa', 'Piraeus', '2026-03-02', 3); (2, 'Blue Heron', 'Ashdod', 'Rotterdam', '2026-03-06', 12); (3, 'Sea Falcon', 'Haifa', 'Genoa', '2026-03-11', 6)
+  bookings(booking_id, shipper_id, sailing_id, booked_on, status): (1, 2, 1, '2026-02-16', 1); (2, 4, 2, '2026-01-10', 1); (3, 1, 3, '2026-02-25', 1)
+  containers(container_id, booking_id, equip_type, gross_wt): (1, 1, 1, 8.5); (2, 1, 1, 9.0); (3, 2, 2, 14.2)
+  charges(charge_id, booking_id, kind, amount, paid_on): (1, 1, 1, 2400.0, '2026-03-10'); (2, 1, 3, 75.0, '2026-03-10'); (3, 2, 1, 3900.0, '2026-03-20')
+Business terms:
+  - Anchor Account: A shipper on the key-account service tier.
+  - Levant Shuttle: Any sailing from Haifa to Piraeus.
+  - Cold Chain box: A refrigerated container.
+Question: How many dollars of terminal handling have we billed so far?

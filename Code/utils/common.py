@@ -163,6 +163,15 @@ def sha256_text(text):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
+# items whose label says "not answerable" because something was removed: the necessity check reads these
+NEGATIVE_VARIANTS = ("drop_col", "drop_doc", "drop_table", "drop_term", "amb_drop_both")
+
+
+def item_hash(record):
+    """What a solver was shown: the description and the question."""
+    return sha256_text(record["context"] + "\n" + record["question"])
+
+
 def rel(path):
     """A path relative to the repository root, for logs (no absolute paths in results)."""
     try:
