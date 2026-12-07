@@ -154,3 +154,6 @@ preregistered scoring, which favours the baseline.
 Mostly it misses a second meaning of a question; then it refuses questions it could answer, misses a removed column, keeps
 a meaning the description has ruled out, or assumes a unit nobody wrote down (`Results/error_analysis.md`). Next: data
 v1.1 with look-alike columns and more removed notes, then a second model family, push-back training and calibration.
+*If asked about the two reasons for "no":* it mostly cannot tell them apart. When the note of a code or unit is removed it
+usually still refuses, but calls it NOT_PRESENT (50 of 72), not UNDERSPECIFIED (8). The same seen from the "missing" text:
+it names the right thing on 62.1% of removed-column items and on 16.7% of removed-note items.

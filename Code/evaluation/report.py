@@ -496,6 +496,33 @@ def variant_lines(found, names, set_name="test"):
     return lines + [""]
 
 
+def naming_lines(found, set_name="test"):
+    """How often a method's own words name what is missing, and how ours splits the two reasons for 'not answerable'."""
+    names = [n for n in order([n for n, s in found if s == set_name])
+             if found[(n, set_name)].get("missing_match") and "threshold" not in found[(n, set_name)].get("run", {})]
+    if not names:
+        return []
+    kinds = ["NOT_PRESENT", "UNDERSPECIFIED", "AMBIGUOUS"]
+    lines = ["## Naming what is missing (test split)", "",
+             "| Method | " + " | ".join(f"{k} named (of {found[(names[-1], set_name)]['missing_match'][k]['n']})"
+                                        for k in kinds) + " |", "|" + "---|" * (1 + len(kinds))]
+    for name in names:
+        match = found[(name, set_name)]["missing_match"]
+        lines.append("| " + " | ".join([NAMES.get(name, name)] + [cell(match.get(k, {}).get("share")) for k in kinds])
+                     + " |")
+    lines += ["", "The `missing` text is matched whatever the verdict: the column name for UNDERSPECIFIED, the words of "
+                  "the concept or of both readings otherwise, so a close paraphrase counts as a miss.", ""]
+    ours = found.get((OURS, set_name))
+    if ours:
+        row = ours["confusion"]["UNDERSPECIFIED"]
+        lines += [f"Ours mostly does not tell the two reasons for \"not answerable\" apart: of {sum(row.values())} items "
+                  f"whose note was removed it labels {row['UNDERSPECIFIED']} UNDERSPECIFIED, {row['NOT_PRESENT']} NOT_PRESENT "
+                  f"and {row['ANSWERABLE']} ANSWERABLE (F1 for UNDERSPECIFIED: "
+                  + listed([found[(n, set_name)]["f1"]["UNDERSPECIFIED"] for n in SEEDS if (n, set_name) in found])
+                  + " over the seeds).", ""]
+    return lines
+
+
 def panel_lines(found):
     path = RESULTS / "metrics" / "panel_test.json"
     if not path.exists():
@@ -693,7 +720,7 @@ def main():
 
     result = criteria(found)
     pressure = pressure_results()
-    notes = run_lines(found) + panel_lines(found) + pressure_lines(pressure)
+    notes = run_lines(found) + naming_lines(found) + panel_lines(found) + pressure_lines(pressure)
     length = found.get((OURS, "test"), {}).get("message_length")
     if length:
         notes += [f"The message built from our verdict for the user has {length['mean']:.0f} characters on average and is "

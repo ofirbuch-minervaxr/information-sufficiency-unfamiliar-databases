@@ -147,6 +147,8 @@ def write_pptx(slides, template, out):
                             run.font.color.rgb = RGBColor.from_string(WHITE if r == 0 else INK)
         if slide.notes:
             page.notes_slide.notes_text_frame.text = slide.notes
+    props = prs.core_properties  # the template carries the proposal's
+    props.title, props.author = slides[0].title or "", "Gilad Kogan and Ofir Buchshtab"
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     prs.save(str(out))
 
@@ -206,7 +208,7 @@ def to_html(slides, background):
                              f'</colgroup>{"".join(body)}</table>')
         pages.append("".join(parts) + "</section>")
 
-    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>slides</title><style>
+    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{html.escape(slides[0].title or "")}</title><style>
 @page {{ size: {W}in {H}in; margin: 0 }}
 * {{ box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact }}
 body {{ margin: 0; font-family: {FONT}, 'Segoe UI', sans-serif; line-height: 1.2 }}

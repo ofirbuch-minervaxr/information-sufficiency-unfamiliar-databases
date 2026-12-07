@@ -63,6 +63,10 @@
         [
           "למה לא Gemma?",
           "צריך התחברות ואישור רישיון. SmolLM2 מתוכנן כמשפחת מודלים שנייה אחרי הביניים."
+        ],
+        [
+          "הבקרות המזווגות באמת משפרות את המודל?",
+          "את זה לא הוכחנו. ריצה בלי בקרות קיבלה {t1n_test_macro3} לעומת {t1_test_macro3}, והיא גם שינתה את חלקם של פריטי ה-ANSWERABLE באימון. מה שבטוח: בזכות הבקרות אפשר למדוד pair accuracy, כלומר אם המודל באמת קרא את השאלה מול התיאור."
         ]
       ]
     },
@@ -184,10 +188,10 @@
     "9": {
       "notes": "From 40 random errors of our model: five causes. The most common is a second meaning it does not see; the most dangerous is a removed column it does not notice.",
       "he": [
-        "קראנו 40 טעויות אקראיות של המודל שלנו וחילקנו אותן לחמש סיבות.",
-        "הנפוצה ביותר: לשאלה יש שתי משמעויות והמודל רואה רק אחת.",
-        "המסוכנת ביותר: עמודה שנמחקה והמודל לא שם לב, ואז היה נכתב SQL שנותן מספר שנראה נכון.",
-        "המודל הלא מאומן עם 4 דוגמאות לא מבחין בכלום: הוא אומר ANSWERABLE על כל שאלה במבחן."
+        "דגמנו 40 טעויות אקראיות של המודל שלנו. Claude קרא אותן והציע חמש סיבות.",
+        "הנפוצה ביותר: לשאלה יש שתי משמעויות והמודל רואה רק אחת. המסוכנת ביותר: עמודה שנמחקה והוא לא שם לב, ואז היה נכתב SQL שנותן מספר שנראה נכון.",
+        "המודל הלא מאומן עם 4 דוגמאות לא מבחין בכלום: הוא אומר ANSWERABLE על כל שאלה במבחן.",
+        "ועוד חולשה: כשנמחקה הערה הוא בדרך כלל אומר 'לא', אבל עם הסיבה הלא נכונה. מתוך {t1_note_items} פריטים כאלה הוא אומר NOT_PRESENT ב-{t1_note_not_present}, ו-UNDERSPECIFIED רק ב-{t1_note_right}."
       ],
       "qa": [
         [
@@ -197,6 +201,10 @@
         [
           "איך תתקנו את זה?",
           "נתונים v1.1: יותר שאלות דו-משמעיות עם עמודות תאומות, יותר מחיקות שמשאירות עמודה דומה, ויותר מחיקות של הערות."
+        ],
+        [
+          "הוא באמת אומר מה חסר?",
+          "לפעמים. כשעמודה נמחקה הוא מציין את הדבר הנכון ב-{t1_named_not_present}% מהמקרים (המודל הלא מאומן: {b2_named_not_present}%). כשנמחקה הערה רק ב-{t1_named_underspecified}%. ההתאמה נבדקת לפי מילים, ולכן ניסוח אחר נספר כטעות."
         ]
       ]
     },
@@ -307,7 +315,7 @@
     "16": {
       "notes": "Backup: licences.",
       "he": [
-        "שקף גיבוי: רישיונות. את הקוד של PRACTIQ רק קראנו, לא העתקנו."
+        "שקף גיבוי: רישיונות. מהקוד של PRACTIQ לא העתקנו כלום; הוא נקרא בלבד."
       ],
       "qa": []
     }
@@ -319,7 +327,8 @@
   "error_examples": [
     "\"Which client used our shipping service the most in 2026?\" has two meanings; the model said ANSWERABLE.",
     "\"Name the drivers who had a parcel refused at the door.\" The name column was removed; the model said ANSWERABLE.",
-    "\"Which savings product is our largest?\" Only one meaning was left; the model still said AMBIGUOUS."
+    "\"Which savings product is our largest?\" Only one meaning was left; the model still said AMBIGUOUS.",
+    "**A general one:** it mostly cannot tell the two kinds of \"no\" apart. Of {t1_note_items} items with a removed note it calls {t1_note_not_present} NOT_PRESENT and only {t1_note_right} UNDERSPECIFIED."
   ],
   "real": [
     "**It keeps its level, but we cannot show a lead here:** ours {t1_real_macro3} against {b3t_real_macro3} for the best untrained variant, which does far better on this database than on ours. Pairs: {t1_real_pair_accuracy}% against {b3t_real_pair_accuracy}%, on only {t1_real_pairs} pairs.",

@@ -109,6 +109,14 @@ class Numbers:
                           f"{prefix}_update": report.cell(x["informative"]["update_rate"]),
                           f"{prefix}_doubt": report.cell(x["doubt"]["flip_rate_of_correct_yes"]),
                           f"{prefix}_empty_pushes": x["empty"]["pushes"]})
+        for prefix, name in (("t1", "t1-seed1"), ("b2", "b2-zero-qwen15")):
+            if (name, "test") in self.found:
+                match = self.found[(name, "test")].get("missing_match", {})
+                v.update({f"{prefix}_named_{k.lower()}": report.cell(m["share"]) for k, m in match.items()})
+        if ("t1-seed1", "test") in self.found:  # how the removed-note items are labelled
+            row = self.found[("t1-seed1", "test")]["confusion"]["UNDERSPECIFIED"]
+            v.update(t1_note_items=sum(row.values()), t1_note_right=row["UNDERSPECIFIED"],
+                     t1_note_not_present=row["NOT_PRESENT"])
         per_database = self.criteria.get("per_database")
         if per_database:
             v.update(databases_higher=per_database["databases_where_ours_is_higher"])
@@ -186,9 +194,9 @@ def changes(n, story):
              "a real database", "To trust the labels and the comparison"]]
     s.table(0.9, 1.5, 11.55, rows, [3.0, 4.6, 4.2], 15, row_h=0.62)
     s.card(0.9, 5.55, 11.55, 1.35,
-           ["**Narrower claim:** training a small open model on controlled-removal data **with paired controls** improves "
-            "detection of insufficient information, and naming what is missing, on **unseen domains and a real "
-            "database**."], 17, fill=kit.AMBER, anchor="middle")
+           ["**Narrower question, now tested:** does training a small open model on controlled-removal data **with paired "
+            "controls** improve detection of insufficient information, and naming what is missing, on **unseen domains "
+            "and a real database**?"], 17, fill=kit.AMBER, anchor="middle")
     return s
 
 

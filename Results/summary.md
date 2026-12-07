@@ -139,6 +139,24 @@ All numbers are percentages.
 - Trained and tested on the database information alone, the model answers ANSWERABLE on 864 of 864 items (macro-F1 24.0).
 - Trained without the paired control items (one run): macro-F1 68.9 (seeds: 69.2 to 72.2), false-sufficient 26.5, over-refusal 19.7, pair accuracy 65.0. It refuses answerable questions more often than any seed and accepts unanswerable ones less often. Leaving the controls out also lowers the share of ANSWERABLE training items from 57% to 46%, which alone can explain such a shift, so this run does not show that the controls improve the judgement itself.
 
+## Naming what is missing (test split)
+
+| Method | NOT_PRESENT named (of 161) | UNDERSPECIFIED named (of 72) | AMBIGUOUS named (of 144) |
+|---|---|---|---|
+| Qwen 1.5B zero-shot | 24.8 | 0.0 | 4.2 |
+| Qwen 1.5B 4-shot | 12.4 | 1.4 | 1.4 |
+| Panel of three, rule A | 64.0 | 0.0 | 4.2 |
+| Panel of three, rule B | 67.7 | 0.0 | 4.9 |
+| Phi-4-mini zero-shot | 55.9 | 0.0 | 18.1 |
+| Objectivity instructions only | 6.8 | 0.0 | 0.0 |
+| Qwen 1.5B + LoRA (ours) | 62.1 | 16.7 | 23.6 |
+| Qwen 1.5B + LoRA, seed 2 | 66.5 | 0.0 | 22.9 |
+| Qwen 1.5B + LoRA, seed 3 | 59.6 | 30.6 | 27.8 |
+
+The `missing` text is matched whatever the verdict: the column name for UNDERSPECIFIED, the words of the concept or of both readings otherwise, so a close paraphrase counts as a miss.
+
+Ours mostly does not tell the two reasons for "not answerable" apart: of 72 items whose note was removed it labels 8 UNDERSPECIFIED, 50 NOT_PRESENT and 14 ANSWERABLE (F1 for UNDERSPECIFIED: 20.0, 0.0 and 40.4 over the seeds).
+
 ## Panel of three (test split)
 
 Three sampled Phi-4-mini answers at temperature 0.3, chosen on validation (Qwen2.5-1.5B engineers were right on only 34.2% of the validation split's full items, under the plan's 50%, so a bigger model writes the SQL). The panel runs SQL on the database, so unlike the judge it sees every row.

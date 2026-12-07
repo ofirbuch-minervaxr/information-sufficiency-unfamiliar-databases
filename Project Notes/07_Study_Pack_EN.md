@@ -184,7 +184,7 @@ The four fixed continuations start the JSON: ANSWERABLE, AMBIGUOUS, NOT_ANSWERAB
 
 **Threshold tuning (B2t).** An untrained model may lean to "yes". B2t keeps the model but moves the threshold, chosen on validation. If fine-tuning only moved the model's prior, B2t would catch up. **Pair accuracy** shows the difference best: a threshold moves both items of a pair the same way, so it helps a pair only if the model already scored the two items differently.
 
-**What we saw with the untrained model.** On our synthetic databases it calls nearly every question ANSWERABLE, both when scored and when writing freely, and more than half of the time it does so for an unanswerable question its own "missing" field still names something as missing (in the cases we read, the wrong thing). That is the "answers anyway" behaviour of Sufficient Context. On the real database it refuses far more often, so a threshold tuned on our validation split does not carry over there.
+**What we saw with the untrained model.** On our synthetic databases it calls nearly every question ANSWERABLE, both when scored and when writing freely, and more than half of the time it does so for an unanswerable question its own "missing" field still names something as missing (in the cases the build agent read, the wrong thing). That is the "answers anyway" behaviour of Sufficient Context. On the real database it refuses far more often, so a threshold tuned on our validation split does not carry over there.
 
 **An unreadable reply** is its own outcome, INVALID: on an unanswerable item it counts as false-sufficient, on an answerable one as over-refusal.
 
