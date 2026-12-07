@@ -35,3 +35,9 @@ def message(label, missing=""):
     if label == "NOT_PRESENT":
         return _fit("No. The database does not hold what is needed: ", detail or "nothing shows it", ".")
     return "I could not check this question. Please try again."
+
+
+def describe(question, label, missing=""):
+    """The verdict as printed text: what `demo_app.py --once` prints and the README shows as expected output."""
+    return "\n".join([f"question:    {question}", f"verdict:     {label}", f"message:     {message(label, missing)}",
+                      f"next action: {NEXT_ACTION[label]}"])

@@ -7,7 +7,7 @@ Every item is read in two ways:
 Usage (from the repository root):
   python Code/evaluation/eval_model.py --name b2-zero-qwen15 --split val
   python Code/evaluation/eval_model.py --name b3-fewshot-qwen15 --split test --shots fewshot4
-  python Code/evaluation/eval_model.py --name t1-seed1 --split test --adapter runs/t1_seed1/final
+  python Code/evaluation/eval_model.py --name t1-seed1 --split test --adapter runs/t1-seed1/final
 Writes Results/predictions/<name>.<set>.jsonl and Results/metrics/<name>.<set>.json
 """
 import argparse
@@ -22,6 +22,10 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "utils"))
 import common  # noqa: E402
 import metrics  # noqa: E402
+
+# Tokens in one forward pass. On Windows an overfull 16 GB card does not fail, it spills into system memory and
+# crawls; the allocator also piles up blocks across batches of different lengths, so its cache is emptied after each.
+TOKEN_BUDGET = 45_000
 
 
 def system_for(name):
@@ -43,9 +47,15 @@ def pad_left(seqs, pad_id):
     return ids, mask
 
 
-def _by_length(prompts, batch_size):
-    order = sorted(range(len(prompts)), key=lambda i: len(prompts[i]))
-    return [order[s:s + batch_size] for s in range(0, len(order), batch_size)]
+def _by_length(prompts, batch_size, per_item=1, budget=TOKEN_BUDGET):
+    """Indices of similar length together, fewer to a batch when the prompts are long."""
+    groups, group = [], []
+    for i in sorted(range(len(prompts)), key=lambda i: len(prompts[i])):  # ascending: the newest is the longest
+        if group and (len(group) == batch_size or (len(group) + 1) * per_item * len(prompts[i]) > budget):
+            groups.append(group)
+            group = []
+        group.append(i)
+    return groups + [group] if group else groups
 
 
 def score_labels(model, tok, prompts, batch_size=6):
@@ -54,7 +64,7 @@ def score_labels(model, tok, prompts, batch_size=6):
     cont = {k: tok(v, add_special_tokens=False)["input_ids"] for k, v in common.CONTINUATIONS.items()}
     pad = tok.pad_token_id
     out = [None] * len(prompts)
-    for group in _by_length(prompts, batch_size):
+    for group in _by_length(prompts, batch_size, per_item=len(metrics.FINE)):
         seqs = [prompts[i] + cont[k] for i in group for k in metrics.FINE]
         lengths = [len(cont[k]) for _ in group for k in metrics.FINE]
         keep = max(lengths) + 1
@@ -70,6 +80,8 @@ def score_labels(model, tok, prompts, batch_size=6):
             top = max(totals)
             weights = [math.exp(t - top) for t in totals]
             out[i] = {k: w / sum(weights) for k, w in zip(metrics.FINE, weights)}
+        del logits, logp, picked
+        torch.cuda.empty_cache()
     return out
 
 
@@ -84,6 +96,8 @@ def generate(model, tok, prompts, batch_size=8, max_new=160):
                                  pad_token_id=tok.pad_token_id, use_cache=True)
         for i, text in zip(group, tok.batch_decode(gen[:, ids.shape[1]:], skip_special_tokens=True)):
             out[i] = text
+        del gen
+        torch.cuda.empty_cache()
     return out
 
 
