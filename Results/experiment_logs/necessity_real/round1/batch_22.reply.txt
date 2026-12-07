@@ -1,0 +1,1 @@
+n0022 CANNOT: nothing shown identifies which costs are for parking; the budget table has no category column (although the descriptions mention a category), and no stored expense_description value for parking is given.

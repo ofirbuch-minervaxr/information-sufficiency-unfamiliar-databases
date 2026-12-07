@@ -1,0 +1,1 @@
+n0012 CANNOT: a payment date for dues. The income table has no date column, and no other column shown records when Connor Hilton paid.

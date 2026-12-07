@@ -1,0 +1,1 @@
+n0013 CANNOT: no event name column or business term shows which event is "Women's Soccer" (the event table has only id, date, type, notes, location and status)

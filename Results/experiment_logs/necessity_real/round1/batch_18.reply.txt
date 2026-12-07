@@ -1,0 +1,1 @@
+n0018 SQL: SELECT COUNT(a.link_to_event) AS events_attended, mj.major_name FROM member AS m JOIN major AS mj ON m.link_to_major = mj.major_id LEFT JOIN attendance AS a ON a.link_to_member = m.member_id WHERE m.first_name = 'Luisa' AND m.email = 'luisa.guidi@lpu.edu' GROUP BY m.member_id, mj.major_name

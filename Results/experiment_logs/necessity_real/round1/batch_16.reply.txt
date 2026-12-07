@@ -1,0 +1,1 @@
+n0016 CANNOT: no department column or table is shown (major has only major_id, major_name and college), so listing departments would mean guessing that major names are department names

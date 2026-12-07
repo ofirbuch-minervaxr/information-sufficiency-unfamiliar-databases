@@ -1,0 +1,1 @@
+n0025 CANNOT: a phone number column; neither the member table nor any other table shown stores phone numbers, so the person with "809-555-3360" cannot be identified.

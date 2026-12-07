@@ -1,0 +1,1 @@
+n0004 CANNOT: the income table has no payment date column (such as a date received), so the earliest dues payment cannot be determined

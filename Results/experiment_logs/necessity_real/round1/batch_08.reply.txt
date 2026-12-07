@@ -1,0 +1,1 @@
+n0008 CANNOT: the amount of each individual expense is not shown (expense has the date and member but no cost column, and budget.spent is only a total per category and event), so who paid more than 20 dollars between 2019-09-10 and 2019-11-19 cannot be determined

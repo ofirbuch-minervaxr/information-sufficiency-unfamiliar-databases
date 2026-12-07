@@ -1,0 +1,30 @@
+{
+  "note": "Annotations by the build agent (Claude) for the 25 human-written BIRD questions: the phrase a judge should use when a needed column is gone. No question needs a column doc: student_club's column names explain themselves.",
+  "questions": {
+    "b01": {"concepts": {"event.event_name": "which event is called Women's Soccer"}},
+    "b02": {"concepts": {"event.event_name": "the event names", "member.first_name": "each member's first name", "member.last_name": "each member's last name"}},
+    "b03": {"concepts": {"event.type": "which events are meetings"}},
+    "b04": {"concepts": {"major.department": "which department offers the major", "member.last_name": "each member's last name"}},
+    "b05": {"concepts": {"budget.amount": "the budgeted amount", "event.event_name": "which event is the October Speaker"}},
+    "b06": {"concepts": {"event.event_date": "the date of each event", "event.event_name": "which event is the October Meeting", "expense.approved": "whether each expense was approved"}},
+    "b07": {"concepts": {"budget.amount": "how big each budget is", "budget.category": "which budgets are for food", "budget.remaining": "what remains of a budget"}},
+    "b08": {"concepts": {"income.date_received": "the date a payment was made", "income.source": "which payments are dues", "member.first_name": "each member's first name", "member.last_name": "each member's last name"}},
+    "b09": {"concepts": {"income.date_received": "the date each payment was made", "income.source": "which payments are dues", "member.first_name": "each member's first name", "member.last_name": "each member's last name"}},
+    "b10": {"concepts": {"major.college": "which college each department belongs to", "major.department": "the departments"}},
+    "b11": {"concepts": {"major.major_name": "what the person majors in", "member.phone": "each person's phone number"}},
+    "b12": {"concepts": {"event.event_date": "when each event was held", "event.type": "which events are meetings"}},
+    "b13": {"concepts": {"major.major_name": "which major is Physics Teaching"}},
+    "b14": {"concepts": {"major.major_name": "her major", "member.first_name": "each member's first name", "member.last_name": "each member's last name"}},
+    "b15": {"concepts": {"budget.amount": "the budgeted amount", "budget.category": "which budgets are for advertising"}},
+    "b16": {"concepts": {"expense.expense_description": "the kind of each expense", "member.t_shirt_size": "each member's tee shirt size"}},
+    "b17": {"concepts": {"budget.category": "the budget category", "event.location": "where each event was held"}},
+    "b18": {"concepts": {"member.position": "which people hold the position of member", "member.t_shirt_size": "each person's t-shirt size"}},
+    "b19": {"concepts": {"major.college": "which college offers the major", "major.major_name": "who majored in business", "member.phone": "the members' phone numbers"}},
+    "b20": {"concepts": {"expense.cost": "how much was paid", "expense.expense_date": "when it was paid", "member.email": "people's email addresses"}},
+    "b21": {"concepts": {"expense.cost": "the amount each member paid"}},
+    "b22": {"concepts": {"budget.category": "which budgets are for parking", "event.event_name": "the names of the events", "expense.cost": "the parking cost"}},
+    "b23": {"concepts": {"expense.cost": "how much money each member spends", "member.first_name": "each member's first name", "member.last_name": "each member's last name"}},
+    "b24": {"concepts": {"major.department": "which department the major belongs to", "major.major_name": "the member's major", "member.first_name": "each member's first name", "member.last_name": "each member's last name"}},
+    "b25": {"concepts": {"major.college": "which college the member belongs to", "member.first_name": "each member's first name", "member.last_name": "each member's last name", "member.position": "who holds the position of Secretary"}}
+  }
+}

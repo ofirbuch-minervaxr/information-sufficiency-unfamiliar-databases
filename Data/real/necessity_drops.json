@@ -1,0 +1,17 @@
+{
+  "checked_sha256": "8dd8ed7086ee430ac0a8cf31d21f0304498f9ab07fa1cf82b8b272e44f41672d",
+  "splits": "real",
+  "checked_by_variant": {
+    "drop_col": 25
+  },
+  "dropped_by_variant": {
+    "drop_col": 4
+  },
+  "solved_once_only": [],
+  "drop_ids": [
+    "student_club:b05:drop_col",
+    "student_club:b07:drop_col",
+    "student_club:b14:drop_col",
+    "student_club:b15:drop_col"
+  ]
+}

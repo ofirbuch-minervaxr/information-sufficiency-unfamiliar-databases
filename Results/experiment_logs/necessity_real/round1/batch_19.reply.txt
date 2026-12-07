@@ -1,0 +1,1 @@
+n0019 CANNOT: the expense table shows no cost/amount column, so each member's spending cannot be computed (budget.spent is a total per event category, not per member or per expense)

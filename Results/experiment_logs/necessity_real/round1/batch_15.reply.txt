@@ -1,0 +1,1 @@
+n0015 SQL: SELECT COUNT(event_id) FROM event WHERE event_name LIKE '%meeting%' AND strftime('%Y', event_date) = '2020'

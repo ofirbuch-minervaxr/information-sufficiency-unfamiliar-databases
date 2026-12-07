@@ -1,0 +1,1 @@
+n0024 CANNOT: the money amount of each expense (the expense table shows no cost column, and budget.spent is a per-category, per-event total that can't be attributed to individual members)

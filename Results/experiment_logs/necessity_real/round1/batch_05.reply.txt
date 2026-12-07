@@ -1,0 +1,1 @@
+n0005 SQL: SELECT DISTINCT T2.department FROM member AS T1 INNER JOIN major AS T2 ON T1.link_to_major = T2.major_id WHERE T1.email LIKE '%.pierce@%' OR T1.email LIKE '%.guidi@%'
