@@ -3,7 +3,7 @@
 Usage (from the repository root):
   python Code/app/demo_app.py --adapter runs/t1-seed1/final
 then open http://127.0.0.1:7860. It listens on this computer only.
-  python Code/app/demo_app.py --adapter runs/t1-seed1/final --once parcel_courier:q05:drop_doc    (one item, printed)
+  python Code/app/demo_app.py --adapter runs/t1-seed1/final --once parcel_courier:q05:drop_col    (one item, printed)
 
 The plan names Gradio. Gradio cannot load on the build computer (Windows Application Control blocks a module that
 it needs through pandas), so this is one file with the web server of the standard library and a plain page.

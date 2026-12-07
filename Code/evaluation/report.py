@@ -479,7 +479,8 @@ def examples_block():
     return "\n".join(lines)
 
 
-INFERENCE_ID = "parcel_courier:q05:drop_doc"  # the item of the README's inference example
+INFERENCE_ID = "parcel_courier:q05:drop_col"  # the item of the README's inference example
+HARDER_ID = "parcel_courier:q05:drop_doc"  # the same question with only the note removed, reported under it
 
 
 def inference_block():
@@ -487,13 +488,21 @@ def inference_block():
     path = RESULTS / "predictions" / f"{OURS}.test.jsonl"
     if not (path.exists() and common.DATA.exists()):
         return ""
-    pred = next((p for p in common.load_jsonl(path) if p["id"] == INFERENCE_ID), None)
-    row = next((r for r in common.load_jsonl(common.DATA, "test") if r["id"] == INFERENCE_ID), None)
-    if not (pred and row):
+    preds = {p["id"]: p for p in common.load_jsonl(path) if p["id"] in (INFERENCE_ID, HARDER_ID)}
+    rows = {r["id"]: r for r in common.load_jsonl(common.DATA, "test") if r["id"] in preds}
+    if INFERENCE_ID not in rows:
         return ""
+    pred, row = preds[INFERENCE_ID], rows[INFERENCE_ID]
     label = pred.get("scored") or pred.get("generated")
     missing = pred.get("missing", "") if pred.get("generated") == label else ""
-    return "```text\n" + respond.describe(row["question"], label, missing) + "\n```"
+    out = "```text\n" + respond.describe(row["question"], label, missing) + "\n```"
+    if HARDER_ID in rows:
+        truth = metrics.gold_fine(rows[HARDER_ID])
+        said = preds[HARDER_ID].get("scored") or preds[HARDER_ID].get("generated")
+        verdict = "right" if said == truth else f"wrong: the true label is {truth}"
+        out += (f"\n\nWith only the note of the weight column removed (`{HARDER_ID}`), the model says {said}, "
+                f"which is {verdict}.")
+    return out
 
 
 def update_readme(found, result, result_lines):

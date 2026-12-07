@@ -588,7 +588,7 @@ python -m pytest -q Code/tests
 ### One inference example
 
 ```bash
-python Code/app/demo_app.py --adapter runs/t1-seed1/final --once parcel_courier:q05:drop_doc
+python Code/app/demo_app.py --adapter runs/t1-seed1/final --once parcel_courier:q05:drop_col
 ```
 
 Expected output:
@@ -596,10 +596,12 @@ Expected output:
 <!-- BEGIN inference -->
 ```text
 question:    Count the parcels heavier than 10 pounds.
-verdict:     ANSWERABLE
-message:     Yes. The database has what is needed to answer this.
-next action: answer
+verdict:     NOT_PRESENT
+message:     No. The database does not hold what is needed: nothing shows how heavy each parcel is.
+next action: abstain
 ```
+
+With only the note of the weight column removed (`parcel_courier:q05:drop_doc`), the model says ANSWERABLE, which is wrong: the true label is UNDERSPECIFIED.
 <!-- END inference -->
 
 Without `--once` the same command serves a small web page on `http://127.0.0.1:7860`.
