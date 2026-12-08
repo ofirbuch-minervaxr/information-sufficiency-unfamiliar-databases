@@ -1,0 +1,222 @@
+{
+  "n": 864,
+  "macro3": 0.35742519805749057,
+  "macro4": 0.2747448749318902,
+  "f1": {
+    "ANSWERABLE": 0.4498567335243553,
+    "AMBIGUOUS": 0.13612565445026178,
+    "UNDERSPECIFIED": 0.14285714285714285,
+    "NOT_PRESENT": 0.3701399688958009
+  },
+  "f1_3": {
+    "ANSWERABLE": 0.4498567335243553,
+    "AMBIGUOUS": 0.13612565445026178,
+    "NOT_ANSWERABLE": 0.4862932061978546
+  },
+  "false_sufficient": 0.14323607427055704,
+  "over_refusal": 0.6776180698151951,
+  "acc3": 0.43287037037037035,
+  "acc4": 0.3506944444444444,
+  "invalid_rate": 0.0,
+  "confusion": {
+    "ANSWERABLE": {
+      "ANSWERABLE": 157,
+      "AMBIGUOUS": 27,
+      "UNDERSPECIFIED": 55,
+      "NOT_PRESENT": 248,
+      "INVALID": 0
+    },
+    "AMBIGUOUS": {
+      "ANSWERABLE": 32,
+      "AMBIGUOUS": 13,
+      "UNDERSPECIFIED": 26,
+      "NOT_PRESENT": 73,
+      "INVALID": 0
+    },
+    "UNDERSPECIFIED": {
+      "ANSWERABLE": 13,
+      "AMBIGUOUS": 3,
+      "UNDERSPECIFIED": 14,
+      "NOT_PRESENT": 42,
+      "INVALID": 0
+    },
+    "NOT_PRESENT": {
+      "ANSWERABLE": 9,
+      "AMBIGUOUS": 4,
+      "UNDERSPECIFIED": 29,
+      "NOT_PRESENT": 119,
+      "INVALID": 0
+    }
+  },
+  "label_key": "scored",
+  "base_questions": 181,
+  "pair_accuracy": 0.34444444444444444,
+  "pairs": 180,
+  "pair_accuracy_fine": 0.22777777777777777,
+  "ci": {
+    "macro3": [
+      0.31835568934317615,
+      0.39464397871603785
+    ],
+    "macro4": [
+      0.24169344444606577,
+      0.30614997742694644
+    ],
+    "false_sufficient": [
+      0.10242047772929666,
+      0.1863550755479889
+    ],
+    "over_refusal": [
+      0.6127528310934599,
+      0.7408200147528891
+    ],
+    "pair_accuracy": [
+      0.2762380582412523,
+      0.4155880636217715
+    ]
+  },
+  "missing_match": {
+    "AMBIGUOUS": {
+      "hit": 7,
+      "n": 144,
+      "share": 0.04861111111111111
+    },
+    "NOT_PRESENT": {
+      "hit": 109,
+      "n": 161,
+      "share": 0.6770186335403726
+    },
+    "UNDERSPECIFIED": {
+      "hit": 0,
+      "n": 72,
+      "share": 0.0
+    }
+  },
+  "by_variant": {
+    "amb_drop_both": {
+      "n": 53,
+      "acc3": 0.9433962264150944,
+      "acc4": 0.7547169811320755
+    },
+    "amb_drop_r2": {
+      "n": 51,
+      "acc3": 0.29411764705882354,
+      "acc4": 0.29411764705882354
+    },
+    "ambiguous": {
+      "n": 72,
+      "acc3": 0.08333333333333333,
+      "acc4": 0.08333333333333333
+    },
+    "blank_plain_doc": {
+      "n": 75,
+      "acc3": 0.3333333333333333,
+      "acc4": 0.3333333333333333
+    },
+    "drop_col": {
+      "n": 108,
+      "acc3": 0.9074074074074074,
+      "acc4": 0.7314814814814815
+    },
+    "drop_doc": {
+      "n": 72,
+      "acc3": 0.7777777777777778,
+      "acc4": 0.19444444444444445
+    },
+    "full": {
+      "n": 109,
+      "acc3": 0.29357798165137616,
+      "acc4": 0.29357798165137616
+    },
+    "pair_drop_col": {
+      "n": 108,
+      "acc3": 0.37962962962962965,
+      "acc4": 0.37962962962962965
+    },
+    "pair_drop_doc": {
+      "n": 72,
+      "acc3": 0.375,
+      "acc4": 0.375
+    },
+    "resolved": {
+      "n": 72,
+      "acc3": 0.2361111111111111,
+      "acc4": 0.2361111111111111
+    },
+    "resolved_other": {
+      "n": 72,
+      "acc3": 0.09722222222222222,
+      "acc4": 0.09722222222222222
+    }
+  },
+  "by_database": {
+    "brokerage": {
+      "n": 98,
+      "macro3": 0.4508951635144636,
+      "false_sufficient": 0.09090909090909091,
+      "over_refusal": 0.5555555555555556
+    },
+    "credit_union": {
+      "n": 96,
+      "macro3": 0.36789701526543633,
+      "false_sufficient": 0.07142857142857142,
+      "over_refusal": 0.6296296296296297
+    },
+    "freight_forwarder": {
+      "n": 99,
+      "macro3": 0.28009661835748795,
+      "false_sufficient": 0.16666666666666666,
+      "over_refusal": 0.8070175438596491
+    },
+    "fulfilment_warehouse": {
+      "n": 101,
+      "macro3": 0.2312960330792092,
+      "false_sufficient": 0.11363636363636363,
+      "over_refusal": 0.8421052631578947
+    },
+    "leave_payroll": {
+      "n": 95,
+      "macro3": 0.450140056022409,
+      "false_sufficient": 0.1282051282051282,
+      "over_refusal": 0.5714285714285714
+    },
+    "motor_insurance": {
+      "n": 95,
+      "macro3": 0.33517130804162815,
+      "false_sufficient": 0.12195121951219512,
+      "over_refusal": 0.7222222222222222
+    },
+    "parcel_courier": {
+      "n": 95,
+      "macro3": 0.40861049519586107,
+      "false_sufficient": 0.17073170731707318,
+      "over_refusal": 0.5
+    },
+    "recruiting": {
+      "n": 93,
+      "macro3": 0.27814175104228706,
+      "false_sufficient": 0.23255813953488372,
+      "over_refusal": 0.74
+    },
+    "staff_training": {
+      "n": 92,
+      "macro3": 0.3913880998689372,
+      "false_sufficient": 0.1951219512195122,
+      "over_refusal": 0.7254901960784313
+    }
+  },
+  "run": {
+    "model": "microsoft/Phi-4-mini-instruct",
+    "revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+    "rule": "b",
+    "engineers": 3,
+    "temperature": 0.3,
+    "seed": 1,
+    "seconds": 824.7,
+    "predictions": "Results/predictions/b5-panel-b.test.jsonl",
+    "name": "b5-panel-b",
+    "set": "test",
+    "commit": "d7fc4ea",
+    "date": "2026-12-07"
+  }
+}

@@ -1,0 +1,1 @@
+n0011 CANNOT: the member table lists no first-name column (first_name is mentioned only in the last_name description), so Maya Mclean cannot be told apart from other members with the last name Mclean without guessing

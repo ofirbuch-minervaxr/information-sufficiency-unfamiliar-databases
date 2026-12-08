@@ -1,0 +1,2 @@
+n0325 CANNOT: no column records the number of bedrooms in a flat (units gives only floor area and rent), so two-bedroom flats cannot be identified
+n0326 CANNOT: nothing records whether a charge was waived (charges has only reservation, kind and amount), so waived spa extras cannot be left out

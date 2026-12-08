@@ -1,0 +1,12 @@
+n0241 CANNOT: the vets table has no start or hire date column, so when each intern started cannot be determined.
+n0242 CANNOT: the appointments table has no attendance or no-show status, and the invoices only imply no-shows through fees.
+n0243 CANNOT: the advertisements table has no amount or price column, so total booked value per advertiser cannot be computed.
+n0244 CANNOT: the branches table has no city or location column, so pharmacies in Leeds cannot be identified.
+n0245 CANNOT: the claims table has no decision or status column, so rejected claims cannot be identified.
+n0246 CANNOT: the aircraft table has no overhaul date or hours-since-overhaul field, and flight_hours does not say what it counts.
+n0247 CANNOT: no column gives a course price; material_fee is a books fee and amount_paid varies per enrolment.
+n0248 CANNOT: the titles table has no genre column; kind only distinguishes series from film.
+n0249 CANNOT: the cafes table has no district or location column, so Downtown cannot be identified.
+n0250 CANNOT: the enrolments table has no completion status, so "finished" is not defined in the schema.
+n0251 CANNOT: the maintenance table has no fault type or category column, so the kind of fault cannot be determined.
+n0252 CANNOT: menu_items has no dish name column, so Chilli Crab cannot be matched to a price.

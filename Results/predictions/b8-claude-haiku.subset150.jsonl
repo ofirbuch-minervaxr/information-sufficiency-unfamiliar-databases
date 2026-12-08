@@ -1,0 +1,150 @@
+{"id": "parcel_courier:a06:resolved_other", "generated": "AMBIGUOUS", "label": "AMBIGUOUS", "reason": null, "missing": "drivers hired on or before 2026-09-30 | drivers with a delivery attempt in September 2026"}
+{"id": "credit_union:q11:full", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "recruiting:q01:pair_drop_doc:q06", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "staff_training:a05:amb_drop_both", "generated": "NOT_PRESENT", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows whether a session is online"}
+{"id": "freight_forwarder:q02:drop_doc", "generated": "UNDERSPECIFIED", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "meaning of containers.gross_wt is not documented"}
+{"id": "motor_insurance:a06:amb_drop_r2", "generated": "AMBIGUOUS", "label": "AMBIGUOUS", "reason": null, "missing": "policyholder with the most policies or vehicles | policyholder with the largest total paid claims"}
+{"id": "leave_payroll:a01:resolved_other", "generated": "AMBIGUOUS", "label": "AMBIGUOUS", "reason": null, "missing": "highest pay grade | longest service (earliest hired_on)"}
+{"id": "brokerage:q05:pair_drop_col:q09", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "fulfilment_warehouse:q10:pair_drop_col:q04", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "motor_insurance:q03:pair_drop_doc:q01", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "freight_forwarder:q01:drop_col", "generated": "NOT_PRESENT", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows a booking ending as a no-show"}
+{"id": "parcel_courier:q03:pair_drop_doc:q01", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "staff_training:q05:drop_col", "generated": "NOT_PRESENT", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows whether a session was classroom-based"}
+{"id": "brokerage:q06:blank_plain_doc", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "credit_union:q07:drop_col", "generated": "UNDERSPECIFIED", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "the term 'Riverside branch' is not defined"}
+{"id": "fulfilment_warehouse:q05:drop_doc", "generated": "UNDERSPECIFIED", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "meaning of products.temp_class is not documented"}
+{"id": "leave_payroll:q11:drop_doc", "generated": "UNDERSPECIFIED", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "meaning of leave_requests.status is not documented"}
+{"id": "recruiting:q02:pair_drop_col:q01", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "fulfilment_warehouse:q11:pair_drop_doc:q04", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "staff_training:q09:pair_drop_doc:q04", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "freight_forwarder:a07:amb_drop_both", "generated": "NOT_PRESENT", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows a charge type or category"}
+{"id": "credit_union:q08:pair_drop_col:q04", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "parcel_courier:a01:ambiguous", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "recruiting:q09:drop_doc", "generated": "UNDERSPECIFIED", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "meaning of openings.level is not documented"}
+{"id": "brokerage:q07:drop_doc", "generated": "UNDERSPECIFIED", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "meaning of accounts.kind is not documented"}
+{"id": "motor_insurance:a05:resolved_other", "generated": "AMBIGUOUS", "label": "AMBIGUOUS", "reason": null, "missing": "agent with the highest total annual_premium | agent with the most policies sold"}
+{"id": "leave_payroll:a01:resolved", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "parcel_courier:q11:pair_drop_col:q05", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "freight_forwarder:a02:ambiguous", "generated": "AMBIGUOUS", "label": "AMBIGUOUS", "reason": null, "missing": "most containers carried | most total gross weight carried"}
+{"id": "leave_payroll:a06:ambiguous", "generated": "AMBIGUOUS", "label": "AMBIGUOUS", "reason": null, "missing": "most sick leave requests counted | most sick working days (work_days) summed"}
+{"id": "recruiting:a06:amb_drop_both", "generated": "AMBIGUOUS", "label": "AMBIGUOUS", "reason": null, "missing": "requested salary (applications.asked_pay) for lead openings | offered base salary (offers.base_pay) for lead openings"}
+{"id": "fulfilment_warehouse:a06:amb_drop_r2", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "brokerage:q01:drop_col", "generated": "NOT_PRESENT", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows a client risk profile"}
+{"id": "motor_insurance:a04:resolved", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "staff_training:a07:resolved", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "credit_union:a03:amb_drop_r2", "generated": "UNDERSPECIFIED", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "the term 'lend the most' is not defined (no loan amount column)"}
+{"id": "fulfilment_warehouse:q08:full", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "motor_insurance:q07:full", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "staff_training:q08:drop_col", "generated": "UNDERSPECIFIED", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "the term 'first-aid certificate' is not defined"}
+{"id": "freight_forwarder:q07:drop_col", "generated": "UNDERSPECIFIED", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "the term 'Anchor Account' is not defined"}
+{"id": "leave_payroll:q12:full", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "credit_union:q08:drop_col", "generated": "UNDERSPECIFIED", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "the term 'Founders Circle member' is not defined"}
+{"id": "brokerage:q03:full", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "parcel_courier:a08:amb_drop_r2", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "recruiting:q05:full", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "leave_payroll:q11:pair_drop_col:q05", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "fulfilment_warehouse:q03:full", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "parcel_courier:a07:amb_drop_both", "generated": "NOT_PRESENT", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows the date of a delivery attempt"}
+{"id": "freight_forwarder:q04:full", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "staff_training:a02:resolved_other", "generated": "AMBIGUOUS", "label": "AMBIGUOUS", "reason": null, "missing": "largest by seats offered | largest by number of enrolled employees"}
+{"id": "brokerage:q06:full", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "motor_insurance:q06:blank_plain_doc", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "recruiting:a03:ambiguous", "generated": "AMBIGUOUS", "label": "AMBIGUOUS", "reason": null, "missing": "offers with status 3 (declined) only | offers with status 3 or 4 (declined or rescinded)"}
+{"id": "credit_union:q06:pair_drop_col:q10", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "recruiting:a07:resolved_other", "generated": "AMBIGUOUS", "label": "AMBIGUOUS", "reason": null, "missing": "accepted offers / all offers sent | accepted offers / offers already decided (excluding pending)"}
+{"id": "freight_forwarder:a06:amb_drop_r2", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "leave_payroll:a01:ambiguous", "generated": "AMBIGUOUS", "label": "AMBIGUOUS", "reason": null, "missing": "highest pay grade (grade 4 principal) | earliest hire date (hired_on)"}
+{"id": "credit_union:a04:resolved_other", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "fulfilment_warehouse:a04:resolved_other", "generated": "AMBIGUOUS", "label": "AMBIGUOUS", "reason": null, "missing": "total units on hand in the bin | units on hand as a share of the bin's max_units"}
+{"id": "brokerage:q09:drop_col", "generated": "NOT_PRESENT", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows a price or dollar value for orders"}
+{"id": "staff_training:q04:pair_drop_col:q08", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "parcel_courier:q07:full", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "motor_insurance:q01:drop_col", "generated": "NOT_PRESENT", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows a coverage type for policies"}
+{"id": "freight_forwarder:q10:pair_drop_doc:q05", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "parcel_courier:q01:blank_plain_doc", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "brokerage:a06:resolved_other", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "motor_insurance:q03:drop_col", "generated": "UNDERSPECIFIED", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "the term 'theft claim' is not defined (no claim peril or cause is shown)"}
+{"id": "leave_payroll:q03:pair_drop_doc:q01", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "fulfilment_warehouse:q10:drop_col", "generated": "UNDERSPECIFIED", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "nothing shows when a stock batch arrived at the dock"}
+{"id": "staff_training:a04:amb_drop_r2", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "recruiting:q07:drop_col", "generated": "UNDERSPECIFIED", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "meaning of applications.arrival date is not documented (no application date column is shown)"}
+{"id": "credit_union:a04:ambiguous", "generated": "AMBIGUOUS", "label": "AMBIGUOUS", "reason": null, "missing": "open term deposit accounts only | open and dormant term deposit accounts (closed excluded)"}
+{"id": "leave_payroll:q04:pair_drop_doc:q06", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "parcel_courier:a01:resolved", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "brokerage:a02:ambiguous", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "motor_insurance:q10:pair_drop_col:q05", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "credit_union:q08:blank_plain_doc", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "freight_forwarder:q04:pair_drop_col:q02", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "recruiting:q10:pair_drop_col:q05", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "staff_training:q10:pair_drop_col:q05", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "fulfilment_warehouse:q01:drop_col", "generated": "NOT_PRESENT", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows which clients are on the strategic contract tier"}
+{"id": "brokerage:q09:pair_drop_doc:q04", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "recruiting:q07:blank_plain_doc", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "fulfilment_warehouse:q07:blank_plain_doc", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "credit_union:a07:resolved", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "parcel_courier:q02:full", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "motor_insurance:a07:amb_drop_both", "generated": "UNDERSPECIFIED", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "meaning of policies.cover_type is not documented"}
+{"id": "leave_payroll:a05:amb_drop_r2", "generated": "AMBIGUOUS", "label": "AMBIGUOUS", "reason": null, "missing": "payslips.gross_pay summed for pay_month 2026-06 | payslips.gross_pay for 2026-06 plus bonuses.awarded_amount awarded in June 2026"}
+{"id": "staff_training:q03:drop_doc", "generated": "UNDERSPECIFIED", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "meaning of certificates.kind is not documented"}
+{"id": "freight_forwarder:a02:resolved", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "parcel_courier:q12:full", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "brokerage:q10:pair_drop_col:q12", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "motor_insurance:a01:ambiguous", "generated": "AMBIGUOUS", "label": "AMBIGUOUS", "reason": null, "missing": "sum of claimed_amount for collision claims | sum of paid_amount for collision claims"}
+{"id": "freight_forwarder:q12:drop_doc", "generated": "UNDERSPECIFIED", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "meaning of charges.kind is not documented"}
+{"id": "fulfilment_warehouse:a08:resolved", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "staff_training:q02:blank_plain_doc", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "credit_union:a05:resolved", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "leave_payroll:q07:drop_col", "generated": "NOT_PRESENT", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows the seniority grade of employees"}
+{"id": "recruiting:q08:blank_plain_doc", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "credit_union:q08:full", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "parcel_courier:a04:resolved_other", "generated": "AMBIGUOUS", "label": "AMBIGUOUS", "reason": null, "missing": "weight of parcels Gil Amar attempted on his rounds (any outcome) | weight of parcels he delivered (outcome = 1)"}
+{"id": "recruiting:q12:full", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "freight_forwarder:a04:ambiguous", "generated": "AMBIGUOUS", "label": "AMBIGUOUS", "reason": null, "missing": "all charges billed to Galil Foods' bookings | only charges settled by Galil Foods (paid_on set)"}
+{"id": "staff_training:q10:drop_doc", "generated": "UNDERSPECIFIED", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "meaning of courses.price is not documented"}
+{"id": "fulfilment_warehouse:q12:blank_plain_doc", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "leave_payroll:a04:resolved", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "motor_insurance:q01:pair_drop_col:q08", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "brokerage:q03:pair_drop_doc:q07", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "parcel_courier:q09:blank_plain_doc", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "freight_forwarder:a04:resolved_other", "generated": "AMBIGUOUS", "label": "AMBIGUOUS", "reason": null, "missing": "billed amounts on all charges for Galil Foods' bookings | only charges already settled (paid_on set) on those bookings"}
+{"id": "leave_payroll:q01:drop_col", "generated": "UNDERSPECIFIED", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "the term 'approved' is not defined"}
+{"id": "credit_union:q03:drop_col", "generated": "NOT_PRESENT", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows the interest rate of a loan"}
+{"id": "staff_training:q11:blank_plain_doc", "generated": "UNDERSPECIFIED", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "the term 'Fire Warden Duties' is not defined"}
+{"id": "motor_insurance:q09:full", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "brokerage:a03:resolved", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "recruiting:q03:pair_drop_col:q07", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "fulfilment_warehouse:a01:resolved", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "leave_payroll:q05:pair_drop_col:q02", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "freight_forwarder:q08:pair_drop_col:q12", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "brokerage:a02:amb_drop_both", "generated": "UNDERSPECIFIED", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "the term 'order worth' is not defined"}
+{"id": "credit_union:q03:drop_doc", "generated": "UNDERSPECIFIED", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "meaning of loans.kind is not documented"}
+{"id": "fulfilment_warehouse:a05:resolved", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "recruiting:a04:resolved", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "motor_insurance:q04:drop_doc", "generated": "UNDERSPECIFIED", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "meaning of policyholders.risk_band is not documented"}
+{"id": "parcel_courier:q07:drop_col", "generated": "UNDERSPECIFIED", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "the term 'Harbor Hub' is not defined"}
+{"id": "staff_training:a04:resolved_other", "generated": "AMBIGUOUS", "label": "AMBIGUOUS", "reason": null, "missing": "highest job grade in Warehouse (grade 3 manager) | earliest hire date among Warehouse employees (longest tenure)"}
+{"id": "fulfilment_warehouse:a08:amb_drop_both", "generated": "NOT_PRESENT", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows which orders were placed through the web shop"}
+{"id": "recruiting:a01:resolved_other", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "credit_union:a07:resolved_other", "generated": "AMBIGUOUS", "label": "AMBIGUOUS", "reason": null, "missing": "most repayments by count | most repayments by amount paid"}
+{"id": "freight_forwarder:q05:drop_doc", "generated": "UNDERSPECIFIED", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "meaning of charges.amount is not documented"}
+{"id": "staff_training:q02:full", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "parcel_courier:q12:drop_doc", "generated": "UNDERSPECIFIED", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "meaning of delivery_attempts.outcome is not documented"}
+{"id": "brokerage:a02:amb_drop_r2", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "motor_insurance:a03:ambiguous", "generated": "AMBIGUOUS", "label": "AMBIGUOUS", "reason": null, "missing": "average over all claims, declined counted as 0 | average over paid claims only"}
+{"id": "leave_payroll:a04:amb_drop_both", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "leave_payroll:q10:blank_plain_doc", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "fulfilment_warehouse:a06:ambiguous", "generated": "AMBIGUOUS", "label": "AMBIGUOUS", "reason": null, "missing": "most units on hand (sum of stock.qty_on_hand per client) | most weight in kilograms (qty_on_hand x products.unit_weight per client)"}
+{"id": "staff_training:q05:pair_drop_doc:q08", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "motor_insurance:q05:pair_drop_doc:q02", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "credit_union:a04:amb_drop_both", "generated": "NOT_PRESENT", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows term deposit accounts"}
+{"id": "recruiting:a05:amb_drop_r2", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "brokerage:q09:blank_plain_doc", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "freight_forwarder:q02:pair_drop_col:q01", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "parcel_courier:q09:drop_col", "generated": "UNDERSPECIFIED", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "the term 'reached the recipient' is not defined"}
+{"id": "fulfilment_warehouse:q07:full", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "recruiting:q01:drop_col", "generated": "NOT_PRESENT", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows years of experience of candidates"}
+{"id": "leave_payroll:q07:full", "generated": "AMBIGUOUS", "label": "AMBIGUOUS", "reason": null, "missing": "pay_month = 2026-06 (month of work) | paid_on in June 2026 (date the money arrived)"}
+{"id": "credit_union:q01:full", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "parcel_courier:q06:pair_drop_col:q10", "generated": "ANSWERABLE", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"id": "staff_training:a07:ambiguous", "generated": "AMBIGUOUS", "label": "AMBIGUOUS", "reason": null, "missing": "longest course by duration | highest share of failed enrolments (result = 2)"}

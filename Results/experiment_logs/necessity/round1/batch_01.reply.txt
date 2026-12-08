@@ -1,0 +1,12 @@
+n0001 CANNOT: the meaning of the vehicles.use_class codes, so the value for business-fleet is unknown
+n0002 CANNOT: any column or code showing whether an order is a buy or a sell
+n0003 CANNOT: the meaning of the enrolments.result codes, so the value for a fail is unknown
+n0004 CANNOT: the unit and time basis of depots.sort_capacity, so hourly throughput is unknown
+n0005 CANNOT: a departure date for sailings (booked_on is only the date the booking was made)
+n0006 CANNOT: the meaning of the accounts.status codes, so the value for an open account is unknown
+n0007 CANNOT: any city or location for teams, so Haifa teams cannot be identified
+n0008 CANNOT: any event type for bookings, so weddings cannot be identified
+n0009 CANNOT: a picked or shipped quantity for order lines, so picking shortfalls cannot be measured
+n0010 CANNOT: any city or location for hotels, so the Harbour Collection (Lisbon or Porto) cannot be identified
+n0011 CANNOT: the meaning of the repair_requests.urgency codes, so the value for a same-day emergency is unknown
+n0012 CANNOT: the meaning of the candidates.source codes, so the value for a recruiting agency is unknown

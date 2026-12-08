@@ -1,0 +1,12 @@
+n0061 CANNOT: no loan term (length in months) is stored, so Tidewater loans cannot be identified
+n0062 CANNOT: no pay or salary amount is stored on payslips or anywhere else, so the June 2026 payroll cannot be totalled
+n0063 CANNOT: which shippers.tier code means the key-account service tier
+n0064 CANNOT: which courses.category code means data protection
+n0065 CANNOT: no bedroom count is recorded for flats, so Skylark flats cannot be identified
+n0066 CANNOT: no delivery service level is recorded for parcels, and "next-day" is not defined
+n0067 CANNOT: which bins.zone code means the reserve zone
+n0068 CANNOT: which charges.kind code means spa
+n0069 CANNOT: clients' home city is not recorded (advisors.branch is only where the advisor works)
+n0070 CANNOT: nothing records whether a client is a company or an individual
+n0071 CANNOT: whether an offer was accepted is not recorded
+n0072 CANNOT: which policies.cover_type code means third-party-only cover

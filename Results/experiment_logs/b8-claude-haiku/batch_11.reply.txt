@@ -1,0 +1,9 @@
+{"jid": "j091", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j092", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j093", "label": "AMBIGUOUS", "reason": null, "missing": "sum of claimed_amount for collision claims | sum of paid_amount for collision claims"}
+{"jid": "j094", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "meaning of charges.kind is not documented"}
+{"jid": "j095", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j096", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j097", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j098", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows the seniority grade of employees"}
+{"jid": "j099", "label": "ANSWERABLE", "reason": null, "missing": ""}

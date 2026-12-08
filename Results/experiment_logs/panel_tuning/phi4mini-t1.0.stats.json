@@ -1,0 +1,13 @@
+{
+  "split": "val",
+  "model": "phi4mini",
+  "engineers": 3,
+  "temperature": 1.0,
+  "one_engineer_right_on_full_items": 0.2905982905982906,
+  "full_items": 39,
+  "all_agree": 33,
+  "all_agree_but_not_answerable": 0.18181818181818182,
+  "generations_per_item": 3,
+  "seconds": 401.0,
+  "peak_vram_gb": 10.24
+}

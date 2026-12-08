@@ -1,0 +1,124 @@
+{
+  "shuffles": 5000,
+  "data_sha256": "ffb60b8f1f9fc31a10799d4c4ce93e1e9250dd248181d6925cebc78b98f0877c",
+  "sets": {
+    "val": {
+      "items": 315,
+      "majority_macro3": 0.245,
+      "guessing_in_the_gold_proportions": 0.3333,
+      "probes": {
+        "b1-question": {
+          "macro3": 0.3883,
+          "answers": {
+            "ANSWERABLE": 264,
+            "AMBIGUOUS": 51
+          },
+          "shuffled": {
+            "mean": 0.2814,
+            "percentile_95": 0.3127,
+            "p_value": 0.0002
+          },
+          "shuffled_inside_database": {
+            "mean": 0.2809,
+            "percentile_95": 0.312,
+            "p_value": 0.0002
+          }
+        },
+        "b1-context": {
+          "macro3": 0.3217,
+          "answers": {
+            "ANSWERABLE": 236,
+            "AMBIGUOUS": 3,
+            "NOT_ANSWERABLE": 76
+          },
+          "shuffled": {
+            "mean": 0.3085,
+            "percentile_95": 0.3432,
+            "p_value": 0.2601
+          },
+          "shuffled_inside_database": {
+            "mean": 0.3027,
+            "percentile_95": 0.3275,
+            "p_value": 0.0978
+          }
+        },
+        "b1-length": {
+          "macro3": 0.3212,
+          "answers": {
+            "ANSWERABLE": 302,
+            "AMBIGUOUS": 13
+          },
+          "shuffled": {
+            "mean": 0.2628,
+            "percentile_95": 0.2884,
+            "p_value": 0.002
+          },
+          "shuffled_inside_database": {
+            "mean": 0.2625,
+            "percentile_95": 0.2884,
+            "p_value": 0.0008
+          }
+        }
+      }
+    },
+    "test": {
+      "items": 864,
+      "majority_macro3": 0.2403,
+      "guessing_in_the_gold_proportions": 0.3333,
+      "probes": {
+        "b1-question": {
+          "macro3": 0.3511,
+          "answers": {
+            "ANSWERABLE": 765,
+            "AMBIGUOUS": 99
+          },
+          "shuffled": {
+            "mean": 0.2749,
+            "percentile_95": 0.2936,
+            "p_value": 0.0002
+          },
+          "shuffled_inside_database": {
+            "mean": 0.2753,
+            "percentile_95": 0.2931,
+            "p_value": 0.0002
+          }
+        },
+        "b1-context": {
+          "macro3": 0.3318,
+          "answers": {
+            "ANSWERABLE": 448,
+            "AMBIGUOUS": 17,
+            "NOT_ANSWERABLE": 399
+          },
+          "shuffled": {
+            "mean": 0.3053,
+            "percentile_95": 0.327,
+            "p_value": 0.0222
+          },
+          "shuffled_inside_database": {
+            "mean": 0.3053,
+            "percentile_95": 0.3222,
+            "p_value": 0.0048
+          }
+        },
+        "b1-length": {
+          "macro3": 0.3139,
+          "answers": {
+            "ANSWERABLE": 821,
+            "AMBIGUOUS": 43
+          },
+          "shuffled": {
+            "mean": 0.2614,
+            "percentile_95": 0.2777,
+            "p_value": 0.0002
+          },
+          "shuffled_inside_database": {
+            "mean": 0.2617,
+            "percentile_95": 0.2772,
+            "p_value": 0.0002
+          }
+        }
+      }
+    }
+  }
+}

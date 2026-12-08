@@ -4,3 +4,19 @@ Bot Evaluators/
 Model and Pipelines/
 Proposal Recommendation/
 ~$*
+
+# Build outputs and local environment
+runs/
+Data/db/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Never commit model weights or local-only source material
+*.safetensors
+*.bin
+*.pt
+Project Notes/sources/
+.env
+Code/env.local.ps1

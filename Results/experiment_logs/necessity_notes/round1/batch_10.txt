@@ -1,0 +1,98 @@
+You are the solver. Each item below is a database description and a question.
+For each item reply with exactly one line:
+<jid> SQL: <one SQLite SELECT>      if the question can be answered from what is shown without guessing any code, unit
+                                    or term
+<jid> CANNOT: <what is missing>     otherwise
+Reply with these lines only, one per item, in order.
+
+=== ITEM n0084 ===
+Database: motor_insurance (motor insurer)
+Table policyholders: People who hold motor policies with us.
+  - holder_id INTEGER (primary key): Unique policyholder identifier.
+  - full_name TEXT: Policyholder full name.
+  - city TEXT: City of residence.
+  - birth_year INTEGER: Year the policyholder was born.
+  - risk_band INTEGER: Underwriting band: 1 = highest risk, 2 = standard, 3 = preferred.
+Table vehicles: Insured vehicles and their owners.
+  - vehicle_id INTEGER (primary key): Unique vehicle identifier.
+  - holder_id INTEGER: The policyholder who owns the vehicle.
+  - plate TEXT: Licence plate number.
+  - make TEXT: Manufacturer brand.
+  - model_year INTEGER
+  - use_class TEXT: Use code: R = private, B = business fleet, H = taxi or rental.
+Table agents: Sales agents who sell our policies.
+  - agent_id INTEGER (primary key): Unique agent identifier.
+  - agent_name TEXT: Agent full name.
+  - region TEXT: Sales region the agent covers.
+Table policies: One policy per insured vehicle.
+  - policy_id INTEGER (primary key)
+  - vehicle_id INTEGER: The vehicle the policy covers.
+  - agent_id INTEGER: The agent who sold the policy.
+  - cover_type INTEGER: Cover code: 1 = comprehensive, 2 = third-party only, 3 = third-party, fire and theft.
+  - annual_premium REAL: Yearly premium in shekels.
+  - start_date TEXT: Date the policy first began, YYYY-MM-DD.
+Table claims: Claims made against our policies. Paying the most for an incident kind means the largest total paid.
+  - claim_id INTEGER (primary key)
+  - policy_id INTEGER: The policy the claim is made under.
+  - occurred_on TEXT
+  - filed_on TEXT: Date the claim reached us, YYYY-MM-DD.
+  - peril INTEGER
+  - claimed_amount REAL: Amount the customer asked for, in shekels.
+  - paid_amount REAL: Amount we paid in shekels; 0 if declined, empty while open.
+  - status INTEGER: Claim state: 1 = open, 2 = paid, 3 = declined.
+Foreign keys: vehicles.holder_id -> policyholders.holder_id, policies.vehicle_id -> vehicles.vehicle_id, policies.agent_id -> agents.agent_id, claims.policy_id -> policies.policy_id
+Sample rows (first 3 per table):
+  policyholders(holder_id, full_name, city, birth_year, risk_band): (1, 'Dana Levi', 'Haifa', 1985, 2); (2, 'Omer Katz', 'Tel Aviv', 1990, 1); (3, 'Rina Golan', 'Haifa', 1972, 3)
+  vehicles(vehicle_id, holder_id, plate, make, model_year, use_class): (1, 1, '41-552-07', 'Toyota', 2019, 'R'); (2, 2, '62-318-90', 'Hyundai', 2021, 'R'); (3, 3, '15-774-32', 'Mazda', 2009, 'R')
+  agents(agent_id, agent_name, region): (1, 'Ronen Amir', 'North'); (2, 'Sivan Bar', 'Center'); (3, 'Hila Dor', 'South')
+  policies(policy_id, vehicle_id, agent_id, cover_type, annual_premium, start_date): (1, 1, 2, 1, 2900.0, '2023-04-10'); (2, 2, 1, 2, 1900.0, '2024-06-01'); (3, 3, 6, 3, 1500.0, '2019-03-15')
+  claims(claim_id, policy_id, occurred_on, filed_on, peril, claimed_amount, paid_amount, status): (1, 1, '2025-11-03', '2025-11-05', 1, 12000.0, 9500.0, 2); (2, 2, '2025-12-20', '2025-12-28', 3, 1400.0, 1400.0, 2); (3, 8, '2026-02-25', '2026-03-03', 1, 8000.0, 6200.0, 2)
+Business terms:
+  - Red File driver: A policyholder in the highest-risk underwriting band.
+  - Fast-track claim: A claim filed for less than 3,000 shekels.
+  - Heritage vehicle: A vehicle built before 2012.
+Question: What is the average excess in shekels on policies with third-party-only cover?
+
+=== ITEM n0085 ===
+Database: freight_forwarder (sea freight forwarder)
+Table shippers: Companies that send cargo through us. Every shipper on our books counts as served, booking or not.
+  - shipper_id INTEGER (primary key): Unique shipper identifier.
+  - shipper_name TEXT: Trading name of the shipper.
+  - country TEXT: Country where the shipper is based.
+  - tier INTEGER: Service tier: 1 = key account, 2 = standard, 3 = spot.
+  - opened_on TEXT: Date the shipper's credit account was opened, YYYY-MM-DD.
+Table sailings: Scheduled vessel departures we sell space on.
+  - sailing_id INTEGER (primary key): Unique sailing identifier.
+  - vessel_name TEXT: Name of the vessel making the sailing.
+  - origin_port TEXT: Port where the cargo is loaded.
+  - dest_port TEXT: Port where the cargo is discharged.
+  - departs_on TEXT: Departure date from the origin port, YYYY-MM-DD.
+  - transit INTEGER: Scheduled port-to-port transit time in days.
+Table bookings: Space reserved by a shipper on one sailing.
+  - booking_id INTEGER (primary key): Unique booking identifier.
+  - shipper_id INTEGER: The shipper who made the booking.
+  - sailing_id INTEGER: The sailing the space was reserved on.
+  - booked_on TEXT
+  - status INTEGER
+Table containers: Boxes loaded under a booking.
+  - container_id INTEGER (primary key): Unique container identifier.
+  - booking_id INTEGER: The booking the container travelled under.
+  - equip_type INTEGER: Equipment code: 1 = dry, 2 = refrigerated, 3 = open top.
+  - gross_wt REAL: Gross weight of box and cargo in metric tonnes.
+Table charges: Invoice lines billed against a booking.
+  - charge_id INTEGER (primary key)
+  - booking_id INTEGER: The booking the charge was billed on.
+  - amount REAL: Billed amount in US dollars.
+  - paid_on TEXT: Date the charge was settled; empty while unpaid.
+Foreign keys: bookings.shipper_id -> shippers.shipper_id, bookings.sailing_id -> sailings.sailing_id, containers.booking_id -> bookings.booking_id, charges.booking_id -> bookings.booking_id
+Sample rows (first 3 per table):
+  shippers(shipper_id, shipper_name, country, tier, opened_on): (1, 'Galil Foods', 'Israel', 2, '2019-05-01'); (2, 'Negev Plastics', 'Israel', 1, '2021-02-15'); (3, 'Carmel Wines', 'Israel', 3, '2023-07-10')
+  sailings(sailing_id, vessel_name, origin_port, dest_port, departs_on, transit): (1, 'Dora Star', 'Haifa', 'Piraeus', '2026-03-02', 3); (2, 'Blue Heron', 'Ashdod', 'Rotterdam', '2026-03-06', 12); (3, 'Sea Falcon', 'Haifa', 'Genoa', '2026-03-11', 6)
+  bookings(booking_id, shipper_id, sailing_id, booked_on, status): (1, 2, 1, '2026-02-16', 1); (2, 4, 2, '2026-01-10', 1); (3, 1, 3, '2026-02-25', 1)
+  containers(container_id, booking_id, equip_type, gross_wt): (1, 1, 1, 8.5); (2, 1, 1, 9.0); (3, 2, 2, 14.2)
+  charges(charge_id, booking_id, amount, paid_on): (1, 1, 2400.0, '2026-03-10'); (2, 1, 75.0, '2026-03-10'); (3, 2, 3900.0, '2026-03-20')
+Business terms:
+  - Anchor Account: A shipper on the key-account service tier.
+  - Levant Shuttle: Any sailing from Haifa to Piraeus.
+  - Cold Chain box: A refrigerated container.
+Question: What is the dollar total of the cancellation fees we billed?

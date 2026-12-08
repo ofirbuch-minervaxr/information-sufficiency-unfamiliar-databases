@@ -1,0 +1,12 @@
+n0385 CANNOT: no column records why a pet's file was closed (death or moving away), so the animals table cannot identify those pets.
+n0386 SQL: SELECT SUM(s.paid) FROM returns r JOIN sales s ON s.sale_id = r.sale_id WHERE r.reason = 2;
+n0387 CANNOT: the reviews table has no meaning for review_state, so it is unknown which value means the review passed moderation.
+n0388 CANNOT: no table or column records the number of seats per branch.
+n0389 CANNOT: the students table has no name column, so Mei Lin Chen cannot be matched to a student.
+n0390 CANNOT: the enrolments status codes are not defined, so confirmed places cannot be identified.
+n0391 CANNOT: no table or column records a subscriber's country.
+n0392 CANNOT: "priority cafe" is not defined in the business terms or the schema.
+n0393 CANNOT: the books table has no author column, so books by the Kestrel Prize authors cannot be identified.
+n0394 CANNOT: no column marks which courses are Data courses.
+n0395 SQL: SELECT route_id, COUNT(*) AS subscriber_count FROM subscribers GROUP BY route_id ORDER BY subscriber_count DESC LIMIT 1;
+n0396 CANNOT: the branches table has no status column, so trading status cannot be determined.

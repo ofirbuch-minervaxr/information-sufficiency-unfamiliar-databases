@@ -1,0 +1,9 @@
+{"jid": "j037", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j038", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j039", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows what type each certificate is, so first-aid certificates cannot be identified"}
+{"jid": "j040", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows which service tier each shipper is on"}
+{"jid": "j041", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j042", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows the date each member joined"}
+{"jid": "j043", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j044", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j045", "label": "ANSWERABLE", "reason": null, "missing": ""}

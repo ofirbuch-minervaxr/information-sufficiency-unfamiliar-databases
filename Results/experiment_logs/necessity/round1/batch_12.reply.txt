@@ -1,0 +1,12 @@
+n0133 CANNOT: the meaning of the repair_requests.category codes (which code means an electrical fault)
+n0134 CANNOT: no event date is recorded for bookings (only the day the reservation was made and the invoice issue date)
+n0135 CANNOT: no branch opening date is recorded, so Anchor branches cannot be identified
+n0136 CANNOT: no origin port is recorded for sailings, so sailings from Haifa cannot be identified
+n0137 CANNOT: no quantity on hand is recorded for stock batches
+n0138 CANNOT: no room status or maintenance record shows which rooms are closed for repairs
+n0139 CANNOT: no course or session length in hours is recorded
+n0140 CANNOT: no application date is recorded
+n0141 CANNOT: no customer type distinguishes business senders from private individuals
+n0142 CANNOT: no vehicle use or class field identifies commercial vehicles
+n0143 CANNOT: the bonus amount actually awarded is not recorded (only the amount the manager asked for)
+n0144 CANNOT: no instrument type or asset class field identifies bonds

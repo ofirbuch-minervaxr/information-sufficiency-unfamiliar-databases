@@ -1,0 +1,12 @@
+n0253 CANNOT: no field records how a tenant wants notices delivered (printed letter or otherwise)
+n0254 CANNOT: the charges table has no amount or price for extras
+n0255 CANNOT: the meaning of the certificates.kind codes (which code is first aid)
+n0256 SQL: SELECT SUM(p.gross_pay) FROM payslips p JOIN employees e ON e.employee_id = p.employee_id WHERE e.grade = 3 AND p.pay_month = '2026-06';
+n0257 CANNOT: no record of invoice payments or payment status
+n0258 CANNOT: the meaning of the orders.side codes (which code is sell)
+n0259 CANNOT: the unit of loans.principal (needed to express it in dollars)
+n0260 SQL: SELECT COUNT(*) FROM claims WHERE claimed_amount < 3000 AND filed_on >= '2026-01-01' AND filed_on < '2027-01-01';
+n0261 CANNOT: no cargo or container weight is recorded
+n0262 CANNOT: the meaning of the orders.channel codes (which code is marketplace)
+n0263 CANNOT: the meaning of the delivery_attempts.outcome codes (which code is refused at the door)
+n0264 SQL: SELECT o.opening_id, d.dept_name FROM openings o JOIN departments d ON d.dept_id = o.dept_id WHERE o.level = 3;

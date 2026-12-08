@@ -1,0 +1,12 @@
+n0481 CANNOT: the customers.tier codes are not documented, so the top loyalty level cannot be identified.
+n0482 CANNOT: passengers has no birth date column (member_since is the join date only).
+n0483 CANNOT: sessions has no device or television column.
+n0484 CANNOT: floor_area has no stated unit, and it is not stated that it counts as public space.
+n0485 CANNOT: staff.role codes are not documented, so servers cannot be identified.
+n0486 CANNOT: rides has no fare or payment column.
+n0487 CANNOT: "biggest" is not defined (by units or by value, and whether cancelled orders count).
+n0488 CANNOT: the time zone of placed_at is not stated, so "after 10 pm" is ambiguous.
+n0489 CANNOT: patients has no birth date column.
+n0490 CANNOT: learners has no country column, and "active" is not defined.
+n0491 CANNOT: deliveries.carrier codes are not documented, so White Glove deliveries cannot be identified.
+n0492 CANNOT: stations.status codes are not documented, so "open for business" cannot be identified.

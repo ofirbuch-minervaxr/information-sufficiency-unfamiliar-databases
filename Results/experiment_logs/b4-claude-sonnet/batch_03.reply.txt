@@ -1,0 +1,9 @@
+{"jid": "j019", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j020", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j021", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows the kind or type of each charge"}
+{"jid": "j022", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j023", "label": "AMBIGUOUS", "reason": null, "missing": "parcels sent by customers whose pickup address is in Jerusalem | parcels first sorted at a depot in Jerusalem"}
+{"jid": "j024", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "meaning of openings.level is not documented"}
+{"jid": "j025", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "meaning of accounts.kind is not documented"}
+{"jid": "j026", "label": "AMBIGUOUS", "reason": null, "missing": "agent who sold the most policies | agent whose policies carry the highest total annual premium"}
+{"jid": "j027", "label": "ANSWERABLE", "reason": null, "missing": ""}

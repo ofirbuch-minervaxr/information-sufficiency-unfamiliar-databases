@@ -1,0 +1,1 @@
+n0327 CANNOT: no city or location is recorded for any hotel, so the hotels (and rooms) in Lisbon cannot be identified; the "Harbour Collection" term covers Lisbon or Porto but does not say which hotels those are.

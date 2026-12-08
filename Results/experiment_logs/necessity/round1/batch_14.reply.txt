@@ -1,0 +1,12 @@
+n0157 CANNOT: the unit of products.unit_weight is not stated, so a total in kilograms cannot be given without guessing.
+n0158 CANNOT: leases have no end date or termination status to show which are still in force.
+n0159 SQL: SELECT AVG(rate_bp) / 100.0 AS avg_rate_percent FROM loans WHERE term_months > 120;
+n0160 CANNOT: invoices have no issue date, so what was billed in the first half of 2026 cannot be identified.
+n0161 CANNOT: reservations have no arrival or check-in date.
+n0162 CANNOT: parcel weight is not recorded.
+n0163 CANNOT: leave requests have no approval status or decision.
+n0164 CANNOT: the meaning of the instruments.asset_class codes is not given, so the code for bonds is unknown.
+n0165 CANNOT: charges have no type or description to identify terminal handling.
+n0166 CANNOT: the year each vehicle was built is not recorded.
+n0167 CANNOT: interviews have no outcome or hire recommendation.
+n0168 CANNOT: certificates have no type or name to identify first-aid certificates.

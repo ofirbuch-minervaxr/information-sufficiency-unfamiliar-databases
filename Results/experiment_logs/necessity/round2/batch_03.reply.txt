@@ -1,0 +1,1 @@
+n5008 SQL: SELECT SUM(paid_amount) FROM claims WHERE peril = 3;

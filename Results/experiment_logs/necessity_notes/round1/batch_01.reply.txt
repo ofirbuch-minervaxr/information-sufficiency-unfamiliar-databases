@@ -1,0 +1,12 @@
+n0001 CANNOT: the meaning of the repayments.channel codes (which value is payroll deduction)
+n0002 CANNOT: a client joining date, which the Gold Ladder definition ("joined before 2023") needs and the clients table does not record
+n0003 CANNOT: the meaning of the bookings.event_kind codes (which value is a business conference)
+n0004 CANNOT: a picked or shipped quantity per order line, without which a shortfall at picking cannot be measured
+n0005 CANNOT: the meaning of the rooms.kind codes (which value is a standard room)
+n0006 CANNOT: the meaning of the policyholders.risk_band codes (which value is the preferred band)
+n0007 CANNOT: the unit of containers.gross_wt, needed to report the average in tonnes
+n0008 SQL: SELECT DISTINCT candidate_id FROM applications WHERE asked_pay > 120;
+n0009 CANNOT: the meaning of the employees.contract_kind codes (which value is fixed-term)
+n0010 CANNOT: a lease end date or termination status, needed to tell which leases are still in force
+n0011 CANNOT: the meaning of the delivery_attempts.outcome codes (which value means the parcel was handed over)
+n0012 CANNOT: a department name or other field that identifies Warehouse staff

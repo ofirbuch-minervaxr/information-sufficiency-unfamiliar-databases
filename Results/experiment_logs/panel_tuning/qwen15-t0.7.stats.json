@@ -1,0 +1,12 @@
+{
+  "split": "val",
+  "engineers": 3,
+  "temperature": 0.7,
+  "one_engineer_right_on_full_items": 0.3418803418803419,
+  "full_items": 39,
+  "all_agree": 39,
+  "all_agree_but_not_answerable": 0.23076923076923078,
+  "generations_per_item": 3,
+  "seconds": 309.2,
+  "peak_vram_gb": 4.69
+}

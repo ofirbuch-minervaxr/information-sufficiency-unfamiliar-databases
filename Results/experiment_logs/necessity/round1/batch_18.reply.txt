@@ -1,0 +1,12 @@
+n0205 CANNOT: which depot is Harbor Hub (the Ashdod depot), since depots has no city column
+n0206 CANNOT: the meaning of the rooms.kind codes (which value means a suite)
+n0207 CANNOT: policyholders' birth date or age is not recorded
+n0208 CANNOT: whether invoices.amount includes VAT, and the VAT rate
+n0209 CANNOT: leave requests have no decision or approval status
+n0210 CANNOT: the date each client joined is not recorded
+n0211 CANNOT: departments have no name column, so which department is Warehouse is unknown
+n0212 CANNOT: the unit of containers.gross_wt is not stated
+n0213 CANNOT: loans have no interest rate
+n0214 CANNOT: the meaning of the leases.status codes (which value means in force)
+n0215 CANNOT: candidates' years of experience are not recorded
+n0216 CANNOT: stock batches have no quantity, so the amount of goods held for each client is unknown

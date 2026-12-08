@@ -1,0 +1,1 @@
+n0014 CANNOT: no t-shirt size column is shown in the member table or any other table, so members with an extra large size cannot be identified

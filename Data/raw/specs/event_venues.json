@@ -1,0 +1,319 @@
+{
+  "db_id": "event_venues",
+  "domain": "event hall rental company",
+  "meta": {"domain_group": "hospitality_property", "author_model": "sonnet", "spec_version": 1},
+  "tables": [
+    {
+      "name": "venues",
+      "description": "Event halls the company rents out.",
+      "columns": [
+        {"name": "venue_id", "type": "INTEGER", "pk": true, "doc": "Unique hall identifier."},
+        {"name": "venue_name", "type": "TEXT", "label": true, "doc": "Name of the hall."},
+        {"name": "city", "type": "TEXT", "doc": "City where the hall is located."},
+        {"name": "max_guests", "type": "INTEGER", "doc": "Largest number of guests the hall can hold."},
+        {"name": "floor_area", "type": "INTEGER", "doc": "Indoor floor space in square metres."},
+        {"name": "weekday_rate", "type": "INTEGER", "doc": "Hire price for a Sunday to Thursday event, in shekels."},
+        {"name": "weekend_rate", "type": "INTEGER", "doc": "Hire price for a Friday or Saturday event, in shekels."}
+      ],
+      "rows": [
+        [1, "Cedar Hall", "Haifa", 250, 520, 9000, 14000],
+        [2, "Olive Court", "Tel Aviv", 450, 610, 18000, 26000],
+        [3, "Skyline Loft", "Tel Aviv", 150, 240, 11000, 17500],
+        [4, "Pearl Room", "Netanya", 90, 130, 4500, 7000],
+        [5, "Almond Gardens", "Jerusalem", 600, 780, 16500, 31000],
+        [6, "Dune Pavilion", "Beersheba", 380, 920, 8500, 13000],
+        [7, "Harbor House", "Haifa", 300, 450, 12500, 19000],
+        [8, "Vineyard Barn", "Jerusalem", 220, 500, 10500, 15500],
+        [9, "Marble Atrium", "Herzliya", 520, 690, 22000, 29500],
+        [10, "Courtyard Nine", "Haifa", 120, 200, 6000, 9500]
+      ]
+    },
+    {
+      "name": "clients",
+      "description": "People and organisations that book halls.",
+      "columns": [
+        {"name": "client_id", "type": "INTEGER", "pk": true, "doc": "Unique client identifier."},
+        {"name": "client_name", "type": "TEXT", "label": true, "doc": "Name the client is registered under."},
+        {"name": "client_type", "type": "INTEGER", "doc": "Client category: 1 = non-profit, 2 = private person, 3 = company."}
+      ],
+      "rows": [
+        [1, "Gefen", 3], [2, "Alma", 2], [3, "Dekel", 1], [4, "Orion", 3],
+        [5, "Keshet", 3], [6, "Nitzan", 2], [7, "Carmel", 1], [8, "Lavi", 2],
+        [9, "Peleg", 3], [10, "Sapir", 2], [11, "Erez", 1], [12, "Yarden", 2]
+      ]
+    },
+    {
+      "name": "bookings",
+      "description": "One row per event booked into a hall.",
+      "columns": [
+        {"name": "booking_id", "type": "INTEGER", "pk": true, "doc": "Unique booking identifier."},
+        {"name": "venue_id", "type": "INTEGER", "doc": "Hall reserved for the event."},
+        {"name": "client_id", "type": "INTEGER", "doc": "Client who made the booking."},
+        {"name": "event_date", "type": "TEXT", "doc": "Day the event takes place, YYYY-MM-DD."},
+        {"name": "booked_on", "type": "TEXT", "doc": "Day the reservation was made, YYYY-MM-DD."},
+        {"name": "guests", "type": "INTEGER", "doc": "Number of guests expected at the event."},
+        {"name": "event_kind", "type": "INTEGER", "doc": "Occasion: 1 = business conference, 2 = wedding, 3 = bar/bat mitzvah, 4 = other."}
+      ],
+      "rows": [
+        [1, 2, 7, "2026-08-13", "2026-06-01", 260, 3],
+        [2, 3, 4, "2026-03-18", "2026-01-15", 110, 1],
+        [3, 3, 1, "2026-03-26", "2026-02-10", 130, 4],
+        [4, 3, 4, "2026-06-10", "2026-03-05", 95, 1],
+        [5, 9, 9, "2026-09-03", "2026-03-22", 430, 1],
+        [6, 2, 6, "2026-05-07", "2025-10-02", 390, 2],
+        [7, 5, 8, "2026-10-15", "2026-03-02", 460, 2],
+        [8, 7, 4, "2026-11-19", "2026-09-14", 180, 1],
+        [9, 1, 10, "2025-12-04", "2025-05-30", 210, 3],
+        [10, 6, 12, "2025-11-20", "2025-03-11", 340, 2],
+        [11, 8, 3, "2027-01-21", "2026-03-30", 200, 1],
+        [12, 5, 2, "2026-03-12", "2025-08-20", 520, 2]
+      ]
+    },
+    {
+      "name": "services",
+      "description": "Extra services that can be added to a booking.",
+      "columns": [
+        {"name": "service_id", "type": "INTEGER", "pk": true, "doc": "Unique service identifier."},
+        {"name": "service_name", "type": "TEXT", "label": true, "doc": "Name of the extra service."},
+        {"name": "unit_price", "type": "INTEGER", "doc": "List price of one unit, in shekels."},
+        {"name": "sourcing", "type": "INTEGER", "doc": "Who supplies it: 1 = outside contractor, 2 = our own team."}
+      ],
+      "rows": [
+        [1, "Projector kit", 900, 2], [2, "Waiter", 450, 1], [3, "Flower arch", 1800, 2],
+        [4, "DJ set", 3500, 1], [5, "Security guard", 700, 1], [6, "Stage lighting", 2200, 2],
+        [7, "Valet parking", 40, 1], [8, "Photo booth", 1500, 1], [9, "Cocktail bar", 4000, 2],
+        [10, "Cleaning crew", 600, 2]
+      ]
+    },
+    {
+      "name": "booking_services",
+      "description": "Extra services ordered for each booking.",
+      "columns": [
+        {"name": "line_id", "type": "INTEGER", "pk": true, "doc": "Unique order line identifier."},
+        {"name": "booking_id", "type": "INTEGER", "doc": "Booking the extra belongs to."},
+        {"name": "service_id", "type": "INTEGER", "doc": "Extra service that was ordered."},
+        {"name": "quantity", "type": "INTEGER", "doc": "Number of units ordered."}
+      ],
+      "rows": [
+        [1, 12, 4, 1], [2, 12, 2, 24], [3, 2, 1, 2], [4, 6, 4, 1],
+        [5, 6, 3, 2], [6, 5, 6, 3], [7, 5, 5, 6], [8, 7, 4, 1],
+        [9, 7, 2, 18], [10, 10, 4, 1], [11, 1, 8, 1], [12, 4, 1, 1]
+      ]
+    },
+    {
+      "name": "invoices",
+      "description": "Bills sent to clients for their bookings.",
+      "columns": [
+        {"name": "invoice_id", "type": "INTEGER", "pk": true, "doc": "Unique invoice identifier."},
+        {"name": "booking_id", "type": "INTEGER", "doc": "Booking being billed."},
+        {"name": "amount", "type": "INTEGER", "doc": "Billed total in shekels, after discounts and before 18% VAT."},
+        {"name": "issued_on", "type": "TEXT", "doc": "Day the invoice was sent, YYYY-MM-DD."},
+        {"name": "state", "type": "INTEGER", "doc": "Payment state: 1 = awaiting payment, 2 = paid in full."}
+      ],
+      "rows": [
+        [1, 9, 24500, "2025-11-10", 2],
+        [2, 10, 61000, "2025-10-28", 2],
+        [3, 12, 104000, "2026-02-15", 2],
+        [4, 2, 18500, "2026-02-20", 2],
+        [5, 3, 16000, "2026-03-01", 1],
+        [6, 6, 118000, "2026-04-10", 2],
+        [7, 4, 14000, "2026-05-12", 2],
+        [8, 5, 96000, "2026-06-25", 2],
+        [9, 1, 47000, "2026-07-05", 1],
+        [10, 7, 92000, "2026-09-20", 1],
+        [11, 8, 22000, "2026-10-22", 1],
+        [12, 11, 38000, "2026-11-25", 1]
+      ]
+    }
+  ],
+  "foreign_keys": [
+    ["bookings.venue_id", "venues.venue_id"],
+    ["bookings.client_id", "clients.client_id"],
+    ["booking_services.booking_id", "bookings.booking_id"],
+    ["booking_services.service_id", "services.service_id"],
+    ["invoices.booking_id", "bookings.booking_id"]
+  ],
+  "glossary": [
+    {"term": "Flagship hall", "definition": "A hall that can hold 400 or more guests."},
+    {"term": "Long-lead booking", "definition": "A booking made at least 180 days before its event day."},
+    {"term": "Blue Ribbon event", "definition": "An event whose invoice amount is 60,000 shekels or more."}
+  ],
+  "questions": [
+    {"id": "q01", "text": "How many guests are expected at all our weddings combined?",
+     "sql": "SELECT SUM(guests) FROM bookings WHERE event_kind = 2",
+     "needs_columns": ["bookings.event_kind", "bookings.guests"],
+     "concepts": {"bookings.event_kind": "which events are weddings", "bookings.guests": "how many guests are expected at each event"},
+     "needs_docs": [{"column": "bookings.event_kind", "fact": "code 2 means a wedding"}]},
+    {"id": "q02", "text": "Name every client of ours that is a company.",
+     "sql": "SELECT client_name FROM clients WHERE client_type = 3",
+     "needs_columns": ["clients.client_name", "clients.client_type"],
+     "concepts": {"clients.client_name": "the name of each client", "clients.client_type": "whether a client is a company"},
+     "needs_docs": [{"column": "clients.client_type", "fact": "code 3 means a company"}]},
+    {"id": "q03", "text": "With VAT added, how many shekels do clients still owe us?",
+     "sql": "SELECT ROUND(SUM(amount) * 1.18, 2) FROM invoices WHERE state = 1",
+     "needs_columns": ["invoices.amount", "invoices.state"],
+     "concepts": {"invoices.amount": "the sum billed on each invoice", "invoices.state": "whether clients still owe an invoice"},
+     "needs_docs": [{"column": "invoices.amount", "fact": "amounts are before VAT, which is 18%"},
+                    {"column": "invoices.state", "fact": "code 1 means payment is still awaited"}]},
+    {"id": "q04", "text": "Show the extras we get from outside contractors, along with the price of one unit.",
+     "sql": "SELECT service_name, unit_price FROM services WHERE sourcing = 1",
+     "needs_columns": ["services.service_name", "services.unit_price", "services.sourcing"],
+     "concepts": {"services.service_name": "the name of each extra", "services.unit_price": "the price of one unit", "services.sourcing": "whether an extra comes from an outside contractor"},
+     "needs_docs": [{"column": "services.sourcing", "fact": "code 1 means an outside contractor"}]},
+    {"id": "q05", "text": "What is the combined floor area of our halls in Jerusalem?",
+     "sql": "SELECT SUM(floor_area) FROM venues WHERE city = 'Jerusalem'",
+     "needs_columns": ["venues.floor_area", "venues.city"],
+     "concepts": {"venues.floor_area": "the floor area of each hall", "venues.city": "which halls are in Jerusalem"},
+     "needs_docs": []},
+    {"id": "q06", "text": "Count the bookings we have at any Flagship hall.",
+     "sql": "SELECT COUNT(*) FROM bookings b JOIN venues v ON v.venue_id = b.venue_id WHERE v.max_guests >= 400",
+     "needs_columns": ["venues.max_guests"],
+     "concepts": {"venues.max_guests": "how many guests a hall can hold"},
+     "needs_docs": [],
+     "needs_terms": ["Flagship hall"]},
+    {"id": "q07", "text": "Give me the event day of every Long-lead booking.",
+     "sql": "SELECT event_date FROM bookings WHERE julianday(event_date) - julianday(booked_on) >= 180",
+     "needs_columns": ["bookings.event_date", "bookings.booked_on"],
+     "concepts": {"bookings.event_date": "the day each event takes place", "bookings.booked_on": "the day each reservation was made"},
+     "needs_docs": [],
+     "needs_terms": ["Long-lead booking"]},
+    {"id": "q08", "text": "How many of our events qualify as a Blue Ribbon event?",
+     "sql": "SELECT COUNT(DISTINCT booking_id) FROM invoices WHERE amount >= 60000",
+     "needs_columns": ["invoices.amount"],
+     "concepts": {"invoices.amount": "the amount invoiced for each event"},
+     "needs_docs": [],
+     "needs_terms": ["Blue Ribbon event"]},
+    {"id": "q09", "text": "Which halls charge more than 18,000 for a weekend event?",
+     "sql": "SELECT venue_name FROM venues WHERE weekend_rate > 18000",
+     "needs_columns": ["venues.venue_name", "venues.weekend_rate"],
+     "concepts": {"venues.venue_name": "the name of each hall", "venues.weekend_rate": "what a hall charges for a weekend event"},
+     "needs_docs": []},
+    {"id": "q10", "text": "Including VAT, what did we bill during the first half of 2026?",
+     "sql": "SELECT ROUND(SUM(amount) * 1.18, 2) FROM invoices WHERE issued_on BETWEEN '2026-01-01' AND '2026-06-30'",
+     "needs_columns": ["invoices.amount", "invoices.issued_on"],
+     "concepts": {"invoices.amount": "the sum billed on each invoice", "invoices.issued_on": "when each bill went out"},
+     "needs_docs": [{"column": "invoices.amount", "fact": "amounts are before VAT, which is 18%"}]},
+    {"id": "q11", "text": "Are there companies that have booked a business conference with us? List them.",
+     "sql": "SELECT DISTINCT c.client_name FROM clients c JOIN bookings b ON b.client_id = c.client_id WHERE c.client_type = 3 AND b.event_kind = 1",
+     "needs_columns": ["clients.client_name", "clients.client_type", "bookings.event_kind"],
+     "concepts": {"clients.client_name": "the name of each company", "clients.client_type": "which clients are companies", "bookings.event_kind": "which events are business conferences"},
+     "needs_docs": [{"column": "clients.client_type", "fact": "code 3 means a company"},
+                    {"column": "bookings.event_kind", "fact": "code 1 means a business conference"}]},
+    {"id": "q12", "text": "For booking number 5, what do the ordered extras come to at list price?",
+     "sql": "SELECT SUM(bs.quantity * s.unit_price) FROM booking_services bs JOIN services s ON s.service_id = bs.service_id WHERE bs.booking_id = 5",
+     "needs_columns": ["booking_services.quantity", "services.unit_price"],
+     "concepts": {"booking_services.quantity": "how many units of each extra were ordered", "services.unit_price": "the list price of each extra"},
+     "needs_docs": []},
+    {"id": "q13", "text": "Who still has a bill waiting to be paid?",
+     "sql": "SELECT DISTINCT c.client_name FROM clients c JOIN bookings b ON b.client_id = c.client_id JOIN invoices i ON i.booking_id = b.booking_id WHERE i.state = 1",
+     "needs_columns": ["clients.client_name", "invoices.state"],
+     "concepts": {"clients.client_name": "who each client is", "invoices.state": "whether a bill is still waiting to be paid"},
+     "needs_docs": [{"column": "invoices.state", "fact": "code 1 means payment is still awaited"}]}
+  ],
+  "ambiguous": [
+    {"id": "a01", "text": "Which of our Haifa halls is the largest?",
+     "readings": [
+       {"gloss": "Haifa hall that can hold the most guests",
+        "sql": "SELECT venue_name FROM venues WHERE city = 'Haifa' ORDER BY max_guests DESC LIMIT 1",
+        "columns": ["venues.venue_name", "venues.city", "venues.max_guests"]},
+       {"gloss": "Haifa hall with the most floor space",
+        "sql": "SELECT venue_name FROM venues WHERE city = 'Haifa' ORDER BY floor_area DESC LIMIT 1",
+        "columns": ["venues.venue_name", "venues.city", "venues.floor_area"]}
+     ],
+     "needs_columns": ["venues.venue_name", "venues.city", "venues.max_guests", "venues.floor_area"],
+     "concepts": {"venues.venue_name": "the name of each hall", "venues.city": "which halls are in Haifa", "venues.max_guests": "how many guests a hall can hold", "venues.floor_area": "how much floor space a hall has"},
+     "needs_docs": [],
+     "resolving_note": {"table": "venues", "text": "We describe a hall's size by the number of guests it can hold."}},
+    {"id": "a02", "text": "Among halls that can hold 300 or more guests, which has the highest hire price?",
+     "readings": [
+       {"gloss": "highest price for a weekday event",
+        "sql": "SELECT venue_name FROM venues WHERE max_guests >= 300 ORDER BY weekday_rate DESC LIMIT 1",
+        "columns": ["venues.venue_name", "venues.max_guests", "venues.weekday_rate"]},
+       {"gloss": "highest price for a weekend event",
+        "sql": "SELECT venue_name FROM venues WHERE max_guests >= 300 ORDER BY weekend_rate DESC LIMIT 1",
+        "columns": ["venues.venue_name", "venues.max_guests", "venues.weekend_rate"]}
+     ],
+     "needs_columns": ["venues.venue_name", "venues.max_guests", "venues.weekday_rate", "venues.weekend_rate"],
+     "concepts": {"venues.venue_name": "the name of each hall", "venues.max_guests": "how many guests a hall can hold", "venues.weekday_rate": "the weekday hire price", "venues.weekend_rate": "the weekend hire price"},
+     "needs_docs": [],
+     "resolving_note": {"table": "venues", "text": "A hall's hire price means its Sunday to Thursday price unless a weekend is mentioned."}},
+    {"id": "a03", "text": "Which hall was our busiest in 2026?",
+     "readings": [
+       {"gloss": "hall that hosted the most events",
+        "sql": "SELECT v.venue_name FROM venues v JOIN bookings b ON b.venue_id = v.venue_id WHERE b.event_date LIKE '2026%' GROUP BY v.venue_id ORDER BY COUNT(*) DESC LIMIT 1",
+        "columns": ["venues.venue_name", "bookings.event_date"]},
+       {"gloss": "hall that received the most guests",
+        "sql": "SELECT v.venue_name FROM venues v JOIN bookings b ON b.venue_id = v.venue_id WHERE b.event_date LIKE '2026%' GROUP BY v.venue_id ORDER BY SUM(b.guests) DESC LIMIT 1",
+        "columns": ["venues.venue_name", "bookings.event_date", "bookings.guests"]}
+     ],
+     "needs_columns": ["venues.venue_name", "bookings.event_date", "bookings.guests"],
+     "concepts": {"venues.venue_name": "the name of each hall", "bookings.event_date": "which events took place in 2026", "bookings.guests": "how many guests each event drew"},
+     "needs_docs": [],
+     "resolving_note": {"table": "bookings", "text": "We measure how busy a hall is by the number of events booked into it."}},
+    {"id": "a04", "text": "Which of our company clients gives us the most business?",
+     "readings": [
+       {"gloss": "company with the most bookings",
+        "sql": "SELECT c.client_name FROM clients c JOIN bookings b ON b.client_id = c.client_id WHERE c.client_type = 3 GROUP BY c.client_id ORDER BY COUNT(*) DESC LIMIT 1",
+        "columns": ["clients.client_name", "clients.client_type"]},
+       {"gloss": "company billed the most money",
+        "sql": "SELECT c.client_name FROM clients c JOIN bookings b ON b.client_id = c.client_id JOIN invoices i ON i.booking_id = b.booking_id WHERE c.client_type = 3 GROUP BY c.client_id ORDER BY SUM(i.amount) DESC LIMIT 1",
+        "columns": ["clients.client_name", "clients.client_type", "invoices.amount"]}
+     ],
+     "needs_columns": ["clients.client_name", "clients.client_type", "invoices.amount"],
+     "concepts": {"clients.client_name": "the name of each company", "clients.client_type": "which clients are companies", "invoices.amount": "how much money each client was billed"},
+     "needs_docs": [{"column": "clients.client_type", "fact": "code 3 means a company"}],
+     "resolving_note": {"table": "clients", "text": "The business a client gives us is counted as the number of events they book."}},
+    {"id": "a05", "text": "Whose wedding is the biggest one on our books?",
+     "readings": [
+       {"gloss": "wedding with the most expected guests",
+        "sql": "SELECT c.client_name FROM clients c JOIN bookings b ON b.client_id = c.client_id WHERE b.event_kind = 2 ORDER BY b.guests DESC LIMIT 1",
+        "columns": ["clients.client_name", "bookings.event_kind", "bookings.guests"]},
+       {"gloss": "wedding with the largest bill",
+        "sql": "SELECT c.client_name FROM clients c JOIN bookings b ON b.client_id = c.client_id JOIN invoices i ON i.booking_id = b.booking_id WHERE b.event_kind = 2 ORDER BY i.amount DESC LIMIT 1",
+        "columns": ["clients.client_name", "bookings.event_kind", "invoices.amount"]}
+     ],
+     "needs_columns": ["clients.client_name", "bookings.event_kind", "bookings.guests", "invoices.amount"],
+     "concepts": {"clients.client_name": "whose wedding it is", "bookings.event_kind": "which events are weddings", "bookings.guests": "how many guests each wedding expects", "invoices.amount": "how large each wedding's bill is"},
+     "needs_docs": [{"column": "bookings.event_kind", "fact": "code 2 means a wedding"}],
+     "resolving_note": {"table": "bookings", "text": "A wedding's size always refers to how many guests are expected."}},
+    {"id": "a06", "text": "Which extra service is the most popular?",
+     "readings": [
+       {"gloss": "extra included in the most bookings",
+        "sql": "SELECT s.service_name FROM services s JOIN booking_services bs ON bs.service_id = s.service_id GROUP BY s.service_id ORDER BY COUNT(*) DESC LIMIT 1",
+        "columns": ["services.service_name"]},
+       {"gloss": "extra with the most units ordered",
+        "sql": "SELECT s.service_name FROM services s JOIN booking_services bs ON bs.service_id = s.service_id GROUP BY s.service_id ORDER BY SUM(bs.quantity) DESC LIMIT 1",
+        "columns": ["services.service_name", "booking_services.quantity"]}
+     ],
+     "needs_columns": ["services.service_name", "booking_services.quantity"],
+     "concepts": {"services.service_name": "the name of each extra service", "booking_services.quantity": "how many units of an extra were ordered"},
+     "needs_docs": [],
+     "resolving_note": {"table": "booking_services", "text": "An extra's popularity is judged by how many bookings include it, whatever the quantity."}},
+    {"id": "a07", "text": "What is our booking count for March 2026?",
+     "readings": [
+       {"gloss": "events taking place in March 2026",
+        "sql": "SELECT COUNT(*) FROM bookings WHERE event_date LIKE '2026-03%'",
+        "columns": ["bookings.event_date"]},
+       {"gloss": "reservations made in March 2026",
+        "sql": "SELECT COUNT(*) FROM bookings WHERE booked_on LIKE '2026-03%'",
+        "columns": ["bookings.booked_on"]}
+     ],
+     "needs_columns": ["bookings.event_date", "bookings.booked_on"],
+     "concepts": {"bookings.event_date": "which month each event takes place", "bookings.booked_on": "which month each reservation was made"},
+     "needs_docs": [],
+     "resolving_note": {"table": "bookings", "text": "When we report bookings by month, we use the month the event takes place."}},
+    {"id": "a08", "text": "What is our total revenue from events?",
+     "readings": [
+       {"gloss": "everything invoiced",
+        "sql": "SELECT SUM(amount) FROM invoices",
+        "columns": ["invoices.amount"]},
+       {"gloss": "only what has been paid",
+        "sql": "SELECT SUM(amount) FROM invoices WHERE state = 2",
+        "columns": ["invoices.amount", "invoices.state"]}
+     ],
+     "needs_columns": ["invoices.amount", "invoices.state"],
+     "concepts": {"invoices.amount": "how much each event was billed", "invoices.state": "whether an invoice has been paid"},
+     "needs_docs": [{"column": "invoices.state", "fact": "code 2 means paid in full"}],
+     "resolving_note": {"table": "invoices", "text": "Revenue includes every invoice we send, whether or not it has been paid."}}
+  ]
+}

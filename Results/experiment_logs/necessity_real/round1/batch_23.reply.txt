@@ -1,0 +1,1 @@
+n0023 CANNOT: no column or table shown records a member's position or role, so the member who is 'Secretary' cannot be identified

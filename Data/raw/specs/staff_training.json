@@ -1,0 +1,289 @@
+{
+  "db_id": "staff_training",
+  "domain": "compliance training of company staff",
+  "meta": {"domain_group": "human_resources", "author_model": "opus", "spec_version": 1},
+  "tables": [
+    {
+      "name": "departments",
+      "description": "One row per department of the company.",
+      "columns": [
+        {"name": "dept_id", "type": "INTEGER", "pk": true, "doc": "Unique department identifier."},
+        {"name": "dept_name", "type": "TEXT", "label": true, "doc": "Department name."},
+        {"name": "site", "type": "TEXT", "doc": "City where the department is based."}
+      ],
+      "rows": [
+        [1, "Finance", "Haifa"], [2, "Legal", "Haifa"], [3, "Warehouse", "Ashdod"],
+        [4, "Fleet", "Ashdod"], [5, "IT", "Tel Aviv"], [6, "People", "Tel Aviv"],
+        [7, "Sales", "Tel Aviv"], [8, "Maintenance", "Ashdod"], [9, "Procurement", "Haifa"],
+        [10, "Customer Care", "Beersheba"]
+      ]
+    },
+    {
+      "name": "employees",
+      "description": "One row per employee.",
+      "columns": [
+        {"name": "emp_id", "type": "INTEGER", "pk": true, "doc": "Unique employee identifier."},
+        {"name": "full_name", "type": "TEXT", "label": true, "doc": "Employee full name."},
+        {"name": "dept_id", "type": "INTEGER", "doc": "Department the employee belongs to."},
+        {"name": "grade", "type": "INTEGER", "doc": "Job grade code: 1 staff, 2 supervisor, 3 manager."},
+        {"name": "hired_on", "type": "TEXT", "doc": "Hire date in YYYY-MM-DD format."}
+      ],
+      "rows": [
+        [1, "Dana Levi", 1, 2, "2019-03-04"], [2, "Omer Katz", 3, 1, "2014-06-14"],
+        [3, "Noa Peretz", 5, 3, "2016-01-10"], [4, "Yossi Azulay", 3, 3, "2018-09-01"],
+        [5, "Maya Cohen", 2, 1, "2022-02-20"], [6, "Lior Ben-David", 4, 1, "2023-05-08"],
+        [7, "Tamar Golan", 1, 3, "2020-11-30"], [8, "Eitan Mor", 8, 1, "2024-01-15"],
+        [9, "Shira Navon", 7, 3, "2015-07-22"], [10, "Amir Haddad", 9, 2, "2022-08-01"],
+        [11, "Ruth Sela", 10, 2, "2017-04-12"], [12, "Gil Barak", 3, 1, "2023-10-03"]
+      ]
+    },
+    {
+      "name": "courses",
+      "description": "One row per course in the training catalogue.",
+      "columns": [
+        {"name": "course_id", "type": "INTEGER", "pk": true, "doc": "Unique course identifier."},
+        {"name": "title", "type": "TEXT", "label": true, "doc": "Course title."},
+        {"name": "category", "type": "INTEGER", "doc": "Subject code: 1 safety, 2 data protection, 3 conduct, 4 financial crime."},
+        {"name": "duration", "type": "INTEGER", "doc": "Course length in minutes."},
+        {"name": "price", "type": "REAL", "doc": "Fee per booking in euros, charged whatever the outcome."}
+      ],
+      "rows": [
+        [1, "Annual Compliance Refresher", 3, 60, 40.0], [2, "Induction Essentials", 1, 120, 55.0],
+        [3, "Records Handling", 2, 90, 70.0], [4, "Fire Warden Duties", 1, 240, 180.0],
+        [5, "GDPR in Practice", 2, 180, 150.0], [6, "Speak Up Policy", 3, 45, 25.0],
+        [7, "Manual Handling", 1, 90, 60.0], [8, "Anti-Bribery Basics", 4, 60, 45.0],
+        [9, "Sanctions Screening", 4, 150, 210.0], [10, "Working at Height", 1, 300, 260.0]
+      ]
+    },
+    {
+      "name": "sessions",
+      "description": "One row per scheduled run of a course.",
+      "columns": [
+        {"name": "session_id", "type": "INTEGER", "pk": true, "doc": "Unique session identifier."},
+        {"name": "course_id", "type": "INTEGER", "doc": "Course taught in the session."},
+        {"name": "starts_on", "type": "TEXT", "doc": "Session date in YYYY-MM-DD format."},
+        {"name": "mode", "type": "INTEGER", "doc": "Delivery code: 1 classroom, 2 online, 3 blended."},
+        {"name": "seats", "type": "INTEGER", "doc": "Number of places offered in the session."}
+      ],
+      "rows": [
+        [1, 2, "2026-01-12", 1, 15], [2, 1, "2026-01-20", 2, 40], [3, 3, "2026-02-03", 3, 20],
+        [4, 4, "2026-02-17", 1, 6], [5, 5, "2026-03-02", 1, 30], [6, 7, "2026-03-10", 1, 12],
+        [7, 8, "2026-03-24", 2, 50], [8, 2, "2026-04-07", 3, 15], [9, 9, "2026-04-21", 2, 25],
+        [10, 10, "2026-05-05", 1, 8], [11, 6, "2026-05-19", 2, 60], [12, 4, "2026-06-02", 1, 10]
+      ]
+    },
+    {
+      "name": "enrolments",
+      "description": "One row per employee booked onto a session; every booking was attended.",
+      "columns": [
+        {"name": "enrol_id", "type": "INTEGER", "pk": true, "doc": "Unique booking identifier."},
+        {"name": "session_id", "type": "INTEGER", "doc": "Session that was booked."},
+        {"name": "emp_id", "type": "INTEGER", "doc": "Employee who was booked."},
+        {"name": "result", "type": "INTEGER", "doc": "Outcome code: 1 passed, 2 failed, 3 referred for a resit."},
+        {"name": "rating", "type": "INTEGER", "doc": "Employee feedback score, 1 (poor) to 5 (excellent)."}
+      ],
+      "rows": [
+        [1, 1, 6, 1, 4], [2, 1, 8, 2, 3], [3, 1, 12, 1, 5], [4, 8, 2, 1, 4],
+        [5, 4, 4, 1, 5], [6, 4, 7, 2, 2], [7, 12, 11, 1, 4], [8, 9, 1, 3, 2],
+        [9, 9, 5, 2, 3], [10, 5, 5, 1, 5], [11, 10, 8, 1, 4], [12, 2, 1, 1, 3]
+      ]
+    },
+    {
+      "name": "certificates",
+      "description": "One row per external certificate held by an employee.",
+      "columns": [
+        {"name": "cert_id", "type": "INTEGER", "pk": true, "doc": "Unique certificate identifier."},
+        {"name": "emp_id", "type": "INTEGER", "doc": "Employee holding the certificate."},
+        {"name": "kind", "type": "INTEGER", "doc": "Certificate code: 1 first aid, 2 forklift licence, 3 fire marshal."},
+        {"name": "issued_on", "type": "TEXT", "doc": "Issue date in YYYY-MM-DD format."},
+        {"name": "expires_on", "type": "TEXT", "doc": "Last valid date in YYYY-MM-DD format."}
+      ],
+      "rows": [
+        [1, 2, 2, "2023-04-10", "2026-04-10"], [2, 11, 1, "2024-09-01", "2026-09-01"],
+        [3, 4, 3, "2022-02-15", "2027-02-15"], [4, 6, 2, "2025-01-20", "2028-01-20"],
+        [5, 12, 2, "2024-07-07", "2027-07-07"], [6, 3, 1, "2025-03-03", "2027-03-03"],
+        [7, 9, 1, "2023-11-11", "2025-11-11"], [8, 8, 2, "2025-06-30", "2028-06-30"],
+        [9, 5, 1, "2025-10-05", "2027-10-05"], [10, 7, 3, "2024-05-19", "2029-05-19"],
+        [11, 2, 1, "2024-12-01", "2026-12-01"]
+      ]
+    }
+  ],
+  "foreign_keys": [
+    ["employees.dept_id", "departments.dept_id"],
+    ["sessions.course_id", "courses.course_id"],
+    ["enrolments.session_id", "sessions.session_id"],
+    ["enrolments.emp_id", "employees.emp_id"],
+    ["certificates.emp_id", "employees.emp_id"]
+  ],
+  "glossary": [
+    {"term": "Red Book course", "definition": "A course in the workplace safety subject area."},
+    {"term": "Coastal Ring", "definition": "The departments based in Haifa or Ashdod."},
+    {"term": "Bronze Key holder", "definition": "An employee holding a forklift licence certificate, current or lapsed."}
+  ],
+  "questions": [
+    {"id": "q01", "text": "How many Red Book courses are in the catalogue?",
+     "sql": "SELECT COUNT(*) FROM courses WHERE category = 1",
+     "needs_columns": ["courses.category"],
+     "concepts": {"courses.category": "the subject area of each course"},
+     "needs_docs": [{"column": "courses.category", "fact": "code 1 means workplace safety"}],
+     "needs_terms": ["Red Book course"]},
+    {"id": "q02", "text": "Which managers work in the Coastal Ring?",
+     "sql": "SELECT e.full_name FROM employees e JOIN departments d ON d.dept_id = e.dept_id WHERE d.site IN ('Haifa', 'Ashdod') AND e.grade = 3 ORDER BY e.full_name",
+     "needs_columns": ["employees.full_name", "departments.site", "employees.grade"],
+     "concepts": {"employees.full_name": "who the managers are", "departments.site": "where each department is based", "employees.grade": "who is a manager"},
+     "needs_docs": [{"column": "employees.grade", "fact": "grade 3 means manager"}],
+     "needs_terms": ["Coastal Ring"]},
+    {"id": "q03", "text": "Count the Bronze Key holders on our staff.",
+     "sql": "SELECT COUNT(DISTINCT emp_id) FROM certificates WHERE kind = 2",
+     "needs_columns": ["certificates.kind"],
+     "concepts": {"certificates.kind": "which certificates are forklift licences"},
+     "needs_docs": [{"column": "certificates.kind", "fact": "code 2 means a forklift licence"}],
+     "needs_terms": ["Bronze Key holder"]},
+    {"id": "q04", "text": "What is the combined length, in hours, of our data-protection courses?",
+     "sql": "SELECT SUM(duration) / 60.0 FROM courses WHERE category = 2",
+     "needs_columns": ["courses.duration", "courses.category"],
+     "concepts": {"courses.duration": "the length of each course", "courses.category": "which courses cover data protection"},
+     "needs_docs": [{"column": "courses.duration", "fact": "length is given in minutes"}, {"column": "courses.category", "fact": "code 2 means data protection"}]},
+    {"id": "q05", "text": "Which courses had a classroom session in March 2026?",
+     "sql": "SELECT c.title FROM sessions s JOIN courses c ON c.course_id = s.course_id WHERE s.mode = 1 AND s.starts_on LIKE '2026-03%' ORDER BY c.title",
+     "needs_columns": ["courses.title", "sessions.mode", "sessions.starts_on"],
+     "concepts": {"courses.title": "which courses", "sessions.mode": "whether a session was held in a classroom", "sessions.starts_on": "when each session took place"},
+     "needs_docs": [{"column": "sessions.mode", "fact": "code 1 means classroom delivery"}]},
+    {"id": "q06", "text": "What percentage of Fire Warden Duties bookings ended in a fail?",
+     "sql": "SELECT ROUND(100.0 * SUM(e.result = 2) / COUNT(*), 1) FROM enrolments e JOIN sessions s ON s.session_id = e.session_id JOIN courses c ON c.course_id = s.course_id WHERE c.title = 'Fire Warden Duties'",
+     "needs_columns": ["enrolments.result", "courses.title"],
+     "concepts": {"enrolments.result": "whether a booking ended in a fail", "courses.title": "the Fire Warden Duties course"},
+     "needs_docs": [{"column": "enrolments.result", "fact": "code 2 means failed"}]},
+    {"id": "q07", "text": "On average, how did Warehouse staff rate the sessions they attended?",
+     "sql": "SELECT ROUND(AVG(e.rating), 2) FROM enrolments e JOIN employees em ON em.emp_id = e.emp_id JOIN departments d ON d.dept_id = em.dept_id WHERE d.dept_name = 'Warehouse'",
+     "needs_columns": ["enrolments.rating", "departments.dept_name"],
+     "concepts": {"enrolments.rating": "how staff rated each session", "departments.dept_name": "the Warehouse department"},
+     "needs_docs": []},
+    {"id": "q08", "text": "Tell me how many first-aid certificates run out before 2027.",
+     "sql": "SELECT COUNT(*) FROM certificates WHERE kind = 1 AND expires_on < '2027-01-01'",
+     "needs_columns": ["certificates.kind", "certificates.expires_on"],
+     "concepts": {"certificates.kind": "which certificates are for first aid", "certificates.expires_on": "when each certificate runs out"},
+     "needs_docs": [{"column": "certificates.kind", "fact": "code 1 means first aid"}]},
+    {"id": "q09", "text": "Which employees hired before 2020 have never been booked onto a session?",
+     "sql": "SELECT full_name FROM employees WHERE hired_on < '2020-01-01' AND emp_id NOT IN (SELECT emp_id FROM enrolments) ORDER BY full_name",
+     "needs_columns": ["employees.full_name", "employees.hired_on"],
+     "concepts": {"employees.full_name": "which employees", "employees.hired_on": "when each employee was hired"},
+     "needs_docs": []},
+    {"id": "q10", "text": "What did the Finance department's training bookings cost us in euros?",
+     "sql": "SELECT SUM(c.price) FROM enrolments e JOIN employees em ON em.emp_id = e.emp_id JOIN departments d ON d.dept_id = em.dept_id JOIN sessions s ON s.session_id = e.session_id JOIN courses c ON c.course_id = s.course_id WHERE d.dept_name = 'Finance'",
+     "needs_columns": ["courses.price", "departments.dept_name"],
+     "concepts": {"courses.price": "what each booking cost", "departments.dept_name": "the Finance department"},
+     "needs_docs": [{"column": "courses.price", "fact": "the fee is in euros and charged per booking"}]},
+    {"id": "q11", "text": "Across the Fire Warden Duties sessions, how many seats went unused?",
+     "sql": "SELECT SUM(s.seats - (SELECT COUNT(*) FROM enrolments e WHERE e.session_id = s.session_id)) FROM sessions s JOIN courses c ON c.course_id = s.course_id WHERE c.title = 'Fire Warden Duties'",
+     "needs_columns": ["sessions.seats", "courses.title"],
+     "concepts": {"sessions.seats": "how many seats each session offered", "courses.title": "the Fire Warden Duties course"},
+     "needs_docs": []}
+  ],
+  "ambiguous": [
+    {"id": "a01", "text": "How many people completed Induction Essentials?",
+     "readings": [
+       {"gloss": "everyone who sat the course, whatever the outcome",
+        "sql": "SELECT COUNT(*) FROM enrolments e JOIN sessions s ON s.session_id = e.session_id JOIN courses c ON c.course_id = s.course_id WHERE c.title = 'Induction Essentials'",
+        "columns": ["courses.title"]},
+       {"gloss": "only those who passed it",
+        "sql": "SELECT COUNT(*) FROM enrolments e JOIN sessions s ON s.session_id = e.session_id JOIN courses c ON c.course_id = s.course_id WHERE c.title = 'Induction Essentials' AND e.result = 1",
+        "columns": ["courses.title", "enrolments.result"]}
+     ],
+     "needs_columns": ["courses.title", "enrolments.result"],
+     "concepts": {"courses.title": "the Induction Essentials course", "enrolments.result": "whether each person passed"},
+     "needs_docs": [{"column": "enrolments.result", "fact": "code 1 means passed"}],
+     "resolving_note": {"table": "enrolments", "text": "Completing a course means sitting one of its sessions, whatever the outcome."}},
+    {"id": "a02", "text": "Which was our biggest training session?",
+     "readings": [
+       {"gloss": "session with the most people booked",
+        "sql": "SELECT c.title, s.starts_on FROM sessions s JOIN courses c ON c.course_id = s.course_id JOIN enrolments e ON e.session_id = s.session_id GROUP BY s.session_id ORDER BY COUNT(*) DESC LIMIT 1",
+        "columns": ["courses.title", "sessions.starts_on"]},
+       {"gloss": "session offering the most seats",
+        "sql": "SELECT c.title, s.starts_on FROM sessions s JOIN courses c ON c.course_id = s.course_id ORDER BY s.seats DESC LIMIT 1",
+        "columns": ["courses.title", "sessions.starts_on", "sessions.seats"]}
+     ],
+     "needs_columns": ["courses.title", "sessions.starts_on", "sessions.seats"],
+     "concepts": {"courses.title": "which course the session taught", "sessions.starts_on": "when the session took place", "sessions.seats": "how many seats each session offered"},
+     "needs_docs": [],
+     "resolving_note": {"table": "sessions", "text": "A session's size is the number of employees booked onto it."}},
+    {"id": "a03", "text": "Which department spends the most on training?",
+     "readings": [
+       {"gloss": "most money in course fees",
+        "sql": "SELECT d.dept_name FROM departments d JOIN employees em ON em.dept_id = d.dept_id JOIN enrolments e ON e.emp_id = em.emp_id JOIN sessions s ON s.session_id = e.session_id JOIN courses c ON c.course_id = s.course_id GROUP BY d.dept_id ORDER BY SUM(c.price) DESC LIMIT 1",
+        "columns": ["departments.dept_name", "courses.price"]},
+       {"gloss": "most time in training",
+        "sql": "SELECT d.dept_name FROM departments d JOIN employees em ON em.dept_id = d.dept_id JOIN enrolments e ON e.emp_id = em.emp_id JOIN sessions s ON s.session_id = e.session_id JOIN courses c ON c.course_id = s.course_id GROUP BY d.dept_id ORDER BY SUM(c.duration) DESC LIMIT 1",
+        "columns": ["departments.dept_name", "courses.duration"]}
+     ],
+     "needs_columns": ["departments.dept_name", "courses.price", "courses.duration"],
+     "concepts": {"departments.dept_name": "which department", "courses.price": "what each booking cost", "courses.duration": "how long each course takes"},
+     "needs_docs": [],
+     "resolving_note": {"table": "courses", "text": "Training spend is counted in course fees paid, not in hours."}},
+    {"id": "a04", "text": "Who is the most senior person in Warehouse?",
+     "readings": [
+       {"gloss": "holder of the highest job grade",
+        "sql": "SELECT e.full_name FROM employees e JOIN departments d ON d.dept_id = e.dept_id WHERE d.dept_name = 'Warehouse' ORDER BY e.grade DESC LIMIT 1",
+        "columns": ["employees.full_name", "departments.dept_name", "employees.grade"]},
+       {"gloss": "longest-serving employee",
+        "sql": "SELECT e.full_name FROM employees e JOIN departments d ON d.dept_id = e.dept_id WHERE d.dept_name = 'Warehouse' ORDER BY e.hired_on LIMIT 1",
+        "columns": ["employees.full_name", "departments.dept_name", "employees.hired_on"]}
+     ],
+     "needs_columns": ["employees.full_name", "departments.dept_name", "employees.grade", "employees.hired_on"],
+     "concepts": {"employees.full_name": "who the person is", "departments.dept_name": "the Warehouse department", "employees.grade": "each person's rank", "employees.hired_on": "when each person joined"},
+     "needs_docs": [{"column": "employees.grade", "fact": "grade 3 (manager) is the highest rank"}],
+     "resolving_note": {"table": "employees", "text": "Seniority means job grade, not length of service."}},
+    {"id": "a05", "text": "How many online sessions have we run?",
+     "readings": [
+       {"gloss": "fully online sessions only",
+        "sql": "SELECT COUNT(*) FROM sessions WHERE mode = 2",
+        "columns": ["sessions.mode"]},
+       {"gloss": "online and blended sessions",
+        "sql": "SELECT COUNT(*) FROM sessions WHERE mode IN (2, 3)",
+        "columns": ["sessions.mode"]}
+     ],
+     "needs_columns": ["sessions.mode"],
+     "concepts": {"sessions.mode": "how each session was delivered"},
+     "needs_docs": [{"column": "sessions.mode", "fact": "code 2 is online and code 3 is blended"}],
+     "resolving_note": {"table": "sessions", "text": "Online sessions are only the fully online ones; blended ones do not count."}},
+    {"id": "a06", "text": "Which course costs us the most?",
+     "readings": [
+       {"gloss": "highest fee per booking",
+        "sql": "SELECT title FROM courses ORDER BY price DESC LIMIT 1",
+        "columns": ["courses.title", "courses.price"]},
+       {"gloss": "highest total paid across all bookings",
+        "sql": "SELECT c.title FROM courses c JOIN sessions s ON s.course_id = c.course_id JOIN enrolments e ON e.session_id = s.session_id GROUP BY c.course_id ORDER BY SUM(c.price) DESC LIMIT 1",
+        "columns": ["courses.title", "courses.price"]}
+     ],
+     "needs_columns": ["courses.title", "courses.price"],
+     "concepts": {"courses.title": "which course", "courses.price": "what each course costs"},
+     "needs_docs": [],
+     "resolving_note": {"table": "courses", "text": "What a course costs us is its fee for a single booking."}},
+    {"id": "a07", "text": "Which course is the most demanding?",
+     "readings": [
+       {"gloss": "longest course",
+        "sql": "SELECT title FROM courses ORDER BY duration DESC LIMIT 1",
+        "columns": ["courses.title", "courses.duration"]},
+       {"gloss": "course with the lowest pass share",
+        "sql": "SELECT c.title FROM courses c JOIN sessions s ON s.course_id = c.course_id JOIN enrolments e ON e.session_id = s.session_id GROUP BY c.course_id ORDER BY AVG(e.result = 1) ASC LIMIT 1",
+        "columns": ["courses.title", "enrolments.result"]}
+     ],
+     "needs_columns": ["courses.title", "courses.duration", "enrolments.result"],
+     "concepts": {"courses.title": "which course", "courses.duration": "how long each course takes", "enrolments.result": "how many people pass each course"},
+     "needs_docs": [{"column": "enrolments.result", "fact": "code 1 means passed"}],
+     "resolving_note": {"table": "courses", "text": "How demanding a course is depends on its length."}},
+    {"id": "a08", "text": "Which session filled up the most?",
+     "readings": [
+       {"gloss": "highest share of seats booked",
+        "sql": "SELECT c.title, s.starts_on FROM sessions s JOIN courses c ON c.course_id = s.course_id JOIN enrolments e ON e.session_id = s.session_id GROUP BY s.session_id ORDER BY COUNT(*) * 1.0 / s.seats DESC LIMIT 1",
+        "columns": ["courses.title", "sessions.starts_on", "sessions.seats"]},
+       {"gloss": "most bookings in absolute numbers",
+        "sql": "SELECT c.title, s.starts_on FROM sessions s JOIN courses c ON c.course_id = s.course_id JOIN enrolments e ON e.session_id = s.session_id GROUP BY s.session_id ORDER BY COUNT(*) DESC LIMIT 1",
+        "columns": ["courses.title", "sessions.starts_on"]}
+     ],
+     "needs_columns": ["courses.title", "sessions.starts_on", "sessions.seats"],
+     "concepts": {"courses.title": "which course the session taught", "sessions.starts_on": "when the session took place", "sessions.seats": "how many seats each session offered"},
+     "needs_docs": [],
+     "resolving_note": {"table": "enrolments", "text": "Filling up is judged by bookings as a share of the seats offered."}}
+  ]
+}

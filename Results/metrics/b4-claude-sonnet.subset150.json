@@ -1,0 +1,224 @@
+{
+  "n": 150,
+  "macro3": 0.9066828765104628,
+  "macro4": 0.897960875331565,
+  "f1": {
+    "ANSWERABLE": 0.9540229885057471,
+    "AMBIGUOUS": 0.7916666666666666,
+    "UNDERSPECIFIED": 0.9230769230769231,
+    "NOT_PRESENT": 0.9230769230769231
+  },
+  "f1_3": {
+    "ANSWERABLE": 0.9540229885057471,
+    "AMBIGUOUS": 0.7916666666666666,
+    "NOT_ANSWERABLE": 0.9743589743589743
+  },
+  "false_sufficient": 0.09230769230769231,
+  "over_refusal": 0.023529411764705882,
+  "acc3": 0.9333333333333333,
+  "acc4": 0.92,
+  "invalid_rate": 0.0,
+  "confusion": {
+    "ANSWERABLE": {
+      "ANSWERABLE": 83,
+      "AMBIGUOUS": 2,
+      "UNDERSPECIFIED": 0,
+      "NOT_PRESENT": 0,
+      "INVALID": 0
+    },
+    "AMBIGUOUS": {
+      "ANSWERABLE": 6,
+      "AMBIGUOUS": 19,
+      "UNDERSPECIFIED": 0,
+      "NOT_PRESENT": 0,
+      "INVALID": 0
+    },
+    "UNDERSPECIFIED": {
+      "ANSWERABLE": 0,
+      "AMBIGUOUS": 0,
+      "UNDERSPECIFIED": 12,
+      "NOT_PRESENT": 0,
+      "INVALID": 0
+    },
+    "NOT_PRESENT": {
+      "ANSWERABLE": 0,
+      "AMBIGUOUS": 2,
+      "UNDERSPECIFIED": 2,
+      "NOT_PRESENT": 24,
+      "INVALID": 0
+    }
+  },
+  "label_key": "generated",
+  "base_questions": 111,
+  "pair_accuracy": 1.0,
+  "pairs": 8,
+  "pair_accuracy_fine": 1.0,
+  "ci": {
+    "macro3": [
+      0.8376953816680001,
+      0.9581278788619016
+    ],
+    "macro4": [
+      0.8283727706737325,
+      0.9523771220072378
+    ],
+    "false_sufficient": [
+      0.017543859649122806,
+      0.17142857142857143
+    ],
+    "over_refusal": [
+      0.0,
+      0.060240963855421686
+    ],
+    "pair_accuracy": [
+      1.0,
+      1.0
+    ]
+  },
+  "missing_match": {
+    "AMBIGUOUS": {
+      "hit": 15,
+      "n": 25,
+      "share": 0.6
+    },
+    "NOT_PRESENT": {
+      "hit": 24,
+      "n": 28,
+      "share": 0.8571428571428571
+    },
+    "UNDERSPECIFIED": {
+      "hit": 12,
+      "n": 12,
+      "share": 1.0
+    }
+  },
+  "valid_json_rate": 1.0,
+  "message_length": {
+    "mean": 85.79333333333334,
+    "within_256": 1.0,
+    "within_512": 1.0
+  },
+  "by_variant": {
+    "amb_drop_both": {
+      "n": 9,
+      "acc3": 0.7777777777777778,
+      "acc4": 0.7777777777777778
+    },
+    "amb_drop_r2": {
+      "n": 9,
+      "acc3": 0.7777777777777778,
+      "acc4": 0.7777777777777778
+    },
+    "ambiguous": {
+      "n": 12,
+      "acc3": 0.75,
+      "acc4": 0.75
+    },
+    "blank_plain_doc": {
+      "n": 13,
+      "acc3": 1.0,
+      "acc4": 1.0
+    },
+    "drop_col": {
+      "n": 19,
+      "acc3": 1.0,
+      "acc4": 0.8947368421052632
+    },
+    "drop_doc": {
+      "n": 12,
+      "acc3": 1.0,
+      "acc4": 1.0
+    },
+    "full": {
+      "n": 19,
+      "acc3": 1.0,
+      "acc4": 1.0
+    },
+    "pair_drop_col": {
+      "n": 19,
+      "acc3": 1.0,
+      "acc4": 1.0
+    },
+    "pair_drop_doc": {
+      "n": 12,
+      "acc3": 1.0,
+      "acc4": 1.0
+    },
+    "resolved": {
+      "n": 13,
+      "acc3": 1.0,
+      "acc4": 1.0
+    },
+    "resolved_other": {
+      "n": 13,
+      "acc3": 0.7692307692307693,
+      "acc4": 0.7692307692307693
+    }
+  },
+  "by_database": {
+    "brokerage": {
+      "n": 16,
+      "macro3": 0.873015873015873,
+      "false_sufficient": 0.16666666666666666,
+      "over_refusal": 0.0
+    },
+    "credit_union": {
+      "n": 17,
+      "macro3": 0.7999999999999999,
+      "false_sufficient": 0.25,
+      "over_refusal": 0.0
+    },
+    "freight_forwarder": {
+      "n": 16,
+      "macro3": 1.0,
+      "false_sufficient": 0.0,
+      "over_refusal": 0.0
+    },
+    "fulfilment_warehouse": {
+      "n": 17,
+      "macro3": 0.8857142857142857,
+      "false_sufficient": 0.0,
+      "over_refusal": 0.0
+    },
+    "leave_payroll": {
+      "n": 17,
+      "macro3": 0.9348370927318296,
+      "false_sufficient": 0.0,
+      "over_refusal": 0.1
+    },
+    "motor_insurance": {
+      "n": 16,
+      "macro3": 0.9327731092436974,
+      "false_sufficient": 0.0,
+      "over_refusal": 0.1111111111111111
+    },
+    "parcel_courier": {
+      "n": 17,
+      "macro3": 0.9174603174603174,
+      "false_sufficient": 0.14285714285714285,
+      "over_refusal": 0.0
+    },
+    "recruiting": {
+      "n": 17,
+      "macro3": 0.7220779220779221,
+      "false_sufficient": 0.2857142857142857,
+      "over_refusal": 0.0
+    },
+    "staff_training": {
+      "n": 17,
+      "macro3": 1.0,
+      "false_sufficient": 0.0,
+      "over_refusal": 0.0
+    }
+  },
+  "run": {
+    "model": "claude-sonnet-5-5",
+    "reply_files": 17,
+    "map": "Results/experiment_logs/b4-claude-sonnet/map.json",
+    "predictions": "Results/predictions/b4-claude-sonnet.subset150.jsonl",
+    "name": "b4-claude-sonnet",
+    "set": "subset150",
+    "commit": "3299654",
+    "date": "2026-12-07"
+  }
+}

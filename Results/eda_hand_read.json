@@ -1,0 +1,12 @@
+{
+  "read": 30,
+  "reader": "the build agent (Claude), not a team member",
+  "date": "2026-12-07",
+  "wrong_labels": 0,
+  "problems": [
+    {"id": "clinic:a01:amb_drop_r2",
+     "problem": "Borderline: ANSWERABLE counts every appointment, but the note on the status codes was blanked at random, so a reader may ask whether cancelled visits count. A business term still mentions the removed 'slots'."},
+    {"id": "brokerage:q09:pair_drop_doc:q04",
+     "problem": "Borderline: the value of filled orders is computed from the limit price; a strict reader may ask for the execution price, which is not recorded."}
+  ]
+}

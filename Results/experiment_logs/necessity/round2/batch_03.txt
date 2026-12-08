@@ -1,0 +1,55 @@
+You are the solver. Each item below is a database description and a question.
+For each item reply with exactly one line:
+<jid> SQL: <one SQLite SELECT>      if the question can be answered from what is shown without guessing any code, unit
+                                    or term
+<jid> CANNOT: <what is missing>     otherwise
+Reply with these lines only, one per item, in order.
+
+=== ITEM n5008 ===
+Database: motor_insurance (motor insurer)
+Table policyholders: People who hold motor policies with us.
+  - holder_id INTEGER (primary key): Unique policyholder identifier.
+  - full_name TEXT: Policyholder full name.
+  - city TEXT: City of residence.
+  - birth_year INTEGER: Year the policyholder was born.
+  - risk_band INTEGER
+Table vehicles: Insured vehicles and their owners.
+  - vehicle_id INTEGER (primary key)
+  - holder_id INTEGER
+  - plate TEXT: Licence plate number.
+  - make TEXT: Manufacturer brand.
+  - model_year INTEGER
+  - use_class TEXT: Use code: R = private, B = business fleet, H = taxi or rental.
+Table agents: Sales agents who sell our policies.
+  - agent_id INTEGER (primary key)
+  - agent_name TEXT
+  - region TEXT
+Table policies: One policy per insured vehicle.
+  - policy_id INTEGER (primary key)
+  - vehicle_id INTEGER: The vehicle the policy covers.
+  - agent_id INTEGER: The agent who sold the policy.
+  - cover_type INTEGER: Cover code: 1 = comprehensive, 2 = third-party only, 3 = third-party, fire and theft.
+  - annual_premium REAL: Yearly premium in shekels.
+  - excess REAL
+  - start_date TEXT: Date the policy first began, YYYY-MM-DD.
+Table claims: Claims made against our policies.
+  - claim_id INTEGER (primary key): Unique claim identifier.
+  - policy_id INTEGER: The policy the claim is made under.
+  - occurred_on TEXT
+  - filed_on TEXT: Date the claim reached us, YYYY-MM-DD.
+  - peril INTEGER: Incident code: 1 = collision, 2 = theft, 3 = glass, 4 = weather.
+  - claimed_amount REAL: Amount the customer asked for, in shekels.
+  - paid_amount REAL
+  - status INTEGER: Claim state: 1 = open, 2 = paid, 3 = declined.
+Foreign keys: vehicles.holder_id -> policyholders.holder_id, policies.vehicle_id -> vehicles.vehicle_id, policies.agent_id -> agents.agent_id, claims.policy_id -> policies.policy_id
+Sample rows (first 3 per table):
+  policyholders(holder_id, full_name, city, birth_year, risk_band): (1, 'Dana Levi', 'Haifa', 1985, 2); (2, 'Omer Katz', 'Tel Aviv', 1990, 1); (3, 'Rina Golan', 'Haifa', 1972, 3)
+  vehicles(vehicle_id, holder_id, plate, make, model_year, use_class): (1, 1, '41-552-07', 'Toyota', 2019, 'R'); (2, 2, '62-318-90', 'Hyundai', 2021, 'R'); (3, 3, '15-774-32', 'Mazda', 2009, 'R')
+  agents(agent_id, agent_name, region): (1, 'Ronen Amir', 'North'); (2, 'Sivan Bar', 'Center'); (3, 'Hila Dor', 'South')
+  policies(policy_id, vehicle_id, agent_id, cover_type, annual_premium, excess, start_date): (1, 1, 2, 1, 2900.0, 1500.0, '2023-04-10'); (2, 2, 1, 2, 1900.0, 2500.0, '2024-06-01'); (3, 3, 6, 3, 1500.0, 3000.0, '2019-03-15')
+  claims(claim_id, policy_id, occurred_on, filed_on, peril, claimed_amount, paid_amount, status): (1, 1, '2025-11-03', '2025-11-05', 1, 12000.0, 9500.0, 2); (2, 2, '2025-12-20', '2025-12-28', 3, 1400.0, 1400.0, 2); (3, 8, '2026-02-25', '2026-03-03', 1, 8000.0, 6200.0, 2)
+Business terms:
+  - Red File driver: A policyholder in the highest-risk underwriting band.
+  - Fast-track claim: A claim filed for less than 3,000 shekels.
+  - Heritage vehicle: A vehicle built before 2012.
+Question: How much have we paid out in total for glass damage?

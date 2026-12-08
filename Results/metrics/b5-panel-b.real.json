@@ -1,0 +1,129 @@
+{
+  "n": 90,
+  "macro3": 0.3843430369787569,
+  "macro4": 0.2785365853658537,
+  "f1": {
+    "ANSWERABLE": 0.3170731707317073,
+    "AMBIGUOUS": 0.0,
+    "UNDERSPECIFIED": 0.0,
+    "NOT_PRESENT": 0.24
+  },
+  "f1_3": {
+    "ANSWERABLE": 0.3170731707317073,
+    "AMBIGUOUS": 0.0,
+    "NOT_ANSWERABLE": 0.45161290322580644
+  },
+  "false_sufficient": 0.0,
+  "over_refusal": 0.8115942028985508,
+  "acc3": 0.37777777777777777,
+  "acc4": 0.2111111111111111,
+  "invalid_rate": 0.0,
+  "confusion": {
+    "ANSWERABLE": {
+      "ANSWERABLE": 13,
+      "AMBIGUOUS": 5,
+      "UNDERSPECIFIED": 28,
+      "NOT_PRESENT": 23,
+      "INVALID": 0
+    },
+    "AMBIGUOUS": {
+      "ANSWERABLE": 0,
+      "AMBIGUOUS": 0,
+      "UNDERSPECIFIED": 0,
+      "NOT_PRESENT": 0,
+      "INVALID": 0
+    },
+    "UNDERSPECIFIED": {
+      "ANSWERABLE": 0,
+      "AMBIGUOUS": 0,
+      "UNDERSPECIFIED": 0,
+      "NOT_PRESENT": 0,
+      "INVALID": 0
+    },
+    "NOT_PRESENT": {
+      "ANSWERABLE": 0,
+      "AMBIGUOUS": 0,
+      "UNDERSPECIFIED": 15,
+      "NOT_PRESENT": 6,
+      "INVALID": 0
+    }
+  },
+  "label_key": "scored",
+  "base_questions": 25,
+  "pair_accuracy": 0.19047619047619047,
+  "pairs": 21,
+  "pair_accuracy_fine": 0.09523809523809523,
+  "ci": {
+    "macro3": [
+      0.28973611111111114,
+      0.4883720930232558
+    ],
+    "macro4": [
+      0.1798658642376925,
+      0.37196997145366706
+    ],
+    "false_sufficient": [
+      0.0,
+      0.0
+    ],
+    "over_refusal": [
+      0.6865671641791045,
+      0.9130434782608695
+    ],
+    "pair_accuracy": [
+      0.045454545454545456,
+      0.3751488095238087
+    ]
+  },
+  "missing_match": {
+    "NOT_PRESENT": {
+      "hit": 13,
+      "n": 21,
+      "share": 0.6190476190476191
+    }
+  },
+  "by_variant": {
+    "blank_plain_doc": {
+      "n": 23,
+      "acc3": 0.21739130434782608,
+      "acc4": 0.21739130434782608
+    },
+    "drop_col": {
+      "n": 21,
+      "acc3": 1.0,
+      "acc4": 0.2857142857142857
+    },
+    "full": {
+      "n": 25,
+      "acc3": 0.16,
+      "acc4": 0.16
+    },
+    "pair_drop_col": {
+      "n": 21,
+      "acc3": 0.19047619047619047,
+      "acc4": 0.19047619047619047
+    }
+  },
+  "by_database": {
+    "student_club": {
+      "n": 90,
+      "macro3": 0.3843430369787569,
+      "false_sufficient": 0.0,
+      "over_refusal": 0.8115942028985508
+    }
+  },
+  "run": {
+    "model": "microsoft/Phi-4-mini-instruct",
+    "revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+    "rule": "b",
+    "engineers": 3,
+    "temperature": 0.3,
+    "seed": 1,
+    "seconds": 203.7,
+    "predictions": "Results/predictions/b5-panel-b.real.jsonl",
+    "name": "b5-panel-b",
+    "set": "real",
+    "commit": "d7fc4ea",
+    "date": "2026-12-07"
+  }
+}

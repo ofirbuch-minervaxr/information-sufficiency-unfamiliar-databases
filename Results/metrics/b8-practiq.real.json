@@ -1,0 +1,129 @@
+{
+  "n": 90,
+  "macro3": 0.3153153153153153,
+  "macro4": 0.3153153153153153,
+  "f1": {
+    "ANSWERABLE": 0.6306306306306306,
+    "AMBIGUOUS": 0.0,
+    "UNDERSPECIFIED": 0.0,
+    "NOT_PRESENT": 0.0
+  },
+  "f1_3": {
+    "ANSWERABLE": 0.6306306306306306,
+    "AMBIGUOUS": 0.0,
+    "NOT_ANSWERABLE": 0.0
+  },
+  "false_sufficient": 0.3333333333333333,
+  "over_refusal": 0.4927536231884058,
+  "acc3": 0.3888888888888889,
+  "acc4": 0.3888888888888889,
+  "invalid_rate": 0.011111111111111112,
+  "confusion": {
+    "ANSWERABLE": {
+      "ANSWERABLE": 35,
+      "AMBIGUOUS": 33,
+      "UNDERSPECIFIED": 0,
+      "NOT_PRESENT": 0,
+      "INVALID": 1
+    },
+    "AMBIGUOUS": {
+      "ANSWERABLE": 0,
+      "AMBIGUOUS": 0,
+      "UNDERSPECIFIED": 0,
+      "NOT_PRESENT": 0,
+      "INVALID": 0
+    },
+    "UNDERSPECIFIED": {
+      "ANSWERABLE": 0,
+      "AMBIGUOUS": 0,
+      "UNDERSPECIFIED": 0,
+      "NOT_PRESENT": 0,
+      "INVALID": 0
+    },
+    "NOT_PRESENT": {
+      "ANSWERABLE": 7,
+      "AMBIGUOUS": 14,
+      "UNDERSPECIFIED": 0,
+      "NOT_PRESENT": 0,
+      "INVALID": 0
+    }
+  },
+  "label_key": "generated",
+  "base_questions": 25,
+  "pair_accuracy": 0.0,
+  "pairs": 21,
+  "pair_accuracy_fine": 0.0,
+  "ci": {
+    "macro3": [
+      0.2352628285356696,
+      0.3790392102335928
+    ],
+    "macro4": [
+      0.2352628285356696,
+      0.3790392102335928
+    ],
+    "false_sufficient": [
+      0.14285714285714285,
+      0.5417613636363631
+    ],
+    "over_refusal": [
+      0.32342728758169936,
+      0.6712377690802348
+    ],
+    "pair_accuracy": [
+      0.0,
+      0.0
+    ]
+  },
+  "missing_match": {},
+  "valid_json_rate": 0.9888888888888889,
+  "message_length": {
+    "mean": 61.9,
+    "within_256": 1.0,
+    "within_512": 1.0
+  },
+  "by_variant": {
+    "blank_plain_doc": {
+      "n": 23,
+      "acc3": 0.4782608695652174,
+      "acc4": 0.4782608695652174
+    },
+    "drop_col": {
+      "n": 21,
+      "acc3": 0.0,
+      "acc4": 0.0
+    },
+    "full": {
+      "n": 25,
+      "acc3": 0.52,
+      "acc4": 0.52
+    },
+    "pair_drop_col": {
+      "n": 21,
+      "acc3": 0.5238095238095238,
+      "acc4": 0.5238095238095238
+    }
+  },
+  "by_database": {
+    "student_club": {
+      "n": 90,
+      "macro3": 0.3153153153153153,
+      "false_sufficient": 0.3333333333333333,
+      "over_refusal": 0.4927536231884058
+    }
+  },
+  "run": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "prompt": "b8_practiq.md",
+    "max_new_tokens": 12,
+    "longest_prompt_tokens": 3176,
+    "seconds": 18.0,
+    "peak_vram_gb": 3.72,
+    "predictions": "Results/predictions/b8-practiq.real.jsonl",
+    "name": "b8-practiq",
+    "set": "real",
+    "commit": "177c4c4",
+    "date": "2026-12-07"
+  }
+}

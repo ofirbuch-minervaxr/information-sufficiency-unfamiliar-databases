@@ -1,0 +1,1 @@
+n0006 CANNOT: no tee-shirt size column in member or any other table shown, so members with X-Large shirts cannot be identified

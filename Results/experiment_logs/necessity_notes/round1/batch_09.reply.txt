@@ -1,0 +1,4 @@
+n0080 CANNOT: the applications table has no submission or arrival date, so applications received in February 2026 cannot be identified.
+n0081 CANNOT: the codes in delivery_attempts.outcome are not defined, so it is unknown which value means refused at the door.
+n0082 CANNOT: no column records a shipper's service tier, so Anchor Accounts (key-account tier shippers) cannot be identified.
+n0083 CANNOT: no birth date or birth year is recorded for policyholders.

@@ -1,0 +1,12 @@
+n0097 CANNOT: the returns table has no return date, so the 7-day window cannot be checked.
+n0098 CANNOT: "sells the most" is not defined (units or revenue, and whether refunded orders count).
+n0099 CANNOT: the complaints table has no status or handled field, so "waiting to be handled" cannot be identified.
+n0100 CANNOT: "order value" is not defined (orders.paid is the amount received so far, and list_price is the catalogue price).
+n0101 CANNOT: the deliveries table has no promised or arrival times, so lateness cannot be computed.
+n0102 CANNOT: the bikes.kind code for electric bikes is not given.
+n0103 CANNOT: no branch location is shown to identify York, and "lowest on" is not defined.
+n0104 CANNOT: the animals table has no birth date, so the born-before-2018 condition cannot be applied.
+n0105 CANNOT: the airports table has no city or name, so Lisbon and New York cannot be identified.
+n0106 SQL: SELECT e.student_id, c.course_name FROM enrolments e JOIN courses c ON c.course_id = e.course_id WHERE e.status = 2;
+n0107 CANNOT: the courses table has no enrolment fee, so the instructor payout cannot be computed.
+n0108 CANNOT: the prescriptions table has no medicine field.

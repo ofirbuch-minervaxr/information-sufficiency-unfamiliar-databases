@@ -1,0 +1,192 @@
+{
+  "batches": {
+    "batch_01": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 9,
+      "items": 9,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "batch_02": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 9,
+      "items": 9,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "batch_03": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 9,
+      "items": 9,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "batch_04": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 9,
+      "items": 9,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "batch_05": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 9,
+      "items": 9,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "batch_06": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 9,
+      "items": 9,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "batch_07": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 9,
+      "items": 9,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "batch_08": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 9,
+      "items": 9,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "batch_09": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 9,
+      "items": 9,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "batch_10": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 9,
+      "items": 9,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "batch_11": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 9,
+      "items": 9,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "batch_12": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 9,
+      "items": 9,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "batch_13": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 9,
+      "items": 9,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "batch_14": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 9,
+      "items": 9,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "batch_15": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 9,
+      "items": 9,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "batch_16": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 9,
+      "items": 9,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "batch_17": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 6,
+      "items": 6,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    }
+  },
+  "rerun": []
+}

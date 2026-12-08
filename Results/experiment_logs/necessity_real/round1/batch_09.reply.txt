@@ -1,0 +1,1 @@
+n0009 CANNOT: a column giving each major's name; the major table shows only major_id, department and college, and nothing says which major_id or department corresponds to 'Physics Teaching'

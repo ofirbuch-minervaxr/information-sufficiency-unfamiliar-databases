@@ -1,0 +1,9 @@
+n0301 CANNOT: buildings have no name column, so Cedar Court cannot be identified; "how big" is also undefined (number of flats or floor area, and floor_area has no stated unit)
+n0302 CANNOT: the meaning of the rooms.state codes is not documented, so the value for closed for repairs is unknown
+n0303 CANNOT: no field shows whether an account is a margin account, so Keystone accounts cannot be identified
+n0304 CANNOT: the meaning of the bookings.status codes is not documented, so the value for no-show is unknown
+n0305 CANNOT: "youth member" is not defined and no member age or birth date is stored
+n0306 CANNOT: no field shows which clients are companies, and the measure for "most business" (bookings or billed amount) is not stated
+n0307 CANNOT: the meaning of the products.temp_class codes is not documented, so the value for frozen is unknown
+n0308 CANNOT: no city or address is stored for policyholders
+n0309 CANNOT: no field records how a candidate or application reached us, such as through a recruiting agency

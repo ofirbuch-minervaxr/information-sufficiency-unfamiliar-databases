@@ -1,0 +1,577 @@
+You are the solver. Each item below is a database description and a question.
+For each item reply with exactly one line:
+<jid> SQL: <one SQLite SELECT>      if the question can be answered from what is shown without guessing any code, unit
+                                    or term
+<jid> CANNOT: <what is missing>     otherwise
+Reply with these lines only, one per item, in order.
+
+=== ITEM n0121 ===
+Database: streaming_service (video streaming service)
+Table plans: Subscription plans on offer.
+  - plan_id INTEGER (primary key): Plan identifier.
+  - plan_name TEXT: Marketing name of the plan.
+  - quality INTEGER: Best picture offered: 1 = 4K, 2 = HD, 3 = SD.
+Table subscribers: One row per subscriber account. In our reporting, an account stays on the books after it is cancelled.
+  - subscriber_id INTEGER (primary key)
+  - full_name TEXT: Name of the account holder.
+  - plan_id INTEGER: Plan on the account.
+  - country TEXT: Country of the billing address.
+  - birth_year INTEGER: Year the account holder was born.
+  - status INTEGER: Account state: 4 = active, 7 = cancelled.
+Table titles: Films and series in the catalogue.
+  - title_id INTEGER (primary key): Title identifier.
+  - title_name TEXT: Name of the title.
+  - kind INTEGER: Format code: 1 = series, 2 = film.
+  - genre TEXT: Main genre.
+  - release_year INTEGER: Year of first public release.
+  - added_on TEXT
+  - runtime INTEGER: Total running time in minutes, all episodes together.
+  - critic_score INTEGER: Press review average from 0 to 100.
+Table sessions: One row per viewing session.
+  - session_id INTEGER (primary key): Session identifier.
+  - subscriber_id INTEGER
+  - title_id INTEGER: Title that was played.
+  - started_at TEXT: Date and time the viewing began.
+  - watch_time INTEGER: Playing time in this session, in seconds.
+  - device INTEGER: Screen: 1 = tablet, 2 = TV, 3 = phone, 4 = browser.
+  - stars INTEGER: Viewer's rating afterwards, 1 to 5; empty if none.
+Table invoices: Subscription charges raised against accounts.
+  - invoice_id INTEGER (primary key): Invoice identifier.
+  - subscriber_id INTEGER
+  - billed_on TEXT: Date of the charge.
+  - amount INTEGER
+  - refund INTEGER: Euro cents later paid back on this invoice.
+Foreign keys: subscribers.plan_id -> plans.plan_id, sessions.subscriber_id -> subscribers.subscriber_id, sessions.title_id -> titles.title_id, invoices.subscriber_id -> subscribers.subscriber_id
+Sample rows (first 3 per table):
+  plans(plan_id, plan_name, quality): (1, 'Duo', 2); (2, 'Student', 2); (3, 'Senior', 2)
+  subscribers(subscriber_id, full_name, plan_id, country, birth_year, status): (1, 'Lucia Ortega', 4, 'Spain', 1991, 4); (2, 'Jonas Weber', 7, 'Germany', 1985, 4); (3, 'Marta Vidal', 9, 'Spain', 1978, 7)
+  titles(title_id, title_name, kind, genre, release_year, added_on, runtime, critic_score): (1, 'Blue Postcard', 1, 'Comedy', 2022, '2023-02-14', 120, 84); (2, 'The Ninth Floor', 2, 'Thriller', 2023, '2024-01-15', 128, 83); (3, 'Paper Moons', 2, 'Comedy', 2019, '2022-08-01', 96, 64)
+  sessions(session_id, subscriber_id, title_id, started_at, watch_time, device, stars): (1, 1, 1, '2026-10-02 20:15', 3000, 2, 4); (2, 2, 4, '2026-10-04 01:30', 9000, 2, 4); (3, 3, 1, '2026-10-05 13:05', 1500, 3, None)
+  invoices(invoice_id, subscriber_id, billed_on, amount, refund): (1, 1, '2026-10-01', 1099, 0); (2, 2, '2026-10-01', 1899, 0); (3, 4, '2026-10-02', 1599, 0)
+Business terms:
+  - Lantern Club member: A subscriber whose account was opened before 2024.
+  - Redwood session: A viewing session with two hours or more of playing time.
+  - Gold Spool title: A title with a critic score of 80 or higher.
+Question: Who opened an account in 2025 or later?
+
+=== ITEM n0122 ===
+Database: furniture_retailer (made-to-order furniture retailer)
+Table customers: People and firms that buy from us.
+  - customer_id INTEGER (primary key): Customer identifier.
+  - full_name TEXT: Customer name.
+  - city TEXT: City where the customer is based.
+  - acct_type INTEGER: 1 = household, 2 = interior designer, 3 = company.
+Table suppliers: Workshops that make our furniture.
+  - supplier_id INTEGER (primary key): Supplier identifier.
+  - supplier_name TEXT: Trading name of the maker.
+  - country TEXT: Country of the workshop.
+  - lead_time INTEGER: Quoted production time in working days, five per week.
+Table products: Furniture models in our catalogue.
+  - product_id INTEGER (primary key): Product identifier.
+  - supplier_id INTEGER: Maker of the model.
+  - model_name TEXT: Catalogue name of the model.
+  - make_code INTEGER: 1 = stock item, 2 = made to order, 3 = made to measure.
+  - list_price INTEGER: Catalogue price in shekels.
+Table orders: Customer orders, each for one piece.
+  - order_id INTEGER (primary key): Order identifier.
+  - customer_id INTEGER: Buying customer.
+  - product_id INTEGER: Model ordered.
+  - ordered_on TEXT: Date the order was placed.
+  - channel INTEGER
+  - price INTEGER: Agreed price of the order, in shekels.
+  - paid INTEGER: Shekels received from the customer so far.
+  - ship_city TEXT: City the piece is delivered to.
+Table deliveries: The delivery booked for each order.
+  - delivery_id INTEGER (primary key): Delivery identifier.
+  - order_id INTEGER: Order being delivered.
+  - promised_on TEXT: Delivery date promised to the customer.
+  - arrived_on TEXT: Date the goods arrived; empty while pending.
+  - carrier INTEGER: 1 = our fitting crew, 2 = hired courier, 3 = maker's truck.
+Foreign keys: products.supplier_id -> suppliers.supplier_id, orders.customer_id -> customers.customer_id, orders.product_id -> products.product_id, deliveries.order_id -> orders.order_id
+Sample rows (first 3 per table):
+  customers(customer_id, full_name, city, acct_type): (1, 'Dana Levi', 'Haifa', 1); (2, 'Tamar Rimon', 'Tel Aviv', 2); (3, 'Omer Katz', 'Netanya', 1)
+  suppliers(supplier_id, supplier_name, country, lead_time): (1, 'Galil Timber', 'Israel', 30); (2, 'Brianza Salotti', 'Italy', 50); (3, 'Aegean Frames', 'Greece', 40)
+  products(product_id, supplier_id, model_name, make_code, list_price): (1, 2, 'Carmel', 2, 9800); (2, 7, 'Arava', 3, 11200); (3, 1, 'Tavor', 1, 5400)
+  orders(order_id, customer_id, product_id, ordered_on, channel, price, paid, ship_city): (1, 1, 3, '2026-01-12', 1, 5400, 5400, 'Haifa'); (2, 2, 1, '2026-01-20', 2, 10600, 9000, 'Haifa'); (3, 3, 4, '2026-02-03', 1, 6900, 4000, 'Netanya')
+  deliveries(delivery_id, order_id, promised_on, arrived_on, carrier): (1, 1, '2026-01-26', '2026-01-22', 1); (2, 2, '2026-02-27', '2026-03-09', 2); (3, 3, '2026-02-24', '2026-02-24', 1)
+Business terms:
+  - Heirloom piece: A product with a list price of 9000 or more.
+  - White Glove delivery: A delivery carried out by our own fitting crew.
+  - Founding Circle client: A customer who placed an order before 2026-02-01.
+Question: Which private households have bought a wardrobe from us?
+
+=== ITEM n0123 ===
+Database: restaurant_chain (restaurant chain operations)
+Table branches: Outlets and kitchens run by the chain.
+  - branch_id INTEGER (primary key): Branch identifier.
+  - branch_name TEXT: Neighbourhood name of the branch.
+  - format INTEGER: 1: full-service restaurant, 2: food-court stall, 3: delivery-only kitchen.
+  - seats INTEGER: Number of customer seats.
+  - opened_on TEXT: Opening date, YYYY-MM-DD.
+Table suppliers: Ingredient suppliers.
+  - supplier_id INTEGER (primary key): Supplier identifier.
+  - supplier_name TEXT: Trading name.
+  - lead_time INTEGER: Order-to-arrival time in working days (Monday to Friday).
+  - rating REAL: Percent of last year's deliveries that arrived by the promised date.
+Table menu_items: Dishes and drinks on the menu.
+  - item_id INTEGER (primary key): Menu item identifier.
+  - item_name TEXT: Dish or drink name.
+  - price REAL: Price per serving in Singapore dollars, 9% GST included.
+  - allergens INTEGER: Added flags: 1 peanuts, 2 shellfish, 4 dairy, 8 gluten; 0 none.
+  - supplier_id INTEGER: Supplier of the main ingredient.
+Table orders: Customer orders taken at branches.
+  - order_id INTEGER (primary key)
+  - branch_id INTEGER: Branch that took the order.
+  - channel INTEGER: 1: dine-in, 2: counter takeaway, 3: delivery platform, 4: own website/app.
+  - placed_at TEXT: Time ordered, in UTC; branches run on Singapore time (UTC+8).
+Table order_lines: Menu items within each order.
+  - line_id INTEGER (primary key): Line identifier.
+  - order_id INTEGER: Order the line belongs to.
+  - item_id INTEGER: Menu item ordered.
+  - qty INTEGER: Servings of the item.
+Table shifts: Staff shifts worked at branches.
+  - shift_id INTEGER (primary key): Shift identifier.
+  - branch_id INTEGER: Branch where it was worked.
+  - staff_name TEXT: Employee's full name.
+  - role INTEGER
+  - shift_date TEXT: Date of the shift, YYYY-MM-DD.
+  - hours REAL
+  - hourly_rate REAL: Pay per hour in Singapore dollars.
+Foreign keys: menu_items.supplier_id -> suppliers.supplier_id, orders.branch_id -> branches.branch_id, order_lines.order_id -> orders.order_id, order_lines.item_id -> menu_items.item_id, shifts.branch_id -> branches.branch_id
+Sample rows (first 3 per table):
+  branches(branch_id, branch_name, format, seats, opened_on): (1, 'Orchard', 1, 96, '2018-05-14'); (2, 'Bugis', 1, 72, '2019-09-02'); (3, 'Tampines', 2, 28, '2020-02-17')
+  suppliers(supplier_id, supplier_name, lead_time, rating): (1, 'Kampung Poultry Farm', 2, 96.0); (2, 'Ocean Harvest Seafood', 3, 88.0); (3, 'Green Valley Produce', 1, 94.0)
+  menu_items(item_id, item_name, price, allergens, supplier_id): (1, 'Hainanese Chicken Rice', 7.9, 8, 1); (2, 'Chendol', 4.8, 0, 5); (3, 'Bak Kut Teh', 10.9, 8, 8)
+  orders(order_id, branch_id, channel, placed_at): (1001, 1, 2, '2026-03-06 04:20'); (1002, 2, 1, '2026-03-06 11:35'); (1003, 1, 3, '2026-03-06 14:10')
+  order_lines(line_id, order_id, item_id, qty): (1, 1001, 1, 1); (2, 1002, 4, 3); (3, 1002, 8, 6)
+  shifts(shift_id, branch_id, staff_name, role, shift_date, hours, hourly_rate): (1, 1, 'Wei Jie Tan', 1, '2026-03-02', 8.0, 14.5); (2, 1, 'Siti Rahman', 3, '2026-03-02', 4.5, 11.0); (3, 2, 'Priya Nair', 2, '2026-03-02', 7.5, 10.5)
+Business terms:
+  - Dragon Club supplier: A supplier rated 95 or higher.
+  - Lion City Flagship: A branch with at least 90 seats.
+  - Makan Party order: An order with 6 or more servings in total.
+Question: Which branch gives out the most discounts?
+
+=== ITEM n0124 ===
+Database: bike_share (city bike-share scheme)
+Table stations: Places where bikes are picked up and returned.
+  - station_id INTEGER (primary key): Unique station identifier.
+  - station_name TEXT: Public name of the station.
+  - precinct TEXT: City precinct where the station sits.
+  - docks INTEGER: Number of bike docks fitted there.
+  - status INTEGER: 1 closed for roadworks, 2 in service, 3 closed for the season.
+Table bikes: The fleet of rental bikes.
+  - bike_id INTEGER (primary key)
+  - fleet_tag TEXT: Fleet number printed on the frame.
+  - kind INTEGER
+  - in_fleet_since TEXT: Date the bike joined the fleet.
+  - odometer REAL: Kilometres since the last depot service; reset at each service.
+Table members: People signed up to the scheme.
+  - member_id INTEGER (primary key)
+  - full_name TEXT: Member's full name.
+  - suburb TEXT: Suburb where the member lives.
+  - plan INTEGER: 1 pay-per-ride, 2 monthly pass, 3 annual pass, 4 student.
+  - joined_on TEXT
+Table trips: Completed rides, from unlock to return.
+  - trip_id INTEGER (primary key): Unique trip identifier.
+  - member_id INTEGER: Member who rode.
+  - bike_id INTEGER: Bike used.
+  - start_station_id INTEGER: Station where the ride began.
+  - end_station_id INTEGER: Station where the ride ended.
+  - started_at TEXT: Start time in UTC; city local time is UTC-5.
+  - duration INTEGER: Ride length in minutes.
+  - fare INTEGER: Charge in ride credits; one credit is 50 cents.
+Table maintenance: Repair jobs logged by the workshop.
+  - job_id INTEGER (primary key): Unique repair job identifier.
+  - bike_id INTEGER: Bike repaired.
+  - category INTEGER: 1 tyre, 2 brakes, 3 battery or motor, 4 chain, 5 frame.
+  - reported_on TEXT: Date the fault was reported.
+  - fixed_on TEXT: Date the repair was finished.
+  - cost REAL: Parts and labour in Canadian dollars.
+Foreign keys: trips.member_id -> members.member_id, trips.bike_id -> bikes.bike_id, trips.start_station_id -> stations.station_id, trips.end_station_id -> stations.station_id, maintenance.bike_id -> bikes.bike_id
+Sample rows (first 3 per table):
+  stations(station_id, station_name, precinct, docks, status): (1, 'Weir Plaza', 'Riverside', 24, 3); (2, 'City Library', 'Central', 30, 2); (3, 'Ferry Wharf', 'Riverside', 16, 1)
+  bikes(bike_id, fleet_tag, kind, in_fleet_since, odometer): (1, 'CB-2041', 2, '2025-03-10', 212.4); (2, 'CB-2043', 1, '2024-06-01', 540.7); (3, 'CB-2047', 3, '2025-09-15', 96.0)
+  members(member_id, full_name, suburb, plan, joined_on): (1, 'Priya Nair', 'Northfield', 3, '2024-07-14'); (2, 'Tom Whitfield', 'Eastfield', 1, '2025-01-09'); (3, 'Amara Okafor', 'Westbrook', 2, '2025-02-21')
+  trips(trip_id, member_id, bike_id, start_station_id, end_station_id, started_at, duration, fare): (1, 5, 1, 9, 7, '2026-02-23 12:35:00', 22, 9); (2, 2, 2, 7, 9, '2026-02-23 22:50:00', 33, 13); (3, 1, 5, 9, 7, '2026-02-24 13:20:00', 21, 7)
+  maintenance(job_id, bike_id, category, reported_on, fixed_on, cost): (1, 2, 1, '2025-11-04', '2025-11-05', 18.5); (2, 5, 4, '2025-12-12', '2025-12-13', 35.0); (3, 2, 2, '2025-12-22', '2026-01-09', 96.0)
+Business terms:
+  - Founding Rider: A member who signed up before 2025.
+  - Metro Core: The stations in the Central and Campus precincts.
+  - Heavy Wrench job: A repair job costing more than 100.
+Question: Give me the number of electric bikes in the fleet.
+
+=== ITEM n0125 ===
+Database: online_courses (online course platform)
+Table instructors: One row per instructor.
+  - instructor_id INTEGER (primary key): Unique instructor identifier.
+  - instructor_name TEXT: Instructor's full name.
+  - joined_on TEXT: Date the instructor joined the platform, as YYYY-MM-DD.
+  - rate INTEGER: Percent of each enrolment fee that is paid out to the instructor.
+Table learners: One row per registered learner.
+  - learner_id INTEGER (primary key): Unique learner identifier.
+  - learner_name TEXT: Learner's full name.
+  - country TEXT: Country where the learner lives.
+  - funding INTEGER: Who pays: 1 = the learner, 2 = the learner's employer.
+Table courses: One row per course in the catalogue.
+  - course_id INTEGER (primary key): Unique course identifier.
+  - course_title TEXT: Title of the course.
+  - instructor_id INTEGER: Instructor who teaches the course.
+  - category TEXT: Subject area of the course.
+  - duration INTEGER
+  - mode TEXT: Delivery code: A = self-paced, B = live cohort.
+Table enrolments: One row per learner enrolled in a course.
+  - enrolment_id INTEGER (primary key): Unique enrolment identifier.
+  - learner_id INTEGER
+  - course_id INTEGER: Course the learner enrolled in.
+  - enrolled_on TEXT: Date of enrolment, as YYYY-MM-DD.
+  - status INTEGER: Progress code: 1 = still in progress, 2 = completed.
+  - fee_paid REAL: Fee charged for this enrolment, in euros.
+  - time_logged INTEGER: Study time on the course so far, counted in 15-minute blocks.
+Table quiz_attempts: One row per quiz attempt.
+  - attempt_id INTEGER (primary key): Unique attempt identifier.
+  - enrolment_id INTEGER: Enrolment under which the quiz was taken.
+  - kind INTEGER: Quiz type code: 1 = practice, 2 = graded.
+  - taken_on TEXT: Date of the attempt, as YYYY-MM-DD.
+Foreign keys: courses.instructor_id -> instructors.instructor_id, enrolments.learner_id -> learners.learner_id, enrolments.course_id -> courses.course_id, quiz_attempts.enrolment_id -> enrolments.enrolment_id
+Sample rows (first 3 per table):
+  instructors(instructor_id, instructor_name, joined_on, rate): (1, 'Ada Okafor', '2021-03-15', 30); (2, 'Bruno Keller', '2023-06-01', 45); (3, 'Chen Wei', '2020-11-20', 35)
+  learners(learner_id, learner_name, country, funding): (1, 'Priya Nair', 'India', 2); (2, 'Lucas Ferreira', 'Brazil', 1); (3, 'Sofia Lindqvist', 'Sweden', 1)
+  courses(course_id, course_title, instructor_id, category, duration, mode): (1, 'Python Basics', 3, 'Programming', 48, 'A'); (2, 'SQL for Analysts', 1, 'Data', 36, 'A'); (3, 'UX Foundations', 4, 'Design', 40, 'B')
+  enrolments(enrolment_id, learner_id, course_id, enrolled_on, status, fee_paid, time_logged): (1, 1, 2, '2025-10-06', 2, 90, 64); (2, 3, 3, '2025-11-14', 2, 80, 51); (3, 2, 8, '2026-01-09', 1, 380, 176)
+  quiz_attempts(attempt_id, enrolment_id, kind, taken_on): (1, 1, 1, '2025-10-20'); (2, 1, 2, '2025-11-30'); (3, 2, 2, '2025-12-15')
+Business terms:
+  - Aurora region: The countries Sweden, Norway and Denmark.
+  - Founding Faculty: Instructors who joined the platform before 1 January 2022.
+  - Gold Pass: A quiz attempt with a score of 90 or higher.
+Question: Tell me the number of Gold Pass results from March 2026.
+
+=== ITEM n0126 ===
+Database: pharmacy (pharmacy chain)
+Table branches: One row per pharmacy site.
+  - branch_id INTEGER (primary key): Pharmacy identifier.
+  - branch_name TEXT
+  - town TEXT: Town where the pharmacy is.
+  - status INTEGER: Site state: 1 = trading, 2 = temporarily shut for refit.
+Table medicines: Medicines the chain sells, priced per pack.
+  - medicine_id INTEGER (primary key): Medicine identifier.
+  - medicine_name TEXT
+  - storage INTEGER: Keeping condition: 1 = room temperature, 2 = fridge.
+  - shelf_price INTEGER: Customer price for one pack, in pence.
+  - net_price INTEGER: Wholesaler's charge to us per pack, in the same unit as selling prices.
+Table patients: Patients registered with the chain.
+  - patient_id INTEGER (primary key): Patient identifier.
+  - full_name TEXT: Patient's name.
+  - home_town TEXT: Town where the patient lives.
+Table prescribers: Clinicians who write prescriptions.
+  - prescriber_id INTEGER (primary key): Prescriber identifier.
+  - prescriber_name TEXT: Prescriber's name.
+  - role INTEGER: 1 = family doctor, 2 = nurse prescriber, 3 = hospital specialist.
+Table prescriptions: One row per dispensed prescription, each for a single medicine.
+  - rx_id INTEGER (primary key): Prescription identifier.
+  - patient_id INTEGER: Patient it was written for.
+  - prescriber_id INTEGER: Who wrote it.
+  - medicine_id INTEGER: Medicine supplied.
+  - branch_id INTEGER: Dispensing pharmacy.
+  - written_on TEXT: Date the prescriber wrote it.
+  - dispensed_on TEXT: Date it was handed to the patient.
+  - packs INTEGER: Packs supplied.
+Table stock: Shelf holdings per pharmacy and medicine.
+  - stock_id INTEGER (primary key): Stock line identifier.
+  - branch_id INTEGER: Pharmacy concerned.
+  - medicine_id INTEGER: Medicine concerned.
+  - packs_on_hand INTEGER: Packs on the shelf today.
+  - min_level INTEGER: Reorder point in packs.
+Foreign keys: prescriptions.patient_id -> patients.patient_id, prescriptions.prescriber_id -> prescribers.prescriber_id, prescriptions.medicine_id -> medicines.medicine_id, prescriptions.branch_id -> branches.branch_id, stock.branch_id -> branches.branch_id, stock.medicine_id -> medicines.medicine_id
+Sample rows (first 3 per table):
+  branches(branch_id, branch_name, town, status): (1, 'Elm House', 'Leeds', 1); (2, 'Willow Corner', 'York', 1); (3, 'Mill Row', 'Leeds', 2)
+  medicines(medicine_id, medicine_name, storage, shelf_price, net_price): (1, 'Velmora', 1, 850, 610); (2, 'Tazrin', 2, 399, 180); (3, 'Quillan', 1, 2450, 2100)
+  patients(patient_id, full_name, home_town): (1, 'Priya Nair', 'Leeds'); (2, 'Tom Ashworth', 'York'); (3, 'Grace Bello', 'Wakefield')
+  prescribers(prescriber_id, prescriber_name, role): (1, 'A. Okafor', 1); (2, 'R. Singh', 2); (3, 'M. Hughes', 3)
+  prescriptions(rx_id, patient_id, prescriber_id, medicine_id, branch_id, written_on, dispensed_on, packs): (1, 2, 1, 5, 2, '2026-02-26', '2026-03-02', 4); (2, 9, 3, 8, 2, '2026-03-10', '2026-03-11', 2); (3, 2, 4, 6, 2, '2026-02-27', '2026-03-04', 1)
+  stock(stock_id, branch_id, medicine_id, packs_on_hand, min_level): (1, 2, 5, 2, 3); (2, 2, 4, 5, 15); (3, 2, 2, 20, 10)
+Business terms:
+  - Doorstep script: A prescription dispensed at a pharmacy in the patient's own home town.
+  - Dales Cluster: Our pharmacies in Skipton and Harrogate.
+  - Slow-Lane script: A prescription dispensed more than three days after it was written.
+Question: How many prescriptions have we filled for controlled drugs?
+
+=== ITEM n0127 ===
+Database: bakery_wholesale (wholesale bakery supplying cafes)
+Table cafes: One row per cafe that buys from the bakery.
+  - cafe_id INTEGER (primary key): Unique cafe identifier.
+  - cafe_name TEXT: Name of the cafe customer.
+  - district TEXT: City district where the cafe is located.
+  - tier INTEGER: Account level code: 1 = standard, 2 = priority, 3 = trial.
+  - payment_terms_days INTEGER: Days the cafe has to pay an invoice.
+Table products: One row per bakery item we sell.
+  - product_id INTEGER (primary key): Unique product identifier.
+  - product_name TEXT: Name of the bakery item.
+  - category INTEGER: Product family code: 17 = bread, 42 = pastry, 58 = cake.
+  - unit_price_ils REAL: Wholesale price per unit in shekels, excluding VAT.
+  - units_per_case INTEGER: Units packed in one delivery case.
+  - shelf_life_hours INTEGER: Hours a unit stays sellable after baking.
+Table orders: One row per order placed by a cafe.
+  - order_id INTEGER (primary key): Unique order identifier.
+  - cafe_id INTEGER: The cafe that placed the order.
+  - order_date TEXT
+  - channel INTEGER: Entry code: 5 = web app, 12 = phone, 23 = email.
+  - order_status INTEGER
+Table order_lines: One row per product line within an order.
+  - line_id INTEGER (primary key): Unique order line identifier.
+  - order_id INTEGER: The order this line belongs to.
+  - product_id INTEGER: The product on this line.
+  - units_requested INTEGER: Units the cafe asked for on this line.
+Table deliveries: One row per delivery trip for an order. Punctuality is judged by how far behind schedule a window's runs arrive on average.
+  - delivery_id INTEGER (primary key): Unique delivery identifier.
+  - order_id INTEGER: The order being delivered.
+  - driver_id INTEGER: The driver who made the delivery.
+  - dispatch_slot INTEGER: Dispatch window code: 1 = dawn, 2 = morning, 3 = afternoon.
+  - delay_minutes INTEGER: Minutes late versus the promised time, zero when on time.
+Table drivers: One row per delivery driver.
+  - driver_id INTEGER (primary key): Unique driver identifier.
+  - driver_name TEXT: Full name of the driver.
+  - vehicle_type INTEGER: Vehicle code: 8 = van, 21 = bike, 33 = truck.
+Foreign keys: orders.cafe_id -> cafes.cafe_id, order_lines.order_id -> orders.order_id, order_lines.product_id -> products.product_id, deliveries.order_id -> orders.order_id, deliveries.driver_id -> drivers.driver_id
+Sample rows (first 3 per table):
+  cafes(cafe_id, cafe_name, district, tier, payment_terms_days): (1, 'Blue Door Cafe', 'Old Port', 2, 30); (2, 'Corner Rye', 'Downtown', 1, 14); (3, 'Stone Mill Cafe', 'Old Port', 2, 60)
+  products(product_id, product_name, category, unit_price_ils, units_per_case, shelf_life_hours): (1, 'Sourdough Loaf', 17, 14.5, 12, 72); (2, 'Rye Loaf', 17, 16.0, 12, 96); (3, 'Croissant', 42, 6.5, 30, 24)
+  orders(order_id, cafe_id, order_date, channel, order_status): (1, 1, '2026-10-02', 5, 2); (2, 2, '2026-10-03', 12, 2); (3, 3, '2026-10-05', 5, 3)
+  order_lines(line_id, order_id, product_id, units_requested): (1, 1, 1, 12); (2, 1, 3, 30); (3, 2, 2, 12)
+  deliveries(delivery_id, order_id, driver_id, dispatch_slot, delay_minutes): (1, 1, 1, 1, 0); (2, 2, 2, 2, 12); (3, 4, 3, 1, 5)
+  drivers(driver_id, driver_name, vehicle_type): (1, 'Eli Mizrahi', 8); (2, 'Rina Cohen', 21); (3, 'Dov Levi', 8)
+Business terms:
+  - Crust Club: A cafe on account level 2.
+  - Dawn Batch: A product whose shelf life is under 12 hours.
+  - Hearth Account: A cafe whose payment terms are 30 days.
+Question: How many units did we pack of Dawn Batch products in total?
+
+=== ITEM n0128 ===
+Database: language_school (adult language school)
+Table teachers: One row per teacher.
+  - teacher_id INTEGER (primary key): Unique teacher identifier.
+  - teacher_name TEXT: Teacher's full name.
+  - mother_tongue TEXT: Language the teacher grew up speaking.
+  - contract INTEGER
+  - hired_on TEXT: Date the teacher joined the school.
+  - exp_years INTEGER: Total years of teaching experience, here and elsewhere.
+  - hourly_rate REAL
+Table students: One row per adult student.
+  - student_id INTEGER (primary key): Unique student identifier.
+  - student_name TEXT: Student's full name.
+  - city TEXT: Town where the student currently lives.
+  - home_country TEXT: Student's country of origin.
+Table courses: One row per course group on offer.
+  - course_id INTEGER (primary key): Unique course identifier.
+  - course_name TEXT: Nickname of the course group.
+  - teacher_id INTEGER: Teacher who leads the course.
+  - language TEXT: Language taught in the course.
+  - weeks INTEGER: Number of weeks the course runs.
+  - total_hours INTEGER: Teaching hours over the whole course.
+  - price REAL: Tuition per student in euros.
+  - material_fee REAL: Books and handouts fee per student, in euros.
+Table enrolments: One row per student sign-up to a course.
+  - enrolment_id INTEGER (primary key): Unique enrolment identifier.
+  - student_id INTEGER: Student who signed up.
+  - course_id INTEGER
+  - enrolled_on TEXT: Date of the sign-up.
+  - status INTEGER: Place status: 1 = confirmed place, 2 = waiting list.
+  - amount_paid REAL
+Table exams: One row per exam sitting.
+  - exam_id INTEGER (primary key): Unique sitting identifier.
+  - enrolment_id INTEGER: Enrolment the sitting belongs to.
+  - sat_on TEXT
+  - kind INTEGER: Exam type: 1 = mock, 2 = official certification.
+  - score INTEGER: Points earned, out of a maximum of 120.
+Foreign keys: courses.teacher_id -> teachers.teacher_id, enrolments.student_id -> students.student_id, enrolments.course_id -> courses.course_id, exams.enrolment_id -> enrolments.enrolment_id
+Sample rows (first 3 per table):
+  teachers(teacher_id, teacher_name, mother_tongue, contract, hired_on, exp_years, hourly_rate): (1, 'Ines Carvalho', 'Portuguese', 1, '2018-09-03', 21, 28.0); (2, 'Julien Moreau', 'French', 2, '2021-02-15', 18, 32.0); (3, 'Marta Ruiz', 'Spanish', 1, '2016-01-11', 13, 26.0)
+  students(student_id, student_name, city, home_country): (1, 'Anya Kovalenko', 'Lisbon', 'Ukraine'); (2, 'Li Wei', 'Sintra', 'China'); (3, 'Bruno Salgado', 'Almada', 'Brazil')
+  courses(course_id, course_name, teacher_id, language, weeks, total_hours, price, material_fee): (1, 'Olive', 1, 'Portuguese', 12, 48, 420.0, 35.0); (2, 'Willow', 2, 'French', 10, 60, 540.0, 40.0); (3, 'Cedar', 3, 'Spanish', 16, 48, 460.0, 30.0)
+  enrolments(enrolment_id, student_id, course_id, enrolled_on, status, amount_paid): (1, 1, 1, '2025-09-01', 1, 395.0); (2, 2, 2, '2026-01-12', 1, 515.0); (3, 3, 6, '2026-01-20', 1, 560.0)
+  exams(exam_id, enrolment_id, sat_on, kind, score): (1, 1, '2025-12-08', 2, 97); (2, 2, '2026-02-20', 1, 71); (3, 3, '2026-03-05', 1, 102)
+Business terms:
+  - Kestrel course: A course that runs for eight weeks or fewer.
+  - Cobalt teacher: A teacher with at least ten years of teaching experience.
+  - Orbit student: A student signed up for courses in two or more different languages.
+Question: How many of our teachers work as freelancers?
+
+=== ITEM n0129 ===
+Database: flights (airline flights and ticket bookings)
+Table airports: One row per airport we serve.
+  - airport_id INTEGER (primary key)
+  - city TEXT
+  - handling INTEGER
+Table aircraft: One row per aircraft in our fleet.
+  - aircraft_id INTEGER (primary key): Fleet number.
+  - tail TEXT
+  - seats INTEGER: Passenger seats in the cabin.
+  - max_range INTEGER: Longest full-load flight distance, in nautical miles.
+  - flight_hours INTEGER: Hours flown since the last major overhaul.
+Table flights: One row per flight on the timetable.
+  - flight_id INTEGER (primary key)
+  - origin_id INTEGER: Departure airport.
+  - dest_id INTEGER: Planned arrival airport.
+  - aircraft_id INTEGER: Assigned aircraft.
+  - departs_at TEXT: Scheduled departure in UTC, as YYYY-MM-DD HH:MM.
+  - status INTEGER: Outcome: 1 = landed as planned, 2 = cancelled, 3 = diverted.
+  - arr_delta INTEGER: Scheduled minus actual arrival in minutes; positive means early.
+  - dep_delay INTEGER: Minutes the departure ran behind schedule; negative means early.
+Table passengers: One row per registered passenger.
+  - passenger_id INTEGER (primary key): Customer number.
+  - name TEXT: Passenger full name.
+  - birth_year INTEGER: Year of birth.
+  - tier INTEGER: Level: 0 = none now, 1 = silver, 2 = platinum, 3 = gold.
+  - member_since TEXT: Date of first joining the loyalty programme.
+Table bookings: One row per ticket sold.
+  - booking_id INTEGER (primary key): Ticket reference.
+  - passenger_id INTEGER: Ticket holder.
+  - flight_id INTEGER
+  - cabin INTEGER
+  - channel INTEGER: Sales channel: 1 web, 2 app, 3 travel agency, 4 call centre.
+  - booked_on TEXT: Date the ticket was bought.
+Foreign keys: flights.origin_id -> airports.airport_id, flights.dest_id -> airports.airport_id, flights.aircraft_id -> aircraft.aircraft_id, bookings.passenger_id -> passengers.passenger_id, bookings.flight_id -> flights.flight_id
+Sample rows (first 3 per table):
+  airports(airport_id, city, handling): (1, 'Lisbon', 1); (2, 'Porto', 3); (3, 'Madrid', 2)
+  aircraft(aircraft_id, tail, seats, max_range, flight_hours): (1, 'CS-TNA', 174, 3100, 3850); (2, 'CS-TNB', 200, 3800, 4610); (3, 'CS-TNC', 174, 3100, 1940)
+  flights(flight_id, origin_id, dest_id, aircraft_id, departs_at, status, arr_delta, dep_delay): (1, 1, 3, 1, '2027-01-05 06:30', 1, -12, 9); (2, 1, 7, 5, '2027-01-08 10:15', 1, 14, 11); (3, 7, 1, 8, '2027-01-15 21:40', 1, 6, 0)
+  passengers(passenger_id, name, birth_year, tier, member_since): (1, 'Marta Ferreira', 1984, 1, '2015-03-10'); (2, 'Daniel Okafor', 1991, 0, '2008-04-02'); (3, 'Helga Brandt', 1958, 3, '2019-07-22')
+  bookings(booking_id, passenger_id, flight_id, cabin, channel, booked_on): (1, 1, 1, 1, 1, '2026-12-02'); (2, 6, 1, 1, 2, '2026-12-15'); (3, 2, 2, 1, 1, '2026-12-30')
+Business terms:
+  - Wave One departure: A flight scheduled to leave before 08:00 UTC.
+  - Zenith guest: A passenger holding gold or platinum loyalty status.
+  - Albatross jet: An aircraft with more than 250 seats.
+Question: In euros, what have passengers paid to travel on an Albatross jet?
+
+=== ITEM n0130 ===
+Database: sports_shop (online sports equipment shop)
+Table customers: One row per registered shopper.
+  - customer_id INTEGER (primary key): Unique shopper identifier.
+  - city TEXT: City where the shopper lives.
+  - tier INTEGER
+Table products: One row per item in the catalog.
+  - product_id INTEGER (primary key): Unique product identifier.
+  - product_name TEXT: Product name as shown to shoppers.
+  - sport TEXT
+  - line_code INTEGER: Product line code: 41 = performance line, 17 = classic line, 63 = starter line.
+  - unit_price REAL: Price of one unit in US dollars.
+Table orders: One row per order placed by a shopper.
+  - order_id INTEGER (primary key): Unique order identifier.
+  - customer_id INTEGER: Shopper who placed the order.
+  - order_status INTEGER: Order state code: 7 = paid, 14 = shipped, 21 = refunded.
+  - placed_on TEXT
+Table order_items: One row per product line within an order.
+  - item_id INTEGER (primary key): Unique order line identifier.
+  - order_id INTEGER: Order this line belongs to.
+  - product_id INTEGER: Product bought on this line.
+  - quantity INTEGER: Number of units of the product on this line.
+Table reviews: One row per product review written by a shopper.
+  - review_id INTEGER (primary key)
+  - product_id INTEGER: Product being reviewed.
+  - customer_id INTEGER: Shopper who wrote the review.
+  - stars INTEGER: Star rating from 1 to 5 given by the reviewer.
+  - review_state INTEGER: Moderation state: 5 = pending, 8 = visible to shoppers, 3 = hidden.
+Foreign keys: orders.customer_id -> customers.customer_id, order_items.order_id -> orders.order_id, order_items.product_id -> products.product_id, reviews.product_id -> products.product_id, reviews.customer_id -> customers.customer_id
+Sample rows (first 3 per table):
+  customers(customer_id, city, tier): (1, 'Haifa', 4); (2, 'Jerusalem', 4); (3, 'Tel Aviv', 2)
+  products(product_id, product_name, sport, line_code, unit_price): (1, 'Trail Runner 2 shoes', 'running', 41, 129.0); (2, 'Carbon Road Helmet', 'cycling', 41, 189.0); (3, 'Mat Lite', 'fitness', 17, 24.5)
+  orders(order_id, customer_id, order_status, placed_on): (1, 3, 14, '2026-01-05'); (2, 1, 14, '2026-01-18'); (3, 4, 21, '2026-02-02')
+  order_items(item_id, order_id, product_id, quantity): (1, 1, 1, 1); (2, 1, 3, 2); (3, 2, 2, 1)
+  reviews(review_id, product_id, customer_id, stars, review_state): (1, 1, 3, 5, 8); (2, 1, 1, 4, 3); (3, 3, 3, 2, 3)
+Business terms:
+  - Summit Club member: A customer in the top loyalty level.
+  - Ridge Line product: A product from our performance line.
+  - Trailhead review: A five-star review that passed moderation.
+Question: Which shoppers placed orders in March 2026?
+
+=== ITEM n0131 ===
+Database: newspaper_publisher (regional newspaper publisher)
+Table subscribers: One row per newspaper subscriber.
+  - subscriber_id INTEGER (primary key): Unique subscriber identifier.
+  - full_name TEXT: Subscriber's full name.
+  - town TEXT: Town where the subscriber lives.
+  - route_id INTEGER: Delivery route that serves the subscriber.
+  - plan_code INTEGER: Plan code: 7 = premium, 3 = standard, 5 = weekend only.
+Table routes: One row per delivery route.
+  - route_id INTEGER (primary key): Unique route identifier.
+  - route_name TEXT: Name of the delivery route.
+  - zone_code TEXT: Area code: A = urban core, B = suburban, C = rural.
+  - start_time TEXT: Time the route leaves, 24-hour HH:MM.
+Table editions: One row per printed edition.
+  - edition_id INTEGER (primary key): Unique edition identifier.
+  - edition_title TEXT: Issue number printed on the edition.
+  - edition_type INTEGER: Edition kind: 3 = daily, 8 = weekend, 5 = special.
+  - page_count INTEGER: Number of printed pages in the edition.
+Table deliveries: One row per copy assigned to a subscriber.
+  - delivery_id INTEGER (primary key): Unique delivery identifier.
+  - subscriber_id INTEGER
+  - edition_id INTEGER
+  - status INTEGER: Outcome: 1 = delivered, 2 = missed, 3 = redelivered.
+  - delay_minutes INTEGER: Minutes the delivery ran late, 0 when on time.
+Table advertisements: One row per advertisement placed in an edition.
+  - ad_id INTEGER (primary key): Unique advertisement identifier.
+  - advertiser TEXT
+  - edition_id INTEGER: Edition in which the ad runs.
+  - ad_size INTEGER: Ad format: 6 = full page, 2 = half page, 9 = quarter page.
+  - booked_usd REAL: Agreed price in US dollars for the ad.
+Foreign keys: subscribers.route_id -> routes.route_id, deliveries.subscriber_id -> subscribers.subscriber_id, deliveries.edition_id -> editions.edition_id, advertisements.edition_id -> editions.edition_id
+Sample rows (first 3 per table):
+  subscribers(subscriber_id, full_name, town, route_id, plan_code): (1, 'Dana Levi', 'Haifa', 1, 7); (2, 'Omer Cohen', 'Haifa', 2, 3); (3, 'Lior Ben-David', 'Acre', 3, 7)
+  routes(route_id, route_name, zone_code, start_time): (1, 'Carmel North', 'A', '04:30'); (2, 'Carmel South', 'B', '05:15'); (3, 'Upper Galilee', 'C', '04:45')
+  editions(edition_id, edition_title, edition_type, page_count): (1, 'Issue 101', 3, 24); (2, 'Issue 102', 8, 30); (3, 'Issue 103', 3, 28)
+  deliveries(delivery_id, subscriber_id, edition_id, status, delay_minutes): (1, 1, 1, 2, 0); (2, 2, 1, 2, 0); (3, 3, 2, 1, 25)
+  advertisements(ad_id, advertiser, edition_id, ad_size, booked_usd): (1, 'Carmel Motors', 1, 6, 400.0); (2, 'Bayside Bakery', 1, 9, 300.0); (3, 'Northern Bank', 3, 2, 700.0)
+Business terms:
+  - Dawn Circuit: A delivery route whose start time is before 05:00.
+  - Harbor Sponsor: An advertiser whose total booked amount is above 600 US dollars.
+  - Blue Ribbon Edition: An edition with more than 30 printed pages.
+Question: Which month was our busiest for printing?
+
+=== ITEM n0132 ===
+Database: catering_company (event catering company)
+Table clients: Households and organisations that hire us. A client's business with us is measured in events, not money.
+  - client_id INTEGER (primary key): Client identifier.
+  - client_name TEXT: Short client name.
+  - segment INTEGER: 1 = private household, 2 = corporate, 3 = public body.
+  - town TEXT: Town where the client is based.
+  - account INTEGER: Account state: 1 = current, 2 = lapsed.
+Table events: One row per catering job.
+  - event_id INTEGER (primary key): Event identifier.
+  - client_id INTEGER: Client who booked it.
+  - title TEXT
+  - held_on TEXT: Day the event takes place.
+  - booked_on TEXT
+  - style INTEGER: 1 = plated dinner, 2 = buffet, 3 = cocktail reception.
+  - guests INTEGER: Number of guests catered for.
+  - fee INTEGER: Agreed price in shekels for the entire event.
+Table dishes: Dishes the kitchen offers.
+  - dish_id INTEGER (primary key): Dish identifier.
+  - dish_name TEXT: Name printed on menus.
+  - course INTEGER: 1 = starter, 2 = main, 3 = dessert.
+  - diet INTEGER: Kosher class: 1 = meat, 2 = dairy, 3 = parve.
+  - food_cost INTEGER: Ingredient cost of one portion, in agorot.
+Table menu_items: Dishes chosen for event menus.
+  - event_id INTEGER
+  - dish_id INTEGER: Dish on its menu.
+  - portions INTEGER: Portions of the dish ordered.
+Table staff: People we roster for events.
+  - staff_id INTEGER (primary key): Staff identifier.
+  - staff_name TEXT: Full name.
+  - role INTEGER: 1 = chef, 2 = server, 3 = bartender, 4 = driver.
+  - hourly_pay INTEGER: Wage per hour in shekels.
+Table shifts: Work done by staff at events.
+  - shift_id INTEGER (primary key): Shift identifier.
+  - event_id INTEGER: Event worked.
+  - staff_id INTEGER: Person who worked it.
+Foreign keys: events.client_id -> clients.client_id, menu_items.event_id -> events.event_id, menu_items.dish_id -> dishes.dish_id, shifts.event_id -> events.event_id, shifts.staff_id -> staff.staff_id
+Sample rows (first 3 per table):
+  clients(client_id, client_name, segment, town, account): (1, 'Sela', 2, 'Haifa', 1); (2, 'Narkis', 1, 'Netanya', 2); (3, 'Orbit', 3, 'Haifa', 1)
+  events(event_id, client_id, title, held_on, booked_on, style, guests, fee): (1, 1, 'Spring Gala', '2026-03-12', '2025-11-20', 2, 140, 18000); (2, 4, 'Founders Night', '2026-04-18', '2026-01-15', 1, 240, 64000); (3, 7, 'Rooftop Evening', '2026-05-07', '2025-12-30', 3, 60, 9500)
+  dishes(dish_id, dish_name, course, diet, food_cost): (1, 'Silk Road', 2, 1, 4200); (2, 'Jaffa Dawn', 1, 3, 1100); (3, 'Negev Ember', 3, 2, 1650)
+  menu_items(event_id, dish_id, portions): (2, 1, 160); (2, 2, 210); (2, 3, 190)
+  staff(staff_id, staff_name, role, hourly_pay): (1, 'Yael Peretz', 2, 55); (2, 'Omer Katz', 1, 95); (3, 'Lina Haddad', 2, 60)
+  shifts(shift_id, event_id, staff_id): (1, 2, 1); (2, 2, 2); (3, 2, 3)
+Business terms:
+  - Tier-A event: An event with 200 or more guests.
+  - Iron Apron shift: A shift lasting more than 8 hours.
+  - Saffron Circle client: A client with two or more events.
+Question: How many hours have our bartenders put in altogether?

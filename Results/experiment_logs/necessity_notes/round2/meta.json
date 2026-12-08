@@ -1,0 +1,10 @@
+{
+  "data": "Data/processed/suff_v1.jsonl",
+  "splits": "test,val",
+  "items": 3,
+  "item_sha": {
+    "credit_union:q10:drop_doc": "6eb54692cce04598ca8e51d51b25a926b8b5f6596a59d2ece410cfa57ea5cbe8",
+    "motor_insurance:q05:drop_doc": "f076d2e7b9573afbf51cd0a7293c36306f6a6aa60cc13d83a1382e593c584421",
+    "recruiting:q03:drop_doc": "40448558925dddae804eeda980df0257ee2d92ceb8b0b63bb330e190257e570b"
+  }
+}

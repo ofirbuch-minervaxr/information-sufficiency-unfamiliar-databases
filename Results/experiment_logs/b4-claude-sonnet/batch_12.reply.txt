@@ -1,0 +1,9 @@
+{"jid": "j100", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j101", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j102", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j103", "label": "AMBIGUOUS", "reason": null, "missing": "total of all charges billed on Galil Foods' bookings | only the charges already paid (paid_on filled)"}
+{"jid": "j104", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "meaning of courses.price is not documented"}
+{"jid": "j105", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j106", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j107", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j108", "label": "ANSWERABLE", "reason": null, "missing": ""}

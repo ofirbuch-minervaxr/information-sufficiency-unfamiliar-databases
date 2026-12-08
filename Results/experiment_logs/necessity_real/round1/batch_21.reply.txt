@@ -1,0 +1,1 @@
+n0021 CANNOT: no department column is shown for majors; the major table has only major_name and college, and college is the unit that houses the department, not the department itself.

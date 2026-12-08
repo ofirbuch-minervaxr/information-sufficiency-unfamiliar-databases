@@ -1,0 +1,12 @@
+n0337 CANNOT: the meaning of the outcome codes is not given, so "accepted" claims cannot be identified.
+n0338 CANNOT: there is no field recording whether an order is made to the buyer's measurements.
+n0339 CANNOT: courses have no subject or category field, so "Programming" cannot be identified.
+n0340 CANNOT: the ride_status codes are not defined, so "completed" rides cannot be identified.
+n0341 CANNOT: the flights status codes are not defined, so cancelled flights cannot be identified.
+n0342 CANNOT: students have no city field, only home_country, so residence in Sintra cannot be determined.
+n0343 CANNOT: the unit of the refund column is not stated, so the euro total cannot be computed without guessing.
+n0344 CANNOT: "lost" bookings are not defined, and the clinic schema has no booking-loss field.
+n0345 CANNOT: there is no ingredient cost data, only dish names, courses and diets.
+n0346 CANNOT: the maintenance table has no fault type, so brake-related jobs cannot be identified.
+n0347 CANNOT: the Ridge Line performance line code is not defined; line_code values are shown without labels.
+n0348 CANNOT: there is no payment or paid-state field for visits, only charges.

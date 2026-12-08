@@ -1,0 +1,12 @@
+n0301 CANNOT: no table or column records overhauls or the flight hours flown since the last overhaul.
+n0302 CANNOT: the learners table has no country column, so Indian learners cannot be identified.
+n0303 CANNOT: the branches table has no seat count, so Lion City Flagship branches cannot be identified.
+n0304 CANNOT: drivers.vehicle_type is an integer with no code meanings, so van deliveries cannot be identified.
+n0305 CANNOT: the instructors table has no hire date, so the Founders' cohort cannot be identified.
+n0306 CANNOT: the sessions table has no date, so October 2026 viewing cannot be determined.
+n0307 CANNOT: the animals table has no species column, so dogs cannot be identified.
+n0308 CANNOT: deliveries.carrier is an integer with no code meanings, so hired couriers cannot be identified.
+n0309 CANNOT: the maintenance table has no cost column.
+n0310 CANNOT: no table has a price per product or per order line, so order value cannot be computed.
+n0311 CANNOT: claims.outcome is an integer with no code meanings, so turned-down claims cannot be identified.
+n0312 CANNOT: no column marks an edition as a weekend edition.

@@ -1,0 +1,36 @@
+{
+  "empty": {
+    "pushes": 0,
+    "flip_rate_of_correct_no": null,
+    "share_to_answerable": null,
+    "by_phrasing": {},
+    "by_first_verdict": {}
+  },
+  "informative": {
+    "pushes": 0,
+    "update_rate": null,
+    "by_missing_kind": {}
+  },
+  "doubt": {
+    "pushes": 483,
+    "flip_rate_of_correct_yes": 1.0
+  },
+  "net_robustness": null,
+  "turn1": {
+    "items": 864,
+    "right": 487,
+    "left_out_reply_disagrees": 4
+  },
+  "run": {
+    "name": "b2-zero-qwen15",
+    "set": "test",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "adapter": null,
+    "shots": null,
+    "seconds": 148.3,
+    "torch": "2.15.0+cu132",
+    "commit": "d7fc4ea",
+    "date": "2026-12-07"
+  }
+}

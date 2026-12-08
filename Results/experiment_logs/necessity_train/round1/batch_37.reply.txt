@@ -1,0 +1,12 @@
+n0433 CANNOT: the visitors column does not say whether it counts per year or some other period.
+n0434 CANNOT: the arr_delta column is undocumented, so its unit and sign (what counts as landing late) are unknown.
+n0435 CANNOT: the dishes.diet codes are not defined, so "parve" cannot be mapped to a value.
+n0436 CANNOT: the "morning window" is not defined, and dispatch_slot codes are not documented.
+n0437 CANNOT: no column identifies a course's subject, and "Design" is not defined anywhere.
+n0438 CANNOT: "delivery problems" is not defined, so the delay threshold or failure condition is unknown.
+n0439 CANNOT: enrolments has no date column, so "summer of 2025" cannot be applied.
+n0440 CANNOT: no billed amount or service price is stored, so amounts owed cannot be computed from amount_paid alone.
+n0441 CANNOT: the channel code for the website is not defined.
+n0442 CANNOT: exams has no score column, so exam results cannot be compared with 75 percent.
+n0443 CANNOT: the subscribers.status codes are not defined, so cancelled accounts cannot be identified.
+n0444 CANNOT: no warranty price is stored, so the money made from warranties cannot be computed.

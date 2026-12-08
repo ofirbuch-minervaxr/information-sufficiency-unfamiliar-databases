@@ -1,0 +1,9 @@
+{"jid": "j118", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j119", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j120", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "the term 'order worth' is not defined"}
+{"jid": "j121", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "meaning of loans.kind is not documented"}
+{"jid": "j122", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j123", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j124", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "meaning of policyholders.risk_band is not documented"}
+{"jid": "j125", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "the term 'Harbor Hub' is not defined"}
+{"jid": "j126", "label": "AMBIGUOUS", "reason": null, "missing": "highest job grade in Warehouse (grade 3 manager) | earliest hire date among Warehouse employees (longest tenure)"}

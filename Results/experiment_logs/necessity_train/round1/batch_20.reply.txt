@@ -1,0 +1,12 @@
+n0229 CANNOT: no selling price column; the medicines table has only net_price, the wholesaler's charge
+n0230 CANNOT: no money or fare column on rides, so revenue per car cannot be computed
+n0231 CANNOT: quiz_attempts.kind has no meaning, so "practice quiz" cannot be identified
+n0232 CANNOT: members has no birth date or age field, so age under 16 cannot be determined
+n0233 CANNOT: shifts has hours but no pay rate, so earnings cannot be computed
+n0234 CANNOT: events has no guest count, so Tier-A events cannot be identified
+n0235 CANNOT: no field or code marks visiting lecturers; contract_type is undefined
+n0236 CANNOT: treatments has no price, and amount_paid is money received per visit, not billed per service
+n0237 CANNOT: advertisements has no booked amount column
+n0238 CANNOT: invoices has no charge amount column, only refund, so revenue cannot be computed
+n0239 CANNOT: customers has no loyalty level field, so premium members cannot be identified
+n0240 CANNOT: bookings has no sales channel field, so travel-agency sales cannot be identified

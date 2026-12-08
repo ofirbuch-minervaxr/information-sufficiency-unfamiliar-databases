@@ -1,0 +1,9 @@
+{"jid": "j046", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j047", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j048", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows the date of a delivery attempt"}
+{"jid": "j049", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j050", "label": "AMBIGUOUS", "reason": null, "missing": "largest by seats offered | largest by number of enrolled employees"}
+{"jid": "j051", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j052", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j053", "label": "AMBIGUOUS", "reason": null, "missing": "offers with status 3 (declined) only | offers with status 3 or 4 (declined or rescinded)"}
+{"jid": "j054", "label": "ANSWERABLE", "reason": null, "missing": ""}

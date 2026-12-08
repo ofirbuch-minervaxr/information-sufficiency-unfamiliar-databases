@@ -1,0 +1,9 @@
+{"jid": "j019", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j020", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j021", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows a charge type or category"}
+{"jid": "j022", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j023", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j024", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "meaning of openings.level is not documented"}
+{"jid": "j025", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "meaning of accounts.kind is not documented"}
+{"jid": "j026", "label": "AMBIGUOUS", "reason": null, "missing": "agent with the highest total annual_premium | agent with the most policies sold"}
+{"jid": "j027", "label": "ANSWERABLE", "reason": null, "missing": ""}

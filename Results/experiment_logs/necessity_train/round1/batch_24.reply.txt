@@ -1,0 +1,12 @@
+n0277 CANNOT: the unit of annual_budget is not stated, so it cannot be confirmed as euros.
+n0278 CANNOT: the owners table has no sign-up date, so Founding Friends clients cannot be identified.
+n0279 CANNOT: the schema has no repair lab and no charge amount on claims.
+n0280 CANNOT: the currency of paid is not stated, and "Haifa orders" is ambiguous between ship_city and the customer's city.
+n0281 CANNOT: no field marks an exam as a mock exam.
+n0282 CANNOT: no field records storage conditions, so fridge medicines cannot be identified.
+n0283 CANNOT: no field marks a title as a series.
+n0284 CANNOT: there is no product name column, and no product is named Rye Loaf in the shown data.
+n0285 CANNOT: flights has no date column, so January flights cannot be identified.
+n0286 CANNOT: the currency of fines.amount is not stated, so the value cannot be given in pounds.
+n0287 CANNOT: the staff role codes are not defined, so bartenders cannot be identified.
+n0288 CANNOT: the resolution_state code for the middle severity grade is not defined, so Amber Tickets cannot be identified.

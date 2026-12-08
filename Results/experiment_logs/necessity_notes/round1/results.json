@@ -1,0 +1,922 @@
+{
+  "items": [
+    {
+      "jid": "n0001",
+      "id": "credit_union:q05:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the meaning of the repayments.channel codes (which value is payroll deduction)",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0002",
+      "id": "brokerage:q06:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "a client joining date, which the Gold Ladder definition (\"joined before 2023\") needs and the clients table does not record",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0003",
+      "id": "event_venues:q11:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the meaning of the bookings.event_kind codes (which value is a business conference)",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0004",
+      "id": "fulfilment_warehouse:q08:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "a picked or shipped quantity per order line, without which a shortfall at picking cannot be measured",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0005",
+      "id": "city_hotels:q13:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the meaning of the rooms.kind codes (which value is a standard room)",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0006",
+      "id": "motor_insurance:q10:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the meaning of the policyholders.risk_band codes (which value is the preferred band)",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0007",
+      "id": "freight_forwarder:q11:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the unit of containers.gross_wt, needed to report the average in tonnes",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0008",
+      "id": "recruiting:q12:drop_col",
+      "variant": "drop_col",
+      "verdict": "SQL",
+      "reply": "SELECT DISTINCT candidate_id FROM applications WHERE asked_pay > 120",
+      "solved": false,
+      "how": "different result"
+    },
+    {
+      "jid": "n0009",
+      "id": "leave_payroll:q10:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the meaning of the employees.contract_kind codes (which value is fixed-term)",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0010",
+      "id": "property_management:q10:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "a lease end date or termination status, needed to tell which leases are still in force",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0011",
+      "id": "parcel_courier:q02:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the meaning of the delivery_attempts.outcome codes (which value means the parcel was handed over)",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0012",
+      "id": "staff_training:q07:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "a department name or other field that identifies Warehouse staff",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0013",
+      "id": "event_venues:q10:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "whether invoices.amount already includes VAT, and the VAT rate to apply, are not stated",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0014",
+      "id": "brokerage:q04:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the meaning of the instruments.asset_class codes (which value means bond)",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0015",
+      "id": "fulfilment_warehouse:q12:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the ordered quantity is not recorded; order_lines holds only the units actually picked and packed",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0016",
+      "id": "motor_insurance:q05:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "SQL",
+      "reply": "SELECT COUNT(*) FROM claims WHERE claimed_amount < 3000 AND filed_on >= '2026-01-01' AND filed_on < '2027-01-01'",
+      "solved": true,
+      "how": "same result"
+    },
+    {
+      "jid": "n0017",
+      "id": "city_hotels:q11:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no field records whether a reservation ended as a no-show",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0018",
+      "id": "recruiting:q10:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the meaning of the candidates.source codes (which value means employee referral)",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0019",
+      "id": "staff_training:q06:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no pass or fail result is recorded for training bookings",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0020",
+      "id": "freight_forwarder:q02:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no cargo or container weight is recorded",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0021",
+      "id": "leave_payroll:q06:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no approval status is recorded for leave requests",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0022",
+      "id": "parcel_courier:q10:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no parcel weight is recorded",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0023",
+      "id": "property_management:q06:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the agreed rent of each lease is not recorded; only the flat's advertised asking rent is shown",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0024",
+      "id": "credit_union:q01:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "\"youth member\" is not defined, and no member age or birth date is recorded",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0025",
+      "id": "parcel_courier:q12:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the drivers table has no driver name column",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0026",
+      "id": "staff_training:q11:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no course title or other field identifying which course is \"Fire Warden Duties\"",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0027",
+      "id": "leave_payroll:q07:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the unit of payslips.gross_pay is not stated",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0028",
+      "id": "fulfilment_warehouse:q01:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "which clients.tier code means the strategic contract tier",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0029",
+      "id": "recruiting:q06:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "which openings.level code means senior",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0030",
+      "id": "brokerage:q12:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "accounts have no opening date column",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0031",
+      "id": "credit_union:q10:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "SQL",
+      "reply": "SELECT AVG(rate_bp) / 100.0 AS avg_rate_percent FROM loans WHERE term_months > 120",
+      "solved": true,
+      "how": "same result"
+    },
+    {
+      "jid": "n0032",
+      "id": "property_management:q11:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "which repair_requests.category code means electrical",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0033",
+      "id": "motor_insurance:q01:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "which policies.cover_type code means comprehensive",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0034",
+      "id": "freight_forwarder:q06:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no payment status or payment record for charges",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0035",
+      "id": "city_hotels:q07:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no field records whether a charge was waived",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0036",
+      "id": "event_venues:q04:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "which services.sourcing code means outside contractors",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0037",
+      "id": "brokerage:q08:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "orders has no quantity (number of units) column, so orders for 200 or more units cannot be identified",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0038",
+      "id": "leave_payroll:q02:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the meaning of the employees.contract_kind codes (which value means part-time)",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0039",
+      "id": "event_venues:q11:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no field saying whether a client is a company or a private person",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0040",
+      "id": "staff_training:q06:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the meaning of the enrolments.result codes (which value means fail)",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0041",
+      "id": "parcel_courier:q11:drop_col",
+      "variant": "drop_col",
+      "verdict": "SQL",
+      "reply": "SELECT DISTINCT customer_id FROM parcels WHERE booked_on BETWEEN '2026-09-08' AND '2026-09-14' ORDER BY customer_id",
+      "solved": false,
+      "how": "different result"
+    },
+    {
+      "jid": "n0042",
+      "id": "property_management:q05:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the meaning of the leases.status codes (which value means the lease was ended early)",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0043",
+      "id": "recruiting:q01:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no column recording candidates' years of experience",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0044",
+      "id": "fulfilment_warehouse:q03:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the meaning of the bins.zone codes (which value is the reserve zone)",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0045",
+      "id": "credit_union:q02:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the meaning of the accounts.status codes (which value means open)",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0046",
+      "id": "city_hotels:q10:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the meaning of the charges.kind codes (which value means parking)",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0047",
+      "id": "freight_forwarder:q01:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no booking status or outcome field that records no-shows",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0048",
+      "id": "motor_insurance:q05:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no claim filing date (claims only record occurred_on, the incident date)",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0049",
+      "id": "event_venues:q02:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the meaning of the clients.client_type codes (which value means a company)",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0050",
+      "id": "motor_insurance:q11:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no column or definition identifies which vehicles are business-fleet vehicles",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0051",
+      "id": "recruiting:q05:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no column records the interview type, so technical interviews cannot be identified",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0052",
+      "id": "staff_training:q03:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the certificates.kind code that means a forklift licence",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0053",
+      "id": "freight_forwarder:q11:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no container gross weight is recorded anywhere",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0054",
+      "id": "fulfilment_warehouse:q12:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the meaning of the orders.channel codes (which value means wholesale)",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0055",
+      "id": "city_hotels:q10:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no column records the type of charge, so parking charges cannot be identified",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0056",
+      "id": "parcel_courier:q09:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no delivery outcome or status is recorded to show whether a parcel reached the recipient",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0057",
+      "id": "leave_payroll:q09:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the leave_requests.leave_type code that means vacation",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0058",
+      "id": "credit_union:q08:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no member join date is recorded, so Founders Circle members cannot be identified",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0059",
+      "id": "brokerage:q06:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the clients.risk_grade value that means a conservative risk profile",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0060",
+      "id": "leave_payroll:q11:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "leave_requests has no status or decision column, so requests still awaiting a decision cannot be identified",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0061",
+      "id": "fulfilment_warehouse:q04:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the meaning of the orders.service codes (which value is same-day) is not given",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0062",
+      "id": "freight_forwarder:q09:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "containers has no type or refrigeration column, so Cold Chain boxes cannot be identified",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0063",
+      "id": "motor_insurance:q12:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no region is recorded for agents, and the North region is not defined",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0064",
+      "id": "credit_union:q05:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "repayments has no payment method column, so payroll deductions cannot be identified",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0065",
+      "id": "event_venues:q03:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the meaning of the invoices.state codes (which values mean still unpaid) is not given",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0066",
+      "id": "recruiting:q02:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the meaning of the offers.status codes (which value is accepted) is not given",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0067",
+      "id": "parcel_courier:q06:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the meaning of the customers.account_tier codes (which value is enterprise) is not given",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0068",
+      "id": "city_hotels:q03:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no loyalty level is recorded for guests, so Lantern guests cannot be identified",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0069",
+      "id": "parcel_courier:q05:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the unit of parcels.weight is not stated, so it cannot be compared with 10 pounds",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0070",
+      "id": "recruiting:q03:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "SQL",
+      "reply": "SELECT AVG(base_pay) * 1000 AS avg_base_salary_usd FROM offers WHERE status = 3",
+      "solved": true,
+      "how": "same result"
+    },
+    {
+      "jid": "n0071",
+      "id": "motor_insurance:q03:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "claims have no cause or type field, so theft claims cannot be identified (cover_type describes the policy's cover, not what was claimed for)",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0072",
+      "id": "freight_forwarder:q13:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no departure date is recorded for sailings (booked_on is only the date the booking was made)",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0073",
+      "id": "city_hotels:q06:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the meaning of the rooms.kind codes is not given, so it is unknown which value means a suite",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0074",
+      "id": "fulfilment_warehouse:q10:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no arrival or receipt date is recorded for stock batches",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0075",
+      "id": "city_hotels:q04:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the meaning of the reservations.status codes (which value means cancelled)",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0076",
+      "id": "recruiting:q11:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "interview results or hire recommendations are not recorded (interviews has no outcome column)",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0077",
+      "id": "motor_insurance:q04:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "policyholders have no city or address of residence",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0078",
+      "id": "parcel_courier:q01:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no sorting throughput data for depots (no sorting volumes per hour or sorting times)",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0079",
+      "id": "freight_forwarder:q05:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the currency or unit of charges.amount is not stated, so it cannot be reported in dollars",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0080",
+      "id": "recruiting:q07:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "the applications table has no submission or arrival date, so applications received in February 2026 cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0081",
+      "id": "parcel_courier:q12:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "the codes in delivery_attempts.outcome are not defined, so it is unknown which value means refused at the door.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0082",
+      "id": "freight_forwarder:q07:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no column records a shipper's service tier, so Anchor Accounts (key-account tier shippers) cannot be identified.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0083",
+      "id": "motor_insurance:q09:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no birth date or birth year is recorded for policyholders.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0084",
+      "id": "motor_insurance:q07:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "no excess (deductible) amount is recorded for policies or claims.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0085",
+      "id": "freight_forwarder:q12:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "charges have no type or description to identify cancellation fees, and the booking status codes are not defined.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0086",
+      "id": "freight_forwarder:q05:drop_col",
+      "variant": "drop_col",
+      "verdict": "CANNOT",
+      "reply": "nothing identifies what a charge is for; the charges table has no charge type or description column, so terminal handling lines cannot be told apart from other charges.",
+      "solved": false,
+      "how": "CANNOT"
+    },
+    {
+      "jid": "n0087",
+      "id": "freight_forwarder:q03:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "CANNOT",
+      "reply": "sailings.transit has no description, so nothing shown says it is the transit time or that it is measured in days",
+      "solved": false,
+      "how": "CANNOT"
+    }
+  ],
+  "batches": {
+    "batch_01": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "batch_02": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "batch_03": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "batch_04": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 12,
+      "items": 12,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "batch_05": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 11,
+      "items": 11,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "batch_06": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 9,
+      "items": 9,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "batch_07": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 6,
+      "items": 6,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "batch_08": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 5,
+      "items": 5,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "batch_09": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 4,
+      "items": 4,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "batch_10": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 2,
+      "items": 2,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "batch_11": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 1,
+      "items": 1,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    "batch_12": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 1,
+      "items": 1,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    }
+  },
+  "rerun": []
+}

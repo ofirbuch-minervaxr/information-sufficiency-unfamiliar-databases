@@ -1,0 +1,12 @@
+n0025 CANNOT: books has no author column, so titles cannot be grouped by author.
+n0026 CANNOT: teachers has no employment-type column, so freelancers cannot be identified.
+n0027 CANNOT: "lapsed client" is not defined in the schema or business terms.
+n0028 CANNOT: invoices has no amount-paid column, and the meaning of the state codes is not given.
+n0029 CANNOT: lead_time has no stated unit, so "within a week" cannot be checked, and rating is not a delivery-time measure.
+n0030 CANNOT: bikes has no electric flag and the schema does not say which bikes are electric.
+n0031 CANNOT: net_price is not defined as the cost to buy in, and the schema does not give its units.
+n0032 CANNOT: orders has no price column, and list_price is not confirmed as the amount owed on each order.
+n0033 CANNOT: returns has no reason field, so faulty returns cannot be separated from other returns.
+n0034 CANNOT: subscribers has no name column, so people cannot be named.
+n0035 CANNOT: reliability is not defined, and no delivery outcome or failure field exists.
+n0036 CANNOT: no staff or ground-handling data exists in the schema.

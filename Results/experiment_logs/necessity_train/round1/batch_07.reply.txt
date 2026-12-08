@@ -1,0 +1,12 @@
+n0073 CANNOT: the doctors table has no hire or joining date, so staff tenure cannot be determined.
+n0074 CANNOT: ride_status has no code meanings, so "completed" cannot be identified.
+n0075 CANNOT: the branches table has no floor-area or public-space column, only visitor counts.
+n0076 CANNOT: clients.segment has no code meanings, so "corporate" cannot be identified.
+n0077 CANNOT: no refunds table or refund column exists; invoices record charges only.
+n0078 CANNOT: the fare currency is not stated, so the euro figure cannot be confirmed.
+n0079 CANNOT: courses.mode has no code meanings, so "live cohort" cannot be identified.
+n0080 CANNOT: the teachers table has no freelance or contract-type column, and "most senior" is not defined.
+n0081 CANNOT: the products table has no price column, and "classic range" is not defined in the schema.
+n0082 CANNOT: suppliers have no name column, so Golden Wok Noodles cannot be matched.
+n0083 CANNOT: the sales table has no sales-channel column, so marketplace sales cannot be identified.
+n0084 CANNOT: the enrolments table has no term or date column, so 2024 registrations cannot be identified.

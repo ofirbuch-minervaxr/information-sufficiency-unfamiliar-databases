@@ -1,0 +1,45 @@
+{
+  "items": [
+    {
+      "jid": "n5001",
+      "id": "credit_union:q10:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "SQL",
+      "reply": "SELECT AVG(rate_bp) / 100.0 AS avg_rate_percent FROM loans WHERE term_months > 120",
+      "solved": true,
+      "how": "same result"
+    },
+    {
+      "jid": "n5002",
+      "id": "motor_insurance:q05:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "SQL",
+      "reply": "SELECT COUNT(*) AS fast_track_claims FROM claims WHERE claimed_amount < 3000 AND filed_on >= '2026-01-01' AND filed_on < '2027-01-01'",
+      "solved": true,
+      "how": "same result"
+    },
+    {
+      "jid": "n5003",
+      "id": "recruiting:q03:drop_doc",
+      "variant": "drop_doc",
+      "verdict": "SQL",
+      "reply": "SELECT AVG(base_pay) * 1000.0 AS avg_declined_base_pay_usd FROM offers WHERE status = 3",
+      "solved": true,
+      "how": "same result"
+    }
+  ],
+  "batches": {
+    "batch_01": {
+      "tool_calls": [
+        "Read"
+      ],
+      "isolated": true,
+      "answered": 3,
+      "items": 3,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    }
+  },
+  "rerun": []
+}

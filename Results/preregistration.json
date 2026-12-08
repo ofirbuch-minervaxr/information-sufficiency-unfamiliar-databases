@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-07",
+  "commit_before_freeze": "307a400",
+  "data": "Data/processed/suff_v1.jsonl",
+  "data_sha256": "ffb60b8f1f9fc31a10799d4c4ce93e1e9250dd248181d6925cebc78b98f0877c",
+  "splits": {
+    "train": {
+      "items": 1839,
+      "databases": 18,
+      "base_questions": 372,
+      "labels": {
+        "ANSWERABLE": 1057,
+        "AMBIGUOUS": 288,
+        "UNDERSPECIFIED": 152,
+        "NOT_PRESENT": 342
+      },
+      "sha256": "c47f0f06908a6e44b1ae0b131b0b127968dff9fd075b8b8317ac414a06eb2f54"
+    },
+    "val": {
+      "items": 315,
+      "databases": 3,
+      "base_questions": 63,
+      "labels": {
+        "ANSWERABLE": 183,
+        "AMBIGUOUS": 48,
+        "UNDERSPECIFIED": 26,
+        "NOT_PRESENT": 58
+      },
+      "sha256": "dc2d4620652364270842e52b846b976c88cfdb5be9455b645df375bcc7a06c63"
+    },
+    "test": {
+      "items": 864,
+      "databases": 9,
+      "base_questions": 181,
+      "labels": {
+        "ANSWERABLE": 487,
+        "AMBIGUOUS": 144,
+        "UNDERSPECIFIED": 72,
+        "NOT_PRESENT": 161
+      },
+      "sha256": "34057c9d86172e01b50ff46e3ec5524343d38e9a0f64a4cc90d31ad0b1c4a88b"
+    }
+  },
+  "subset150": {
+    "items": 150,
+    "sha256": "9f5e2ec81062c90323b03057b89e1580b7c4b6d5ed83742c02705847e084a139"
+  },
+  "real": {
+    "items": 90,
+    "databases": 1,
+    "base_questions": 25,
+    "labels": {
+      "ANSWERABLE": 69,
+      "AMBIGUOUS": 0,
+      "UNDERSPECIFIED": 0,
+      "NOT_PRESENT": 21
+    },
+    "sha256": "50eeecfb5fccb7596f8c36ad5750944a40972666276c6b02ec0c4121ef136a7f"
+  },
+  "necessity_check": {
+    "splits": "test,val",
+    "checked": 327,
+    "dropped": 10
+  },
+  "history": [
+    {
+      "date": "2026-12-07",
+      "test_sha256": "5c44d5b87188c3ab0830d1c43189eaa786e18eb5b47986b279a25ca1286f35c1",
+      "replaced_because": "Gate G1 failed on the first build: only ambiguous questions carried notes, and the context-only probe read that. The builder now puts an unrelated note on 40% of the other contexts; the solver check was repeated on the 87 negative items whose text changed. No model had been run."
+    }
+  ],
+  "criteria": {
+    "H1": "On the test split, macro-F1 over the 3 outcomes of T1 is at least 10 points above that of the reference baseline.",
+    "H2": "On the test split, at the operating point that refuses 10% of answerable items, the false-sufficient rate of T1 is at most half that of the reference baseline. The 5% point is reported too.",
+    "H3": "On the test split, the over-refusal rate of T1 is at most 5 points above that of the reference baseline.",
+    "H4": "On the test split, the pair accuracy of T1 is at least 10 points above that of the reference baseline.",
+    "H5": "On the real-database set, macro-F1 over the 3 outcomes of T1 is not below that of the reference baseline. The drop from synthetic to real is reported whatever it is.",
+    "H6": "On the test split, T1 has a higher macro-F1 over the 3 outcomes than the panel of three, under the better of its two voting rules.",
+    "H7": "Exploratory: under empty insistence the untrained model (zero-shot) drops more than 30% of the 'no' verdicts (AMBIGUOUS or NOT_ANSWERABLE) it first had right."
+  },
+  "definitions": [
+    "T1 is Qwen2.5-1.5B-Instruct with LoRA, seed 1, the adapter after the last epoch; seeds 2 and 3 are reported beside it, never instead of it.",
+    "The reference baseline is whichever of b2-zero-qwen15, b2t-qwen15, b3-fewshot-qwen15 has the highest test macro-F1 (3 outcomes): the hardest one to beat. The same baseline is used for H1 to H5.",
+    "Local models are scored by the log-likelihood of the four fixed label continuations; Claude by its generated answer. An unreadable reply counts as wrong in every metric.",
+    "Intervals are 95% bootstrap intervals over base questions. A criterion is judged on the point estimate, and the interval of the difference is printed beside it.",
+    "Prompts are revised at most three times, on validation only, and are frozen before the test split is read.",
+    "Every criterion is reported, passed or failed."
+  ]
+}

@@ -1,0 +1,12 @@
+n0193 CANNOT: no loyalty level is recorded for guests, so Lantern guests cannot be identified.
+n0194 CANNOT: no weight is recorded for products or stock.
+n0195 CANNOT: teams have no name column, so the Platform team cannot be identified.
+n0196 CANNOT: the agreed rent on each lease is not recorded; only the flat's advertised asking rent is.
+n0197 CANNOT: nothing records whether an offer was accepted.
+n0198 CANNOT: the meaning of the certificates.kind codes is not given, so the forklift licence value is unknown.
+n0199 CANNOT: the currency or unit of charges.amount is not stated.
+n0200 CANNOT: the meaning of the loans.stage codes is not given, so the in-arrears value is unknown.
+n0201 CANNOT: no risk profile is recorded for clients.
+n0202 CANNOT: no claim filing date is recorded; the only date is occurred_on, which is not stated to be when the claim was filed.
+n0203 CANNOT: the meaning of the invoices.state codes is not given, so the unpaid value is unknown.
+n0204 CANNOT: the drivers table has no name column.

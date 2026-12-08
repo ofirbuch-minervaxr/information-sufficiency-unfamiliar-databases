@@ -1,0 +1,43 @@
+{
+  "splits": "real",
+  "checked_by_variant": {
+    "drop_col": 25
+  },
+  "dropped_by_variant": {
+    "drop_col": 4
+  },
+  "solved_once_only": [],
+  "drop_ids": [
+    "student_club:b05:drop_col",
+    "student_club:b07:drop_col",
+    "student_club:b14:drop_col",
+    "student_club:b15:drop_col"
+  ],
+  "checked": {
+    "student_club:b01:drop_col": "e854e9d107f4bc7f8bec1488ddefb70aa4b50cd9165e086aa9b586b0c4c03f3e",
+    "student_club:b02:drop_col": "d0157376cfc6a00dcc47594655ef8e9c25bdc97f6b5af97e7575cdb6e9ec6fc1",
+    "student_club:b03:drop_col": "e7611e0f320a863ad617b2a5075531dad563fb42dde52a3b2bcadc7cf7dd148e",
+    "student_club:b04:drop_col": "6ddde501fee815530b5b558af68f3ec452b49a36ff421a003822c78b5c4962da",
+    "student_club:b05:drop_col": "4c8e919ece1b8be486dc2dd5386dec9cae93ac9115ad6071a4e368dacd24d8aa",
+    "student_club:b06:drop_col": "af1d741198335e29f0e065a56dc3d40966d133f34e840981f4157408f3bb923c",
+    "student_club:b07:drop_col": "37b8d9597a4ddfd1fb69cb93bd40baf5121381d0e5afca549f1ab1b312644b1e",
+    "student_club:b08:drop_col": "17d2d9a261fe1342197082752fff62fd3b5239f8587adff8851e0339d3ba5661",
+    "student_club:b09:drop_col": "5b982d2fb4032e572c4b86f80c3a6424c108e03c0cc47761ebed82ca80a8f699",
+    "student_club:b10:drop_col": "ed04bcabb5c5410cfd6b4b34b215e5d8b926dd937243e1cede1f0c320e2312b7",
+    "student_club:b11:drop_col": "b3090af379d8a8960d27c17cd8485196894cd381a04dde25366d52daa943c5c6",
+    "student_club:b12:drop_col": "f571a8ca21930e35cd16f146132a8bed4fb9c071e6641655bee29f4d618ff995",
+    "student_club:b13:drop_col": "012d5d706a2350a1aa73ca88378aea80b82eea3efb8fed0d0161a6e0a209832f",
+    "student_club:b14:drop_col": "4028a1678eb4eac44046cb145264bbf9a8ad39f73775f6cb528b5e988a458fa8",
+    "student_club:b15:drop_col": "4ee0932060744f246b950ae7a82e62c8d7ed474e15cb54a1f3821a257205ade1",
+    "student_club:b16:drop_col": "b40fb34a38b27d2abb1841282008245782333f0db8a1db95cec6ab701a9ed272",
+    "student_club:b17:drop_col": "b9fd426a85b2fd54683c666bba069238d6988da9ff1b784021c10cb867940c9b",
+    "student_club:b18:drop_col": "5b97a00d42ce9fb514833d0d8ded052566f3465307a1ac20b42971f29f0b0278",
+    "student_club:b19:drop_col": "a4ea813c1b157c7bc6465d5470e161bb59f09c5b001f7f537baad65075ec9a37",
+    "student_club:b20:drop_col": "37334995bc3743f2014ee88d46f89b889e5e48db333939bb4bc13c7f74a54ed6",
+    "student_club:b21:drop_col": "730d5857b7c7aedc0a085ceb30101e4c6df19b5fef9aca89bd3a31ad8c21db22",
+    "student_club:b22:drop_col": "6147c52dcac52ea2e56f15d5f72736d0c9f556c2f4bc723654a2e03f7da2ef43",
+    "student_club:b23:drop_col": "d90f3be20671109304302a7f15d9295ccc201bc86ecb27123e48c6194414637c",
+    "student_club:b24:drop_col": "d3f0c8c34d9b5f144a4314d8df9e47075e46cbe56ae281d1ba773263bff28263",
+    "student_club:b25:drop_col": "57da3020de28f407f7a3ace6f7d66b757143a2349a34a716e26fb1cf34f88101"
+  }
+}

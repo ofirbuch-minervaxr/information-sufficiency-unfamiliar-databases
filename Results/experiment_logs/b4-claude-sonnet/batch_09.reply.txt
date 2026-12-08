@@ -1,0 +1,9 @@
+{"jid": "j073", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j074", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j075", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j076", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j077", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j078", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j079", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j080", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j081", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows which clients are on the strategic contract tier"}

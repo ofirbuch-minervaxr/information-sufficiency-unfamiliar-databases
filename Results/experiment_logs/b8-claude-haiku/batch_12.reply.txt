@@ -1,0 +1,9 @@
+{"jid": "j100", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j101", "label": "AMBIGUOUS", "reason": null, "missing": "weight of parcels Gil Amar attempted on his rounds (any outcome) | weight of parcels he delivered (outcome = 1)"}
+{"jid": "j102", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j103", "label": "AMBIGUOUS", "reason": null, "missing": "all charges billed to Galil Foods' bookings | only charges settled by Galil Foods (paid_on set)"}
+{"jid": "j104", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "meaning of courses.price is not documented"}
+{"jid": "j105", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j106", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j107", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j108", "label": "ANSWERABLE", "reason": null, "missing": ""}

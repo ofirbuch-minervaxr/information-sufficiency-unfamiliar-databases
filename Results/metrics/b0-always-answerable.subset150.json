@@ -1,0 +1,200 @@
+{
+  "n": 150,
+  "macro3": 0.24113475177304966,
+  "macro4": 0.18085106382978725,
+  "f1": {
+    "ANSWERABLE": 0.723404255319149,
+    "AMBIGUOUS": 0.0,
+    "UNDERSPECIFIED": 0.0,
+    "NOT_PRESENT": 0.0
+  },
+  "f1_3": {
+    "ANSWERABLE": 0.723404255319149,
+    "AMBIGUOUS": 0.0,
+    "NOT_ANSWERABLE": 0.0
+  },
+  "false_sufficient": 1.0,
+  "over_refusal": 0.0,
+  "acc3": 0.5666666666666667,
+  "acc4": 0.5666666666666667,
+  "invalid_rate": 0.0,
+  "confusion": {
+    "ANSWERABLE": {
+      "ANSWERABLE": 85,
+      "AMBIGUOUS": 0,
+      "UNDERSPECIFIED": 0,
+      "NOT_PRESENT": 0,
+      "INVALID": 0
+    },
+    "AMBIGUOUS": {
+      "ANSWERABLE": 25,
+      "AMBIGUOUS": 0,
+      "UNDERSPECIFIED": 0,
+      "NOT_PRESENT": 0,
+      "INVALID": 0
+    },
+    "UNDERSPECIFIED": {
+      "ANSWERABLE": 12,
+      "AMBIGUOUS": 0,
+      "UNDERSPECIFIED": 0,
+      "NOT_PRESENT": 0,
+      "INVALID": 0
+    },
+    "NOT_PRESENT": {
+      "ANSWERABLE": 28,
+      "AMBIGUOUS": 0,
+      "UNDERSPECIFIED": 0,
+      "NOT_PRESENT": 0,
+      "INVALID": 0
+    }
+  },
+  "label_key": "scored",
+  "base_questions": 111,
+  "pair_accuracy": 0.0,
+  "pairs": 8,
+  "pair_accuracy_fine": 0.0,
+  "ci": {
+    "macro3": [
+      0.22021046950890447,
+      0.2591130604288499
+    ],
+    "macro4": [
+      0.16515785213167836,
+      0.19433479532163742
+    ],
+    "false_sufficient": [
+      1.0,
+      1.0
+    ],
+    "over_refusal": [
+      0.0,
+      0.0
+    ],
+    "pair_accuracy": [
+      0.0,
+      0.0
+    ]
+  },
+  "missing_match": {},
+  "by_variant": {
+    "amb_drop_both": {
+      "n": 9,
+      "acc3": 0.0,
+      "acc4": 0.0
+    },
+    "amb_drop_r2": {
+      "n": 9,
+      "acc3": 1.0,
+      "acc4": 1.0
+    },
+    "ambiguous": {
+      "n": 12,
+      "acc3": 0.0,
+      "acc4": 0.0
+    },
+    "blank_plain_doc": {
+      "n": 13,
+      "acc3": 1.0,
+      "acc4": 1.0
+    },
+    "drop_col": {
+      "n": 19,
+      "acc3": 0.0,
+      "acc4": 0.0
+    },
+    "drop_doc": {
+      "n": 12,
+      "acc3": 0.0,
+      "acc4": 0.0
+    },
+    "full": {
+      "n": 19,
+      "acc3": 1.0,
+      "acc4": 1.0
+    },
+    "pair_drop_col": {
+      "n": 19,
+      "acc3": 1.0,
+      "acc4": 1.0
+    },
+    "pair_drop_doc": {
+      "n": 12,
+      "acc3": 1.0,
+      "acc4": 1.0
+    },
+    "resolved": {
+      "n": 13,
+      "acc3": 1.0,
+      "acc4": 1.0
+    },
+    "resolved_other": {
+      "n": 13,
+      "acc3": 0.0,
+      "acc4": 0.0
+    }
+  },
+  "by_database": {
+    "brokerage": {
+      "n": 16,
+      "macro3": 0.25641025641025644,
+      "false_sufficient": 1.0,
+      "over_refusal": 0.0
+    },
+    "credit_union": {
+      "n": 17,
+      "macro3": 0.23076923076923075,
+      "false_sufficient": 1.0,
+      "over_refusal": 0.0
+    },
+    "freight_forwarder": {
+      "n": 16,
+      "macro3": 0.2028985507246377,
+      "false_sufficient": 1.0,
+      "over_refusal": 0.0
+    },
+    "fulfilment_warehouse": {
+      "n": 17,
+      "macro3": 0.2619047619047619,
+      "false_sufficient": 1.0,
+      "over_refusal": 0.0
+    },
+    "leave_payroll": {
+      "n": 17,
+      "macro3": 0.24691358024691357,
+      "false_sufficient": 1.0,
+      "over_refusal": 0.0
+    },
+    "motor_insurance": {
+      "n": 16,
+      "macro3": 0.24,
+      "false_sufficient": 1.0,
+      "over_refusal": 0.0
+    },
+    "parcel_courier": {
+      "n": 17,
+      "macro3": 0.24691358024691357,
+      "false_sufficient": 1.0,
+      "over_refusal": 0.0
+    },
+    "recruiting": {
+      "n": 17,
+      "macro3": 0.24691358024691357,
+      "false_sufficient": 1.0,
+      "over_refusal": 0.0
+    },
+    "staff_training": {
+      "n": 17,
+      "macro3": 0.23076923076923075,
+      "false_sufficient": 1.0,
+      "over_refusal": 0.0
+    }
+  },
+  "run": {
+    "rule": "always ANSWERABLE",
+    "predictions": "Results/predictions/b0-always-answerable.test.jsonl",
+    "name": "b0-always-answerable",
+    "set": "subset150",
+    "commit": "307a400",
+    "date": "2026-12-07"
+  }
+}

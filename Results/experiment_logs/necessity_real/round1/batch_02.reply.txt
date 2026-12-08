@@ -1,0 +1,1 @@
+n0002 CANNOT: nothing shown says which college a major belongs to. The major table has only major_name and department, so "College of Agriculture and Applied Sciences" cannot be matched without guessing.

@@ -1,0 +1,12 @@
+n0121 CANNOT: no column or business term defining a preferred risk band (only "Red File", the highest-risk band, is named, and no risk band is stored)
+n0122 CANNOT: branches have no city or location column
+n0123 CANNOT: payslips record no overtime hours
+n0124 CANNOT: the meaning of the accounts.kind codes (which value is a margin account)
+n0125 CANNOT: the meaning of the repair_requests.stage codes (which value means waiting for parts)
+n0126 CANNOT: orders have no date column, so April 2026 orders cannot be identified
+n0127 SQL: SELECT d.dept_id, d.site, COUNT(a.application_id) AS application_count FROM departments d LEFT JOIN openings o ON o.dept_id = d.dept_id LEFT JOIN applications a ON a.opening_id = o.opening_id GROUP BY d.dept_id, d.site ORDER BY application_count DESC;
+n0128 CANNOT: courses have no subject area column, so workplace safety courses cannot be identified
+n0129 CANNOT: charges have no type or description column to identify parking charges
+n0130 CANNOT: no delivery outcome or status is recorded for parcels or delivery attempts
+n0131 CANNOT: shippers have no country or location column
+n0132 CANNOT: bookings have no event date (only the date the reservation was made), and the measure for "busiest" is not defined

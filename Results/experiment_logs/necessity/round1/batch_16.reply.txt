@@ -1,0 +1,12 @@
+n0181 CANNOT: no excess (deductible) amount is recorded for policies or anywhere else.
+n0182 CANNOT: courses have no name or title column, so the Fire Warden Duties course cannot be identified.
+n0183 CANNOT: no exchange or listing venue is recorded for instruments.
+n0184 CANNOT: the meanings of the clients.client_type codes are not given, so the code for a company is unknown.
+n0185 CANNOT: the meanings of the delivery_attempts.outcome codes are not given, so the code for a successful delivery is unknown.
+n0186 CANNOT: "youth member" is not defined and no member age or birth date is recorded (holding a youth saver account is not stated to make someone a youth member).
+n0187 CANNOT: no recruiting channel or source is recorded for candidates or applications.
+n0188 CANNOT: stock batches have no quantity column, so the units held in each bin are unknown.
+n0189 CANNOT: reservations have no status or cancellation field.
+n0190 CANNOT: no payment status, payment date or payments table exists for charges.
+n0191 CANNOT: no city or location is recorded for teams or employees.
+n0192 CANNOT: buildings have no name column, so Linden House cannot be identified.

@@ -1,0 +1,15 @@
+{
+  "counts": {
+    "t1-seed1": {
+      "second_reading": 13,
+      "removed_column": 7,
+      "unwritten_unit": 3,
+      "ruled_out_reading": 7,
+      "refuses_shown": 10
+    },
+    "b3-fewshot-qwen15": {
+      "says_yes_to_all": 40
+    }
+  },
+  "human": {}
+}

@@ -1,0 +1,12 @@
+n0289 CANNOT: the device codes are not defined, so there is no way to tell which code means television.
+n0290 CANNOT: departments have no name column, so "Computer Science" cannot be mapped to a dept_id, and "most senior" is undefined (rank_code or hire_year).
+n0291 CANNOT: customers have no loyalty level column, so Summit Club membership cannot be determined.
+n0292 CANNOT: invoices have no insurer or payer column, so private-insurer invoices cannot be identified.
+n0293 CANNOT: bikes have no electric or propulsion attribute.
+n0294 CANNOT: quiz_attempts has no date column, so "during 2026" cannot be applied to quiz attempts.
+n0295 CANNOT: no column gives what a buffet is charged; dishes only have food_cost and events have no price.
+n0296 CANNOT: the edition_type code for weekend editions is not defined.
+n0297 CANNOT: prescribers have no role or profession column, so nurse prescribers cannot be identified.
+n0298 CANNOT: the members table has no name column, so Priya Nair cannot be linked to any member or fines.
+n0299 CANNOT: courses have no language column (course_name is only a nickname), so Orbit students cannot be identified.
+n0300 CANNOT: the allergens column is an integer with no code list, so shellfish cannot be identified.

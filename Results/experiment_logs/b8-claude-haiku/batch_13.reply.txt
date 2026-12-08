@@ -1,0 +1,9 @@
+{"jid": "j109", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j110", "label": "AMBIGUOUS", "reason": null, "missing": "billed amounts on all charges for Galil Foods' bookings | only charges already settled (paid_on set) on those bookings"}
+{"jid": "j111", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "the term 'approved' is not defined"}
+{"jid": "j112", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows the interest rate of a loan"}
+{"jid": "j113", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "the term 'Fire Warden Duties' is not defined"}
+{"jid": "j114", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j115", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j116", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j117", "label": "ANSWERABLE", "reason": null, "missing": ""}

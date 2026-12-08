@@ -1,0 +1,12 @@
+n0445 CANNOT: no column records visit duration in minutes; visits has only "slots", whose unit is not defined.
+n0446 CANNOT: no zone column exists in any table, so "zone" cannot be mapped.
+n0447 CANNOT: reviews has only a moderation state, with no star rating column, so the average rating cannot be computed.
+n0448 CANNOT: routes has no start time column, so Dawn Circuit routes cannot be identified.
+n0449 CANNOT: no column records whether a delivery was done by the fitting crew, so White Glove deliveries cannot be identified.
+n0450 CANNOT: medicines has no name column, so "Brisol" cannot be matched to a medicine.
+n0451 CANNOT: term is stored as text codes such as '241' with no mapping to "summer 2025".
+n0452 CANNOT: categories are integer codes with no definition, so children's titles cannot be identified.
+n0453 CANNOT: no column identifies a product as a laptop, and "headache" is not defined.
+n0454 SQL: SELECT * FROM members WHERE plan = 3;
+n0455 CANNOT: order_lines has no quantity column, so servings per order cannot be counted, and "servings" is not defined.
+n0456 CANNOT: fare has no currency stated and no EUR conversion rate is given.

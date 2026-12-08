@@ -1,0 +1,17 @@
+{
+  "split": "train",
+  "solver": "claude-haiku-5-5",
+  "negative_items_checked": 494,
+  "solved_anyway": 1,
+  "share": 0.002,
+  "by_variant_checked": {
+    "amb_drop_both": 114,
+    "drop_col": 228,
+    "drop_doc": 152
+  },
+  "solved_ids": [
+    "sports_shop:a02:amb_drop_both"
+  ],
+  "data_sha256": "ffb60b8f1f9fc31a10799d4c4ce93e1e9250dd248181d6925cebc78b98f0877c",
+  "action": "none: the plan retrains only above 5%; the item stays in the training split"
+}

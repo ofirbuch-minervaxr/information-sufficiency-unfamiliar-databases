@@ -1,0 +1,105 @@
+You are the solver. Each item below is a database description and a question.
+For each item reply with exactly one line:
+<jid> SQL: <one SQLite SELECT>      if the question can be answered from what is shown without guessing any code, unit
+                                    or term
+<jid> CANNOT: <what is missing>     otherwise
+Reply with these lines only, one per item, in order.
+
+=== ITEM n0325 ===
+Database: property_management (residential property management)
+Table buildings: Residential buildings we manage.
+  - building_id INTEGER (primary key): Building identifier.
+  - building_name TEXT: Name of the building.
+  - district TEXT: City district it stands in.
+Table units: Flats within the managed buildings.
+  - unit_id INTEGER (primary key): Flat identifier.
+  - building_id INTEGER: Building the flat is in.
+  - flat_no TEXT: Door label within its building.
+  - floor_area INTEGER: Indoor floor space in square metres.
+  - asking_rent INTEGER: Advertised rent per month, in euros.
+Table tenants: One row per tenant on file.
+  - tenant_id INTEGER (primary key): Tenant identifier.
+  - tenant_name TEXT
+  - contact_mode INTEGER: Notices go by: 1 text message, 2 email, 3 printed letter.
+Table leases: Rental contracts for flats.
+  - lease_id INTEGER (primary key): Lease identifier.
+  - unit_id INTEGER: Flat being let.
+  - tenant_id INTEGER: Tenant who signed.
+  - signed_on TEXT: Date the contract was signed.
+  - starts_on TEXT: Date the tenancy begins.
+  - rent INTEGER: Agreed rent per month, in euros.
+  - status INTEGER: 1 ran its full term, 2 in force, 3 ended early.
+Table repair_requests: Repair problems reported for flats.
+  - request_id INTEGER (primary key): Request identifier.
+  - unit_id INTEGER: Flat needing the repair.
+  - contractor_id INTEGER: Firm given the job.
+  - reported_on TEXT
+  - category INTEGER
+  - urgency INTEGER: 1 routine, 2 within three days, 3 same-day emergency.
+  - stage INTEGER: 1 fixed, 2 visit booked, 3 waiting for parts.
+  - job_price INTEGER: Agreed price for the job, in euros.
+Table contractors: Outside firms that carry out repairs.
+  - contractor_id INTEGER (primary key): Firm identifier.
+  - contractor_name TEXT: Company name.
+  - callout_fee INTEGER: Charge per site visit, in euros.
+Foreign keys: units.building_id -> buildings.building_id, leases.unit_id -> units.unit_id, leases.tenant_id -> tenants.tenant_id, repair_requests.unit_id -> units.unit_id, repair_requests.contractor_id -> contractors.contractor_id
+Sample rows (first 3 per table):
+  buildings(building_id, building_name, district): (1, 'Cedar Court', 'Harbourside'); (2, 'Linden House', 'Riverside'); (3, 'Maple Rise', 'Hillcrest')
+  units(unit_id, building_id, flat_no, floor_area, asking_rent): (1, 3, 'Flat 1A', 48, 940); (2, 2, 'Flat 2C', 71, 1380); (3, 5, 'Flat 3B', 94, 1750)
+  tenants(tenant_id, tenant_name, contact_mode): (1, 'Noa Peretz', 2); (2, 'Daniel Weiss', 1); (3, 'Amira Haddad', 2)
+  leases(lease_id, unit_id, tenant_id, signed_on, starts_on, rent, status): (1, 3, 1, '2022-03-14', '2022-04-01', 1520, 2); (2, 1, 2, '2021-11-02', '2021-12-01', 890, 3); (3, 2, 3, '2023-05-20', '2023-06-01', 1325, 2)
+  repair_requests(request_id, unit_id, contractor_id, reported_on, category, urgency, stage, job_price): (1, 2, 1, '2026-01-12', 1, 3, 1, 120); (2, 4, 2, '2026-01-30', 2, 2, 1, 640); (3, 7, 3, '2026-02-08', 3, 1, 2, 210)
+  contractors(contractor_id, contractor_name, callout_fee): (1, 'Marlow & Sons', 45); (2, 'Brightway Services', 60); (3, 'Kestrel Works', 75)
+Business terms:
+  - Skylark flat: A flat with three or more bedrooms.
+  - Founder lease: A lease signed before 1 January 2023.
+  - Tidewater block: A building in the Docklands or Harbourside district.
+Question: What is the top rent on a two-bedroom flat?
+
+=== ITEM n0326 ===
+Database: city_hotels (small hotel group)
+Table hotels: One row per hotel in the group.
+  - hotel_id INTEGER (primary key): Unique hotel identifier.
+  - hotel_name TEXT: Trading name of the hotel.
+  - city TEXT: City where the hotel stands.
+  - stars INTEGER: Official star classification.
+  - guest_score REAL: Average online review score, out of 10.
+Table rooms: One row per bookable room.
+  - room_id INTEGER (primary key): Unique room identifier.
+  - hotel_id INTEGER: Hotel the room belongs to.
+  - room_no TEXT: Door number within the hotel.
+  - kind INTEGER: Room category: 1 = standard, 2 = deluxe, 3 = suite.
+  - sleeps INTEGER: Largest number of people the room takes.
+  - list_rate REAL: Published price per night in euros.
+  - state TEXT: A = open for booking, B = closed for repairs.
+Table guests: One row per guest profile.
+  - guest_id INTEGER (primary key): Unique guest identifier.
+  - full_name TEXT: Guest's full name.
+  - country TEXT: Home country as a two-letter code.
+  - tier INTEGER: Loyalty level: 1 = none, 2 = Gold, 3 = Silver.
+Table reservations: One row per room reservation.
+  - reservation_id INTEGER (primary key): Unique reservation identifier.
+  - guest_id INTEGER: Guest who holds the reservation.
+  - room_id INTEGER: Room reserved.
+  - booked_on TEXT: Date the reservation was made (YYYY-MM-DD).
+  - check_in TEXT: Arrival date (YYYY-MM-DD).
+  - nights INTEGER: Number of nights reserved.
+  - status INTEGER: Outcome: 1 = cancelled, 2 = stayed, 3 = no-show.
+  - night_rate REAL: Agreed room price per night in euros.
+Table charges: One row per extra charge raised during a stay.
+  - charge_id INTEGER (primary key): Unique charge identifier.
+  - reservation_id INTEGER
+  - kind INTEGER: Extra type: 1 = restaurant, 2 = spa, 3 = parking, 4 = minibar.
+  - amount INTEGER: Value of the charge in euro cents.
+Foreign keys: rooms.hotel_id -> hotels.hotel_id, reservations.guest_id -> guests.guest_id, reservations.room_id -> rooms.room_id, charges.reservation_id -> reservations.reservation_id
+Sample rows (first 3 per table):
+  hotels(hotel_id, hotel_name, city, stars, guest_score): (1, 'Casa Amara', 'Lisbon', 4, 8.9); (2, 'The Linden', 'Porto', 3, 9.4); (3, 'Miradouro House', 'Lisbon', 3, 8.1)
+  rooms(room_id, hotel_id, room_no, kind, sleeps, list_rate, state): (1, 1, '101', 1, 2, 135.0, 'A'); (2, 3, '12', 2, 2, 150.0, 'A'); (3, 1, '102', 1, 2, 125.0, 'A')
+  guests(guest_id, full_name, country, tier): (1, 'Ines Carvalho', 'PT', 1); (2, 'Marta Ruiz', 'ES', 3); (3, 'Oliver Grant', 'GB', 1)
+  reservations(reservation_id, guest_id, room_id, booked_on, check_in, nights, status, night_rate): (1, 3, 1, '2026-01-12', '2026-03-03', 3, 2, 125.0); (2, 2, 3, '2026-01-28', '2026-03-14', 1, 2, 118.0); (3, 5, 6, '2026-02-02', '2026-04-10', 6, 2, 225.0)
+  charges(charge_id, reservation_id, kind, amount): (1, 1, 4, 900); (2, 2, 1, 4600); (3, 2, 4, 1400)
+Business terms:
+  - Harbour Collection: Our hotels located in Lisbon or Porto.
+  - Anchor stay: A completed stay lasting five nights or more.
+  - Lantern guest: A guest holding the highest loyalty level.
+Question: How many euros have guests actually been billed for spa extras, leaving out anything waived?

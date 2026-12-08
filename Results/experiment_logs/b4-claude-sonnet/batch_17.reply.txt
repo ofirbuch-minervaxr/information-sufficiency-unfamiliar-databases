@@ -1,0 +1,6 @@
+{"jid": "j145", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j146", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows candidates' years of experience"}
+{"jid": "j147", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j148", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j149", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j150", "label": "AMBIGUOUS", "reason": null, "missing": "the course with the longest duration (courses.duration) | the course with the lowest pass rate (enrolments.result)"}

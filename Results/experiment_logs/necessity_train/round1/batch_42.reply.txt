@@ -1,0 +1,2 @@
+n0493 CANNOT: the returns table has only a numeric reason code with no legend, so "faulty" cannot be identified without guessing.
+n0494 CANNOT: the vets table has no join date, so "joined the hospital before 2019" cannot be determined.

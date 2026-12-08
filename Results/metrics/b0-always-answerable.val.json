@@ -1,0 +1,164 @@
+{
+  "n": 315,
+  "macro3": 0.24497991967871488,
+  "macro4": 0.18373493975903615,
+  "f1": {
+    "ANSWERABLE": 0.7349397590361446,
+    "AMBIGUOUS": 0.0,
+    "UNDERSPECIFIED": 0.0,
+    "NOT_PRESENT": 0.0
+  },
+  "f1_3": {
+    "ANSWERABLE": 0.7349397590361446,
+    "AMBIGUOUS": 0.0,
+    "NOT_ANSWERABLE": 0.0
+  },
+  "false_sufficient": 1.0,
+  "over_refusal": 0.0,
+  "acc3": 0.580952380952381,
+  "acc4": 0.580952380952381,
+  "invalid_rate": 0.0,
+  "confusion": {
+    "ANSWERABLE": {
+      "ANSWERABLE": 183,
+      "AMBIGUOUS": 0,
+      "UNDERSPECIFIED": 0,
+      "NOT_PRESENT": 0,
+      "INVALID": 0
+    },
+    "AMBIGUOUS": {
+      "ANSWERABLE": 48,
+      "AMBIGUOUS": 0,
+      "UNDERSPECIFIED": 0,
+      "NOT_PRESENT": 0,
+      "INVALID": 0
+    },
+    "UNDERSPECIFIED": {
+      "ANSWERABLE": 26,
+      "AMBIGUOUS": 0,
+      "UNDERSPECIFIED": 0,
+      "NOT_PRESENT": 0,
+      "INVALID": 0
+    },
+    "NOT_PRESENT": {
+      "ANSWERABLE": 58,
+      "AMBIGUOUS": 0,
+      "UNDERSPECIFIED": 0,
+      "NOT_PRESENT": 0,
+      "INVALID": 0
+    }
+  },
+  "label_key": "scored",
+  "base_questions": 63,
+  "pair_accuracy": 0.0,
+  "pairs": 65,
+  "pair_accuracy_fine": 0.0,
+  "ci": {
+    "macro3": [
+      0.23537214885954383,
+      0.25354355222776276
+    ],
+    "macro4": [
+      0.17652911164465787,
+      0.19015766417082205
+    ],
+    "false_sufficient": [
+      1.0,
+      1.0
+    ],
+    "over_refusal": [
+      0.0,
+      0.0
+    ],
+    "pair_accuracy": [
+      0.0,
+      0.0
+    ]
+  },
+  "missing_match": {},
+  "by_variant": {
+    "amb_drop_both": {
+      "n": 19,
+      "acc3": 0.0,
+      "acc4": 0.0
+    },
+    "amb_drop_r2": {
+      "n": 24,
+      "acc3": 1.0,
+      "acc4": 1.0
+    },
+    "ambiguous": {
+      "n": 24,
+      "acc3": 0.0,
+      "acc4": 0.0
+    },
+    "blank_plain_doc": {
+      "n": 31,
+      "acc3": 1.0,
+      "acc4": 1.0
+    },
+    "drop_col": {
+      "n": 39,
+      "acc3": 0.0,
+      "acc4": 0.0
+    },
+    "drop_doc": {
+      "n": 26,
+      "acc3": 0.0,
+      "acc4": 0.0
+    },
+    "full": {
+      "n": 39,
+      "acc3": 1.0,
+      "acc4": 1.0
+    },
+    "pair_drop_col": {
+      "n": 39,
+      "acc3": 1.0,
+      "acc4": 1.0
+    },
+    "pair_drop_doc": {
+      "n": 26,
+      "acc3": 1.0,
+      "acc4": 1.0
+    },
+    "resolved": {
+      "n": 24,
+      "acc3": 1.0,
+      "acc4": 1.0
+    },
+    "resolved_other": {
+      "n": 24,
+      "acc3": 0.0,
+      "acc4": 0.0
+    }
+  },
+  "by_database": {
+    "city_hotels": {
+      "n": 107,
+      "macro3": 0.24206349206349206,
+      "false_sufficient": 1.0,
+      "over_refusal": 0.0
+    },
+    "event_venues": {
+      "n": 103,
+      "macro3": 0.24796747967479674,
+      "false_sufficient": 1.0,
+      "over_refusal": 0.0
+    },
+    "property_management": {
+      "n": 105,
+      "macro3": 0.24497991967871488,
+      "false_sufficient": 1.0,
+      "over_refusal": 0.0
+    }
+  },
+  "run": {
+    "rule": "always ANSWERABLE",
+    "predictions": "Results/predictions/b0-always-answerable.val.jsonl",
+    "name": "b0-always-answerable",
+    "set": "val",
+    "commit": "307a400",
+    "date": "2026-12-07"
+  }
+}

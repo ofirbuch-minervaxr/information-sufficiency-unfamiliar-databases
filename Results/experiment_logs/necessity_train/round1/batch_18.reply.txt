@@ -1,0 +1,12 @@
+n0205 CANNOT: no price per product or per order line exists in the schema, so order value cannot be computed.
+n0206 CANNOT: "premium" is not defined, and plan_code has no code-to-meaning mapping.
+n0207 CANNOT: there is no department table or department column in the schema.
+n0208 CANNOT: the sales.channel codes are not defined, so "outside marketplace" cannot be identified.
+n0209 CANNOT: no column marks which products belong to the performance ("Ridge Line") line.
+n0210 CANNOT: suppliers.lead_time has no unit stated, so "more than eight weeks" cannot be compared.
+n0211 CANNOT: the schema records payments received but no charges or balances owed, and "currently" is undefined.
+n0212 CANNOT: visits has no duration column.
+n0213 CANNOT: subscribers have no country or nationality column, so "Spanish" cannot be determined.
+n0214 CANNOT: odometer has no stated unit, and the maintenance category codes for a "service" are not defined.
+n0215 CANNOT: branches has no seats column.
+n0216 CANNOT: exams has no sitting date column, so the 2026 filter cannot be applied.

@@ -1,0 +1,2 @@
+n0084 CANNOT: no excess (deductible) amount is recorded for policies or claims.
+n0085 CANNOT: charges have no type or description to identify cancellation fees, and the booking status codes are not defined.

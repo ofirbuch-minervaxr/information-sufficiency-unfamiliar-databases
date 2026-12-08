@@ -1,0 +1,12 @@
+n0013 CANNOT: the warranties table has no fee or price column, only plan and term_months, so the fees collected are not shown.
+n0014 CANNOT: the orders table has no channel column, so phone orders cannot be identified.
+n0015 CANNOT: the storage column has no code meanings, so fridge storage cannot be identified.
+n0016 CANNOT: appointments has only a start time and no end time or duration, so consultation length is unknown.
+n0017 CANNOT: no column or code marks an order as a custom piece.
+n0018 CANNOT: staff has no role column, so servers cannot be identified, and "busiest" is not defined.
+n0019 CANNOT: no salary or cost data for teachers, so "most expensive" is not defined.
+n0020 SQL: SELECT s.subscriber_id FROM subscribers s JOIN plans p ON s.plan_id = p.plan_id WHERE p.quality = 1 AND s.status <> 7;
+n0021 CANNOT: no scholarship data is shown.
+n0022 CANNOT: flights has no scheduled departure time, and the February year is not given.
+n0023 CANNOT: the unit and basis of the instructor rate are not defined.
+n0024 CANNOT: "Lakeside" does not appear as a precinct value, and members have no location.

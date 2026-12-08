@@ -1,0 +1,1 @@
+n0020 CANNOT: no column or business term records whether an expense was approved (the expense table has only id, description, date, cost, member and budget link, and budget.event_status is the event's status, not an approval)

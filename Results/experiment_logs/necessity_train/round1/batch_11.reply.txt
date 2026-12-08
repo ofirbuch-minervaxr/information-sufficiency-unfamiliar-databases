@@ -1,0 +1,12 @@
+n0121 CANNOT: subscribers has no column recording when an account was opened.
+n0122 CANNOT: no field marks which products are wardrobes; model_name is not a category.
+n0123 CANNOT: no discount amount or discount flag exists in orders or order_lines.
+n0124 CANNOT: bikes.kind has no code legend saying which value means electric.
+n0125 CANNOT: quiz_attempts has no score column.
+n0126 CANNOT: medicines has no controlled-drug flag.
+n0127 CANNOT: order_lines records units requested only, not units packed.
+n0128 CANNOT: teachers.contract has no code legend saying which value means freelance.
+n0129 CANNOT: neither bookings nor flights holds a fare or price.
+n0130 SQL: SELECT DISTINCT c.customer_id FROM customers c JOIN orders o ON o.customer_id = c.customer_id WHERE o.placed_on LIKE '2026-03%';
+n0131 CANNOT: editions has no date column, so printing months cannot be determined.
+n0132 CANNOT: shifts has no hours column and events has no duration.

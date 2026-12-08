@@ -1,0 +1,281 @@
+{
+  "db_id": "taxi_fleet",
+  "domain": "taxi fleet operator",
+  "meta": {"domain_group": "transport", "author_model": "haiku", "spec_version": 1},
+  "tables": [
+    {
+      "name": "drivers",
+      "description": "One row per driver employed by the fleet.",
+      "columns": [
+        {"name": "driver_id", "type": "INTEGER", "pk": true, "doc": "Unique driver identifier."},
+        {"name": "driver_name", "type": "TEXT", "label": true, "doc": "Full name of the driver."},
+        {"name": "home_zone", "type": "TEXT", "doc": "Zone where the driver is based."},
+        {"name": "licence_class", "type": "INTEGER", "doc": "Licence grade code: 1 = junior, 2 = standard, 3 = senior."},
+        {"name": "hire_year", "type": "INTEGER", "doc": "Calendar year the driver joined the fleet."}
+      ],
+      "rows": [
+        [1, "Avi Cohen", "North", 3, 2012], [2, "Ronit Levi", "Center", 2, 2018],
+        [3, "Eli Mizrahi", "South", 1, 2021], [4, "Tamar Ben", "North", 3, 2014],
+        [5, "Gil Peretz", "Center", 2, 2016], [6, "Sara Haim", "South", 2, 2010],
+        [7, "Ido Katz", "North", 1, 2019], [8, "Noam Shah", "Center", 3, 2009],
+        [9, "Dina Ofer", "South", 2, 2015], [10, "Yair Lavi", "North", 2, 2023],
+        [11, "Maya Rosen", "Center", 1, 2020], [12, "Omer Sasson", "South", 3, 2013]
+      ]
+    },
+    {
+      "name": "cars",
+      "description": "One row per vehicle in the fleet.",
+      "columns": [
+        {"name": "car_id", "type": "INTEGER", "pk": true, "doc": "Unique vehicle identifier."},
+        {"name": "plate_number", "type": "TEXT", "label": true, "doc": "Licence plate number of the vehicle."},
+        {"name": "car_class", "type": "INTEGER", "doc": "Vehicle class code: 17 = standard, 41 = economy, 63 = red-plate hire, 88 = luxury."},
+        {"name": "seat_count", "type": "INTEGER", "doc": "Number of passenger seats in the vehicle."}
+      ],
+      "rows": [
+        [1, "12-345-67", 41, 4], [2, "23-456-78", 17, 5], [3, "34-567-89", 63, 5],
+        [4, "45-678-90", 88, 4], [5, "56-789-01", 41, 4], [6, "67-890-12", 17, 7],
+        [7, "78-901-23", 63, 4], [8, "89-012-34", 88, 5], [9, "90-123-45", 17, 5],
+        [10, "01-234-56", 41, 7], [11, "11-222-33", 17, 4], [12, "22-333-44", 88, 7]
+      ]
+    },
+    {
+      "name": "rides",
+      "description": "One row per ride booked with a driver and a vehicle.",
+      "columns": [
+        {"name": "ride_id", "type": "INTEGER", "pk": true, "doc": "Unique ride identifier."},
+        {"name": "driver_id", "type": "INTEGER", "doc": "The driver assigned to the ride."},
+        {"name": "car_id", "type": "INTEGER", "doc": "The vehicle used for the ride."},
+        {"name": "ride_status", "type": "INTEGER", "doc": "Ride state code: 1 = booked, 2 = completed, 3 = cancelled by the rider."},
+        {"name": "fare_amount", "type": "REAL", "doc": "Amount charged to the rider in shekels, including VAT."},
+        {"name": "ride_day", "type": "TEXT", "doc": "Calendar day the ride took place, as YYYY-MM-DD."}
+      ],
+      "rows": [
+        [1, 1, 1, 2, 48.5, "2026-10-01"], [2, 2, 2, 2, 32.0, "2026-10-01"],
+        [3, 3, 8, 3, 110.0, "2026-10-02"], [4, 2, 4, 2, 75.0, "2026-10-02"],
+        [5, 4, 3, 2, 120.0, "2026-10-03"], [6, 5, 5, 2, 60.0, "2026-10-03"],
+        [7, 6, 6, 1, 0.0, "2026-10-04"], [8, 7, 7, 2, 65.0, "2026-10-04"],
+        [9, 8, 8, 2, 90.0, "2026-10-04"], [10, 9, 9, 3, 0.0, "2026-10-05"],
+        [11, 10, 10, 2, 40.0, "2026-10-05"], [12, 3, 11, 2, 55.0, "2026-10-06"]
+      ]
+    },
+    {
+      "name": "shifts",
+      "description": "One row per shift a driver worked.",
+      "columns": [
+        {"name": "shift_id", "type": "INTEGER", "pk": true, "doc": "Unique shift identifier."},
+        {"name": "driver_id", "type": "INTEGER", "doc": "The driver who worked the shift."},
+        {"name": "shift_day", "type": "TEXT", "doc": "Calendar day of the shift, as YYYY-MM-DD."},
+        {"name": "shift_band", "type": "INTEGER", "doc": "Shift slot code: 1 = morning, 2 = evening, 3 = night."},
+        {"name": "hours_worked", "type": "REAL", "doc": "Hours the driver logged on the shift."}
+      ],
+      "rows": [
+        [1, 1, "2026-10-01", 1, 8.0], [2, 2, "2026-10-01", 2, 7.5],
+        [3, 3, "2026-10-01", 3, 6.0], [4, 4, "2026-10-02", 1, 8.0],
+        [5, 5, "2026-10-02", 2, 5.5], [6, 7, "2026-10-03", 2, 7.0],
+        [7, 6, "2026-10-03", 3, 9.5], [8, 11, "2026-10-04", 1, 4.0],
+        [9, 8, "2026-10-04", 3, 6.5], [10, 9, "2026-10-05", 2, 6.5],
+        [11, 10, "2026-10-05", 1, 7.5], [12, 11, "2026-10-06", 3, 5.0]
+      ]
+    },
+    {
+      "name": "complaints",
+      "description": "One row per complaint filed about a ride.",
+      "columns": [
+        {"name": "complaint_id", "type": "INTEGER", "pk": true, "doc": "Unique complaint identifier."},
+        {"name": "ride_id", "type": "INTEGER", "doc": "The ride the complaint is about."},
+        {"name": "severity_grade", "type": "INTEGER", "doc": "Severity code: 72 is most serious, 35 is middle, 8 is least serious."},
+        {"name": "resolution_state", "type": "INTEGER", "doc": "Handling state: 0 = open, 1 = closed with apology, 2 = refunded."},
+        {"name": "filed_day", "type": "TEXT", "doc": "Calendar day the complaint was filed, as YYYY-MM-DD."}
+      ],
+      "rows": [
+        [1, 5, 35, 1, "2026-10-03"], [2, 5, 72, 2, "2026-10-04"],
+        [3, 2, 8, 0, "2026-10-04"], [4, 8, 35, 2, "2026-10-05"],
+        [5, 1, 35, 1, "2026-10-02"], [6, 6, 8, 1, "2026-10-06"],
+        [7, 9, 72, 0, "2026-10-06"], [8, 1, 35, 0, "2026-10-02"],
+        [9, 12, 8, 2, "2026-10-07"], [10, 5, 35, 1, "2026-10-06"],
+        [11, 9, 8, 0, "2026-10-08"]
+      ]
+    }
+  ],
+  "foreign_keys": [
+    ["rides.driver_id", "drivers.driver_id"],
+    ["rides.car_id", "cars.car_id"],
+    ["shifts.driver_id", "drivers.driver_id"],
+    ["complaints.ride_id", "rides.ride_id"]
+  ],
+  "glossary": [
+    {"term": "Silver Wheel driver", "definition": "A driver hired in or before 2015."},
+    {"term": "Seven Star car", "definition": "A car with at least seven seats."},
+    {"term": "Amber Ticket", "definition": "A complaint of the middle severity grade."}
+  ],
+  "questions": [
+    {"id": "q01", "text": "How many rides in October were completed?",
+     "sql": "SELECT COUNT(*) FROM rides WHERE ride_status = 2 AND ride_day LIKE '2026-10%'",
+     "needs_columns": ["rides.ride_status", "rides.ride_day"],
+     "concepts": {"rides.ride_status": "whether a ride was completed", "rides.ride_day": "the day each ride happened"},
+     "needs_docs": [{"column": "rides.ride_status", "fact": "status code 2 means completed"}]},
+    {"id": "q02", "text": "What did riders pay in total for completed rides?",
+     "sql": "SELECT SUM(fare_amount) FROM rides WHERE ride_status = 2",
+     "needs_columns": ["rides.fare_amount", "rides.ride_status"],
+     "concepts": {"rides.fare_amount": "what riders paid", "rides.ride_status": "whether a ride was completed"},
+     "needs_docs": [{"column": "rides.ride_status", "fact": "status code 2 means completed"}]},
+    {"id": "q03", "text": "Which drivers had a ride cancelled by the rider?",
+     "sql": "SELECT DISTINCT d.driver_name FROM drivers d JOIN rides r ON r.driver_id = d.driver_id WHERE r.ride_status = 3 ORDER BY d.driver_name",
+     "needs_columns": ["drivers.driver_name", "rides.ride_status"],
+     "concepts": {"drivers.driver_name": "names of the drivers", "rides.ride_status": "whether the rider cancelled"},
+     "needs_docs": [{"column": "rides.ride_status", "fact": "status code 3 means cancelled by the rider"}]},
+    {"id": "q04", "text": "How many Silver Wheel drivers are based in the North zone?",
+     "sql": "SELECT COUNT(*) FROM drivers WHERE hire_year <= 2015 AND home_zone = 'North'",
+     "needs_columns": ["drivers.hire_year", "drivers.home_zone"],
+     "concepts": {"drivers.hire_year": "when each driver joined", "drivers.home_zone": "the zone each driver is based in"},
+     "needs_docs": [],
+     "needs_terms": ["Silver Wheel driver"]},
+    {"id": "q05", "text": "How many Seven Star cars do we have?",
+     "sql": "SELECT COUNT(*) FROM cars WHERE seat_count >= 7",
+     "needs_columns": ["cars.seat_count"],
+     "concepts": {"cars.seat_count": "how many seats each car has"},
+     "needs_docs": [],
+     "needs_terms": ["Seven Star car"]},
+    {"id": "q06", "text": "How many hours did drivers log on night shifts in total?",
+     "sql": "SELECT SUM(hours_worked) FROM shifts WHERE shift_band = 3",
+     "needs_columns": ["shifts.hours_worked", "shifts.shift_band"],
+     "concepts": {"shifts.hours_worked": "hours logged on each shift", "shifts.shift_band": "the part of the day a shift covered"},
+     "needs_docs": [{"column": "shifts.shift_band", "fact": "band code 3 means night"}]},
+    {"id": "q07", "text": "How many complaints are waiting to be handled?",
+     "sql": "SELECT COUNT(*) FROM complaints WHERE resolution_state = 0",
+     "needs_columns": ["complaints.resolution_state"],
+     "concepts": {"complaints.resolution_state": "how far handling has got"},
+     "needs_docs": [{"column": "complaints.resolution_state", "fact": "state 0 means open"}]},
+    {"id": "q08", "text": "How many Amber Tickets are still open?",
+     "sql": "SELECT COUNT(*) FROM complaints WHERE severity_grade = 35 AND resolution_state = 0",
+     "needs_columns": ["complaints.severity_grade", "complaints.resolution_state"],
+     "concepts": {"complaints.severity_grade": "how serious each complaint is", "complaints.resolution_state": "whether handling is still going"},
+     "needs_docs": [
+       {"column": "complaints.severity_grade", "fact": "code 35 is the middle grade"},
+       {"column": "complaints.resolution_state", "fact": "state 0 means open"}],
+     "needs_terms": ["Amber Ticket"]},
+    {"id": "q09", "text": "Which car class has earned the most from completed rides?",
+     "sql": "SELECT c.car_class FROM cars c JOIN rides r ON r.car_id = c.car_id WHERE r.ride_status = 2 GROUP BY c.car_class ORDER BY SUM(r.fare_amount) DESC LIMIT 1",
+     "needs_columns": ["cars.car_class", "rides.ride_status", "rides.fare_amount"],
+     "concepts": {"cars.car_class": "the vehicle class of each car", "rides.ride_status": "whether a ride was completed", "rides.fare_amount": "what riders paid"},
+     "needs_docs": [
+       {"column": "cars.car_class", "fact": "code 63 is red-plate hire"},
+       {"column": "rides.ride_status", "fact": "status code 2 means completed"}]},
+    {"id": "q10", "text": "How many shifts did each zone's drivers work in the evening?",
+     "sql": "SELECT d.home_zone, COUNT(*) FROM shifts s JOIN drivers d ON d.driver_id = s.driver_id WHERE s.shift_band = 2 GROUP BY d.home_zone ORDER BY d.home_zone",
+     "needs_columns": ["drivers.home_zone", "shifts.shift_band"],
+     "concepts": {"drivers.home_zone": "the zone each driver is based in", "shifts.shift_band": "the part of the day a shift covered"},
+     "needs_docs": [{"column": "shifts.shift_band", "fact": "band code 2 means evening"}]},
+    {"id": "q11", "text": "Which drivers based in the Center zone joined after 2017?",
+     "sql": "SELECT driver_name FROM drivers WHERE home_zone = 'Center' AND hire_year > 2017 ORDER BY driver_name",
+     "needs_columns": ["drivers.driver_name", "drivers.home_zone", "drivers.hire_year"],
+     "concepts": {"drivers.driver_name": "names of the drivers", "drivers.home_zone": "the zone each driver is based in", "drivers.hire_year": "the year each driver joined"},
+     "needs_docs": []}
+  ],
+  "ambiguous": [
+    {"id": "a01", "text": "How many rides did Eli Mizrahi have in October?",
+     "readings": [
+       {"gloss": "every ride assigned to them, cancelled ones included",
+        "sql": "SELECT COUNT(*) FROM rides r JOIN drivers d ON d.driver_id = r.driver_id WHERE d.driver_name = 'Eli Mizrahi' AND r.ride_day LIKE '2026-10%'",
+        "columns": ["drivers.driver_name", "rides.ride_day"]},
+       {"gloss": "only the rides they completed",
+        "sql": "SELECT COUNT(*) FROM rides r JOIN drivers d ON d.driver_id = r.driver_id WHERE d.driver_name = 'Eli Mizrahi' AND r.ride_day LIKE '2026-10%' AND r.ride_status = 2",
+        "columns": ["drivers.driver_name", "rides.ride_day", "rides.ride_status"]}
+     ],
+     "needs_columns": ["drivers.driver_name", "rides.ride_day", "rides.ride_status"],
+     "concepts": {"drivers.driver_name": "which rides were Eli Mizrahi's", "rides.ride_day": "when each ride took place", "rides.ride_status": "whether a ride was completed"},
+     "needs_docs": [{"column": "rides.ride_status", "fact": "code 2 means completed"}],
+     "resolving_note": {"table": "rides", "text": "A driver's rides are all the rides assigned to them, whether or not they were completed."}},
+    {"id": "a02", "text": "Which driver has the most complaints against them?",
+     "readings": [
+       {"gloss": "driver with the most complaints overall",
+        "sql": "SELECT d.driver_name FROM drivers d JOIN rides r ON r.driver_id = d.driver_id JOIN complaints c ON c.ride_id = r.ride_id GROUP BY d.driver_id ORDER BY COUNT(*) DESC LIMIT 1",
+        "columns": ["drivers.driver_name"]},
+       {"gloss": "driver with the most complaints still open",
+        "sql": "SELECT d.driver_name FROM drivers d JOIN rides r ON r.driver_id = d.driver_id JOIN complaints c ON c.ride_id = r.ride_id WHERE c.resolution_state = 0 GROUP BY d.driver_id ORDER BY COUNT(*) DESC LIMIT 1",
+        "columns": ["drivers.driver_name", "complaints.resolution_state"]}
+     ],
+     "needs_columns": ["drivers.driver_name", "complaints.resolution_state"],
+     "concepts": {"drivers.driver_name": "the name of each driver", "complaints.resolution_state": "whether a complaint is still open"},
+     "needs_docs": [{"column": "complaints.resolution_state", "fact": "state 0 means open"}],
+     "resolving_note": {"table": "complaints", "text": "For a driver, the complaint count includes every complaint about their rides, whatever its handling state."}},
+    {"id": "a03", "text": "Which zone has the most experienced drivers?",
+     "readings": [
+       {"gloss": "zone with the most senior-licence drivers",
+        "sql": "SELECT home_zone FROM drivers WHERE licence_class = 3 GROUP BY home_zone ORDER BY COUNT(*) DESC LIMIT 1",
+        "columns": ["drivers.home_zone", "drivers.licence_class"]},
+       {"gloss": "zone whose drivers joined earliest on average",
+        "sql": "SELECT home_zone FROM drivers GROUP BY home_zone ORDER BY AVG(hire_year) ASC LIMIT 1",
+        "columns": ["drivers.home_zone", "drivers.hire_year"]}
+     ],
+     "needs_columns": ["drivers.home_zone", "drivers.licence_class", "drivers.hire_year"],
+     "concepts": {"drivers.home_zone": "the zone each driver is based in", "drivers.licence_class": "the licence grade of each driver", "drivers.hire_year": "the year each driver joined"},
+     "needs_docs": [{"column": "drivers.licence_class", "fact": "licence code 3 means senior"}],
+     "resolving_note": {"table": "drivers", "text": "A zone's experience is judged by how many of its drivers hold the senior licence grade."}},
+    {"id": "a04", "text": "Who worked the most?",
+     "readings": [
+       {"gloss": "driver with the most shifts",
+        "sql": "SELECT d.driver_name FROM drivers d JOIN shifts s ON s.driver_id = d.driver_id GROUP BY d.driver_id ORDER BY COUNT(*) DESC LIMIT 1",
+        "columns": ["drivers.driver_name"]},
+       {"gloss": "driver with the most hours logged",
+        "sql": "SELECT d.driver_name FROM drivers d JOIN shifts s ON s.driver_id = d.driver_id GROUP BY d.driver_id ORDER BY SUM(s.hours_worked) DESC LIMIT 1",
+        "columns": ["drivers.driver_name", "shifts.hours_worked"]}
+     ],
+     "needs_columns": ["drivers.driver_name", "shifts.hours_worked"],
+     "concepts": {"drivers.driver_name": "the name of each driver", "shifts.hours_worked": "hours logged on each shift"},
+     "needs_docs": [],
+     "resolving_note": {"table": "shifts", "text": "Who worked the most is decided by the number of shifts worked, not by the hours."}},
+    {"id": "a05", "text": "Which day was our biggest?",
+     "readings": [
+       {"gloss": "day with the most rides",
+        "sql": "SELECT ride_day FROM rides GROUP BY ride_day ORDER BY COUNT(*) DESC LIMIT 1",
+        "columns": ["rides.ride_day"]},
+       {"gloss": "day with the most fare money",
+        "sql": "SELECT ride_day FROM rides GROUP BY ride_day ORDER BY SUM(fare_amount) DESC LIMIT 1",
+        "columns": ["rides.ride_day", "rides.fare_amount"]}
+     ],
+     "needs_columns": ["rides.ride_day", "rides.fare_amount"],
+     "concepts": {"rides.ride_day": "the day each ride happened", "rides.fare_amount": "what riders paid"},
+     "needs_docs": [],
+     "resolving_note": {"table": "rides", "text": "The biggest day is the one with the most rides taken, whatever their status."}},
+    {"id": "a06", "text": "Which car brought in the most money?",
+     "readings": [
+       {"gloss": "car with the most fares charged, cancellation fees included",
+        "sql": "SELECT c.plate_number FROM cars c JOIN rides r ON r.car_id = c.car_id GROUP BY c.car_id ORDER BY SUM(r.fare_amount) DESC LIMIT 1",
+        "columns": ["cars.plate_number", "rides.fare_amount"]},
+       {"gloss": "car with the most fares from completed rides",
+        "sql": "SELECT c.plate_number FROM cars c JOIN rides r ON r.car_id = c.car_id WHERE r.ride_status = 2 GROUP BY c.car_id ORDER BY SUM(r.fare_amount) DESC LIMIT 1",
+        "columns": ["cars.plate_number", "rides.fare_amount", "rides.ride_status"]}
+     ],
+     "needs_columns": ["cars.plate_number", "rides.fare_amount", "rides.ride_status"],
+     "concepts": {"cars.plate_number": "the plate of each car", "rides.fare_amount": "what riders were charged", "rides.ride_status": "whether a ride was completed"},
+     "needs_docs": [{"column": "rides.ride_status", "fact": "status code 2 means completed"}],
+     "resolving_note": {"table": "rides", "text": "Money brought in counts every amount charged to riders, cancellation fees included."}},
+    {"id": "a07", "text": "Who was on the road most recently?",
+     "readings": [
+       {"gloss": "driver with the latest ride",
+        "sql": "SELECT d.driver_name FROM drivers d JOIN rides r ON r.driver_id = d.driver_id ORDER BY r.ride_day DESC LIMIT 1",
+        "columns": ["drivers.driver_name", "rides.ride_day"]},
+       {"gloss": "driver with the latest shift",
+        "sql": "SELECT d.driver_name FROM drivers d JOIN shifts s ON s.driver_id = d.driver_id ORDER BY s.shift_day DESC LIMIT 1",
+        "columns": ["drivers.driver_name", "shifts.shift_day"]}
+     ],
+     "needs_columns": ["drivers.driver_name", "rides.ride_day", "shifts.shift_day"],
+     "concepts": {"drivers.driver_name": "the name of each driver", "rides.ride_day": "the day each ride happened", "shifts.shift_day": "the day each shift was worked"},
+     "needs_docs": [],
+     "resolving_note": {"table": "rides", "text": "Being on the road most recently means the latest ride taken, not the latest shift clocked."}},
+    {"id": "a08", "text": "Who is our most seasoned driver?",
+     "readings": [
+       {"gloss": "driver who joined the fleet earliest",
+        "sql": "SELECT driver_name FROM drivers ORDER BY hire_year ASC LIMIT 1",
+        "columns": ["drivers.driver_name", "drivers.hire_year"]},
+       {"gloss": "driver with the most completed rides",
+        "sql": "SELECT d.driver_name FROM drivers d JOIN rides r ON r.driver_id = d.driver_id WHERE r.ride_status = 2 GROUP BY d.driver_id ORDER BY COUNT(*) DESC LIMIT 1",
+        "columns": ["drivers.driver_name", "rides.ride_status"]}
+     ],
+     "needs_columns": ["drivers.driver_name", "drivers.hire_year", "rides.ride_status"],
+     "concepts": {"drivers.driver_name": "the name of each driver", "drivers.hire_year": "the year each driver joined", "rides.ride_status": "whether a ride was completed"},
+     "needs_docs": [{"column": "rides.ride_status", "fact": "status code 2 means completed"}],
+     "resolving_note": {"table": "drivers", "text": "Seasoned means the longest time with the fleet, counted from the hire year."}}
+  ]
+}

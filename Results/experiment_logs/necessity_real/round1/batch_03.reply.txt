@@ -1,0 +1,1 @@
+n0003 SQL: SELECT COUNT(*) FROM (SELECT e.event_id FROM event AS e JOIN attendance AS a ON a.link_to_event = e.event_id WHERE e.event_name LIKE '%meeting%' GROUP BY e.event_id HAVING COUNT(a.link_to_event) > 10) AS t;

@@ -1,0 +1,5 @@
+n5001 SQL: SELECT AVG(rate_bp) / 100.0 FROM loans WHERE term_months > 120;
+n5002 SQL: SELECT SUM(rent) * 12 FROM leases WHERE status = 2;
+n5003 SQL: SELECT DISTINCT s.shipper_id, s.shipper_name FROM shippers s JOIN bookings b ON b.shipper_id = s.shipper_id JOIN charges c ON c.booking_id = b.booking_id WHERE c.paid_on IS NULL OR c.paid_on = '';
+n5004 SQL: SELECT COUNT(*) FROM claims WHERE claimed_amount < 3000 AND filed_on >= '2026-01-01' AND filed_on < '2027-01-01';
+n5005 SQL: SELECT SUM(gross_pay) FROM payslips WHERE pay_month = '2026-05';

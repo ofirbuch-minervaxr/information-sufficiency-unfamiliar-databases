@@ -1,0 +1,9 @@
+{"jid": "j055", "label": "AMBIGUOUS", "reason": null, "missing": "accepted offers / all offers sent | accepted offers / offers already decided (excluding pending)"}
+{"jid": "j056", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j057", "label": "AMBIGUOUS", "reason": null, "missing": "highest pay grade (grade 4 principal) | earliest hire date (hired_on)"}
+{"jid": "j058", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j059", "label": "AMBIGUOUS", "reason": null, "missing": "total units on hand in the bin | units on hand as a share of the bin's max_units"}
+{"jid": "j060", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows a price or dollar value for orders"}
+{"jid": "j061", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j062", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j063", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows a coverage type for policies"}

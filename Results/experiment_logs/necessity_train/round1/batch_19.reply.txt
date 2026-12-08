@@ -1,0 +1,12 @@
+n0217 CANNOT: The file defines no "live cohort course" and courses has no status or cohort column.
+n0218 CANNOT: loans has no return date, so it cannot tell which copies are still out, and the file does not say what "right now" means.
+n0219 CANNOT: exams has no field marking an official certification exam, and the file does not define one.
+n0220 CANNOT: The unit of invoices.amount is not stated, so converting it to euros would be a guess.
+n0221 CANNOT: The unit of prescriptions.course is not stated, so it is unknown whether it counts days.
+n0222 CANNOT: events has no guest count column.
+n0223 CANNOT: rides has no date column, and the shift dates in shifts do not identify October rides.
+n0224 CANNOT: The meaning of the status code in branches is not given.
+n0225 CANNOT: bookings has no sales channel column.
+n0226 CANNOT: The category codes in products are not mapped to pastries.
+n0227 CANNOT: subscribers and routes have no city field, so Haifa subscribers cannot be identified.
+n0228 CANNOT: No table or code identifies interior designers.

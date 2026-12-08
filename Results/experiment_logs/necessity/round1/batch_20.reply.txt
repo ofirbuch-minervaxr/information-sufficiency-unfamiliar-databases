@@ -1,0 +1,12 @@
+n0229 CANNOT: no lease end date, termination date or status showing that a lease was cut short
+n0230 SQL: SELECT s.session_id FROM sessions s JOIN enrolments e ON e.session_id = s.session_id GROUP BY s.session_id, s.seats ORDER BY COUNT(*) * 1.0 / s.seats DESC LIMIT 1
+n0231 CANNOT: no field or definition identifying "web-shop" orders, and "quick delivery" is not defined (B next-day, C same-day, or both)
+n0232 CANNOT: the meaning of the reservations.status codes (which value is a no-show)
+n0233 CANNOT: the meaning of the services.sourcing codes (which value means an outside contractor)
+n0234 CANNOT: no carried-over leave balance or pre-2026 allowance from which unused days could be derived
+n0235 CANNOT: what marks a business membership (the members.tier codes are undocumented)
+n0236 CANNOT: which risk_band value is the preferred band (the codes are undocumented)
+n0237 CANNOT: the unit of containers.gross_wt is not stated
+n0238 CANNOT: no account opening date (clients.joined_on is only the client's sign-up date)
+n0239 CANNOT: the meaning of the offers.status codes (which value means accepted)
+n0240 CANNOT: no parcel weight column

@@ -1,0 +1,298 @@
+{
+  "db_id": "bakery_wholesale",
+  "domain": "wholesale bakery supplying cafes",
+  "meta": {"domain_group": "food_service", "author_model": "haiku", "spec_version": 1},
+  "tables": [
+    {
+      "name": "cafes",
+      "description": "One row per cafe that buys from the bakery.",
+      "columns": [
+        {"name": "cafe_id", "type": "INTEGER", "pk": true, "doc": "Unique cafe identifier."},
+        {"name": "cafe_name", "type": "TEXT", "label": true, "doc": "Name of the cafe customer."},
+        {"name": "district", "type": "TEXT", "doc": "City district where the cafe is located."},
+        {"name": "tier", "type": "INTEGER", "doc": "Account level code: 1 = standard, 2 = priority, 3 = trial."},
+        {"name": "payment_terms_days", "type": "INTEGER", "doc": "Days the cafe has to pay an invoice."}
+      ],
+      "rows": [
+        [1, "Blue Door Cafe", "Old Port", 2, 30], [2, "Corner Rye", "Downtown", 1, 14],
+        [3, "Stone Mill Cafe", "Old Port", 2, 60], [4, "Morning Spoon", "Hillside", 3, 7],
+        [5, "Sunny Cup", "Downtown", 1, 30], [6, "Ash Lane Coffee", "Hillside", 2, 60],
+        [7, "Olive Table", "Old Port", 1, 14], [8, "Little Oven", "Downtown", 3, 7],
+        [9, "Harbor Brew", "Old Port", 2, 30], [10, "Field Kettle", "Hillside", 1, 14],
+        [11, "Quay Corner", "Downtown", 2, 60], [12, "Pine Street Cafe", "Hillside", 1, 30]
+      ]
+    },
+    {
+      "name": "products",
+      "description": "One row per bakery item we sell.",
+      "columns": [
+        {"name": "product_id", "type": "INTEGER", "pk": true, "doc": "Unique product identifier."},
+        {"name": "product_name", "type": "TEXT", "label": true, "doc": "Name of the bakery item."},
+        {"name": "category", "type": "INTEGER", "doc": "Product family code: 17 = bread, 42 = pastry, 58 = cake."},
+        {"name": "unit_price_ils", "type": "REAL", "doc": "Wholesale price per unit in shekels, excluding VAT."},
+        {"name": "units_per_case", "type": "INTEGER", "doc": "Units packed in one delivery case."},
+        {"name": "shelf_life_hours", "type": "INTEGER", "doc": "Hours a unit stays sellable after baking."}
+      ],
+      "rows": [
+        [1, "Sourdough Loaf", 17, 14.5, 12, 72], [2, "Rye Loaf", 17, 16.0, 12, 96],
+        [3, "Croissant", 42, 6.5, 30, 24], [4, "Pain au Chocolat", 42, 7.2, 30, 24],
+        [5, "Cinnamon Bun", 42, 5.8, 24, 10], [6, "Morning Bagel", 17, 4.9, 36, 8],
+        [7, "Lemon Cake Slice", 58, 9.0, 16, 48], [8, "Chocolate Cake Slice", 58, 9.5, 16, 48],
+        [9, "Focaccia", 17, 11.0, 12, 36], [10, "Apple Tart", 42, 13.0, 8, 10],
+        [11, "Walnut Brownie", 58, 6.0, 24, 120], [12, "Seeded Roll", 17, 3.2, 48, 11]
+      ]
+    },
+    {
+      "name": "orders",
+      "description": "One row per order placed by a cafe.",
+      "columns": [
+        {"name": "order_id", "type": "INTEGER", "pk": true, "doc": "Unique order identifier."},
+        {"name": "cafe_id", "type": "INTEGER", "doc": "The cafe that placed the order."},
+        {"name": "order_date", "type": "TEXT", "doc": "Date the order was placed, stored as YYYY-MM-DD text."},
+        {"name": "channel", "type": "INTEGER", "doc": "Entry code: 5 = web app, 12 = phone, 23 = email."},
+        {"name": "order_status", "type": "INTEGER", "doc": "Fulfilment state: 1 = open, 2 = delivered, 3 = cancelled."}
+      ],
+      "rows": [
+        [1, 1, "2026-10-02", 5, 2], [2, 2, "2026-10-03", 12, 2],
+        [3, 3, "2026-10-05", 5, 3], [4, 1, "2026-10-09", 23, 2],
+        [5, 4, "2026-10-11", 12, 2], [6, 5, "2026-10-14", 5, 2],
+        [7, 6, "2026-10-20", 5, 3], [8, 2, "2026-10-22", 23, 2],
+        [9, 7, "2026-11-01", 5, 2], [10, 1, "2026-11-04", 12, 2],
+        [11, 8, "2026-11-06", 5, 2], [12, 9, "2026-11-10", 23, 2]
+      ]
+    },
+    {
+      "name": "order_lines",
+      "description": "One row per product line within an order.",
+      "columns": [
+        {"name": "line_id", "type": "INTEGER", "pk": true, "doc": "Unique order line identifier."},
+        {"name": "order_id", "type": "INTEGER", "doc": "The order this line belongs to."},
+        {"name": "product_id", "type": "INTEGER", "doc": "The product on this line."},
+        {"name": "units_requested", "type": "INTEGER", "doc": "Units the cafe asked for on this line."},
+        {"name": "units_supplied", "type": "INTEGER", "doc": "Units actually packed and sent for this line."}
+      ],
+      "rows": [
+        [1, 1, 1, 12, 12], [2, 1, 3, 30, 28], [3, 2, 2, 12, 10], [4, 2, 4, 32, 29],
+        [5, 3, 5, 24, 0], [6, 4, 6, 36, 30], [7, 5, 7, 16, 16], [8, 6, 8, 16, 14],
+        [9, 7, 9, 12, 0], [10, 8, 10, 8, 8], [11, 9, 11, 24, 24], [12, 10, 12, 48, 36]
+      ]
+    },
+    {
+      "name": "deliveries",
+      "description": "One row per delivery trip for an order.",
+      "columns": [
+        {"name": "delivery_id", "type": "INTEGER", "pk": true, "doc": "Unique delivery identifier."},
+        {"name": "order_id", "type": "INTEGER", "doc": "The order being delivered."},
+        {"name": "driver_id", "type": "INTEGER", "doc": "The driver who made the delivery."},
+        {"name": "dispatch_slot", "type": "INTEGER", "doc": "Dispatch window code: 1 = dawn, 2 = morning, 3 = afternoon."},
+        {"name": "delay_minutes", "type": "INTEGER", "doc": "Minutes late versus the promised time, zero when on time."}
+      ],
+      "rows": [
+        [1, 1, 1, 1, 0], [2, 2, 2, 2, 12], [3, 4, 3, 1, 5], [4, 5, 4, 3, 0], [5, 6, 5, 2, 25],
+        [6, 8, 6, 1, 0], [7, 9, 7, 2, 8], [8, 10, 8, 3, 40], [9, 11, 9, 1, 3], [10, 12, 10, 2, 0]
+      ]
+    },
+    {
+      "name": "drivers",
+      "description": "One row per delivery driver.",
+      "columns": [
+        {"name": "driver_id", "type": "INTEGER", "pk": true, "doc": "Unique driver identifier."},
+        {"name": "driver_name", "type": "TEXT", "label": true, "doc": "Full name of the driver."},
+        {"name": "vehicle_type", "type": "INTEGER", "doc": "Vehicle code: 8 = van, 21 = bike, 33 = truck."}
+      ],
+      "rows": [
+        [1, "Eli Mizrahi", 8], [2, "Rina Cohen", 21], [3, "Dov Levi", 8], [4, "Tamar Oz", 33],
+        [5, "Noam Peretz", 21], [6, "Gal Ashkenazi", 8], [7, "Shira Ben-David", 8],
+        [8, "Yair Katz", 33], [9, "Maya Golan", 21], [10, "Itai Rosen", 8]
+      ]
+    }
+  ],
+  "foreign_keys": [
+    ["orders.cafe_id", "cafes.cafe_id"],
+    ["order_lines.order_id", "orders.order_id"],
+    ["order_lines.product_id", "products.product_id"],
+    ["deliveries.order_id", "orders.order_id"],
+    ["deliveries.driver_id", "drivers.driver_id"]
+  ],
+  "glossary": [
+    {"term": "Crust Club", "definition": "A cafe on account level 2."},
+    {"term": "Dawn Batch", "definition": "A product whose shelf life is under 12 hours."},
+    {"term": "Hearth Account", "definition": "A cafe whose payment terms are 30 days."}
+  ],
+  "questions": [
+    {"id": "q01", "text": "How many priority cafes are in the Downtown district?",
+     "sql": "SELECT COUNT(*) FROM cafes WHERE tier = 2 AND district = 'Downtown'",
+     "needs_columns": ["cafes.tier", "cafes.district"],
+     "concepts": {"cafes.tier": "which cafes get priority", "cafes.district": "which part of town each cafe is in"},
+     "needs_docs": [{"column": "cafes.tier", "fact": "account level 2 means priority"}]},
+    {"id": "q02", "text": "How many orders were cancelled?",
+     "sql": "SELECT COUNT(*) FROM orders WHERE order_status = 3",
+     "needs_columns": ["orders.order_status"],
+     "concepts": {"orders.order_status": "whether an order was called off"},
+     "needs_docs": [{"column": "orders.order_status", "fact": "code 3 means the order was cancelled"}]},
+    {"id": "q03", "text": "What is the average shelf life of our cakes in hours?",
+     "sql": "SELECT AVG(shelf_life_hours) FROM products WHERE category = 58",
+     "needs_columns": ["products.category", "products.shelf_life_hours"],
+     "concepts": {"products.category": "which family each item belongs to", "products.shelf_life_hours": "how long each item stays sellable"},
+     "needs_docs": [{"column": "products.category", "fact": "code 58 means cake"}]},
+    {"id": "q04", "text": "Which pastry has the highest price per unit?",
+     "sql": "SELECT product_name FROM products WHERE category = 42 ORDER BY unit_price_ils DESC LIMIT 1",
+     "needs_columns": ["products.product_name", "products.category", "products.unit_price_ils"],
+     "concepts": {"products.product_name": "the name of each bakery item", "products.category": "which family each item belongs to", "products.unit_price_ils": "what each unit costs the cafe"},
+     "needs_docs": [{"column": "products.category", "fact": "code 42 means pastry"}]},
+    {"id": "q05", "text": "How late were our van deliveries on average, in minutes?",
+     "sql": "SELECT AVG(v.delay_minutes) FROM deliveries v JOIN drivers d ON d.driver_id = v.driver_id WHERE d.vehicle_type = 8",
+     "needs_columns": ["deliveries.delay_minutes", "drivers.vehicle_type"],
+     "concepts": {"deliveries.delay_minutes": "how late each delivery was", "drivers.vehicle_type": "which deliveries were made by van"},
+     "needs_docs": [{"column": "drivers.vehicle_type", "fact": "vehicle code 8 means van"}]},
+    {"id": "q06", "text": "How many deliveries left in the morning window?",
+     "sql": "SELECT COUNT(*) FROM deliveries WHERE dispatch_slot = 2",
+     "needs_columns": ["deliveries.dispatch_slot"],
+     "concepts": {"deliveries.dispatch_slot": "which time window a delivery left in"},
+     "needs_docs": [{"column": "deliveries.dispatch_slot", "fact": "code 2 means the morning window"}]},
+    {"id": "q07", "text": "Who drove the delivery with the longest delay?",
+     "sql": "SELECT d.driver_name FROM drivers d JOIN deliveries v ON v.driver_id = d.driver_id ORDER BY v.delay_minutes DESC LIMIT 1",
+     "needs_columns": ["drivers.driver_name", "deliveries.delay_minutes"],
+     "concepts": {"drivers.driver_name": "the full name of each driver", "deliveries.delay_minutes": "how late each delivery was"},
+     "needs_docs": []},
+    {"id": "q08", "text": "Which product has the longest shelf life?",
+     "sql": "SELECT product_name FROM products ORDER BY shelf_life_hours DESC LIMIT 1",
+     "needs_columns": ["products.product_name", "products.shelf_life_hours"],
+     "concepts": {"products.product_name": "the name of each bakery item", "products.shelf_life_hours": "how long each item stays sellable"},
+     "needs_docs": []},
+    {"id": "q09", "text": "How many Crust Club cafes placed orders in October 2026?",
+     "sql": "SELECT COUNT(DISTINCT c.cafe_id) FROM orders o JOIN cafes c ON c.cafe_id = o.cafe_id WHERE c.tier = 2 AND o.order_date LIKE '2026-10%'",
+     "needs_columns": ["cafes.tier", "orders.order_date"],
+     "concepts": {"cafes.tier": "which account level a cafe holds", "orders.order_date": "when each order was placed"},
+     "needs_docs": [],
+     "needs_terms": ["Crust Club"]},
+    {"id": "q10", "text": "How many units did we pack of Dawn Batch products in total?",
+     "sql": "SELECT SUM(l.units_supplied) FROM order_lines l JOIN products p ON p.product_id = l.product_id WHERE p.shelf_life_hours < 12",
+     "needs_columns": ["order_lines.units_supplied", "products.shelf_life_hours"],
+     "concepts": {"order_lines.units_supplied": "units packed and sent on each line", "products.shelf_life_hours": "how long each item stays sellable"},
+     "needs_docs": [],
+     "needs_terms": ["Dawn Batch"]},
+    {"id": "q11", "text": "How many orders did Hearth Account cafes place?",
+     "sql": "SELECT COUNT(*) FROM orders o JOIN cafes c ON c.cafe_id = o.cafe_id WHERE c.payment_terms_days = 30",
+     "needs_columns": ["cafes.payment_terms_days"],
+     "concepts": {"cafes.payment_terms_days": "how many days a cafe has to pay"},
+     "needs_docs": [],
+     "needs_terms": ["Hearth Account"]},
+    {"id": "q12", "text": "How many cases would a 100-unit order of Rye Loaf fill?",
+     "sql": "SELECT ROUND(100.0 / units_per_case, 1) FROM products WHERE product_name = 'Rye Loaf'",
+     "needs_columns": ["products.units_per_case", "products.product_name"],
+     "concepts": {"products.units_per_case": "how many units fit in one case", "products.product_name": "the name of each bakery item"},
+     "needs_docs": []},
+    {"id": "q13", "text": "How many orders came in by phone?",
+     "sql": "SELECT COUNT(*) FROM orders WHERE channel = 12",
+     "needs_columns": ["orders.channel"],
+     "concepts": {"orders.channel": "how each order reached us"},
+     "needs_docs": [{"column": "orders.channel", "fact": "entry code 12 means phone"}]}
+  ],
+  "ambiguous": [
+    {"id": "a01", "text": "Which product is our biggest seller?",
+     "readings": [
+       {"gloss": "product with the most units packed",
+        "sql": "SELECT p.product_name FROM products p JOIN order_lines l ON l.product_id = p.product_id GROUP BY p.product_id ORDER BY SUM(l.units_supplied) DESC LIMIT 1",
+        "columns": ["products.product_name", "order_lines.units_supplied"]},
+       {"gloss": "product earning the most money",
+        "sql": "SELECT p.product_name FROM products p JOIN order_lines l ON l.product_id = p.product_id GROUP BY p.product_id ORDER BY SUM(l.units_supplied * p.unit_price_ils) DESC LIMIT 1",
+        "columns": ["products.product_name", "order_lines.units_supplied", "products.unit_price_ils"]}
+     ],
+     "needs_columns": ["products.product_name", "order_lines.units_supplied", "products.unit_price_ils"],
+     "concepts": {"products.product_name": "the name of each bakery item", "order_lines.units_supplied": "units packed and sent on each line", "products.unit_price_ils": "what each unit is worth"},
+     "needs_docs": [],
+     "resolving_note": {"table": "order_lines", "text": "A product's sales are measured by the number of units packed for cafes."}},
+    {"id": "a02", "text": "How much were our October orders worth?",
+     "readings": [
+       {"gloss": "value of the units packed and sent",
+        "sql": "SELECT SUM(l.units_supplied * p.unit_price_ils) FROM order_lines l JOIN orders o ON o.order_id = l.order_id JOIN products p ON p.product_id = l.product_id WHERE o.order_date LIKE '2026-10%'",
+        "columns": ["order_lines.units_supplied", "products.unit_price_ils", "orders.order_date"]},
+       {"gloss": "value of the units the cafes asked for",
+        "sql": "SELECT SUM(l.units_requested * p.unit_price_ils) FROM order_lines l JOIN orders o ON o.order_id = l.order_id JOIN products p ON p.product_id = l.product_id WHERE o.order_date LIKE '2026-10%'",
+        "columns": ["order_lines.units_requested", "products.unit_price_ils", "orders.order_date"]}
+     ],
+     "needs_columns": ["order_lines.units_supplied", "order_lines.units_requested", "products.unit_price_ils", "orders.order_date"],
+     "concepts": {"order_lines.units_supplied": "units packed and sent on each line", "order_lines.units_requested": "units each cafe asked for", "products.unit_price_ils": "what each unit is worth", "orders.order_date": "when each order was placed"},
+     "needs_docs": [],
+     "resolving_note": {"table": "order_lines", "text": "An order's worth in our reports is the value of the units packed and sent."}},
+    {"id": "a03", "text": "How much did we ship in October?",
+     "readings": [
+       {"gloss": "units shipped",
+        "sql": "SELECT SUM(l.units_supplied) FROM order_lines l JOIN orders o ON o.order_id = l.order_id WHERE o.order_date LIKE '2026-10%'",
+        "columns": ["order_lines.units_supplied", "orders.order_date"]},
+       {"gloss": "cases shipped",
+        "sql": "SELECT ROUND(SUM(l.units_supplied * 1.0 / p.units_per_case), 1) FROM order_lines l JOIN orders o ON o.order_id = l.order_id JOIN products p ON p.product_id = l.product_id WHERE o.order_date LIKE '2026-10%'",
+        "columns": ["order_lines.units_supplied", "products.units_per_case", "orders.order_date"]}
+     ],
+     "needs_columns": ["order_lines.units_supplied", "products.units_per_case", "orders.order_date"],
+     "concepts": {"order_lines.units_supplied": "units packed and sent on each line", "products.units_per_case": "how many units fit in one case", "orders.order_date": "when each order was placed"},
+     "needs_docs": [],
+     "resolving_note": {"table": "order_lines", "text": "Shipping totals in our reports are counted in units."}},
+    {"id": "a04", "text": "Which order was our biggest?",
+     "readings": [
+       {"gloss": "order with the most units packed",
+        "sql": "SELECT order_id FROM order_lines GROUP BY order_id ORDER BY SUM(units_supplied) DESC LIMIT 1",
+        "columns": ["order_lines.order_id", "order_lines.units_supplied"]},
+       {"gloss": "order worth the most money",
+        "sql": "SELECT l.order_id FROM order_lines l JOIN products p ON p.product_id = l.product_id GROUP BY l.order_id ORDER BY SUM(l.units_supplied * p.unit_price_ils) DESC LIMIT 1",
+        "columns": ["order_lines.order_id", "order_lines.units_supplied", "products.unit_price_ils"]}
+     ],
+     "needs_columns": ["order_lines.order_id", "order_lines.units_supplied", "products.unit_price_ils"],
+     "concepts": {"order_lines.order_id": "which order each line belongs to", "order_lines.units_supplied": "units packed and sent on each line", "products.unit_price_ils": "what each unit is worth"},
+     "needs_docs": [],
+     "resolving_note": {"table": "order_lines", "text": "An order's size is counted in the units packed and sent for it."}},
+    {"id": "a05", "text": "How many active cafes did we have in October?",
+     "readings": [
+       {"gloss": "cafes that placed any order in October",
+        "sql": "SELECT COUNT(DISTINCT cafe_id) FROM orders WHERE order_date LIKE '2026-10%'",
+        "columns": ["orders.cafe_id", "orders.order_date"]},
+       {"gloss": "cafes that had an October order delivered",
+        "sql": "SELECT COUNT(DISTINCT cafe_id) FROM orders WHERE order_date LIKE '2026-10%' AND order_status = 2",
+        "columns": ["orders.cafe_id", "orders.order_date", "orders.order_status"]}
+     ],
+     "needs_columns": ["orders.cafe_id", "orders.order_date", "orders.order_status"],
+     "concepts": {"orders.cafe_id": "which cafe placed each order", "orders.order_date": "when each order was placed", "orders.order_status": "how far each order got"},
+     "needs_docs": [{"column": "orders.order_status", "fact": "code 2 means the order was delivered"}],
+     "resolving_note": {"table": "orders", "text": "A cafe counts as active in a month once it places any order."}},
+    {"id": "a06", "text": "Which vehicle type is our most reliable?",
+     "readings": [
+       {"gloss": "vehicle type with the lowest average delay",
+        "sql": "SELECT d.vehicle_type FROM drivers d JOIN deliveries v ON v.driver_id = d.driver_id GROUP BY d.vehicle_type ORDER BY AVG(v.delay_minutes) LIMIT 1",
+        "columns": ["drivers.vehicle_type", "deliveries.delay_minutes"]},
+       {"gloss": "vehicle type with the fewest late runs",
+        "sql": "SELECT d.vehicle_type FROM drivers d JOIN deliveries v ON v.driver_id = d.driver_id GROUP BY d.vehicle_type ORDER BY SUM(v.delay_minutes > 0) LIMIT 1",
+        "columns": ["drivers.vehicle_type", "deliveries.delay_minutes"]}
+     ],
+     "needs_columns": ["drivers.vehicle_type", "deliveries.delay_minutes"],
+     "concepts": {"drivers.vehicle_type": "which kind of vehicle a driver uses", "deliveries.delay_minutes": "how late each delivery was"},
+     "needs_docs": [{"column": "drivers.vehicle_type", "fact": "codes 8, 21 and 33 stand for van, bike and truck"}],
+     "resolving_note": {"table": "deliveries", "text": "Reliability is judged by how many minutes late a vehicle's runs are on average."}},
+    {"id": "a07", "text": "Which product is our most expensive?",
+     "readings": [
+       {"gloss": "product with the highest price per unit",
+        "sql": "SELECT product_name FROM products ORDER BY unit_price_ils DESC LIMIT 1",
+        "columns": ["products.product_name", "products.unit_price_ils"]},
+       {"gloss": "product with the highest price per case",
+        "sql": "SELECT product_name FROM products ORDER BY unit_price_ils * units_per_case DESC LIMIT 1",
+        "columns": ["products.product_name", "products.unit_price_ils", "products.units_per_case"]}
+     ],
+     "needs_columns": ["products.product_name", "products.unit_price_ils", "products.units_per_case"],
+     "concepts": {"products.product_name": "the name of each bakery item", "products.unit_price_ils": "what each unit costs", "products.units_per_case": "how many units fit in one case"},
+     "needs_docs": [],
+     "resolving_note": {"table": "products", "text": "Catalogue prices are quoted per unit, so expensive means the highest price per unit."}},
+    {"id": "a08", "text": "Which dispatch window was least punctual?",
+     "readings": [
+       {"gloss": "window whose runs arrive late by the largest average",
+        "sql": "SELECT dispatch_slot FROM deliveries GROUP BY dispatch_slot ORDER BY AVG(delay_minutes) DESC LIMIT 1",
+        "columns": ["deliveries.dispatch_slot", "deliveries.delay_minutes"]},
+       {"gloss": "window with the most late runs",
+        "sql": "SELECT dispatch_slot FROM deliveries GROUP BY dispatch_slot ORDER BY SUM(delay_minutes > 0) DESC LIMIT 1",
+        "columns": ["deliveries.dispatch_slot", "deliveries.delay_minutes"]}
+     ],
+     "needs_columns": ["deliveries.dispatch_slot", "deliveries.delay_minutes"],
+     "concepts": {"deliveries.dispatch_slot": "which time window a delivery left in", "deliveries.delay_minutes": "how late each delivery was"},
+     "needs_docs": [{"column": "deliveries.dispatch_slot", "fact": "code 1 means dawn, code 2 means morning, code 3 means afternoon"}],
+     "resolving_note": {"table": "deliveries", "text": "Punctuality is judged by how far behind schedule a window's runs arrive on average."}}
+  ]
+}

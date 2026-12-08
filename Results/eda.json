@@ -1,0 +1,587 @@
+{
+  "data_sha256": "ffb60b8f1f9fc31a10799d4c4ce93e1e9250dd248181d6925cebc78b98f0877c",
+  "commit": "a5c7037",
+  "sanity": {
+    "items": 3018,
+    "missing_fields": 0,
+    "duplicates": 0,
+    "invalid_labels": 0,
+    "execution_check_failures": 0,
+    "items_failing": 0,
+    "hand_read": {
+      "read": 30,
+      "reader": "the build agent (Claude), not a team member",
+      "date": "2026-12-07",
+      "wrong_labels": 0,
+      "problems": [
+        {
+          "id": "clinic:a01:amb_drop_r2",
+          "problem": "Borderline: ANSWERABLE counts every appointment, but the note on the status codes was blanked at random, so a reader may ask whether cancelled visits count. A business term still mentions the removed 'slots'."
+        },
+        {
+          "id": "brokerage:q09:pair_drop_doc:q04",
+          "problem": "Borderline: the value of filled orders is computed from the limit price; a strict reader may ask for the execution price, which is not recorded."
+        }
+      ]
+    }
+  },
+  "coverage": {
+    "variants": [
+      "amb_drop_both",
+      "amb_drop_r2",
+      "ambiguous",
+      "blank_plain_doc",
+      "drop_col",
+      "drop_doc",
+      "full",
+      "pair_drop_col",
+      "pair_drop_doc",
+      "resolved",
+      "resolved_other"
+    ],
+    "domain_groups": [
+      "healthcare",
+      "food_service",
+      "transport",
+      "education",
+      "media_library",
+      "retail",
+      "hospitality_property",
+      "finance",
+      "logistics",
+      "human_resources"
+    ],
+    "empty_cells": [],
+    "removed_column_role": {
+      "amb_drop_both / SELECT": 84,
+      "amb_drop_both / WHERE": 102,
+      "amb_drop_r2 / SELECT": 130,
+      "amb_drop_r2 / WHERE": 73,
+      "blank_plain_doc / SELECT": 158,
+      "blank_plain_doc / WHERE": 125,
+      "drop_col / SELECT": 116,
+      "drop_col / WHERE": 259,
+      "drop_doc / SELECT": 40,
+      "drop_doc / WHERE": 210,
+      "pair_drop_col / SELECT": 116,
+      "pair_drop_col / WHERE": 259,
+      "pair_drop_doc / SELECT": 40,
+      "pair_drop_doc / WHERE": 210
+    }
+  },
+  "realism": {
+    "synthetic_mean": {
+      "tables": 5.466666666666667,
+      "columns_per_table": 5.123333333333333,
+      "doc_words": 5.81049172942851,
+      "question_words": 9.280275689223057
+    },
+    "real": {
+      "tables": 8,
+      "columns_per_table": 6.0,
+      "doc_words": 13.622222222222222,
+      "question_words": 13.88
+    },
+    "databases": 30
+  },
+  "variability": {
+    "base_questions": 616,
+    "distinct_texts": 615,
+    "near_duplicate_pairs": 4,
+    "near_duplicate_examples": [
+      [
+        "Who is our most senior patient?",
+        "Who is our most senior employee?"
+      ],
+      [
+        "Who is our most senior patient?",
+        "Who is our most senior vet?"
+      ],
+      [
+        "Who is our biggest customer?",
+        "Who is our biggest customer?"
+      ],
+      [
+        "Who is our most senior employee?",
+        "Who is our most senior vet?"
+      ]
+    ],
+    "commonest_first_word": {
+      "word": "how",
+      "share": 0.2792207792207792
+    },
+    "vocabulary_by_author": {
+      "opus": 552,
+      "sonnet": 870,
+      "haiku": 227
+    },
+    "questions_by_author": {
+      "opus": 181,
+      "sonnet": 357,
+      "haiku": 78
+    }
+  },
+  "label_quality": {
+    "execution_pass_share": 1.0,
+    "necessity": {
+      "checked": 327,
+      "dropped": 10,
+      "dropped_share": 0.03058103975535168,
+      "by_variant": {
+        "amb_drop_both": {
+          "checked": 73,
+          "dropped": 1
+        },
+        "drop_col": {
+          "checked": 148,
+          "dropped": 1
+        },
+        "drop_doc": {
+          "checked": 106,
+          "dropped": 8
+        }
+      },
+      "splits": "test,val"
+    }
+  },
+  "leakage": {
+    "databases_in_two_splits": 0,
+    "groups_in_two_splits": 0,
+    "question_texts_in_two_splits": 0,
+    "near_duplicates_across_splits": 2,
+    "feature_auc": {
+      "context length": 0.5167824819011131,
+      "question length": 0.585725325703716,
+      "columns shown": 0.5170538362553637,
+      "columns without a doc": 0.517321602452864,
+      "has a note": 0.5276841991480818
+    },
+    "feature_means_by_label": {
+      "ANSWERABLE": {
+        "context length": 3248.9936305732485,
+        "question length": 53.10480602200347,
+        "columns shown": 29.379270411117545,
+        "columns without a doc": 4.267515923566879,
+        "has a note": 0.4163288940359004
+      },
+      "AMBIGUOUS": {
+        "context length": 3289.9895833333335,
+        "question length": 41.604166666666664,
+        "columns shown": 29.666666666666668,
+        "columns without a doc": 4.10625,
+        "has a note": 0.5
+      },
+      "UNDERSPECIFIED": {
+        "context length": 3231.704,
+        "question length": 56.988,
+        "columns shown": 29.668,
+        "columns without a doc": 4.94,
+        "has a note": 0.376
+      },
+      "NOT_PRESENT": {
+        "context length": 3190.579322638146,
+        "question length": 52.2602495543672,
+        "columns shown": 28.711229946524064,
+        "columns without a doc": 3.841354723707665,
+        "has a note": 0.23529411764705882
+      }
+    },
+    "base_questions_with_one_label": 0,
+    "base_questions": 616,
+    "probes_val": {
+      "b0-majority": {
+        "macro3": 0.24497991967871488,
+        "f1_ambiguous": 0.0
+      },
+      "b1-question": {
+        "macro3": 0.3882674620929654,
+        "f1_ambiguous": 0.4444444444444444
+      },
+      "b1-context": {
+        "macro3": 0.3217333910493394,
+        "f1_ambiguous": 0.0392156862745098
+      },
+      "b1-length": {
+        "macro3": 0.3211762717593375,
+        "f1_ambiguous": 0.22950819672131148
+      }
+    },
+    "gate_g1": {
+      "split": "val",
+      "majority_macro3": 0.24497991967871488,
+      "checks": {
+        "b1-question within 5 macro-F1 points of majority": {
+          "value": 14.33,
+          "limit": 5,
+          "pass": false
+        },
+        "b1-context within 5 macro-F1 points of majority": {
+          "value": 7.68,
+          "limit": 5,
+          "pass": false
+        },
+        "b1-question F1 on AMBIGUOUS at most 0.55": {
+          "value": 0.444,
+          "limit": 0.55,
+          "pass": true
+        }
+      },
+      "pass": false
+    },
+    "probe_chance": {
+      "shuffles": 5000,
+      "data_sha256": "ffb60b8f1f9fc31a10799d4c4ce93e1e9250dd248181d6925cebc78b98f0877c",
+      "sets": {
+        "val": {
+          "items": 315,
+          "majority_macro3": 0.245,
+          "guessing_in_the_gold_proportions": 0.3333,
+          "probes": {
+            "b1-question": {
+              "macro3": 0.3883,
+              "answers": {
+                "ANSWERABLE": 264,
+                "AMBIGUOUS": 51
+              },
+              "shuffled": {
+                "mean": 0.2814,
+                "percentile_95": 0.3127,
+                "p_value": 0.0002
+              },
+              "shuffled_inside_database": {
+                "mean": 0.2809,
+                "percentile_95": 0.312,
+                "p_value": 0.0002
+              }
+            },
+            "b1-context": {
+              "macro3": 0.3217,
+              "answers": {
+                "ANSWERABLE": 236,
+                "AMBIGUOUS": 3,
+                "NOT_ANSWERABLE": 76
+              },
+              "shuffled": {
+                "mean": 0.3085,
+                "percentile_95": 0.3432,
+                "p_value": 0.2601
+              },
+              "shuffled_inside_database": {
+                "mean": 0.3027,
+                "percentile_95": 0.3275,
+                "p_value": 0.0978
+              }
+            },
+            "b1-length": {
+              "macro3": 0.3212,
+              "answers": {
+                "ANSWERABLE": 302,
+                "AMBIGUOUS": 13
+              },
+              "shuffled": {
+                "mean": 0.2628,
+                "percentile_95": 0.2884,
+                "p_value": 0.002
+              },
+              "shuffled_inside_database": {
+                "mean": 0.2625,
+                "percentile_95": 0.2884,
+                "p_value": 0.0008
+              }
+            }
+          }
+        },
+        "test": {
+          "items": 864,
+          "majority_macro3": 0.2403,
+          "guessing_in_the_gold_proportions": 0.3333,
+          "probes": {
+            "b1-question": {
+              "macro3": 0.3511,
+              "answers": {
+                "ANSWERABLE": 765,
+                "AMBIGUOUS": 99
+              },
+              "shuffled": {
+                "mean": 0.2749,
+                "percentile_95": 0.2936,
+                "p_value": 0.0002
+              },
+              "shuffled_inside_database": {
+                "mean": 0.2753,
+                "percentile_95": 0.2931,
+                "p_value": 0.0002
+              }
+            },
+            "b1-context": {
+              "macro3": 0.3318,
+              "answers": {
+                "ANSWERABLE": 448,
+                "AMBIGUOUS": 17,
+                "NOT_ANSWERABLE": 399
+              },
+              "shuffled": {
+                "mean": 0.3053,
+                "percentile_95": 0.327,
+                "p_value": 0.0222
+              },
+              "shuffled_inside_database": {
+                "mean": 0.3053,
+                "percentile_95": 0.3222,
+                "p_value": 0.0048
+              }
+            },
+            "b1-length": {
+              "macro3": 0.3139,
+              "answers": {
+                "ANSWERABLE": 821,
+                "AMBIGUOUS": 43
+              },
+              "shuffled": {
+                "mean": 0.2614,
+                "percentile_95": 0.2777,
+                "p_value": 0.0002
+              },
+              "shuffled_inside_database": {
+                "mean": 0.2617,
+                "percentile_95": 0.2772,
+                "p_value": 0.0002
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "balance": {
+    "by_split": {
+      "test": {
+        "ANSWERABLE": 0.5636574074074074,
+        "AMBIGUOUS": 0.16666666666666666,
+        "UNDERSPECIFIED": 0.08333333333333333,
+        "NOT_PRESENT": 0.1863425925925926
+      },
+      "train": {
+        "ANSWERABLE": 0.5747688961392061,
+        "AMBIGUOUS": 0.1566068515497553,
+        "UNDERSPECIFIED": 0.0826536160957042,
+        "NOT_PRESENT": 0.1859706362153344
+      },
+      "val": {
+        "ANSWERABLE": 0.580952380952381,
+        "AMBIGUOUS": 0.1523809523809524,
+        "UNDERSPECIFIED": 0.08253968253968254,
+        "NOT_PRESENT": 0.18412698412698414
+      }
+    },
+    "by_domain_group": {
+      "education": {
+        "ANSWERABLE": 0.5814696485623003,
+        "AMBIGUOUS": 0.15335463258785942,
+        "UNDERSPECIFIED": 0.07987220447284345,
+        "NOT_PRESENT": 0.1853035143769968
+      },
+      "finance": {
+        "ANSWERABLE": 0.5605536332179931,
+        "AMBIGUOUS": 0.16608996539792387,
+        "UNDERSPECIFIED": 0.08304498269896193,
+        "NOT_PRESENT": 0.1903114186851211
+      },
+      "food_service": {
+        "ANSWERABLE": 0.5705128205128205,
+        "AMBIGUOUS": 0.15384615384615385,
+        "UNDERSPECIFIED": 0.08012820512820513,
+        "NOT_PRESENT": 0.1955128205128205
+      },
+      "healthcare": {
+        "ANSWERABLE": 0.5751633986928104,
+        "AMBIGUOUS": 0.1568627450980392,
+        "UNDERSPECIFIED": 0.08169934640522876,
+        "NOT_PRESENT": 0.18627450980392157
+      },
+      "hospitality_property": {
+        "ANSWERABLE": 0.580952380952381,
+        "AMBIGUOUS": 0.1523809523809524,
+        "UNDERSPECIFIED": 0.08253968253968254,
+        "NOT_PRESENT": 0.18412698412698414
+      },
+      "human_resources": {
+        "ANSWERABLE": 0.5607142857142857,
+        "AMBIGUOUS": 0.17142857142857143,
+        "UNDERSPECIFIED": 0.08214285714285714,
+        "NOT_PRESENT": 0.18571428571428572
+      },
+      "logistics": {
+        "ANSWERABLE": 0.5694915254237288,
+        "AMBIGUOUS": 0.16271186440677965,
+        "UNDERSPECIFIED": 0.0847457627118644,
+        "NOT_PRESENT": 0.18305084745762712
+      },
+      "media_library": {
+        "ANSWERABLE": 0.5756578947368421,
+        "AMBIGUOUS": 0.15789473684210525,
+        "UNDERSPECIFIED": 0.08223684210526316,
+        "NOT_PRESENT": 0.18421052631578946
+      },
+      "retail": {
+        "ANSWERABLE": 0.57,
+        "AMBIGUOUS": 0.16,
+        "UNDERSPECIFIED": 0.07666666666666666,
+        "NOT_PRESENT": 0.19333333333333333
+      },
+      "transport": {
+        "ANSWERABLE": 0.5756578947368421,
+        "AMBIGUOUS": 0.15789473684210525,
+        "UNDERSPECIFIED": 0.09539473684210527,
+        "NOT_PRESENT": 0.17105263157894737
+      }
+    },
+    "by_author_model": {
+      "haiku": {
+        "ANSWERABLE": 0.5729166666666666,
+        "AMBIGUOUS": 0.16666666666666666,
+        "UNDERSPECIFIED": 0.07552083333333333,
+        "NOT_PRESENT": 0.18489583333333334
+      },
+      "opus": {
+        "ANSWERABLE": 0.5636574074074074,
+        "AMBIGUOUS": 0.16666666666666666,
+        "UNDERSPECIFIED": 0.08333333333333333,
+        "NOT_PRESENT": 0.1863425925925926
+      },
+      "sonnet": {
+        "ANSWERABLE": 0.576271186440678,
+        "AMBIGUOUS": 0.1536723163841808,
+        "UNDERSPECIFIED": 0.08418079096045197,
+        "NOT_PRESENT": 0.18587570621468927
+      }
+    },
+    "counts": {
+      "test": {
+        "ANSWERABLE": 487,
+        "NOT_PRESENT": 161,
+        "UNDERSPECIFIED": 72,
+        "AMBIGUOUS": 144
+      },
+      "train": {
+        "ANSWERABLE": 1057,
+        "NOT_PRESENT": 342,
+        "UNDERSPECIFIED": 152,
+        "AMBIGUOUS": 288
+      },
+      "val": {
+        "ANSWERABLE": 183,
+        "NOT_PRESENT": 58,
+        "UNDERSPECIFIED": 26,
+        "AMBIGUOUS": 48
+      }
+    }
+  },
+  "difficulty": {
+    "available": true,
+    "methods": {
+      "b2-zero-qwen15": {
+        "acc3": 0.5666666666666667,
+        "macro3": 0.2562163635125008,
+        "by_variant_acc3": {
+          "amb_drop_both": 0.0,
+          "amb_drop_r2": 1.0,
+          "ambiguous": 0.0,
+          "blank_plain_doc": 1.0,
+          "drop_col": 0.05263157894736842,
+          "drop_doc": 0.0,
+          "full": 1.0,
+          "pair_drop_col": 1.0,
+          "pair_drop_doc": 0.9166666666666666,
+          "resolved": 1.0,
+          "resolved_other": 0.0
+        }
+      },
+      "b3-fewshot-qwen15": {
+        "acc3": 0.5666666666666667,
+        "macro3": 0.24113475177304966,
+        "by_variant_acc3": {
+          "amb_drop_both": 0.0,
+          "amb_drop_r2": 1.0,
+          "ambiguous": 0.0,
+          "blank_plain_doc": 1.0,
+          "drop_col": 0.0,
+          "drop_doc": 0.0,
+          "full": 1.0,
+          "pair_drop_col": 1.0,
+          "pair_drop_doc": 1.0,
+          "resolved": 1.0,
+          "resolved_other": 0.0
+        }
+      },
+      "t1-seed1": {
+        "acc3": 0.7533333333333333,
+        "macro3": 0.679873506835627,
+        "by_variant_acc3": {
+          "amb_drop_both": 0.5555555555555556,
+          "amb_drop_r2": 0.5555555555555556,
+          "ambiguous": 0.3333333333333333,
+          "blank_plain_doc": 0.8461538461538461,
+          "drop_col": 0.7368421052631579,
+          "drop_doc": 0.8333333333333334,
+          "full": 0.9473684210526315,
+          "pair_drop_col": 0.9473684210526315,
+          "pair_drop_doc": 0.9166666666666666,
+          "resolved": 0.8461538461538461,
+          "resolved_other": 0.46153846153846156
+        }
+      },
+      "b4-claude-sonnet": {
+        "acc3": 0.9333333333333333,
+        "macro3": 0.9066828765104628,
+        "by_variant_acc3": {
+          "amb_drop_both": 0.7777777777777778,
+          "amb_drop_r2": 0.7777777777777778,
+          "ambiguous": 0.75,
+          "blank_plain_doc": 1.0,
+          "drop_col": 1.0,
+          "drop_doc": 1.0,
+          "full": 1.0,
+          "pair_drop_col": 1.0,
+          "pair_drop_doc": 1.0,
+          "resolved": 1.0,
+          "resolved_other": 0.7692307692307693
+        }
+      }
+    },
+    "items": 150,
+    "wrong_for_every_method": 6,
+    "hardest_examples": [
+      {
+        "id": "credit_union:a04:ambiguous",
+        "variant": "ambiguous",
+        "question": "How many members have a term deposit with us?"
+      },
+      {
+        "id": "credit_union:a04:resolved_other",
+        "variant": "resolved_other",
+        "question": "How many members have a term deposit with us?"
+      },
+      {
+        "id": "parcel_courier:a04:resolved_other",
+        "variant": "resolved_other",
+        "question": "How much weight has Gil Amar hauled on his rounds?"
+      },
+      {
+        "id": "recruiting:a01:resolved_other",
+        "variant": "resolved_other",
+        "question": "How many of our candidates found us through job sites?"
+      },
+      {
+        "id": "recruiting:a03:ambiguous",
+        "variant": "ambiguous",
+        "question": "How many of our offers fell through?"
+      },
+      {
+        "id": "recruiting:a06:amb_drop_both",
+        "variant": "amb_drop_both",
+        "question": "What is the typical salary for our lead roles?"
+      }
+    ]
+  }
+}

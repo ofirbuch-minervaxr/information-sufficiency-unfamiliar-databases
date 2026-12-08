@@ -1,0 +1,1 @@
+n0086 CANNOT: nothing identifies what a charge is for; the charges table has no charge type or description column, so terminal handling lines cannot be told apart from other charges.

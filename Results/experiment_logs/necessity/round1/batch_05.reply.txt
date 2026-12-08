@@ -1,0 +1,12 @@
+n0049 CANNOT: no cash balance or cash holdings are recorded for accounts
+n0050 CANNOT: buildings have no district field, so Tidewater blocks (Docklands or Harbourside) cannot be identified
+n0051 CANNOT: the meaning of the orders.channel codes is not given, so the value for wholesale is unknown
+n0052 CANNOT: charges have no type or category field saying what the extra was
+n0053 CANNOT: the unit of offers.base_pay is not stated (dollars or thousands of dollars, and the pay period)
+n0054 CANNOT: no booking status or outcome field records a no-show
+n0055 CANNOT: claims have no incident type or cause field to identify collisions
+n0056 CANNOT: invoices have no amount, and no rule is given for calculating one
+n0057 CANNOT: the meaning of the sessions.mode codes is not given, so the value for classroom is unknown
+n0058 CANNOT: the meaning of the employees.contract_kind codes is not given, so the value for fixed-term is unknown
+n0059 CANNOT: loans have no category, type or purpose field
+n0060 CANNOT: parcels have no delivery service or speed field to identify next-day parcels

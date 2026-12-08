@@ -1,0 +1,1 @@
+n0001 SQL: SELECT SUM(b.spent + b.remaining) FROM budget AS b JOIN event AS e ON b.link_to_event = e.event_id WHERE e.event_name = 'October Speaker'

@@ -1,0 +1,9 @@
+{"jid": "j136", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j137", "label": "AMBIGUOUS", "reason": null, "missing": "client with the most units on hand | client with the greatest total weight of stock on hand (qty_on_hand times unit_weight)"}
+{"jid": "j138", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j139", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j140", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows term deposits or which members hold one"}
+{"jid": "j141", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j142", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j143", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j144", "label": "NOT_ANSWERABLE", "reason": "NOT_PRESENT", "missing": "nothing shows whether a delivery attempt succeeded or a parcel was delivered"}

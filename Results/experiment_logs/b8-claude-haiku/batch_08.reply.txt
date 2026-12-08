@@ -1,0 +1,9 @@
+{"jid": "j064", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j065", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j066", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j067", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "the term 'theft claim' is not defined (no claim peril or cause is shown)"}
+{"jid": "j068", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j069", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "nothing shows when a stock batch arrived at the dock"}
+{"jid": "j070", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j071", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "meaning of applications.arrival date is not documented (no application date column is shown)"}
+{"jid": "j072", "label": "AMBIGUOUS", "reason": null, "missing": "open term deposit accounts only | open and dormant term deposit accounts (closed excluded)"}

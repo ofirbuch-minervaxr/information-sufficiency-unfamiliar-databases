@@ -1,0 +1,3 @@
+n5001 SQL: SELECT AVG(rate_bp) / 100.0 AS avg_rate_percent FROM loans WHERE term_months > 120;
+n5002 SQL: SELECT COUNT(*) AS fast_track_claims FROM claims WHERE claimed_amount < 3000 AND filed_on >= '2026-01-01' AND filed_on < '2027-01-01';
+n5003 SQL: SELECT AVG(base_pay) * 1000.0 AS avg_declined_base_pay_usd FROM offers WHERE status = 3;

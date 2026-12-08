@@ -1,0 +1,12 @@
+n0421 CANNOT: no purchase (buy-in) cost column exists; shelf_price is the customer price.
+n0422 CANNOT: no table or column records outlet warehouses.
+n0423 CANNOT: "oldest" is ambiguous (age via birth_year, or longest membership via member_since).
+n0424 CANNOT: no refund or order-status field exists on orders.
+n0425 CANNOT: the status codes in subscribers are not defined, so "cancelled" cannot be identified.
+n0426 CANNOT: "permanent" teachers are not defined anywhere in the schema.
+n0427 CANNOT: drivers have no zone or area column.
+n0428 CANNOT: deliveries have no time-of-day field, and the morning window is not defined.
+n0429 CANNOT: fee_paid has no stated currency, so euros cannot be confirmed.
+n0430 CANNOT: doctors have no specialty field, and the dept codes are not defined, so cardiologists cannot be identified.
+n0431 CANNOT: orders have no timestamp, so orders after 10 pm cannot be identified.
+n0432 CANNOT: stations have no capacity column.

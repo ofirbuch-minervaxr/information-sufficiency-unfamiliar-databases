@@ -1,0 +1,2 @@
+n5006 SQL: SELECT COUNT(*) FROM claims WHERE paid_amount IS NULL;
+n5007 CANNOT: the currency and unit of payslips.gross_pay are not documented, so its total cannot be reported as shekels without guessing

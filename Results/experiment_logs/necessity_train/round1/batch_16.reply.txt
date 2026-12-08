@@ -1,0 +1,12 @@
+n0181 CANNOT: the airports table has no staff or handling-type code meanings, so "our own staff" cannot be identified from the data.
+n0182 CANNOT: seat counts are only in aircraft, not in cars, so the cars table cannot show which cars have seven or more seats.
+n0183 CANNOT: the medicines table has no name column, so "Brisol" cannot be matched to any medicine.
+n0184 CANNOT: the fee_category codes are not defined, so "full scholarship" cannot be identified.
+n0185 CANNOT: the deliveries table has no delay or timing field, so the delivery with the longest delay cannot be determined.
+n0186 CANNOT: the appointments table has no date column, so the most recent appointment cannot be determined.
+n0187 CANNOT: the maintenance table has no cost field, and no Canadian dollar exchange rate is given.
+n0188 CANNOT: the learners table has no country field, so learners in the Aurora region cannot be identified.
+n0189 CANNOT: there is no promised delivery date field, so lateness in days cannot be calculated.
+n0190 CANNOT: the services table has no service names, so X-ray billing cannot be identified.
+n0191 CANNOT: the shifts table has no hours field, so labour use cannot be measured from the data shown.
+n0192 CANNOT: the branches table has no town field, and branch names are not shown to match Harrogate, Keighley or Ilkley.

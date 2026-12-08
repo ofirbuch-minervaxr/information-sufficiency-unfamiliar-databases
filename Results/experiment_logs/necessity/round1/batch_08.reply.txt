@@ -1,0 +1,12 @@
+n0085 CANNOT: the meaning of the leave_requests.status codes (which value means approved)
+n0086 CANNOT: a certificate type or name in certificates, needed to identify forklift licences
+n0087 CANNOT: the meaning of the orders.status codes (which value means filled)
+n0088 CANNOT: what "Blue Heron" refers to (there is no vessel or sailing name column, and no business term defines it)
+n0089 CANNOT: the meaning of the reservations.status codes (which value means cancelled)
+n0090 CANNOT: call-out fee data (contractors has no price column, and job_price is not described as a call-out charge)
+n0091 CANNOT: an outcome column in delivery_attempts showing whether the parcel was handed over
+n0092 CANNOT: what "membership class" means (no column or business term defines membership classes)
+n0093 CANNOT: a city or location column for venues, needed to identify the Haifa halls
+n0094 CANNOT: the meaning of the clients.tier codes (which value means a trial contract)
+n0095 CANNOT: the meaning of the policies.cover_type codes (which value means comprehensive)
+n0096 CANNOT: an interview format column in interviews

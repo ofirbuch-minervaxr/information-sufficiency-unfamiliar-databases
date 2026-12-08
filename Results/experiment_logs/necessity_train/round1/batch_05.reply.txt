@@ -1,0 +1,12 @@
+n0049 CANNOT: the unit of shelf_price and net_price (pounds or pence) is not stated.
+n0050 CANNOT: the maximum possible score is not stated, so 75 percent cannot be computed.
+n0051 CANNOT: the kind codes in titles are not defined, so films cannot be told apart from series.
+n0052 CANNOT: "active" is not defined and the orders table has no order date.
+n0053 CANNOT: the members table has no sign-up date column.
+n0054 CANNOT: the courses table has no credit point column, so double-block courses cannot be identified.
+n0055 CANNOT: "Data courses" is not defined, so the courses in scope cannot be identified.
+n0056 CANNOT: the suppliers table has no rating column, so Dragon Club suppliers cannot be identified.
+n0057 CANNOT: the financial year dates are not defined.
+n0058 CANNOT: "sales worth" is not defined (list price or amount paid).
+n0059 CANNOT: the unit of max_range is not stated, so 12,000 km cannot be compared to it.
+n0060 CANNOT: the events table has no event date column, so the days-ahead gap cannot be computed.

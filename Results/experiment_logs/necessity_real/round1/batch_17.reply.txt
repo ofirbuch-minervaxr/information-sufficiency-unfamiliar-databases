@@ -1,0 +1,1 @@
+n0017 CANNOT: no column shown records where an event was held (the event table has no location or venue field), so there is no stated way to match "MU 215".

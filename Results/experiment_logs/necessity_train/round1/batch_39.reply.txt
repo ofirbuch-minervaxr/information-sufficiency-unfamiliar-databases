@@ -1,0 +1,12 @@
+n0457 CANNOT: the events table has a style column with no code meanings, so "buffet" cannot be mapped to a value.
+n0458 CANNOT: the fines table has no amount column, so the fine size in pounds is not shown.
+n0459 CANNOT: the branches table has no town or city column, so Leeds pharmacies cannot be identified.
+n0460 CANNOT: the instructors table has no join date, so Founding Faculty cannot be identified.
+n0461 CANNOT: the stations table has no open or closed status.
+n0462 CANNOT: "French teachers" could mean teachers of French courses or teachers whose mother tongue is French, and the file does not say which.
+n0463 CANNOT: the menu price is not stated as tax-inclusive or tax-exclusive, and there is no tax column.
+n0464 CANNOT: the aircraft table has no range column, so non-stop distance cannot be determined.
+n0465 CANNOT: the departments table has no name column, so the Computer Science department cannot be identified.
+n0466 CANNOT: the advertisements table has no ad format column.
+n0467 CANNOT: the doctors table has no specialty column, so cardiologists cannot be identified.
+n0468 CANNOT: the warranties table has no duration column, and the product guarantee is the maker's guarantee, not the warranty term.

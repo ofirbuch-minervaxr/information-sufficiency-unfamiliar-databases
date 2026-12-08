@@ -1,0 +1,9 @@
+{"jid": "j082", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j083", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j084", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j085", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j086", "label": "ANSWERABLE", "reason": null, "missing": ""}
+{"jid": "j087", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "meaning of policies.cover_type is not documented"}
+{"jid": "j088", "label": "AMBIGUOUS", "reason": null, "missing": "payslips.gross_pay summed for pay_month 2026-06 | payslips.gross_pay for 2026-06 plus bonuses.awarded_amount awarded in June 2026"}
+{"jid": "j089", "label": "NOT_ANSWERABLE", "reason": "UNDERSPECIFIED", "missing": "meaning of certificates.kind is not documented"}
+{"jid": "j090", "label": "ANSWERABLE", "reason": null, "missing": ""}

@@ -1,0 +1,12 @@
+n0169 CANNOT: no column holds savings account balances or deposit amounts (loan principal and repayments are not deposits)
+n0170 SQL: SELECT e.emp_id FROM employees e JOIN departments d ON d.dept_id = e.dept_id WHERE e.grade = 3 AND d.site IN ('Haifa', 'Ashdod');
+n0171 CANNOT: no column records a client's risk profile
+n0172 CANNOT: the unit and meaning of sailings.transit are not documented, so it cannot be read as days without guessing
+n0173 CANNOT: reservations have no status or attendance column that identifies no-shows
+n0174 CANNOT: repair_requests.job_price is undocumented, so its unit (euros or otherwise) and whether it is the agreed price are unknown
+n0175 CANNOT: venues have no city or location column, so halls in Jerusalem cannot be identified
+n0176 CANNOT: no column or definition identifies marketplace orders
+n0177 SQL: SELECT COUNT(*) FROM claims WHERE paid_amount IS NULL;
+n0178 SQL: SELECT DISTINCT candidate_id FROM applications WHERE asked_pay > 120;
+n0179 CANNOT: payslips have no gross pay or salary amount column
+n0180 CANNOT: drivers have no name column, so Rina Levi cannot be identified as a driver, and "stops" is not defined

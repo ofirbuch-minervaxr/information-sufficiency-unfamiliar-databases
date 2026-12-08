@@ -1,0 +1,4920 @@
+{
+  "db_id": "student_club",
+  "domain": "a university student club",
+  "meta": {
+    "domain_group": "real",
+    "author_model": "bird",
+    "spec_version": 1,
+    "terms_name_columns": true
+  },
+  "tables": [
+    {
+      "name": "member",
+      "description": "",
+      "columns": [
+        {
+          "name": "member_id",
+          "type": "TEXT",
+          "doc": "unique id of member.",
+          "pk": true
+        },
+        {
+          "name": "first_name",
+          "type": "TEXT",
+          "doc": "member's first name.",
+          "label": true
+        },
+        {
+          "name": "last_name",
+          "type": "TEXT",
+          "doc": "member's last name. full name is first_name + last_name. e.g. A member's first name is Angela and last name is Sanders. Thus, his/her full name is Angela Sanders.",
+          "label": true
+        },
+        {
+          "name": "email",
+          "type": "TEXT",
+          "doc": "member's email."
+        },
+        {
+          "name": "position",
+          "type": "TEXT",
+          "doc": "The position the member holds in the club."
+        },
+        {
+          "name": "t_shirt_size",
+          "type": "TEXT",
+          "doc": "The size of tee shirt that member wants when shirts are ordered. usually the student ordered t-shirt with lager size has bigger body shape."
+        },
+        {
+          "name": "phone",
+          "type": "TEXT",
+          "doc": "The best telephone at which to contact the member."
+        },
+        {
+          "name": "zip",
+          "type": "INTEGER",
+          "doc": "the zip code of the member's hometown."
+        },
+        {
+          "name": "link_to_major",
+          "type": "TEXT",
+          "doc": "The unique identifier of the major of the member. References the Major table."
+        }
+      ],
+      "rows": [
+        [
+          "rec1x5zBFIqoOuPW8",
+          "Angela",
+          "Sanders",
+          "angela.sanders@lpu.edu",
+          "Member",
+          "Medium",
+          "(651) 928-4507",
+          55108,
+          "recxK3MHQFbR9J5uO"
+        ],
+        [
+          "rec280Sk7o31iG0Tx",
+          "Grant",
+          "Gilmour",
+          "grant.gilmour@lpu.edu",
+          "Member",
+          "X-Large",
+          "403-555-1310",
+          29440,
+          "rec7BxKpjJ7bNph3O"
+        ],
+        [
+          "rec28ORZgcm1dtqBZ",
+          "Luisa",
+          "Guidi",
+          "luisa.guidi@lpu.edu",
+          "Member",
+          "Medium",
+          "442-555-5882",
+          10002,
+          "recdIBgeU38UbV2sy"
+        ],
+        [
+          "rec2a03QXbFQAUZ7X",
+          "Randy",
+          "Woodard",
+          "randy.woodard@lpu.edu",
+          "Inactive",
+          "X-Large",
+          "490-555-8460",
+          8021,
+          null
+        ],
+        [
+          "rec3pH4DxMcWHMRB7",
+          "Connor",
+          "Hilton",
+          "connor.hilton@lpu.edu",
+          "Member",
+          "X-Large",
+          "454-555-7970",
+          48236,
+          "recaJdSK83k6ekRJL"
+        ],
+        [
+          "rec4BLdZHS2Blfp4v",
+          "Sacha",
+          "Harrison",
+          "sacha.harrison@lpu.edu",
+          "President",
+          "Large",
+          "840-555-4781",
+          7080,
+          "recCk8lCDOTRp6rKN"
+        ],
+        [
+          "rec4O9rmGnLx3j8vt",
+          "Christof",
+          "Nielson",
+          "christof.nielson@lpu.edu",
+          "Member",
+          "X-Large",
+          "(701) 932-1903",
+          58102,
+          "rectOU2QnznthfWv7"
+        ],
+        [
+          "rec75vvFxgYtHmqxY",
+          "Carlo",
+          "Jacobs",
+          "carlo.jacobs@lpu.edu",
+          "Member",
+          "Medium",
+          "928-555-2577",
+          11104,
+          "recf3mPmWq4JXKf4L"
+        ],
+        [
+          "recD078PnS3x2doBe",
+          "Phillip",
+          "Cullen",
+          "phillip.cullen@lpu.edu",
+          "Vice President",
+          "X-Large",
+          "905-555-5035",
+          1020,
+          "rec9CqGCGV8Y8rOSY"
+        ],
+        [
+          "recEFd8s6pkrTt4Pz",
+          "Matthew",
+          "Snay",
+          "matt.snay@lpu.edu",
+          "Member",
+          "Large",
+          "260-555-4328",
+          7002,
+          "recxRBSgVYeSEGvyo"
+        ],
+        [
+          "recEymrwCUKxiiosI",
+          "Adele",
+          "Deleon",
+          "adele.deleon@lpu.edu",
+          "Member",
+          "Medium",
+          "475-555-3802",
+          22101,
+          "recR2UFppcwddeAkz"
+        ],
+        [
+          "recJMazpPVexyFYTc",
+          "Casey",
+          "Mason",
+          "casey.mason@lpu.edu",
+          "Member",
+          "Large",
+          "676-555-7843",
+          14606,
+          "recuN6taqCVkaZMZS"
+        ],
+        [
+          "recL4aEZBZoPk9NYx",
+          "Trent",
+          "Smith",
+          "trent.smith@lpu.edu",
+          "Member",
+          "X-Large",
+          "397-555-3444",
+          60559,
+          "recAiT3yTABWypvHu"
+        ],
+        [
+          "recL94zpn6Xh6kQii",
+          "Rafi",
+          "Mckee",
+          "rafi.mckee@lpu.edu",
+          "Member",
+          "Medium",
+          "954-555-6240",
+          76901,
+          "recObV24Ass2ouQHK"
+        ],
+        [
+          "recP6DJPyi5donvXL",
+          "Katy",
+          "Balentine",
+          "katy.balentine@lpu.edu",
+          "Member",
+          "Large",
+          "716-555-3845",
+          12203,
+          "rec1N0upiVLy5esTO"
+        ],
+        [
+          "recQaxyXBQG5BBtD0",
+          "Dean",
+          "O'Reilly",
+          "dean.o'reilly@lpu.edu",
+          "Member",
+          "Medium",
+          "809-555-3360",
+          28092,
+          "recXLfKqMqRArcKNg"
+        ],
+        [
+          "recT92PyyZCGq1R68",
+          "Emily",
+          "Jaquith",
+          "emily.jaquith@lpu.edu",
+          "Member",
+          "Small",
+          "540-555-4152",
+          79106,
+          "recRA9IxLl6eKPsJX"
+        ],
+        [
+          "recTjHY5xXhvkCdVT",
+          "Edwardo",
+          "Ing",
+          "edwardo.ing@lpu.edu",
+          "Member",
+          "Medium",
+          "109-555-7016",
+          47711,
+          "rec09LedkREyskCNv"
+        ],
+        [
+          "recUdRhbhcEO1Hk5r",
+          "Amy",
+          "Firth",
+          "amy.firth@lpu.edu",
+          "Member",
+          "Small",
+          "768-555-2323",
+          21042,
+          "recIzqYuV3wMONTgB"
+        ],
+        [
+          "recVsoJJHFI8bgtfw",
+          "Mccauley",
+          "Nash",
+          "mccauley.nash@lpu.edu",
+          "Member",
+          "Large",
+          "951-555-6777",
+          47905,
+          "recB3VldnYdFtttTk"
+        ],
+        [
+          "recWh2lJVOT6HjChK",
+          "Tyler",
+          "Hewitt",
+          "tyler.hewitt@lpu.edu",
+          "Member",
+          "Large",
+          "176-555-6720",
+          60089,
+          "reclQ8BVvj2w4cQ4V"
+        ],
+        [
+          "recZ4PkGERzl9ziHO",
+          "Maya",
+          "Mclean",
+          "maya.mclean@lpu.edu",
+          "Member",
+          "Medium",
+          "435-555-8128",
+          11554,
+          "reclQ8BVvj2w4cQ4V"
+        ],
+        [
+          "recZN8afUWlE5fZHG",
+          "Brent",
+          "Thomason",
+          "brent.thomason@lpu.edu",
+          "Member",
+          "Large",
+          "801-344-2203",
+          84003,
+          "recT9LoDnC8ZvdPqM"
+        ],
+        [
+          "reccSUPwy30AeZLEb",
+          "Vincent",
+          "Ratcliffe",
+          "vincent.ratcliffe@lpu.edu",
+          "Inactive",
+          "Large",
+          "894-555-4529",
+          35640,
+          "recKJHO1P6ZC5m567"
+        ],
+        [
+          "reccW7q1KkhSKZsea",
+          "Adela",
+          "O'Gallagher",
+          "adela.o'gallagher@lpu.edu",
+          "Member",
+          "Medium",
+          "887-555-7733",
+          46123,
+          "recVNDNQrJxsXPFXa"
+        ],
+        [
+          "recf4UKTfipCzgcSA",
+          "Garrett",
+          "Gerke",
+          "garrett.gerke@lpu.edu",
+          "Member",
+          "Large",
+          "738-555-2267",
+          21801,
+          "recKJHO1P6ZC5m567"
+        ],
+        [
+          "recjHj4BS5A541n9v",
+          "Keaton",
+          "Mccray",
+          "keaton.mccray@lpu.edu",
+          "Inactive",
+          "X-Large",
+          "616-555-3916",
+          37110,
+          "recxRBSgVYeSEGvyo"
+        ],
+        [
+          "reco0mr8dXTgs5wWA",
+          "Keith",
+          "Dunlop",
+          "keith.dunlap@lpu.edu",
+          "Member",
+          "Large",
+          "394-555-4909",
+          98290,
+          "recVeoVlIsO6k6iUM"
+        ],
+        [
+          "recro8T1MPMwRadVH",
+          "Elijah",
+          "Allen",
+          "elijah.allen@lpu.edu",
+          "Treasurer",
+          "X-Large",
+          "724-555-5721",
+          21784,
+          "recObV24Ass2ouQHK"
+        ],
+        [
+          "recsTO4OZIF9rbubk",
+          "Madelyn",
+          "Nicholson",
+          "madelyn.nicholson@lpu.edu",
+          "Member",
+          "Medium",
+          "466-555-3483",
+          27511,
+          "recKJHO1P6ZC5m567"
+        ],
+        [
+          "recttfySfQnYb68u3",
+          "Annabella",
+          "Warren",
+          "annabella.warren@lpu.edu",
+          "Secretary",
+          "Large",
+          "727-555-2732",
+          60047,
+          "rectez0Ce1okUhv8w"
+        ],
+        [
+          "recuSfhAZIlKba4s2",
+          "Kevin",
+          "Pierce",
+          "kevin.pierce@lpu.edu",
+          "Member",
+          "Large",
+          "933-555-4147",
+          92307,
+          "recdIBgeU38UbV2sy"
+        ],
+        [
+          "recxBj3tjKTGHqucS",
+          "Sherri",
+          "Ramsey",
+          "sherri.ramsey@lpu.edu",
+          "Member",
+          "Large",
+          "942-555-1132",
+          8861,
+          "recVYIFAwjT91pnv7"
+        ]
+      ]
+    },
+    {
+      "name": "major",
+      "description": "",
+      "columns": [
+        {
+          "name": "major_id",
+          "type": "TEXT",
+          "doc": "A unique identifier for each major.",
+          "pk": true
+        },
+        {
+          "name": "major_name",
+          "type": "TEXT",
+          "doc": "",
+          "label": true
+        },
+        {
+          "name": "department",
+          "type": "TEXT",
+          "doc": "The name of the department that offers the major."
+        },
+        {
+          "name": "college",
+          "type": "TEXT",
+          "doc": "The name college that houses the department that offers the major."
+        }
+      ],
+      "rows": [
+        [
+          "rec06DF6vZ1CyPKpc",
+          "Outdoor Product Design and Development",
+          "School of Applied Sciences, Technology and Education",
+          "College of Agriculture and Applied Sciences"
+        ],
+        [
+          "rec09LedkREyskCNv",
+          "Agricultural Communication",
+          "School of Applied Sciences, Technology and Education",
+          "College of Agriculture and Applied Sciences"
+        ],
+        [
+          "rec0Eanv576RhQllI",
+          "Fisheries and Aquatic Sciences",
+          "Watershed Sciences Department",
+          "College of Natural Resources"
+        ],
+        [
+          "rec0xRZtkzxrg8kj2",
+          "Finance",
+          "Economics and Finance Department",
+          "School of Business"
+        ],
+        [
+          "rec1N0upiVLy5esTO",
+          "Forest Ecology and Management",
+          "Wildland Resources Department",
+          "College of Natural Resources"
+        ],
+        [
+          "rec1SiX2nFrkbTleH",
+          "Biological Engineering",
+          "Biological Engineering Department",
+          "College of Engineering"
+        ],
+        [
+          "rec2joRXA5HOSHE9a",
+          "Ornamental Horticulture Certificate",
+          "Plants, Soils, and Climate Department",
+          "College of Agriculture and Applied Sciences"
+        ],
+        [
+          "rec3pZhvStMoNbVgy",
+          "Religious Studies",
+          "Religious Studies Program",
+          "College of Humanities and Social Sciences"
+        ],
+        [
+          "rec42NIsgijDV6aDE",
+          "Statistics",
+          "Mathematics and Statistics Department",
+          "College of Science"
+        ],
+        [
+          "rec6OKJlX4eg3hOLe",
+          "Journalism",
+          "Journalism and Communication Department",
+          "College of Humanities and Social Sciences"
+        ],
+        [
+          "rec6RbGBAHBphB4hi",
+          "Physics",
+          "Physics Department",
+          "College of Science"
+        ],
+        [
+          "rec6bKTSnOJAPwoXV",
+          "Food Science",
+          "Nutrition, Dietetics, and Food Sciences Department",
+          "College of Agriculture and Applied Sciences"
+        ],
+        [
+          "rec6pV6OC0wUsKqVE",
+          "Mathematics",
+          "Mathematics and Statistics Department",
+          "College of Science"
+        ],
+        [
+          "rec7BxKpjJ7bNph3O",
+          "Electrical Engineering",
+          "Electrical and Computer Engineering Department",
+          "College of Engineering"
+        ],
+        [
+          "rec7SRmmw3oovHndK",
+          "IT Support and Web Development",
+          "School of Applied Sciences, Technology and Education",
+          "College of Agriculture and Applied Sciences"
+        ],
+        [
+          "rec7cbnokibXaZtvG",
+          "Recreation Resource Management",
+          "Environment and Society Department",
+          "College of Natural Resources"
+        ],
+        [
+          "rec82ISExRNqaHDV5",
+          "Political Science",
+          "Political Science Department",
+          "College of Humanities and Social Sciences"
+        ],
+        [
+          "rec8TIqmun4d5vsvN",
+          "Spanish",
+          "Languages, Philosophy and Communication Studies Department",
+          "College of Humanities and Social Sciences"
+        ],
+        [
+          "rec8UcO67UAV7r4dm",
+          "Psychology",
+          "Psychology Department",
+          "College of Education & Human Services"
+        ],
+        [
+          "rec992Uc4l83hn3pt",
+          "Special Education",
+          "Special Education and Rehabilitation Counseling Department",
+          "College of Education & Human Services"
+        ],
+        [
+          "rec9CqGCGV8Y8rOSY",
+          "Communication Studies",
+          "Languages, Philosophy and Communication Studies Department",
+          "College of Humanities and Social Sciences"
+        ],
+        [
+          "recAD6I6ibHrl7adL",
+          "Economics",
+          "Economics and Finance Department",
+          "School of Business"
+        ],
+        [
+          "recAiT3yTABWypvHu",
+          "Communicative Disorders and Deaf Education",
+          "Communicative Disorders and Deaf Education Department",
+          "College of Education & Human Services"
+        ],
+        [
+          "recAw85gcxVK8RMZO",
+          "Rangeland Ecology and Management",
+          "Wildland Resources Department",
+          "College of Natural Resources"
+        ],
+        [
+          "recB3VldnYdFtttTk",
+          "Family and Consumer Sciences Education",
+          "School of Applied Sciences, Technology and Education",
+          "College of Agriculture and Applied Sciences"
+        ],
+        [
+          "recCk8lCDOTRp6rKN",
+          "Liberal Arts",
+          "Liberal Arts Program",
+          "College of Humanities and Social Sciences"
+        ],
+        [
+          "recD9vtbIsiVEttcY",
+          "Geology",
+          "Geosciences Department",
+          "College of Science"
+        ],
+        [
+          "recE5U2qZOYMmmnKZ",
+          "Public Health",
+          "Biology Department",
+          "College of Science"
+        ],
+        [
+          "recFQ1RMc4EjTQFOi",
+          "Applied Economics",
+          "Applied Economics Department",
+          "College of Agriculture and Applied Sciences"
+        ],
+        [
+          "recFmin5MqRH5YC7m",
+          "Global Communication",
+          "Languages, Philosophy and Communication Studies Department",
+          "College of Humanities and Social Sciences"
+        ],
+        [
+          "recGPf6UFxy74OaMm",
+          "Surgical Technician",
+          "School of Applied Sciences, Technology and Education",
+          "College of Agriculture and Applied Sciences"
+        ],
+        [
+          "recGvuGMS6k5vjnst",
+          "Philosophy",
+          "Languages, Philosophy and Communication Studies Department",
+          "College of Humanities and Social Sciences"
+        ],
+        [
+          "recHFi73pgI8aVynn",
+          "Chemistry Teaching",
+          "Chemistry and Biochemistry Department",
+          "College of Science"
+        ],
+        [
+          "recHeH8VnZFNzXJtX",
+          "Secondary Education",
+          "School of Teacher Education and Leadership",
+          "College of Education & Human Services"
+        ],
+        [
+          "recHup28qecJwClk3",
+          "Agricultural Machinery Technology",
+          "School of Applied Sciences, Technology and Education",
+          "College of Agriculture and Applied Sciences"
+        ],
+        [
+          "recIn8odwOmxEgrBl",
+          "Animal, Dairy, and Veterinary Sciences",
+          "Animal, Dairy, and Veterinary Sciences Department",
+          "College of Agriculture and Applied Sciences"
+        ],
+        [
+          "recIzqYuV3wMONTgB",
+          "Interior Design",
+          "Art and Design Department",
+          "College of the Arts"
+        ],
+        [
+          "recKJHO1P6ZC5m567",
+          "Human Development and Family Studies",
+          "Human Development and Family Studies Department",
+          "College of Education & Human Services"
+        ],
+        [
+          "recM49P8HxZMoyJZu",
+          "Agricultural Systems Technology",
+          "School of Applied Sciences, Technology and Education",
+          "College of Agriculture and Applied Sciences"
+        ],
+        [
+          "recMJbXLYbn5hYxOn",
+          "Theatre Arts",
+          "Theatre Arts Department",
+          "College of the Arts"
+        ],
+        [
+          "recN5yKqt1dXfnOCm",
+          "Management and Restoration of Aquatic Ecosystems",
+          "Watershed Sciences Department",
+          "College of Natural Resources"
+        ],
+        [
+          "recNKOKITR4tsq9JP",
+          "RN to BSN Completion Program",
+          "Nursing and Health Professions",
+          "College of Education & Human Services"
+        ],
+        [
+          "recNaRHMOMvi7YbO6",
+          "Technology Systems",
+          "School of Applied Sciences, Technology and Education",
+          "College of Agriculture and Applied Sciences"
+        ],
+        [
+          "recOEaiCoCW9PqBbY",
+          "Automotive Technology",
+          "School of Applied Sciences, Technology and Education",
+          "College of Agriculture and Applied Sciences"
+        ],
+        [
+          "recObV24Ass2ouQHK",
+          "Elementary Education",
+          "School of Teacher Education and Leadership",
+          "College of Education & Human Services"
+        ],
+        [
+          "recOceVy81rrrQieH",
+          "Wildlife Ecology and Management",
+          "Wildland Resources Department",
+          "College of Natural Resources"
+        ],
+        [
+          "recPEBey5gCeh97rv",
+          "English",
+          "English Department",
+          "College of Humanities and Social Sciences"
+        ],
+        [
+          "recPLleW2VGg4SDYy",
+          "Aviation Technology - Maintenance Management",
+          "School of Applied Sciences, Technology and Education",
+          "College of Agriculture and Applied Sciences"
+        ],
+        [
+          "recPNRUQB8mTfSr8f",
+          "Agricultural Science",
+          "School of Applied Sciences, Technology and Education",
+          "College of Agriculture and Applied Sciences"
+        ],
+        [
+          "recPzXGUwdTr2JQYW",
+          "Environmental and Natural Resource Economics",
+          "Applied Economics Department",
+          "College of Agriculture and Applied Sciences"
+        ],
+        [
+          "recQ6PlptLLmanBMW",
+          "Horticulture",
+          "Plants, Soils, and Climate Department",
+          "College of Agriculture and Applied Sciences"
+        ],
+        [
+          "recQQDkE6fDCbTonj",
+          "Aerospace Studies",
+          "Aerospace Studies Program",
+          "College of Humanities and Social Sciences"
+        ],
+        [
+          "recQnMxnArCAuivlq",
+          "Environmental Studies",
+          "Environment and Society Department",
+          "College of Natural Resources"
+        ],
+        [
+          "recR2UFppcwddeAkz",
+          "Recreation Administration",
+          "Kinesiology and Health Science Department",
+          "College of Education & Human Services"
+        ],
+        [
+          "recRA9IxLl6eKPsJX",
+          "International Studies",
+          "Political Science Department",
+          "College of Humanities and Social Sciences"
+        ],
+        [
+          "recRVos7lYC2AKxWa",
+          "Aircraft Maintenance Technician - Airframe and Powerplant",
+          "School of Applied Sciences, Technology and Education",
+          "College of Agriculture and Applied Sciences"
+        ],
+        [
+          "recRbVDDBTAKuPP8n",
+          "Sociology",
+          "Sociology, Social Work and Anthropology Department",
+          "College of Humanities and Social Sciences"
+        ],
+        [
+          "recRh1Wiy5jfwIYBR",
+          "Geography",
+          "Environment and Society Department",
+          "College of Natural Resources"
+        ],
+        [
+          "recRobSaHLmdlYNb1",
+          "History",
+          "History Department",
+          "College of Humanities and Social Sciences"
+        ],
+        [
+          "recRr6ygYJ73AN6YP",
+          "Asian Studies",
+          "Asian Studies Program",
+          "College of Humanities and Social Sciences"
+        ],
+        [
+          "recSA6imaVN0pjKzD",
+          "Agribusiness",
+          "Applied Economics Department",
+          "College of Agriculture and Applied Sciences"
+        ],
+        [
+          "recT9LoDnC8ZvdPqM",
+          "Business Education",
+          "School of Applied Sciences, Technology and Education",
+          "College of Agriculture and Applied Sciences"
+        ],
+        [
+          "recUXelhanME9CfJN",
+          "Health Education and Promotion",
+          "Kinesiology and Health Science Department",
+          "College of Education & Human Services"
+        ],
+        [
+          "recVNDNQrJxsXPFXa",
+          "Portuguese",
+          "Languages, Philosophy and Communication Studies Department",
+          "College of Humanities and Social Sciences"
+        ],
+        [
+          "recVYIFAwjT91pnv7",
+          "Physics Teaching",
+          "Physics Department",
+          "College of Science"
+        ],
+        [
+          "recVeoVlIsO6k6iUM",
+          "Chinese",
+          "Languages, Philosophy and Communication Studies Department",
+          "College of Humanities and Social Sciences"
+        ],
+        [
+          "recW65GeDcH9NqJ8x",
+          "Medical Laboratory Technician",
+          "School of Applied Sciences, Technology and Education",
+          "College of Agriculture and Applied Sciences"
+        ],
+        [
+          "recWLemLx4KJvtWpb",
+          "Biology",
+          "Biology Department",
+          "College of Science"
+        ],
+        [
+          "recXLfKqMqRArcKNg",
+          "Agricultural Education",
+          "School of Applied Sciences, Technology and Education",
+          "College of Agriculture and Applied Sciences"
+        ],
+        [
+          "recXNkQGvzEThZhG3",
+          "Music Therapy",
+          "Music Department",
+          "College of the Arts"
+        ],
+        [
+          "recZMGS3varqr5TOI",
+          "Anthropology",
+          "Sociology, Social Work and Anthropology Department",
+          "College of Humanities and Social Sciences"
+        ],
+        [
+          "recaCi0HRhiGc6Pi7",
+          "Criminal Justice",
+          "Sociology, Social Work and Anthropology Department",
+          "College of Humanities and Social Sciences"
+        ],
+        [
+          "recaJdSK83k6ekRJL",
+          "Nutrition Science",
+          "Nutrition, Dietetics, and Food Sciences Department",
+          "College of Agriculture and Applied Sciences"
+        ],
+        [
+          "recc4qoqhpUrEYE5g",
+          "Climate Science",
+          "Plants, Soils, and Climate Department",
+          "College of Agriculture and Applied Sciences"
+        ],
+        [
+          "recd1Su8L4DV8CQsR",
+          "Marketing",
+          "Marketing and Strategy Department",
+          "School of Business"
+        ],
+        [
+          "recd4JTuI0ssyoz07",
+          "Dietetics",
+          "Nutrition, Dietetics, and Food Sciences Department",
+          "College of Agriculture and Applied Sciences"
+        ],
+        [
+          "recdIBgeU38UbV2sy",
+          "Civil Engineering",
+          "Civil and Environmental Engineering Department",
+          "College of Engineering"
+        ],
+        [
+          "recdem96jNnpiXfsH",
+          "Management Information Systems",
+          "Management Information Systems Department",
+          "School of Business"
+        ],
+        [
+          "recerLFT51xdPQUSX",
+          "Early Childhood Education",
+          "School of Teacher Education and Leadership",
+          "College of Education & Human Services"
+        ],
+        [
+          "recf3mPmWq4JXKf4L",
+          "International Business",
+          "Marketing and Strategy Department",
+          "School of Business"
+        ],
+        [
+          "recgZpzqlHMMd8sbM",
+          "Mechanical Engineering",
+          "Mechanical and Aerospace Engineering Department",
+          "College of Engineering"
+        ],
+        [
+          "recgbn2VvmEBWmuUi",
+          "Soils and Sustainable Land Systems",
+          "Plants, Soils, and Climate Department",
+          "College of Agriculture and Applied Sciences"
+        ],
+        [
+          "recgszEfeJ5j1n90X",
+          "Management",
+          "Management Department",
+          "School of Business"
+        ],
+        [
+          "recibyDMerbnhPsja",
+          "Social Work",
+          "Sociology, Social Work and Anthropology Department",
+          "College of Humanities and Social Sciences"
+        ],
+        [
+          "reck56gwpvllAW5G3",
+          "Residential Landscape Design and Construction",
+          "Plants, Soils, and Climate Department",
+          "College of Agriculture and Applied Sciences"
+        ],
+        [
+          "reckKqh5Ls0AAJOXD",
+          "Nursing",
+          "Nursing and Health Professions",
+          "College of Education & Human Services"
+        ],
+        [
+          "reckPDbeLc8ogfvWo",
+          "Biochemistry",
+          "Chemistry and Biochemistry Department",
+          "College of Science"
+        ],
+        [
+          "reckRkMHHJZLGuBVm",
+          "Interdisciplinary Studies",
+          "Interdisciplinary Studies Program",
+          "College of Agriculture and Applied Sciences"
+        ],
+        [
+          "reckcN6TKiMpVCBGB",
+          "Plant Science",
+          "Plants, Soils, and Climate Department",
+          "College of Agriculture and Applied Sciences"
+        ],
+        [
+          "reckd29hkJ9kXf5B3",
+          "German",
+          "Languages, Philosophy and Communication Studies Department",
+          "College of Humanities and Social Sciences"
+        ],
+        [
+          "reclB5kTwcT03BVV8",
+          "Mathematics Education",
+          "Mathematics and Statistics Department",
+          "College of Science"
+        ],
+        [
+          "reclQ8BVvj2w4cQ4V",
+          "Environmental Engineering",
+          "Civil and Environmental Engineering Department",
+          "College of Engineering"
+        ],
+        [
+          "recnFo4aTEqcyFUnJ",
+          "Diesel and Heavy Equipment Mechanics",
+          "School of Applied Sciences, Technology and Education",
+          "College of Agriculture and Applied Sciences"
+        ],
+        [
+          "recnM17foA2yfWMXC",
+          "American Studies",
+          "English Department",
+          "College of Humanities and Social Sciences"
+        ],
+        [
+          "recr0WVEPZ08hl4Wt",
+          "Welding Technology",
+          "School of Applied Sciences, Technology and Education",
+          "College of Agriculture and Applied Sciences"
+        ],
+        [
+          "recrVJyCL0EoMvn6V",
+          "Computer Science",
+          "Computer Science Department",
+          "College of Science"
+        ],
+        [
+          "recs1FNpEJhYPZ6so",
+          "Military Science",
+          "Military Science Program",
+          "College of Humanities and Social Sciences"
+        ],
+        [
+          "recsI2B6p1FUQtTlq",
+          "Chemistry",
+          "Chemistry and Biochemistry Department",
+          "College of Science"
+        ],
+        [
+          "recsdOzk4ps60FEeN",
+          "Aviation Technology - Professional Pilot",
+          "School of Applied Sciences, Technology and Education",
+          "College of Agriculture and Applied Sciences"
+        ],
+        [
+          "recsiWnUNDT2kmOnr",
+          "Landscape Architecture",
+          "Landscape Architecture and Environmental Planning Department",
+          "College of Agriculture and Applied Sciences"
+        ],
+        [
+          "rect9iFKlDB9ikBts",
+          "Art",
+          "Art and Design Department",
+          "College of the Arts"
+        ],
+        [
+          "rectOU2QnznthfWv7",
+          "Computer Engineering",
+          "Electrical and Computer Engineering Department",
+          "College of Engineering"
+        ],
+        [
+          "rectez0Ce1okUhv8w",
+          "Human Experience Design and Interaction",
+          "Instructional Technology and Learning Sciences Department",
+          "College of Education & Human Services"
+        ],
+        [
+          "recuN6taqCVkaZMZS",
+          "Conservation and Restoration Ecology",
+          "Wildland Resources Department",
+          "College of Natural Resources"
+        ],
+        [
+          "recuv3Nj4esENfIZW",
+          "Accounting",
+          "School of Accountancy",
+          "School of Business"
+        ],
+        [
+          "recvCrHgQbHOGMgoB",
+          "Technology and Engineering Education",
+          "School of Applied Sciences, Technology and Education",
+          "College of Agriculture and Applied Sciences"
+        ],
+        [
+          "recvnA0a0VEcSufAm",
+          "Music",
+          "Music Department",
+          "College of the Arts"
+        ],
+        [
+          "recwCJlWtYMGchYSK",
+          "Cosmetology",
+          "School of Applied Sciences, Technology and Education",
+          "College of Agriculture and Applied Sciences"
+        ],
+        [
+          "recwG0S7hT0sYKyPm",
+          "French",
+          "Languages, Philosophy and Communication Studies Department",
+          "College of Humanities and Social Sciences"
+        ],
+        [
+          "recxK3MHQFbR9J5uO",
+          "Business",
+          "School of Applied Sciences, Technology and Education",
+          "College of Agriculture and Applied Sciences"
+        ],
+        [
+          "recxRBSgVYeSEGvyo",
+          "Law and Constitutional Studies",
+          "Political Science Department",
+          "College of Humanities and Social Sciences"
+        ],
+        [
+          "recyu9wdSJrfSgmG5",
+          "Family Life Studies",
+          "Human Development and Family Studies Department",
+          "College of Education & Human Services"
+        ],
+        [
+          "recz2waxrgL2KJEHe",
+          "Art History",
+          "Art and Design Department",
+          "College of the Arts"
+        ]
+      ]
+    },
+    {
+      "name": "zip_code",
+      "description": "",
+      "columns": [
+        {
+          "name": "zip_code",
+          "type": "INTEGER",
+          "doc": "The ZIP code itself. A five-digit number identifying a US post office.",
+          "pk": true
+        },
+        {
+          "name": "type",
+          "type": "TEXT",
+          "doc": "The kind of ZIP code. Standard: the normal codes with which most people are familiar ; PO Box: zip codes have post office boxes ; Unique: zip codes that are assigned to individual organizations."
+        },
+        {
+          "name": "city",
+          "type": "TEXT",
+          "doc": "The city to which the ZIP pertains."
+        },
+        {
+          "name": "county",
+          "type": "TEXT",
+          "doc": "The county to which the ZIP pertains."
+        },
+        {
+          "name": "state",
+          "type": "TEXT",
+          "doc": "The name of the state to which the ZIP pertains."
+        },
+        {
+          "name": "short_state",
+          "type": "TEXT",
+          "doc": "The abbreviation of the state to which the ZIP pertains."
+        }
+      ],
+      "rows": [
+        [
+          501,
+          "Unique",
+          "Holtsville",
+          "Suffolk County",
+          "New York",
+          "NY"
+        ],
+        [
+          544,
+          "Unique",
+          "Holtsville",
+          "Suffolk County",
+          "New York",
+          "NY"
+        ],
+        [
+          601,
+          "Standard",
+          "Adjuntas",
+          "Adjuntas Municipio",
+          "Puerto Rico",
+          "PR"
+        ],
+        [
+          1020,
+          "Standard",
+          "Chicopee",
+          "Hampden County",
+          "Massachusetts",
+          "MA"
+        ],
+        [
+          7002,
+          "Standard",
+          "Bayonne",
+          "Hudson County",
+          "New Jersey",
+          "NJ"
+        ],
+        [
+          7080,
+          "Standard",
+          "South Plainfield",
+          "Middlesex County",
+          "New Jersey",
+          "NJ"
+        ],
+        [
+          8021,
+          "Standard",
+          "Clementon",
+          "Camden County",
+          "New Jersey",
+          "NJ"
+        ],
+        [
+          8861,
+          "Standard",
+          "Perth Amboy",
+          "Middlesex County",
+          "New Jersey",
+          "NJ"
+        ],
+        [
+          10002,
+          "Standard",
+          "New York",
+          "New York County",
+          "New York",
+          "NY"
+        ],
+        [
+          11104,
+          "Standard",
+          "Sunnyside",
+          "Queens County",
+          "New York",
+          "NY"
+        ],
+        [
+          11554,
+          "Standard",
+          "East Meadow",
+          "Nassau County",
+          "New York",
+          "NY"
+        ],
+        [
+          12203,
+          "Standard",
+          "Albany",
+          "Albany County",
+          "New York",
+          "NY"
+        ],
+        [
+          14606,
+          "Standard",
+          "Rochester",
+          "Monroe County",
+          "New York",
+          "NY"
+        ],
+        [
+          21042,
+          "Standard",
+          "Ellicott City",
+          "Howard County",
+          "Maryland",
+          "MD"
+        ],
+        [
+          21784,
+          "Standard",
+          "Sykesville",
+          "Carroll County",
+          "Maryland",
+          "MD"
+        ],
+        [
+          21801,
+          "Standard",
+          "Salisbury",
+          "Wicomico County",
+          "Maryland",
+          "MD"
+        ],
+        [
+          22101,
+          "Standard",
+          "Mc Lean",
+          "Fairfax County",
+          "Virginia",
+          "VA"
+        ],
+        [
+          27511,
+          "Standard",
+          "Cary",
+          "Wake County",
+          "North Carolina",
+          "NC"
+        ],
+        [
+          28092,
+          "Standard",
+          "Lincolnton",
+          "Lincoln County",
+          "North Carolina",
+          "NC"
+        ],
+        [
+          29440,
+          "Standard",
+          "Georgetown",
+          "Georgetown County",
+          "South Carolina",
+          "SC"
+        ],
+        [
+          35640,
+          "Standard",
+          "Hartselle",
+          "Morgan County",
+          "Alabama",
+          "AL"
+        ],
+        [
+          37110,
+          "Standard",
+          "Mcminnville",
+          "Warren County",
+          "Tennessee",
+          "TN"
+        ],
+        [
+          46123,
+          "Standard",
+          "Avon",
+          "Hendricks County",
+          "Indiana",
+          "IN"
+        ],
+        [
+          47711,
+          "Standard",
+          "Evansville",
+          "Vanderburgh County",
+          "Indiana",
+          "IN"
+        ],
+        [
+          47905,
+          "Standard",
+          "Lafayette",
+          "Tippecanoe County",
+          "Indiana",
+          "IN"
+        ],
+        [
+          48236,
+          "Standard",
+          "Grosse Pointe",
+          "Wayne County",
+          "Michigan",
+          "MI"
+        ],
+        [
+          55108,
+          "Standard",
+          "Saint Paul",
+          "Ramsey County",
+          "Minnesota",
+          "MN"
+        ],
+        [
+          58102,
+          "Standard",
+          "Fargo",
+          "Cass County",
+          "North Dakota",
+          "ND"
+        ],
+        [
+          60047,
+          "Standard",
+          "Lake Zurich",
+          "Lake County",
+          "Illinois",
+          "IL"
+        ],
+        [
+          60089,
+          "Standard",
+          "Buffalo Grove",
+          "Lake County",
+          "Illinois",
+          "IL"
+        ],
+        [
+          60559,
+          "Standard",
+          "Westmont",
+          "DuPage County",
+          "Illinois",
+          "IL"
+        ],
+        [
+          76901,
+          "Standard",
+          "San Angelo",
+          "Tom Green County",
+          "Texas",
+          "TX"
+        ],
+        [
+          79106,
+          "Standard",
+          "Amarillo",
+          "Potter County",
+          "Texas",
+          "TX"
+        ],
+        [
+          84003,
+          "Standard",
+          "American Fork",
+          "Utah County",
+          "Utah",
+          "UT"
+        ],
+        [
+          92307,
+          "Standard",
+          "Apple Valley",
+          "San Bernardino County",
+          "California",
+          "CA"
+        ],
+        [
+          98290,
+          "Standard",
+          "Snohomish",
+          "Snohomish County",
+          "Washington",
+          "WA"
+        ]
+      ]
+    },
+    {
+      "name": "event",
+      "description": "",
+      "columns": [
+        {
+          "name": "event_id",
+          "type": "TEXT",
+          "doc": "A unique identifier for the event.",
+          "pk": true
+        },
+        {
+          "name": "event_name",
+          "type": "TEXT",
+          "doc": "",
+          "label": true
+        },
+        {
+          "name": "event_date",
+          "type": "TEXT",
+          "doc": "The date the event took place or is scheduled to take place. e.g. 2020-03-10T12:00:00."
+        },
+        {
+          "name": "type",
+          "type": "TEXT",
+          "doc": "The kind of event, such as game, social, election."
+        },
+        {
+          "name": "notes",
+          "type": "TEXT",
+          "doc": "A free text field for any notes about the event."
+        },
+        {
+          "name": "location",
+          "type": "TEXT",
+          "doc": "Address where the event was held or is to be held or the name of such a location."
+        },
+        {
+          "name": "status",
+          "type": "TEXT",
+          "doc": "One of three values indicating if the event is in planning, is opened, or is closed. Open/ Closed/ Planning."
+        }
+      ],
+      "rows": [
+        [
+          "rec0Si5cQ4rJRVzd6",
+          "March Meeting",
+          "2020-03-10T12:00:00",
+          "Meeting",
+          null,
+          "MU 215",
+          "Open"
+        ],
+        [
+          "rec0akZnLLpGUloLH",
+          "Officers meeting - January",
+          "2020-01-14T09:30:00",
+          "Meeting",
+          null,
+          null,
+          "Open"
+        ],
+        [
+          "rec0dZPcWXF0QjNnE",
+          "Spring Elections",
+          "2019-11-24T09:00:00",
+          "Election",
+          "All active members can vote for new officers between 4pm-8pm.",
+          "MU 215",
+          "Open"
+        ],
+        [
+          "rec180D2MI4EpckHy",
+          "Officers meeting - March",
+          "2020-03-10T09:30:00",
+          "Meeting",
+          null,
+          null,
+          "Planning"
+        ],
+        [
+          "rec2N69DMcrqN9PJC",
+          "Women's Soccer",
+          "2019-10-05T12:00:00",
+          "Game",
+          "Attend Women's soccer game as a group.",
+          "Campus Soccer/Lacrosse stadium",
+          "Closed"
+        ],
+        [
+          "rec2mJrCofveboaz6",
+          "April Speaker",
+          "2020-04-21T12:00:00",
+          "Guest Speaker",
+          null,
+          "MU 215",
+          "Planning"
+        ],
+        [
+          "rec5XDvJLyxDsGZWc",
+          "Laugh Out Loud",
+          "2019-10-24T13:00:00",
+          "Social",
+          "Semester social event. Optional attendance.",
+          "900 E. Washington St.",
+          "Closed"
+        ],
+        [
+          "recAlAwtBZ0Fqbr5K",
+          "March Speaker",
+          "2020-03-24T12:00:00",
+          "Guest Speaker",
+          null,
+          "MU 215",
+          "Open"
+        ],
+        [
+          "recEVTik3MlqbvLFi",
+          "October Speaker",
+          "2019-10-22T12:00:00",
+          "Guest Speaker",
+          null,
+          "MU 215",
+          "Closed"
+        ],
+        [
+          "recGxVCwaLW3mDIa3",
+          "Football game",
+          "2019-09-12T06:00:00",
+          "Game",
+          "Attend school football game as a group.",
+          "Campus Football stadium",
+          "Closed"
+        ],
+        [
+          "recHaMmaKyfktt5fW",
+          "February Speaker",
+          "2020-02-26T12:00:00",
+          "Guest Speaker",
+          null,
+          "MU 215",
+          "Open"
+        ],
+        [
+          "recI43CzsZ0Q625ma",
+          "September Speaker",
+          "2019-09-24T12:00:00",
+          "Guest Speaker",
+          null,
+          "MU 215",
+          "Closed"
+        ],
+        [
+          "recIuIXdbLe5j5vCA",
+          "Football game",
+          "2019-10-10T06:00:00",
+          "Game",
+          "Attend school football game as a group.",
+          "Campus Football stadium",
+          "Closed"
+        ],
+        [
+          "recJ4Witp9tpjaugn",
+          "Officers meeting - November",
+          "2019-11-05T09:30:00",
+          "Meeting",
+          null,
+          null,
+          "Closed"
+        ],
+        [
+          "recJcyZUsdhK2ukaY",
+          "Laugh Out Loud",
+          "2020-04-23T13:00:00",
+          "Social",
+          "Semester social event. Optional attendance.",
+          "900 E. Washington St.",
+          "Planning"
+        ],
+        [
+          "recLKj8BbTNqxFbTb",
+          "Registration",
+          "2019-09-01T07:00:00",
+          "Registration",
+          "Students can stop by the table to get information on the club and register.",
+          "Campus Common",
+          "Closed"
+        ],
+        [
+          "recLePFQvYN36qANI",
+          "Fall Elections",
+          "2020-04-26T09:00:00",
+          "Election",
+          "All active members can vote for new officers between 4pm-8pm.",
+          "MU 215",
+          "Planning"
+        ],
+        [
+          "recLrY8kyOR1PcZeF",
+          "Officers meeting - April",
+          "2020-04-07T09:30:00",
+          "Meeting",
+          null,
+          null,
+          "Planning"
+        ],
+        [
+          "recMKjJbWRgSQqf4Y",
+          "Officers meeting - September",
+          "2019-09-10T09:30:00",
+          "Meeting",
+          "Monthly officers meeting",
+          "MU 215",
+          "Closed"
+        ],
+        [
+          "recQym2V7XkIEFFnr",
+          "Women's Lacrosse",
+          "2020-03-25T12:00:00",
+          "Game",
+          "Attend school Woman's Lacrosse game as a group.",
+          "Campus Soccer/Lacrosse stadium",
+          "Planning"
+        ],
+        [
+          "recSdU7jGu57676tT",
+          "Habitat for Humanity",
+          "2020-03-19T01:00:00",
+          "Community Service",
+          "Volunteer opportunity to help paint new home.",
+          "258 S. Maple St.",
+          "Planning"
+        ],
+        [
+          "recWJFyajeK4jCNYz",
+          "Officers meeting - February",
+          "2020-02-11T09:30:00",
+          "Meeting",
+          null,
+          null,
+          "Planning"
+        ],
+        [
+          "recY3Yesu24bRK7tr",
+          "January Meeting",
+          "2020-01-14T12:00:00",
+          "Meeting",
+          null,
+          "MU 215",
+          "Open"
+        ],
+        [
+          "recc8dizaKrSz3GmH",
+          "Officers meeting - October",
+          "2019-10-08T09:30:00",
+          "Meeting",
+          null,
+          null,
+          "Closed"
+        ],
+        [
+          "receBpqENOUMQYsIP",
+          "Lacrosse game",
+          "2020-03-10T12:00:00",
+          "Game",
+          "Attend school teams Lacrosse game as a group.",
+          "Campus Soccer/Lacrosse stadium",
+          "Planning"
+        ],
+        [
+          "recerGvehRmgO0obW",
+          "February Meeting",
+          "2020-02-11T12:00:00",
+          "Meeting",
+          null,
+          "MU 215",
+          "Open"
+        ],
+        [
+          "recggMW2eyCYceNcy",
+          "October Meeting",
+          "2019-10-08T12:00:00",
+          "Meeting",
+          null,
+          "MU 215",
+          "Closed"
+        ],
+        [
+          "reciRZdAqNIKuMC96",
+          "November Speaker",
+          "2019-11-19T12:00:00",
+          "Guest Speaker",
+          null,
+          "MU 215",
+          "Closed"
+        ],
+        [
+          "reckYL4xtQWpkTJ8k",
+          "Fall Budget Review",
+          "2019-09-07T03:00:00",
+          "Budget",
+          "Officers and Budget Committee only",
+          "Conference Room BA 452",
+          "Closed"
+        ],
+        [
+          "recmbOVHSyzXQZpQr",
+          "November Meeting",
+          "2019-11-05T12:00:00",
+          "Meeting",
+          null,
+          "MU 215",
+          "Open"
+        ],
+        [
+          "recmvq6ZguK4MVmvx",
+          "Graffiti Removal",
+          "2020-02-20T02:00:00",
+          "Community Service",
+          "Volunteer opportunity to remove graffiti in town.",
+          "Various locations",
+          "Open"
+        ],
+        [
+          "recoVo6dFSzG1ypX7",
+          "Kid's Care",
+          "2019-09-19T02:00:00",
+          "Community Service",
+          "Volunteer opportunity to pack backpacks for underprivileged youth.",
+          "45 N. Smith St.",
+          "Closed"
+        ],
+        [
+          "recqh5zxHuDpKUu0i",
+          "Community Theater",
+          "2020-03-12T06:00:00",
+          "Social",
+          "Members and alumni can attend a community theater play at a reduced price. Active membership required.",
+          "100 W. Main Street",
+          "Planning"
+        ],
+        [
+          "recs4x1BYWAsU2SKg",
+          "January Speaker",
+          "2020-01-28T12:00:00",
+          "Guest Speaker",
+          null,
+          "MU 215",
+          "Open"
+        ],
+        [
+          "recsgSUqFCJqekzL5",
+          "Food Bank",
+          "2019-11-21T02:00:00",
+          "Community Service",
+          "Volunteer opportunity to sort donations for distribution.",
+          "1308 106th Ave.",
+          "Closed"
+        ],
+        [
+          "rectmaqcYOtnxnRiB",
+          "Yearly Wrap-up",
+          "2020-05-05T12:00:00",
+          "Meeting",
+          null,
+          "MU 215",
+          "Planning"
+        ],
+        [
+          "rectsBOijA23838qh",
+          "Spring Budget Review",
+          "2020-01-12T03:00:00",
+          "Budget",
+          "Officers and Budget Committee only",
+          "Conference Room BA 452",
+          "Open"
+        ],
+        [
+          "recvCUOytx5jPw7kh",
+          "Community Theater",
+          "2019-10-12T06:00:00",
+          "Social",
+          "Members and alumni can attend a community theater play at a reduced price. Active membership required.",
+          "100 W. Main Street",
+          "Closed"
+        ],
+        [
+          "recwM7GMBSLDlb1Ix",
+          "April Meeting",
+          "2020-04-07T12:00:00",
+          "Meeting",
+          null,
+          "MU 215",
+          "Open"
+        ],
+        [
+          "recyYo8ZxGg9oJGys",
+          "Baseball game",
+          "2020-02-15T06:00:00",
+          "Game",
+          "Attend school teams baseball game as a group.",
+          "Campus Baseball Stadium",
+          "Open"
+        ],
+        [
+          "recykdvf4LgsyA3wZ",
+          "Yearly Kickoff",
+          "2019-09-03T12:00:00",
+          "Meeting",
+          null,
+          "MU 215",
+          "Closed"
+        ],
+        [
+          "reczhS8wix6Kzbp9P",
+          "September Meeting",
+          "2019-09-10T12:00:00",
+          "Meeting",
+          null,
+          "MU 215",
+          "Closed"
+        ]
+      ]
+    },
+    {
+      "name": "attendance",
+      "description": "",
+      "columns": [
+        {
+          "name": "link_to_event",
+          "type": "TEXT",
+          "doc": "The unique identifier of the event which was attended. References the Event table."
+        },
+        {
+          "name": "link_to_member",
+          "type": "TEXT",
+          "doc": "The unique identifier of the member who attended the event. References the Member table."
+        }
+      ],
+      "rows": [
+        [
+          "rec2N69DMcrqN9PJC",
+          "recD078PnS3x2doBe"
+        ],
+        [
+          "rec2N69DMcrqN9PJC",
+          "recP6DJPyi5donvXL"
+        ],
+        [
+          "rec2N69DMcrqN9PJC",
+          "rec28ORZgcm1dtqBZ"
+        ],
+        [
+          "rec2N69DMcrqN9PJC",
+          "recTjHY5xXhvkCdVT"
+        ],
+        [
+          "rec2N69DMcrqN9PJC",
+          "recZ4PkGERzl9ziHO"
+        ],
+        [
+          "rec2N69DMcrqN9PJC",
+          "recEFd8s6pkrTt4Pz"
+        ],
+        [
+          "rec2N69DMcrqN9PJC",
+          "recEymrwCUKxiiosI"
+        ],
+        [
+          "rec2N69DMcrqN9PJC",
+          "recQaxyXBQG5BBtD0"
+        ],
+        [
+          "rec2N69DMcrqN9PJC",
+          "recT92PyyZCGq1R68"
+        ],
+        [
+          "rec2N69DMcrqN9PJC",
+          "recJMazpPVexyFYTc"
+        ],
+        [
+          "rec2N69DMcrqN9PJC",
+          "reccW7q1KkhSKZsea"
+        ],
+        [
+          "rec2N69DMcrqN9PJC",
+          "recjHj4BS5A541n9v"
+        ],
+        [
+          "rec2N69DMcrqN9PJC",
+          "recL94zpn6Xh6kQii"
+        ],
+        [
+          "rec2N69DMcrqN9PJC",
+          "reccSUPwy30AeZLEb"
+        ],
+        [
+          "rec2N69DMcrqN9PJC",
+          "recttfySfQnYb68u3"
+        ],
+        [
+          "rec2N69DMcrqN9PJC",
+          "recf4UKTfipCzgcSA"
+        ],
+        [
+          "rec2N69DMcrqN9PJC",
+          "recro8T1MPMwRadVH"
+        ],
+        [
+          "rec5XDvJLyxDsGZWc",
+          "recD078PnS3x2doBe"
+        ],
+        [
+          "rec5XDvJLyxDsGZWc",
+          "recP6DJPyi5donvXL"
+        ],
+        [
+          "rec5XDvJLyxDsGZWc",
+          "rec28ORZgcm1dtqBZ"
+        ],
+        [
+          "rec5XDvJLyxDsGZWc",
+          "recTjHY5xXhvkCdVT"
+        ],
+        [
+          "rec5XDvJLyxDsGZWc",
+          "recZ4PkGERzl9ziHO"
+        ],
+        [
+          "rec5XDvJLyxDsGZWc",
+          "recttfySfQnYb68u3"
+        ],
+        [
+          "rec5XDvJLyxDsGZWc",
+          "recEFd8s6pkrTt4Pz"
+        ],
+        [
+          "rec5XDvJLyxDsGZWc",
+          "recf4UKTfipCzgcSA"
+        ],
+        [
+          "rec5XDvJLyxDsGZWc",
+          "recjHj4BS5A541n9v"
+        ],
+        [
+          "rec5XDvJLyxDsGZWc",
+          "recEymrwCUKxiiosI"
+        ],
+        [
+          "rec5XDvJLyxDsGZWc",
+          "recsTO4OZIF9rbubk"
+        ],
+        [
+          "rec5XDvJLyxDsGZWc",
+          "recL94zpn6Xh6kQii"
+        ],
+        [
+          "rec5XDvJLyxDsGZWc",
+          "rec75vvFxgYtHmqxY"
+        ],
+        [
+          "rec5XDvJLyxDsGZWc",
+          "recT92PyyZCGq1R68"
+        ],
+        [
+          "rec5XDvJLyxDsGZWc",
+          "reco0mr8dXTgs5wWA"
+        ],
+        [
+          "rec5XDvJLyxDsGZWc",
+          "recJMazpPVexyFYTc"
+        ],
+        [
+          "rec5XDvJLyxDsGZWc",
+          "recuSfhAZIlKba4s2"
+        ],
+        [
+          "rec5XDvJLyxDsGZWc",
+          "recxBj3tjKTGHqucS"
+        ],
+        [
+          "rec5XDvJLyxDsGZWc",
+          "recUdRhbhcEO1Hk5r"
+        ],
+        [
+          "rec5XDvJLyxDsGZWc",
+          "recVsoJJHFI8bgtfw"
+        ],
+        [
+          "recEVTik3MlqbvLFi",
+          "rec4BLdZHS2Blfp4v"
+        ],
+        [
+          "recEVTik3MlqbvLFi",
+          "recf4UKTfipCzgcSA"
+        ],
+        [
+          "recEVTik3MlqbvLFi",
+          "recP6DJPyi5donvXL"
+        ],
+        [
+          "recEVTik3MlqbvLFi",
+          "recEFd8s6pkrTt4Pz"
+        ],
+        [
+          "recEVTik3MlqbvLFi",
+          "rec28ORZgcm1dtqBZ"
+        ],
+        [
+          "recEVTik3MlqbvLFi",
+          "recTjHY5xXhvkCdVT"
+        ],
+        [
+          "recEVTik3MlqbvLFi",
+          "recZ4PkGERzl9ziHO"
+        ],
+        [
+          "recEVTik3MlqbvLFi",
+          "recT92PyyZCGq1R68"
+        ],
+        [
+          "recEVTik3MlqbvLFi",
+          "recEymrwCUKxiiosI"
+        ],
+        [
+          "recEVTik3MlqbvLFi",
+          "recL94zpn6Xh6kQii"
+        ],
+        [
+          "recEVTik3MlqbvLFi",
+          "recJMazpPVexyFYTc"
+        ],
+        [
+          "recEVTik3MlqbvLFi",
+          "recL4aEZBZoPk9NYx"
+        ],
+        [
+          "recEVTik3MlqbvLFi",
+          "reco0mr8dXTgs5wWA"
+        ],
+        [
+          "recEVTik3MlqbvLFi",
+          "recsTO4OZIF9rbubk"
+        ],
+        [
+          "recEVTik3MlqbvLFi",
+          "recuSfhAZIlKba4s2"
+        ],
+        [
+          "recEVTik3MlqbvLFi",
+          "recxBj3tjKTGHqucS"
+        ],
+        [
+          "recEVTik3MlqbvLFi",
+          "recQaxyXBQG5BBtD0"
+        ],
+        [
+          "recEVTik3MlqbvLFi",
+          "recUdRhbhcEO1Hk5r"
+        ],
+        [
+          "recEVTik3MlqbvLFi",
+          "recVsoJJHFI8bgtfw"
+        ],
+        [
+          "recEVTik3MlqbvLFi",
+          "recWh2lJVOT6HjChK"
+        ],
+        [
+          "recEVTik3MlqbvLFi",
+          "rec280Sk7o31iG0Tx"
+        ],
+        [
+          "recEVTik3MlqbvLFi",
+          "rec3pH4DxMcWHMRB7"
+        ],
+        [
+          "recEVTik3MlqbvLFi",
+          "rec75vvFxgYtHmqxY"
+        ],
+        [
+          "recEVTik3MlqbvLFi",
+          "reccW7q1KkhSKZsea"
+        ],
+        [
+          "recEVTik3MlqbvLFi",
+          "recjHj4BS5A541n9v"
+        ],
+        [
+          "recEVTik3MlqbvLFi",
+          "reccSUPwy30AeZLEb"
+        ],
+        [
+          "recEVTik3MlqbvLFi",
+          "recttfySfQnYb68u3"
+        ],
+        [
+          "recEVTik3MlqbvLFi",
+          "recro8T1MPMwRadVH"
+        ],
+        [
+          "recEVTik3MlqbvLFi",
+          "recD078PnS3x2doBe"
+        ],
+        [
+          "recGxVCwaLW3mDIa3",
+          "recro8T1MPMwRadVH"
+        ],
+        [
+          "recGxVCwaLW3mDIa3",
+          "recP6DJPyi5donvXL"
+        ],
+        [
+          "recGxVCwaLW3mDIa3",
+          "recEFd8s6pkrTt4Pz"
+        ],
+        [
+          "recGxVCwaLW3mDIa3",
+          "rec28ORZgcm1dtqBZ"
+        ],
+        [
+          "recGxVCwaLW3mDIa3",
+          "recTjHY5xXhvkCdVT"
+        ],
+        [
+          "recGxVCwaLW3mDIa3",
+          "recZ4PkGERzl9ziHO"
+        ],
+        [
+          "recGxVCwaLW3mDIa3",
+          "recUdRhbhcEO1Hk5r"
+        ],
+        [
+          "recGxVCwaLW3mDIa3",
+          "rec4BLdZHS2Blfp4v"
+        ],
+        [
+          "recGxVCwaLW3mDIa3",
+          "recD078PnS3x2doBe"
+        ],
+        [
+          "recGxVCwaLW3mDIa3",
+          "recWh2lJVOT6HjChK"
+        ],
+        [
+          "recGxVCwaLW3mDIa3",
+          "recL94zpn6Xh6kQii"
+        ],
+        [
+          "recGxVCwaLW3mDIa3",
+          "rec75vvFxgYtHmqxY"
+        ],
+        [
+          "recGxVCwaLW3mDIa3",
+          "recttfySfQnYb68u3"
+        ],
+        [
+          "recGxVCwaLW3mDIa3",
+          "recJMazpPVexyFYTc"
+        ],
+        [
+          "recI43CzsZ0Q625ma",
+          "recro8T1MPMwRadVH"
+        ],
+        [
+          "recI43CzsZ0Q625ma",
+          "recP6DJPyi5donvXL"
+        ],
+        [
+          "recI43CzsZ0Q625ma",
+          "recEFd8s6pkrTt4Pz"
+        ],
+        [
+          "recI43CzsZ0Q625ma",
+          "rec28ORZgcm1dtqBZ"
+        ],
+        [
+          "recI43CzsZ0Q625ma",
+          "recZ4PkGERzl9ziHO"
+        ],
+        [
+          "recI43CzsZ0Q625ma",
+          "recT92PyyZCGq1R68"
+        ],
+        [
+          "recI43CzsZ0Q625ma",
+          "recf4UKTfipCzgcSA"
+        ],
+        [
+          "recI43CzsZ0Q625ma",
+          "recEymrwCUKxiiosI"
+        ],
+        [
+          "recI43CzsZ0Q625ma",
+          "recL94zpn6Xh6kQii"
+        ],
+        [
+          "recI43CzsZ0Q625ma",
+          "recL4aEZBZoPk9NYx"
+        ],
+        [
+          "recI43CzsZ0Q625ma",
+          "recTjHY5xXhvkCdVT"
+        ],
+        [
+          "recI43CzsZ0Q625ma",
+          "reco0mr8dXTgs5wWA"
+        ],
+        [
+          "recI43CzsZ0Q625ma",
+          "recsTO4OZIF9rbubk"
+        ],
+        [
+          "recI43CzsZ0Q625ma",
+          "recD078PnS3x2doBe"
+        ],
+        [
+          "recI43CzsZ0Q625ma",
+          "recQaxyXBQG5BBtD0"
+        ],
+        [
+          "recI43CzsZ0Q625ma",
+          "recxBj3tjKTGHqucS"
+        ],
+        [
+          "recI43CzsZ0Q625ma",
+          "recUdRhbhcEO1Hk5r"
+        ],
+        [
+          "recI43CzsZ0Q625ma",
+          "recVsoJJHFI8bgtfw"
+        ],
+        [
+          "recI43CzsZ0Q625ma",
+          "recWh2lJVOT6HjChK"
+        ],
+        [
+          "recI43CzsZ0Q625ma",
+          "rec280Sk7o31iG0Tx"
+        ],
+        [
+          "recI43CzsZ0Q625ma",
+          "rec3pH4DxMcWHMRB7"
+        ],
+        [
+          "recI43CzsZ0Q625ma",
+          "rec75vvFxgYtHmqxY"
+        ],
+        [
+          "recI43CzsZ0Q625ma",
+          "reccW7q1KkhSKZsea"
+        ],
+        [
+          "recI43CzsZ0Q625ma",
+          "recuSfhAZIlKba4s2"
+        ],
+        [
+          "recI43CzsZ0Q625ma",
+          "recjHj4BS5A541n9v"
+        ],
+        [
+          "recI43CzsZ0Q625ma",
+          "recttfySfQnYb68u3"
+        ],
+        [
+          "recI43CzsZ0Q625ma",
+          "rec4BLdZHS2Blfp4v"
+        ],
+        [
+          "recIuIXdbLe5j5vCA",
+          "recro8T1MPMwRadVH"
+        ],
+        [
+          "recIuIXdbLe5j5vCA",
+          "recEFd8s6pkrTt4Pz"
+        ],
+        [
+          "recIuIXdbLe5j5vCA",
+          "recP6DJPyi5donvXL"
+        ],
+        [
+          "recIuIXdbLe5j5vCA",
+          "reccSUPwy30AeZLEb"
+        ],
+        [
+          "recIuIXdbLe5j5vCA",
+          "recVsoJJHFI8bgtfw"
+        ],
+        [
+          "recIuIXdbLe5j5vCA",
+          "rec75vvFxgYtHmqxY"
+        ],
+        [
+          "recIuIXdbLe5j5vCA",
+          "reccW7q1KkhSKZsea"
+        ],
+        [
+          "recIuIXdbLe5j5vCA",
+          "rec3pH4DxMcWHMRB7"
+        ],
+        [
+          "recIuIXdbLe5j5vCA",
+          "recttfySfQnYb68u3"
+        ],
+        [
+          "recIuIXdbLe5j5vCA",
+          "recD078PnS3x2doBe"
+        ],
+        [
+          "recIuIXdbLe5j5vCA",
+          "rec280Sk7o31iG0Tx"
+        ],
+        [
+          "recIuIXdbLe5j5vCA",
+          "recf4UKTfipCzgcSA"
+        ],
+        [
+          "recLKj8BbTNqxFbTb",
+          "rec4BLdZHS2Blfp4v"
+        ],
+        [
+          "recLKj8BbTNqxFbTb",
+          "recro8T1MPMwRadVH"
+        ],
+        [
+          "recLKj8BbTNqxFbTb",
+          "recf4UKTfipCzgcSA"
+        ],
+        [
+          "recLKj8BbTNqxFbTb",
+          "recD078PnS3x2doBe"
+        ],
+        [
+          "recLKj8BbTNqxFbTb",
+          "recP6DJPyi5donvXL"
+        ],
+        [
+          "recLKj8BbTNqxFbTb",
+          "recEFd8s6pkrTt4Pz"
+        ],
+        [
+          "recLKj8BbTNqxFbTb",
+          "rec28ORZgcm1dtqBZ"
+        ],
+        [
+          "recLKj8BbTNqxFbTb",
+          "recTjHY5xXhvkCdVT"
+        ],
+        [
+          "recLKj8BbTNqxFbTb",
+          "recZ4PkGERzl9ziHO"
+        ],
+        [
+          "recLKj8BbTNqxFbTb",
+          "recT92PyyZCGq1R68"
+        ],
+        [
+          "recLKj8BbTNqxFbTb",
+          "recEymrwCUKxiiosI"
+        ],
+        [
+          "recLKj8BbTNqxFbTb",
+          "recL94zpn6Xh6kQii"
+        ],
+        [
+          "recLKj8BbTNqxFbTb",
+          "recJMazpPVexyFYTc"
+        ],
+        [
+          "recLKj8BbTNqxFbTb",
+          "recL4aEZBZoPk9NYx"
+        ],
+        [
+          "recLKj8BbTNqxFbTb",
+          "reco0mr8dXTgs5wWA"
+        ],
+        [
+          "recLKj8BbTNqxFbTb",
+          "recsTO4OZIF9rbubk"
+        ],
+        [
+          "recLKj8BbTNqxFbTb",
+          "recuSfhAZIlKba4s2"
+        ],
+        [
+          "recLKj8BbTNqxFbTb",
+          "recxBj3tjKTGHqucS"
+        ],
+        [
+          "recLKj8BbTNqxFbTb",
+          "recQaxyXBQG5BBtD0"
+        ],
+        [
+          "recLKj8BbTNqxFbTb",
+          "recUdRhbhcEO1Hk5r"
+        ],
+        [
+          "recLKj8BbTNqxFbTb",
+          "recVsoJJHFI8bgtfw"
+        ],
+        [
+          "recLKj8BbTNqxFbTb",
+          "recWh2lJVOT6HjChK"
+        ],
+        [
+          "recLKj8BbTNqxFbTb",
+          "rec280Sk7o31iG0Tx"
+        ],
+        [
+          "recLKj8BbTNqxFbTb",
+          "rec3pH4DxMcWHMRB7"
+        ],
+        [
+          "recLKj8BbTNqxFbTb",
+          "rec75vvFxgYtHmqxY"
+        ],
+        [
+          "recLKj8BbTNqxFbTb",
+          "reccW7q1KkhSKZsea"
+        ],
+        [
+          "recLKj8BbTNqxFbTb",
+          "recjHj4BS5A541n9v"
+        ],
+        [
+          "recLKj8BbTNqxFbTb",
+          "rec2a03QXbFQAUZ7X"
+        ],
+        [
+          "recLKj8BbTNqxFbTb",
+          "reccSUPwy30AeZLEb"
+        ],
+        [
+          "recLKj8BbTNqxFbTb",
+          "recttfySfQnYb68u3"
+        ],
+        [
+          "recLrY8kyOR1PcZeF",
+          "recro8T1MPMwRadVH"
+        ],
+        [
+          "recLrY8kyOR1PcZeF",
+          "rec4BLdZHS2Blfp4v"
+        ],
+        [
+          "recLrY8kyOR1PcZeF",
+          "recttfySfQnYb68u3"
+        ],
+        [
+          "recLrY8kyOR1PcZeF",
+          "recD078PnS3x2doBe"
+        ],
+        [
+          "recggMW2eyCYceNcy",
+          "recD078PnS3x2doBe"
+        ],
+        [
+          "recggMW2eyCYceNcy",
+          "recP6DJPyi5donvXL"
+        ],
+        [
+          "recggMW2eyCYceNcy",
+          "recEFd8s6pkrTt4Pz"
+        ],
+        [
+          "recggMW2eyCYceNcy",
+          "rec28ORZgcm1dtqBZ"
+        ],
+        [
+          "recggMW2eyCYceNcy",
+          "recf4UKTfipCzgcSA"
+        ],
+        [
+          "recggMW2eyCYceNcy",
+          "recZ4PkGERzl9ziHO"
+        ],
+        [
+          "recggMW2eyCYceNcy",
+          "recTjHY5xXhvkCdVT"
+        ],
+        [
+          "recggMW2eyCYceNcy",
+          "recT92PyyZCGq1R68"
+        ],
+        [
+          "recggMW2eyCYceNcy",
+          "recL94zpn6Xh6kQii"
+        ],
+        [
+          "recggMW2eyCYceNcy",
+          "recJMazpPVexyFYTc"
+        ],
+        [
+          "recggMW2eyCYceNcy",
+          "recro8T1MPMwRadVH"
+        ],
+        [
+          "recggMW2eyCYceNcy",
+          "reco0mr8dXTgs5wWA"
+        ],
+        [
+          "recggMW2eyCYceNcy",
+          "recEymrwCUKxiiosI"
+        ],
+        [
+          "recggMW2eyCYceNcy",
+          "recsTO4OZIF9rbubk"
+        ],
+        [
+          "recggMW2eyCYceNcy",
+          "rec4BLdZHS2Blfp4v"
+        ],
+        [
+          "recggMW2eyCYceNcy",
+          "recxBj3tjKTGHqucS"
+        ],
+        [
+          "recggMW2eyCYceNcy",
+          "recUdRhbhcEO1Hk5r"
+        ],
+        [
+          "recggMW2eyCYceNcy",
+          "recuSfhAZIlKba4s2"
+        ],
+        [
+          "recggMW2eyCYceNcy",
+          "recWh2lJVOT6HjChK"
+        ],
+        [
+          "recggMW2eyCYceNcy",
+          "rec280Sk7o31iG0Tx"
+        ],
+        [
+          "recggMW2eyCYceNcy",
+          "recQaxyXBQG5BBtD0"
+        ],
+        [
+          "recggMW2eyCYceNcy",
+          "rec3pH4DxMcWHMRB7"
+        ],
+        [
+          "recggMW2eyCYceNcy",
+          "reccW7q1KkhSKZsea"
+        ],
+        [
+          "reciRZdAqNIKuMC96",
+          "rec4BLdZHS2Blfp4v"
+        ],
+        [
+          "reciRZdAqNIKuMC96",
+          "recf4UKTfipCzgcSA"
+        ],
+        [
+          "reciRZdAqNIKuMC96",
+          "recP6DJPyi5donvXL"
+        ],
+        [
+          "reciRZdAqNIKuMC96",
+          "recro8T1MPMwRadVH"
+        ],
+        [
+          "reciRZdAqNIKuMC96",
+          "recTjHY5xXhvkCdVT"
+        ],
+        [
+          "reciRZdAqNIKuMC96",
+          "recZ4PkGERzl9ziHO"
+        ],
+        [
+          "reciRZdAqNIKuMC96",
+          "rec28ORZgcm1dtqBZ"
+        ],
+        [
+          "reciRZdAqNIKuMC96",
+          "recT92PyyZCGq1R68"
+        ],
+        [
+          "reciRZdAqNIKuMC96",
+          "recL94zpn6Xh6kQii"
+        ],
+        [
+          "reciRZdAqNIKuMC96",
+          "recJMazpPVexyFYTc"
+        ],
+        [
+          "reciRZdAqNIKuMC96",
+          "recL4aEZBZoPk9NYx"
+        ],
+        [
+          "reciRZdAqNIKuMC96",
+          "reco0mr8dXTgs5wWA"
+        ],
+        [
+          "reciRZdAqNIKuMC96",
+          "recsTO4OZIF9rbubk"
+        ],
+        [
+          "reciRZdAqNIKuMC96",
+          "recuSfhAZIlKba4s2"
+        ],
+        [
+          "reciRZdAqNIKuMC96",
+          "recxBj3tjKTGHqucS"
+        ],
+        [
+          "reciRZdAqNIKuMC96",
+          "recQaxyXBQG5BBtD0"
+        ],
+        [
+          "reciRZdAqNIKuMC96",
+          "recUdRhbhcEO1Hk5r"
+        ],
+        [
+          "reciRZdAqNIKuMC96",
+          "recVsoJJHFI8bgtfw"
+        ],
+        [
+          "reciRZdAqNIKuMC96",
+          "recWh2lJVOT6HjChK"
+        ],
+        [
+          "reciRZdAqNIKuMC96",
+          "rec280Sk7o31iG0Tx"
+        ],
+        [
+          "reciRZdAqNIKuMC96",
+          "rec3pH4DxMcWHMRB7"
+        ],
+        [
+          "reciRZdAqNIKuMC96",
+          "rec75vvFxgYtHmqxY"
+        ],
+        [
+          "reciRZdAqNIKuMC96",
+          "reccW7q1KkhSKZsea"
+        ],
+        [
+          "reciRZdAqNIKuMC96",
+          "recjHj4BS5A541n9v"
+        ],
+        [
+          "reciRZdAqNIKuMC96",
+          "reccSUPwy30AeZLEb"
+        ],
+        [
+          "reciRZdAqNIKuMC96",
+          "recD078PnS3x2doBe"
+        ],
+        [
+          "reciRZdAqNIKuMC96",
+          "recttfySfQnYb68u3"
+        ],
+        [
+          "reckYL4xtQWpkTJ8k",
+          "rec4BLdZHS2Blfp4v"
+        ],
+        [
+          "reckYL4xtQWpkTJ8k",
+          "recro8T1MPMwRadVH"
+        ],
+        [
+          "reckYL4xtQWpkTJ8k",
+          "recD078PnS3x2doBe"
+        ],
+        [
+          "reckYL4xtQWpkTJ8k",
+          "recsTO4OZIF9rbubk"
+        ],
+        [
+          "reckYL4xtQWpkTJ8k",
+          "recUdRhbhcEO1Hk5r"
+        ],
+        [
+          "recmbOVHSyzXQZpQr",
+          "rec4BLdZHS2Blfp4v"
+        ],
+        [
+          "recmbOVHSyzXQZpQr",
+          "recP6DJPyi5donvXL"
+        ],
+        [
+          "recmbOVHSyzXQZpQr",
+          "recEFd8s6pkrTt4Pz"
+        ],
+        [
+          "recmbOVHSyzXQZpQr",
+          "rec28ORZgcm1dtqBZ"
+        ],
+        [
+          "recmbOVHSyzXQZpQr",
+          "recTjHY5xXhvkCdVT"
+        ],
+        [
+          "recmbOVHSyzXQZpQr",
+          "recZ4PkGERzl9ziHO"
+        ],
+        [
+          "recmbOVHSyzXQZpQr",
+          "recD078PnS3x2doBe"
+        ],
+        [
+          "recmbOVHSyzXQZpQr",
+          "recro8T1MPMwRadVH"
+        ],
+        [
+          "recmbOVHSyzXQZpQr",
+          "recEymrwCUKxiiosI"
+        ],
+        [
+          "recmbOVHSyzXQZpQr",
+          "recJMazpPVexyFYTc"
+        ],
+        [
+          "recmbOVHSyzXQZpQr",
+          "recL4aEZBZoPk9NYx"
+        ],
+        [
+          "recmbOVHSyzXQZpQr",
+          "rec75vvFxgYtHmqxY"
+        ],
+        [
+          "recmbOVHSyzXQZpQr",
+          "recQaxyXBQG5BBtD0"
+        ],
+        [
+          "recmbOVHSyzXQZpQr",
+          "recL94zpn6Xh6kQii"
+        ],
+        [
+          "recmbOVHSyzXQZpQr",
+          "reco0mr8dXTgs5wWA"
+        ],
+        [
+          "recmbOVHSyzXQZpQr",
+          "recuSfhAZIlKba4s2"
+        ],
+        [
+          "recmbOVHSyzXQZpQr",
+          "recxBj3tjKTGHqucS"
+        ],
+        [
+          "recmbOVHSyzXQZpQr",
+          "recUdRhbhcEO1Hk5r"
+        ],
+        [
+          "recmbOVHSyzXQZpQr",
+          "recVsoJJHFI8bgtfw"
+        ],
+        [
+          "recmbOVHSyzXQZpQr",
+          "recWh2lJVOT6HjChK"
+        ],
+        [
+          "recmbOVHSyzXQZpQr",
+          "rec280Sk7o31iG0Tx"
+        ],
+        [
+          "recmbOVHSyzXQZpQr",
+          "reccW7q1KkhSKZsea"
+        ],
+        [
+          "recmbOVHSyzXQZpQr",
+          "recsTO4OZIF9rbubk"
+        ],
+        [
+          "recmbOVHSyzXQZpQr",
+          "recjHj4BS5A541n9v"
+        ],
+        [
+          "recmbOVHSyzXQZpQr",
+          "reccSUPwy30AeZLEb"
+        ],
+        [
+          "recoVo6dFSzG1ypX7",
+          "recD078PnS3x2doBe"
+        ],
+        [
+          "recoVo6dFSzG1ypX7",
+          "recEFd8s6pkrTt4Pz"
+        ],
+        [
+          "recoVo6dFSzG1ypX7",
+          "recVsoJJHFI8bgtfw"
+        ],
+        [
+          "recoVo6dFSzG1ypX7",
+          "recro8T1MPMwRadVH"
+        ],
+        [
+          "recoVo6dFSzG1ypX7",
+          "rec4BLdZHS2Blfp4v"
+        ],
+        [
+          "recoVo6dFSzG1ypX7",
+          "recZ4PkGERzl9ziHO"
+        ],
+        [
+          "recoVo6dFSzG1ypX7",
+          "recT92PyyZCGq1R68"
+        ],
+        [
+          "recoVo6dFSzG1ypX7",
+          "recTjHY5xXhvkCdVT"
+        ],
+        [
+          "recsgSUqFCJqekzL5",
+          "rec4BLdZHS2Blfp4v"
+        ],
+        [
+          "recsgSUqFCJqekzL5",
+          "recf4UKTfipCzgcSA"
+        ],
+        [
+          "recsgSUqFCJqekzL5",
+          "recro8T1MPMwRadVH"
+        ],
+        [
+          "recsgSUqFCJqekzL5",
+          "recTjHY5xXhvkCdVT"
+        ],
+        [
+          "recsgSUqFCJqekzL5",
+          "rec75vvFxgYtHmqxY"
+        ],
+        [
+          "recsgSUqFCJqekzL5",
+          "recZ4PkGERzl9ziHO"
+        ],
+        [
+          "recsgSUqFCJqekzL5",
+          "reccSUPwy30AeZLEb"
+        ],
+        [
+          "recsgSUqFCJqekzL5",
+          "recT92PyyZCGq1R68"
+        ],
+        [
+          "recsgSUqFCJqekzL5",
+          "recttfySfQnYb68u3"
+        ],
+        [
+          "recsgSUqFCJqekzL5",
+          "recEFd8s6pkrTt4Pz"
+        ],
+        [
+          "recsgSUqFCJqekzL5",
+          "rec28ORZgcm1dtqBZ"
+        ],
+        [
+          "recvCUOytx5jPw7kh",
+          "recVsoJJHFI8bgtfw"
+        ],
+        [
+          "recvCUOytx5jPw7kh",
+          "recP6DJPyi5donvXL"
+        ],
+        [
+          "recvCUOytx5jPw7kh",
+          "recjHj4BS5A541n9v"
+        ],
+        [
+          "recvCUOytx5jPw7kh",
+          "reccSUPwy30AeZLEb"
+        ],
+        [
+          "recvCUOytx5jPw7kh",
+          "recro8T1MPMwRadVH"
+        ],
+        [
+          "recvCUOytx5jPw7kh",
+          "recUdRhbhcEO1Hk5r"
+        ],
+        [
+          "recvCUOytx5jPw7kh",
+          "recEFd8s6pkrTt4Pz"
+        ],
+        [
+          "recvCUOytx5jPw7kh",
+          "recTjHY5xXhvkCdVT"
+        ],
+        [
+          "recvCUOytx5jPw7kh",
+          "recZ4PkGERzl9ziHO"
+        ],
+        [
+          "recvCUOytx5jPw7kh",
+          "rec75vvFxgYtHmqxY"
+        ],
+        [
+          "recvCUOytx5jPw7kh",
+          "recT92PyyZCGq1R68"
+        ],
+        [
+          "recvCUOytx5jPw7kh",
+          "recEymrwCUKxiiosI"
+        ],
+        [
+          "recvCUOytx5jPw7kh",
+          "rec4BLdZHS2Blfp4v"
+        ],
+        [
+          "recvCUOytx5jPw7kh",
+          "recD078PnS3x2doBe"
+        ],
+        [
+          "recvCUOytx5jPw7kh",
+          "recJMazpPVexyFYTc"
+        ],
+        [
+          "recvCUOytx5jPw7kh",
+          "recL4aEZBZoPk9NYx"
+        ],
+        [
+          "recvCUOytx5jPw7kh",
+          "recsTO4OZIF9rbubk"
+        ],
+        [
+          "recykdvf4LgsyA3wZ",
+          "recttfySfQnYb68u3"
+        ],
+        [
+          "recykdvf4LgsyA3wZ",
+          "recf4UKTfipCzgcSA"
+        ],
+        [
+          "recykdvf4LgsyA3wZ",
+          "recUdRhbhcEO1Hk5r"
+        ],
+        [
+          "recykdvf4LgsyA3wZ",
+          "rec280Sk7o31iG0Tx"
+        ],
+        [
+          "recykdvf4LgsyA3wZ",
+          "recro8T1MPMwRadVH"
+        ],
+        [
+          "recykdvf4LgsyA3wZ",
+          "reccSUPwy30AeZLEb"
+        ],
+        [
+          "recykdvf4LgsyA3wZ",
+          "recP6DJPyi5donvXL"
+        ],
+        [
+          "recykdvf4LgsyA3wZ",
+          "recVsoJJHFI8bgtfw"
+        ],
+        [
+          "recykdvf4LgsyA3wZ",
+          "rec28ORZgcm1dtqBZ"
+        ],
+        [
+          "recykdvf4LgsyA3wZ",
+          "recL94zpn6Xh6kQii"
+        ],
+        [
+          "recykdvf4LgsyA3wZ",
+          "recZ4PkGERzl9ziHO"
+        ],
+        [
+          "recykdvf4LgsyA3wZ",
+          "rec2a03QXbFQAUZ7X"
+        ],
+        [
+          "recykdvf4LgsyA3wZ",
+          "recEFd8s6pkrTt4Pz"
+        ],
+        [
+          "recykdvf4LgsyA3wZ",
+          "recEymrwCUKxiiosI"
+        ],
+        [
+          "recykdvf4LgsyA3wZ",
+          "reccW7q1KkhSKZsea"
+        ],
+        [
+          "recykdvf4LgsyA3wZ",
+          "rec4BLdZHS2Blfp4v"
+        ],
+        [
+          "recykdvf4LgsyA3wZ",
+          "recJMazpPVexyFYTc"
+        ],
+        [
+          "recykdvf4LgsyA3wZ",
+          "reco0mr8dXTgs5wWA"
+        ],
+        [
+          "recykdvf4LgsyA3wZ",
+          "recsTO4OZIF9rbubk"
+        ],
+        [
+          "recykdvf4LgsyA3wZ",
+          "recTjHY5xXhvkCdVT"
+        ],
+        [
+          "recykdvf4LgsyA3wZ",
+          "recL4aEZBZoPk9NYx"
+        ],
+        [
+          "recykdvf4LgsyA3wZ",
+          "recxBj3tjKTGHqucS"
+        ],
+        [
+          "recykdvf4LgsyA3wZ",
+          "recQaxyXBQG5BBtD0"
+        ],
+        [
+          "recykdvf4LgsyA3wZ",
+          "rec3pH4DxMcWHMRB7"
+        ],
+        [
+          "recykdvf4LgsyA3wZ",
+          "recuSfhAZIlKba4s2"
+        ],
+        [
+          "recykdvf4LgsyA3wZ",
+          "recjHj4BS5A541n9v"
+        ],
+        [
+          "recykdvf4LgsyA3wZ",
+          "rec75vvFxgYtHmqxY"
+        ],
+        [
+          "recykdvf4LgsyA3wZ",
+          "recD078PnS3x2doBe"
+        ],
+        [
+          "recykdvf4LgsyA3wZ",
+          "recWh2lJVOT6HjChK"
+        ],
+        [
+          "recykdvf4LgsyA3wZ",
+          "recT92PyyZCGq1R68"
+        ],
+        [
+          "reczhS8wix6Kzbp9P",
+          "recL94zpn6Xh6kQii"
+        ],
+        [
+          "reczhS8wix6Kzbp9P",
+          "recD078PnS3x2doBe"
+        ],
+        [
+          "reczhS8wix6Kzbp9P",
+          "recf4UKTfipCzgcSA"
+        ],
+        [
+          "reczhS8wix6Kzbp9P",
+          "recEFd8s6pkrTt4Pz"
+        ],
+        [
+          "reczhS8wix6Kzbp9P",
+          "recTjHY5xXhvkCdVT"
+        ],
+        [
+          "reczhS8wix6Kzbp9P",
+          "recro8T1MPMwRadVH"
+        ],
+        [
+          "reczhS8wix6Kzbp9P",
+          "recT92PyyZCGq1R68"
+        ],
+        [
+          "reczhS8wix6Kzbp9P",
+          "recP6DJPyi5donvXL"
+        ],
+        [
+          "reczhS8wix6Kzbp9P",
+          "recJMazpPVexyFYTc"
+        ],
+        [
+          "reczhS8wix6Kzbp9P",
+          "recZ4PkGERzl9ziHO"
+        ],
+        [
+          "reczhS8wix6Kzbp9P",
+          "reco0mr8dXTgs5wWA"
+        ],
+        [
+          "reczhS8wix6Kzbp9P",
+          "recsTO4OZIF9rbubk"
+        ],
+        [
+          "reczhS8wix6Kzbp9P",
+          "recL4aEZBZoPk9NYx"
+        ],
+        [
+          "reczhS8wix6Kzbp9P",
+          "rec4BLdZHS2Blfp4v"
+        ],
+        [
+          "reczhS8wix6Kzbp9P",
+          "recxBj3tjKTGHqucS"
+        ],
+        [
+          "reczhS8wix6Kzbp9P",
+          "recuSfhAZIlKba4s2"
+        ],
+        [
+          "reczhS8wix6Kzbp9P",
+          "recUdRhbhcEO1Hk5r"
+        ],
+        [
+          "reczhS8wix6Kzbp9P",
+          "recEymrwCUKxiiosI"
+        ],
+        [
+          "reczhS8wix6Kzbp9P",
+          "recWh2lJVOT6HjChK"
+        ],
+        [
+          "reczhS8wix6Kzbp9P",
+          "rec280Sk7o31iG0Tx"
+        ],
+        [
+          "reczhS8wix6Kzbp9P",
+          "rec75vvFxgYtHmqxY"
+        ],
+        [
+          "reczhS8wix6Kzbp9P",
+          "recQaxyXBQG5BBtD0"
+        ],
+        [
+          "reczhS8wix6Kzbp9P",
+          "recjHj4BS5A541n9v"
+        ],
+        [
+          "reczhS8wix6Kzbp9P",
+          "rec3pH4DxMcWHMRB7"
+        ],
+        [
+          "reczhS8wix6Kzbp9P",
+          "rec28ORZgcm1dtqBZ"
+        ],
+        [
+          "reczhS8wix6Kzbp9P",
+          "recVsoJJHFI8bgtfw"
+        ],
+        [
+          "reczhS8wix6Kzbp9P",
+          "recttfySfQnYb68u3"
+        ]
+      ]
+    },
+    {
+      "name": "budget",
+      "description": "",
+      "columns": [
+        {
+          "name": "budget_id",
+          "type": "TEXT",
+          "doc": "A unique identifier for the budget entry.",
+          "pk": true
+        },
+        {
+          "name": "category",
+          "type": "TEXT",
+          "doc": "The area for which the amount is budgeted, such as, advertisement, food, parking."
+        },
+        {
+          "name": "spent",
+          "type": "REAL",
+          "doc": "The total amount spent in the budgeted category for an event. the unit is dollar. This is summarized from the Expense table."
+        },
+        {
+          "name": "remaining",
+          "type": "REAL",
+          "doc": "A value calculated as the amount budgeted minus the amount spent. the unit is dollar  If the remaining < 0, it means that the cost has exceeded the budget."
+        },
+        {
+          "name": "amount",
+          "type": "INTEGER",
+          "doc": "The amount budgeted for the specified category and event. the unit is dollar  some computation like: amount = spent + remaining."
+        },
+        {
+          "name": "event_status",
+          "type": "TEXT",
+          "doc": "the status of the event. Closed / Open/ Planning  ; Closed: It means that the event is closed. The spent and the remaining won't change anymore. ; Open: It means that the event is already opened. The spent and the remaining will change with new expenses. ; Planning: The event is not started yet but is planning. The spent and the remaining won't change at this stage."
+        },
+        {
+          "name": "link_to_event",
+          "type": "TEXT",
+          "doc": "The unique identifier of the event to which the budget line applies. References the Event table."
+        }
+      ],
+      "rows": [
+        [
+          "rec0QmEc3cSQFQ6V2",
+          "Advertisement",
+          67.81,
+          7.19,
+          75,
+          "Closed",
+          "recI43CzsZ0Q625ma"
+        ],
+        [
+          "rec1bG6HSft7XIvTP",
+          "Food",
+          121.14,
+          28.86,
+          150,
+          "Closed",
+          "recggMW2eyCYceNcy"
+        ],
+        [
+          "rec1z6ISJU2HdIsVm",
+          "Food",
+          20.2,
+          -0.199999999999999,
+          20,
+          "Closed",
+          "recJ4Witp9tpjaugn"
+        ],
+        [
+          "rec33PFqxLtnp80RJ",
+          "Speaker Gifts",
+          0.0,
+          25.0,
+          25,
+          "Open",
+          "recHaMmaKyfktt5fW"
+        ],
+        [
+          "rec4DYUKBHMPZXWB2",
+          "Food",
+          0.0,
+          150.0,
+          150,
+          "Open",
+          "recHaMmaKyfktt5fW"
+        ],
+        [
+          "rec4yM47hEjVVsCuq",
+          "Parking",
+          0.0,
+          10.0,
+          10,
+          "Open",
+          "recs4x1BYWAsU2SKg"
+        ],
+        [
+          "rec59vErJo51glQRb",
+          "Advertisement",
+          0.0,
+          55.0,
+          55,
+          "Open",
+          "recwM7GMBSLDlb1Ix"
+        ],
+        [
+          "rec5V70sIuIgpOzDT",
+          "Food",
+          173.06,
+          -23.06,
+          150,
+          "Closed",
+          "recI43CzsZ0Q625ma"
+        ],
+        [
+          "recFZ47e0eVqcQD9O",
+          "Advertisement",
+          0.0,
+          75.0,
+          75,
+          "Open",
+          "recHaMmaKyfktt5fW"
+        ],
+        [
+          "recHzdM40gk9a6AdY",
+          "Speaker Gifts",
+          0.0,
+          25.0,
+          25,
+          "Planning",
+          "rec2mJrCofveboaz6"
+        ],
+        [
+          "recJOc7f9KgpgJm5q",
+          "Parking",
+          6.0,
+          4.0,
+          10,
+          "Closed",
+          "recEVTik3MlqbvLFi"
+        ],
+        [
+          "recKZxqNPPZgtnR0P",
+          "Speaker Gifts",
+          0.0,
+          25.0,
+          25,
+          "Open",
+          "recs4x1BYWAsU2SKg"
+        ],
+        [
+          "recKjd7dcURsmP0KY",
+          "Advertisement",
+          54.25,
+          0.75,
+          55,
+          "Open",
+          "recmbOVHSyzXQZpQr"
+        ],
+        [
+          "recM0BC3bOG33jG4X",
+          "Food",
+          0.0,
+          20.0,
+          20,
+          "Planning",
+          "rec180D2MI4EpckHy"
+        ],
+        [
+          "recMc8TbR76rmUSHG",
+          "Advertisement",
+          54.25,
+          0.75,
+          55,
+          "Closed",
+          "reczhS8wix6Kzbp9P"
+        ],
+        [
+          "recN9yY7okNrFps0Y",
+          "Advertisement",
+          74.59,
+          0.409999999999997,
+          75,
+          "Closed",
+          "reciRZdAqNIKuMC96"
+        ],
+        [
+          "recQf86wBWXvebEBO",
+          "Advertisement",
+          0.0,
+          55.0,
+          55,
+          "Open",
+          "rec0Si5cQ4rJRVzd6"
+        ],
+        [
+          "recRQdaiKCxFAlPCy",
+          "Club T-Shirts",
+          295.12,
+          4.88,
+          300,
+          "Closed",
+          "recLKj8BbTNqxFbTb"
+        ],
+        [
+          "recTUGXxhTaFZ2qkg",
+          "Parking",
+          6.0,
+          4.0,
+          10,
+          "Closed",
+          "reciRZdAqNIKuMC96"
+        ],
+        [
+          "recTxecmwIhCdIKvl",
+          "Advertisement",
+          54.25,
+          0.75,
+          55,
+          "Closed",
+          "recggMW2eyCYceNcy"
+        ],
+        [
+          "recUmDNVie8sfU6UR",
+          "Food",
+          0.0,
+          150.0,
+          150,
+          "Open",
+          "rec0Si5cQ4rJRVzd6"
+        ],
+        [
+          "recW1Nf8JDbUhtxkc",
+          "Food",
+          0.0,
+          150.0,
+          150,
+          "Planning",
+          "rec2mJrCofveboaz6"
+        ],
+        [
+          "recXGXXRruuAY1JNN",
+          "Food",
+          0.0,
+          150.0,
+          150,
+          "Open",
+          "recAlAwtBZ0Fqbr5K"
+        ],
+        [
+          "recXZUYlYNiRmeoxX",
+          "Advertisement",
+          0.0,
+          55.0,
+          55,
+          "Open",
+          "recerGvehRmgO0obW"
+        ],
+        [
+          "recXaqLgIlsJ4eppc",
+          "Advertisement",
+          0.0,
+          75.0,
+          75,
+          "Open",
+          "recs4x1BYWAsU2SKg"
+        ],
+        [
+          "recZAjcliIUo4BCKW",
+          "Food",
+          20.2,
+          -0.199999999999999,
+          20,
+          "Closed",
+          "recMKjJbWRgSQqf4Y"
+        ],
+        [
+          "recZdw5TjWrRTj4kp",
+          "Parking",
+          6.0,
+          4.0,
+          10,
+          "Closed",
+          "recI43CzsZ0Q625ma"
+        ],
+        [
+          "recZuCiQzCDAs4zDQ",
+          "Speaker Gifts",
+          13.45,
+          11.55,
+          25,
+          "Closed",
+          "recEVTik3MlqbvLFi"
+        ],
+        [
+          "recca5tkvdQgoLKZz",
+          "Food",
+          327.07,
+          22.9299999999999,
+          350,
+          "Closed",
+          "recykdvf4LgsyA3wZ"
+        ],
+        [
+          "recdGqhxapehMT00E",
+          "Food",
+          0.0,
+          20.0,
+          20,
+          "Open",
+          "rec0akZnLLpGUloLH"
+        ],
+        [
+          "recexNBMuCY9emh6y",
+          "Food",
+          174.25,
+          -24.25,
+          150,
+          "Open",
+          "recmbOVHSyzXQZpQr"
+        ],
+        [
+          "recfbLRzfFbWypDEs",
+          "Food",
+          0.0,
+          20.0,
+          20,
+          "Planning",
+          "recWJFyajeK4jCNYz"
+        ],
+        [
+          "recjcVh1VW33HXFFf",
+          "Speaker Gifts",
+          0.0,
+          25.0,
+          25,
+          "Open",
+          "recAlAwtBZ0Fqbr5K"
+        ],
+        [
+          "recjpAeh0324DqHtB",
+          "Food",
+          0.0,
+          150.0,
+          150,
+          "Open",
+          "recs4x1BYWAsU2SKg"
+        ],
+        [
+          "reckyFmOuPIIya9hY",
+          "Advertisement",
+          0.0,
+          75.0,
+          75,
+          "Open",
+          "recAlAwtBZ0Fqbr5K"
+        ],
+        [
+          "recl41vHHNtegoZFY",
+          "Parking",
+          0.0,
+          10.0,
+          10,
+          "Open",
+          "recHaMmaKyfktt5fW"
+        ],
+        [
+          "recmdREMTVnyW11OD",
+          "Parking",
+          0.0,
+          10.0,
+          10,
+          "Planning",
+          "rec2mJrCofveboaz6"
+        ],
+        [
+          "recpyBgyiqxFEFCI3",
+          "Food",
+          0.0,
+          150.0,
+          150,
+          "Open",
+          "recerGvehRmgO0obW"
+        ],
+        [
+          "recqSlOPFX5FlrMqw",
+          "Food",
+          0.0,
+          150.0,
+          150,
+          "Open",
+          "recY3Yesu24bRK7tr"
+        ],
+        [
+          "recqkZoc6ucWrS8xg",
+          "Advertisement",
+          0.0,
+          55.0,
+          55,
+          "Open",
+          "recY3Yesu24bRK7tr"
+        ],
+        [
+          "recr60T1tLsfdICV8",
+          "Food",
+          154.34,
+          0.659999999999997,
+          155,
+          "Closed",
+          "recEVTik3MlqbvLFi"
+        ],
+        [
+          "recrWxbRyYwmsHL0K",
+          "Food",
+          0.0,
+          150.0,
+          150,
+          "Open",
+          "recwM7GMBSLDlb1Ix"
+        ],
+        [
+          "recsI0IzpUuxl2bPh",
+          "Advertisement",
+          67.81,
+          7.19,
+          75,
+          "Closed",
+          "recEVTik3MlqbvLFi"
+        ],
+        [
+          "rectLnkwVg4AIgY0R",
+          "Speaker Gifts",
+          13.45,
+          11.55,
+          25,
+          "Closed",
+          "recI43CzsZ0Q625ma"
+        ],
+        [
+          "rectoPMq4aQQikNEe",
+          "Advertisement",
+          0.0,
+          75.0,
+          75,
+          "Planning",
+          "rec2mJrCofveboaz6"
+        ],
+        [
+          "recutlCwBNym7tS12",
+          "Speaker Gifts",
+          16.28,
+          8.72,
+          25,
+          "Closed",
+          "reciRZdAqNIKuMC96"
+        ],
+        [
+          "recvKTAWAFKkVNnXQ",
+          "Advertisement",
+          122.06,
+          27.94,
+          150,
+          "Closed",
+          "recykdvf4LgsyA3wZ"
+        ],
+        [
+          "recwXIiKoBMjXJsGZ",
+          "Food",
+          101.94,
+          48.06,
+          150,
+          "Closed",
+          "reczhS8wix6Kzbp9P"
+        ],
+        [
+          "recy8KY5bUdzF81vv",
+          "Food",
+          20.2,
+          -0.199999999999999,
+          20,
+          "Closed",
+          "recc8dizaKrSz3GmH"
+        ],
+        [
+          "recynAp4ySkYoycct",
+          "Food",
+          0.0,
+          20.0,
+          20,
+          "Planning",
+          "recLrY8kyOR1PcZeF"
+        ],
+        [
+          "reczf4LoOK6z7oOec",
+          "Food",
+          122.33,
+          27.67,
+          150,
+          "Closed",
+          "reciRZdAqNIKuMC96"
+        ],
+        [
+          "recziC0Fccvve12RF",
+          "Parking",
+          0.0,
+          10.0,
+          10,
+          "Open",
+          "recAlAwtBZ0Fqbr5K"
+        ]
+      ]
+    },
+    {
+      "name": "expense",
+      "description": "",
+      "columns": [
+        {
+          "name": "expense_id",
+          "type": "TEXT",
+          "doc": "unique id of income.",
+          "pk": true
+        },
+        {
+          "name": "expense_description",
+          "type": "TEXT",
+          "doc": "A textual description of what the money was spend for.",
+          "label": true
+        },
+        {
+          "name": "expense_date",
+          "type": "TEXT",
+          "doc": "The date the expense was incurred. e.g. YYYY-MM-DD."
+        },
+        {
+          "name": "cost",
+          "type": "REAL",
+          "doc": "The dollar amount of the expense. the unit is dollar."
+        },
+        {
+          "name": "approved",
+          "type": "TEXT",
+          "doc": "A true or false value indicating if the expense was approved. true/ false."
+        },
+        {
+          "name": "link_to_member",
+          "type": "TEXT",
+          "doc": "The member who incurred the expense."
+        },
+        {
+          "name": "link_to_budget",
+          "type": "TEXT",
+          "doc": "The unique identifier of the record in the Budget table that indicates the expected total expenditure for a given category and event. References the Budget table."
+        }
+      ],
+      "rows": [
+        [
+          "rec017x6R3hQqkLAo",
+          "Post Cards, Posters",
+          "2019-08-20",
+          122.06,
+          "true",
+          "rec4BLdZHS2Blfp4v",
+          "recvKTAWAFKkVNnXQ"
+        ],
+        [
+          "rec1nIjoZKTYayqZ6",
+          "Water, Cookies",
+          "2019-10-08",
+          20.2,
+          "true",
+          "recro8T1MPMwRadVH",
+          "recy8KY5bUdzF81vv"
+        ],
+        [
+          "rec1oMgNFt7Y0G40x",
+          "Pizza",
+          "2019-09-10",
+          51.81,
+          "true",
+          "recD078PnS3x2doBe",
+          "recwXIiKoBMjXJsGZ"
+        ],
+        [
+          "rec4Zg7WEmfiHXcnC",
+          "Posters",
+          "2019-10-10",
+          67.81,
+          "true",
+          "rec4BLdZHS2Blfp4v",
+          "recsI0IzpUuxl2bPh"
+        ],
+        [
+          "rec7gUiykKKW4RaJS",
+          "Parking",
+          "2019-11-19",
+          6.0,
+          "true",
+          "recro8T1MPMwRadVH",
+          "recTUGXxhTaFZ2qkg"
+        ],
+        [
+          "recBqNAd2axwvbSUd",
+          "Water, Cookies",
+          "2019-09-10",
+          20.2,
+          "true",
+          "recro8T1MPMwRadVH",
+          "recZAjcliIUo4BCKW"
+        ],
+        [
+          "recHPdtBtpThSA9lq",
+          "Pizza",
+          "2019-10-22",
+          92.82,
+          "true",
+          "recD078PnS3x2doBe",
+          "recr60T1tLsfdICV8"
+        ],
+        [
+          "recILV3eykJuWc489",
+          "Pizza",
+          "2019-11-19",
+          62.6,
+          "true",
+          "recD078PnS3x2doBe",
+          "reczf4LoOK6z7oOec"
+        ],
+        [
+          "recIudsuLiDpzK8Io",
+          "Posters",
+          "2019-09-01",
+          54.25,
+          null,
+          "recD078PnS3x2doBe",
+          "recMc8TbR76rmUSHG"
+        ],
+        [
+          "recJnyr7Z1CjAlHgA",
+          "Posters",
+          "2019-10-01",
+          54.25,
+          "true",
+          "recD078PnS3x2doBe",
+          "recTxecmwIhCdIKvl"
+        ],
+        [
+          "recNQk5EsFhOWLl4R",
+          "Pizza",
+          "2019-09-03",
+          103.62,
+          "true",
+          "recro8T1MPMwRadVH",
+          "recca5tkvdQgoLKZz"
+        ],
+        [
+          "recOMqTkoXlx8RFt4",
+          "Parking",
+          "2019-10-22",
+          6.0,
+          "true",
+          "recro8T1MPMwRadVH",
+          "recJOc7f9KgpgJm5q"
+        ],
+        [
+          "recPjEDS0hBq1saTk",
+          "Water, chips, cookies",
+          "2019-11-05",
+          50.13,
+          "true",
+          "rec4BLdZHS2Blfp4v",
+          "recexNBMuCY9emh6y"
+        ],
+        [
+          "recS4pFu5y7MIT4ar",
+          "Posters",
+          "2019-11-04",
+          74.59,
+          "true",
+          "rec4BLdZHS2Blfp4v",
+          "recN9yY7okNrFps0Y"
+        ],
+        [
+          "recSWyiU07aPjfFYa",
+          "Water, chips, cookies",
+          "2019-09-24",
+          59.73,
+          "true",
+          "rec4BLdZHS2Blfp4v",
+          "rec5V70sIuIgpOzDT"
+        ],
+        [
+          "recTUt9QxJ0Sp3H3m",
+          "Water, chips, cookies",
+          "2019-10-08",
+          69.33,
+          "true",
+          "recD078PnS3x2doBe",
+          "rec1bG6HSft7XIvTP"
+        ],
+        [
+          "recYO5hxM6fIVQ44n",
+          "Club shirts",
+          "2019-09-18",
+          295.12,
+          "true",
+          "recro8T1MPMwRadVH",
+          "recRQdaiKCxFAlPCy"
+        ],
+        [
+          "recbzLA8PuklutV4x",
+          "Pizza",
+          "2019-11-05",
+          124.12,
+          "true",
+          "rec4BLdZHS2Blfp4v",
+          "recexNBMuCY9emh6y"
+        ],
+        [
+          "recc708ab2lufAlNR",
+          "Posters",
+          "2019-11-04",
+          54.25,
+          "true",
+          "recD078PnS3x2doBe",
+          "recKjd7dcURsmP0KY"
+        ],
+        [
+          "recc9M5QT9BWofBj0",
+          "Water, chips, cookies",
+          "2019-10-22",
+          61.52,
+          "true",
+          "rec4BLdZHS2Blfp4v",
+          "recr60T1tLsfdICV8"
+        ],
+        [
+          "reccYcUpPCTpMXUbB",
+          "Travel Mug",
+          "2019-09-15",
+          13.45,
+          "true",
+          "rec4BLdZHS2Blfp4v",
+          "rectLnkwVg4AIgY0R"
+        ],
+        [
+          "reccb1HM5bxQG3mLF",
+          "Water, chips, cookies",
+          "2019-09-10",
+          50.13,
+          "true",
+          "recD078PnS3x2doBe",
+          "recwXIiKoBMjXJsGZ"
+        ],
+        [
+          "receRmFWtS9xJdkL2",
+          "Pizza",
+          "2019-10-08",
+          51.81,
+          "true",
+          "recD078PnS3x2doBe",
+          "rec1bG6HSft7XIvTP"
+        ],
+        [
+          "recelGWS0AxwSMQwl",
+          "Alumni Glass",
+          "2019-11-14",
+          16.28,
+          "true",
+          "rec4BLdZHS2Blfp4v",
+          "recutlCwBNym7tS12"
+        ],
+        [
+          "recgd6PuR9E84egT5",
+          "Water, Veggie tray, supplies",
+          "2019-09-03",
+          28.15,
+          "true",
+          "recro8T1MPMwRadVH",
+          "recca5tkvdQgoLKZz"
+        ],
+        [
+          "reciebm8YBqUOsUW3",
+          "Posters",
+          "2019-09-04",
+          67.81,
+          "true",
+          "rec4BLdZHS2Blfp4v",
+          "rec0QmEc3cSQFQ6V2"
+        ],
+        [
+          "reckyNexGnIVMiNGn",
+          "Travel Mug",
+          "2019-10-15",
+          13.45,
+          "true",
+          "rec4BLdZHS2Blfp4v",
+          "recZuCiQzCDAs4zDQ"
+        ],
+        [
+          "recnK8dKtLnRpm34U",
+          "Pizza",
+          "2019-09-24",
+          113.33,
+          "true",
+          "recro8T1MPMwRadVH",
+          "rec5V70sIuIgpOzDT"
+        ],
+        [
+          "recoMvesC2XeccvpV",
+          "Water, Cookies",
+          "2019-11-05",
+          20.2,
+          "true",
+          "recD078PnS3x2doBe",
+          "rec1z6ISJU2HdIsVm"
+        ],
+        [
+          "recoi6IqHyFHYxGzO",
+          "Parking",
+          "2019-09-24",
+          6.0,
+          "true",
+          "recro8T1MPMwRadVH",
+          "recZdw5TjWrRTj4kp"
+        ],
+        [
+          "recpalswlVDIbuLLu",
+          "Water, cookies, chips",
+          "2019-11-19",
+          59.73,
+          "true",
+          "recD078PnS3x2doBe",
+          "reczf4LoOK6z7oOec"
+        ],
+        [
+          "recytertXPNtYtkC3",
+          "Bakery - Donuts, muffins",
+          "2019-09-03",
+          195.3,
+          "true",
+          "rec4BLdZHS2Blfp4v",
+          "recca5tkvdQgoLKZz"
+        ]
+      ]
+    },
+    {
+      "name": "income",
+      "description": "",
+      "columns": [
+        {
+          "name": "income_id",
+          "type": "TEXT",
+          "doc": "A unique identifier for each record of income.",
+          "pk": true
+        },
+        {
+          "name": "date_received",
+          "type": "TEXT",
+          "doc": "the date that the fund received."
+        },
+        {
+          "name": "amount",
+          "type": "INTEGER",
+          "doc": "amount of funds. the unit is dollar."
+        },
+        {
+          "name": "source",
+          "type": "TEXT",
+          "doc": "A value indicating where the funds come from such as dues, or the annual university allocation."
+        },
+        {
+          "name": "notes",
+          "type": "TEXT",
+          "doc": "A free-text value giving any needed details about the receipt of funds."
+        },
+        {
+          "name": "link_to_member",
+          "type": "TEXT",
+          "doc": ""
+        }
+      ],
+      "rows": [
+        [
+          "rec0s9ZrO15zhzUeE",
+          "2019-10-17",
+          50,
+          "Dues",
+          null,
+          "reccW7q1KkhSKZsea"
+        ],
+        [
+          "rec7f5XMQZexgtQJo",
+          "2019-09-04",
+          50,
+          "Dues",
+          null,
+          "recTjHY5xXhvkCdVT"
+        ],
+        [
+          "rec8BUJa8GXUjiglg",
+          "2019-10-08",
+          50,
+          "Dues",
+          null,
+          "recUdRhbhcEO1Hk5r"
+        ],
+        [
+          "rec8V9BPNIoewWt2z",
+          "2019-10-02",
+          50,
+          "Dues",
+          null,
+          "rec3pH4DxMcWHMRB7"
+        ],
+        [
+          "recCRWMfFqifuKMc6",
+          "2019-09-18",
+          50,
+          "Dues",
+          null,
+          "rec28ORZgcm1dtqBZ"
+        ],
+        [
+          "recMCFQxAiJXxrbsG",
+          "2019-10-31",
+          50,
+          "Dues",
+          null,
+          "recZN8afUWlE5fZHG"
+        ],
+        [
+          "recMFy9sJHhuPZ4cz",
+          "2019-09-25",
+          50,
+          "Dues",
+          null,
+          "recjHj4BS5A541n9v"
+        ],
+        [
+          "recN3WFwGR0c17xe2",
+          "2019-09-14",
+          200,
+          "Fundraising",
+          "Secured donations to help pay for speaker gifts.",
+          null
+        ],
+        [
+          "recOo362sJrXFv2az",
+          "2019-09-25",
+          50,
+          "Dues",
+          null,
+          "recL94zpn6Xh6kQii"
+        ],
+        [
+          "recPG7h3YcEJpddEW",
+          "2019-09-16",
+          50,
+          "Dues",
+          null,
+          "recro8T1MPMwRadVH"
+        ],
+        [
+          "recQbFmQX2KuVppds",
+          "2019-09-29",
+          50,
+          "Dues",
+          null,
+          "recQaxyXBQG5BBtD0"
+        ],
+        [
+          "recSOleKmRLKSGUxk",
+          "2019-09-08",
+          50,
+          "Dues",
+          null,
+          "recf4UKTfipCzgcSA"
+        ],
+        [
+          "recUFwEienSiuGvVC",
+          "2019-09-21",
+          50,
+          "Dues",
+          null,
+          "recEFd8s6pkrTt4Pz"
+        ],
+        [
+          "recVPX6dYgYBJHMhL",
+          "2019-10-24",
+          50,
+          "Dues",
+          null,
+          "reccSUPwy30AeZLEb"
+        ],
+        [
+          "recXFdA0P6QkxSqg8",
+          "2019-09-18",
+          50,
+          "Dues",
+          null,
+          "recP6DJPyi5donvXL"
+        ],
+        [
+          "recbCZLKaq6fihDEu",
+          "2019-09-27",
+          50,
+          "Dues",
+          null,
+          "recxBj3tjKTGHqucS"
+        ],
+        [
+          "recbQzf35tUvQBCbc",
+          "2019-09-24",
+          50,
+          "Dues",
+          null,
+          "recEymrwCUKxiiosI"
+        ],
+        [
+          "reccMyjWLJhKIWSeJ",
+          "2019-09-25",
+          50,
+          "Dues",
+          null,
+          "recttfySfQnYb68u3"
+        ],
+        [
+          "recenMwUQktMpDTQc",
+          "2019-09-01",
+          3000,
+          "School Appropration",
+          "Annual funding from Student Government.",
+          null
+        ],
+        [
+          "rech1nxcukSGGnyJC",
+          "2019-10-10",
+          50,
+          "Dues",
+          null,
+          "recuSfhAZIlKba4s2"
+        ],
+        [
+          "rechQXnBZCeVcoQuo",
+          "2019-10-14",
+          50,
+          "Dues",
+          null,
+          "recJMazpPVexyFYTc"
+        ],
+        [
+          "reciGUKgh5pDSQODm",
+          "2019-10-31",
+          50,
+          "Dues",
+          null,
+          "rec4O9rmGnLx3j8vt"
+        ],
+        [
+          "recihQPJWBjlTlS5i",
+          "2019-10-13",
+          50,
+          "Dues",
+          null,
+          "recVsoJJHFI8bgtfw"
+        ],
+        [
+          "recka3W3hlDj92QZY",
+          "2019-09-09",
+          50,
+          "Dues",
+          null,
+          "rec4BLdZHS2Blfp4v"
+        ],
+        [
+          "recmJAim3kpGlGDgp",
+          "2019-09-09",
+          50,
+          "Dues",
+          null,
+          "rec75vvFxgYtHmqxY"
+        ],
+        [
+          "recmUxQVGCGs6NLV4",
+          "2019-09-11",
+          50,
+          "Dues",
+          null,
+          "rec280Sk7o31iG0Tx"
+        ],
+        [
+          "recms6rgtCkMIYg1A",
+          "2019-09-22",
+          50,
+          "Dues",
+          null,
+          "recD078PnS3x2doBe"
+        ],
+        [
+          "reco9QqFb4mD5TRcW",
+          "2019-09-23",
+          50,
+          "Dues",
+          null,
+          "rec4BLdZHS2Blfp4v"
+        ],
+        [
+          "recpLlf3mXQn3oGdj",
+          "2019-10-31",
+          50,
+          "Dues",
+          null,
+          "rec1x5zBFIqoOuPW8"
+        ],
+        [
+          "recphAFPbyclQY63d",
+          "2019-10-05",
+          1000,
+          "Sponsorship",
+          "Ad revenue for use on flyers used to advertise upcoming events.",
+          null
+        ],
+        [
+          "recpiEFskUe0ccvmq",
+          "2019-09-25",
+          50,
+          "Dues",
+          null,
+          "recWh2lJVOT6HjChK"
+        ],
+        [
+          "recqHWeEomHX3ytUe",
+          "2019-10-04",
+          50,
+          "Dues",
+          null,
+          "recsTO4OZIF9rbubk"
+        ],
+        [
+          "recuH1QWNo5JMi2uc",
+          "2019-09-28",
+          50,
+          "Dues",
+          null,
+          "recL4aEZBZoPk9NYx"
+        ],
+        [
+          "recudPRjARER5Nt9B",
+          "2019-09-06",
+          50,
+          "Dues",
+          null,
+          "recT92PyyZCGq1R68"
+        ],
+        [
+          "recveMvTiFV83rb8t",
+          "2019-09-13",
+          50,
+          "Dues",
+          null,
+          "recZ4PkGERzl9ziHO"
+        ],
+        [
+          "reczYkzM4iPYdi8rh",
+          "2019-09-12",
+          50,
+          "Dues",
+          null,
+          "rec3pH4DxMcWHMRB7"
+        ]
+      ]
+    }
+  ],
+  "foreign_keys": [
+    [
+      "attendance.link_to_event",
+      "event.event_id"
+    ],
+    [
+      "attendance.link_to_member",
+      "member.member_id"
+    ],
+    [
+      "budget.link_to_event",
+      "event.event_id"
+    ],
+    [
+      "expense.link_to_budget",
+      "budget.budget_id"
+    ],
+    [
+      "expense.link_to_member",
+      "member.member_id"
+    ],
+    [
+      "income.link_to_member",
+      "member.member_id"
+    ],
+    [
+      "member.link_to_major",
+      "major.major_id"
+    ],
+    [
+      "member.zip",
+      "zip_code.zip_code"
+    ]
+  ],
+  "glossary": [
+    {
+      "term": "",
+      "definition": "Women's Soccer is an event name"
+    },
+    {
+      "term": "",
+      "definition": "meetings events refers to type = 'Meeting'"
+    },
+    {
+      "term": "",
+      "definition": "attended by more than 10 members refers to COUNT(event_id) > 10"
+    },
+    {
+      "term": "",
+      "definition": "total budgeted amount refers to SUM(amount) where event_name = 'October Speaker'"
+    },
+    {
+      "term": "",
+      "definition": "event_name = 'October Meeting' where event_date = '2019-10-08'"
+    },
+    {
+      "term": "",
+      "definition": "approved = True means expenses was approved"
+    },
+    {
+      "term": "",
+      "definition": "approved = False means expenses was not approved"
+    },
+    {
+      "term": "",
+      "definition": "remaining of budget refers to remaining, biggest budget for 'Food' refers to MAX(budget.amount) where category = 'Food'"
+    },
+    {
+      "term": "",
+      "definition": "Connor Hilton is the full name"
+    },
+    {
+      "term": "",
+      "definition": "full name refers to first_name, last_name"
+    },
+    {
+      "term": "",
+      "definition": "date the dues was paid refers to date_received where source = 'Dues'"
+    },
+    {
+      "term": "",
+      "definition": "Full name refers to first and last name"
+    },
+    {
+      "term": "",
+      "definition": "“first paid dues” means the earliest dues payment date"
+    },
+    {
+      "term": "",
+      "definition": "meeting events refers to type = 'Meeting'"
+    },
+    {
+      "term": "",
+      "definition": "held in 2020 refers to YEAR(event_date) = 2020"
+    },
+    {
+      "term": "",
+      "definition": "'Physics Teaching' is the major_name"
+    },
+    {
+      "term": "",
+      "definition": "Advertising is the category of budget"
+    },
+    {
+      "term": "",
+      "definition": "budgeted amount refers to amount"
+    },
+    {
+      "term": "",
+      "definition": "kind of expenses refers to expense_description"
+    },
+    {
+      "term": "",
+      "definition": "t_shirt_size = 'X-Large'"
+    },
+    {
+      "term": "",
+      "definition": "'MU 215' is the location of event"
+    },
+    {
+      "term": "",
+      "definition": "among the members refers to position = 'Member'"
+    },
+    {
+      "term": "",
+      "definition": "extra large t-shirt size refers to t_shirt_size = 'X-Large'"
+    },
+    {
+      "term": "",
+      "definition": "Business is a major offered at the College of Agriculture and Applied Sciences"
+    },
+    {
+      "term": "",
+      "definition": "expense_date BETWEEN '2019-09-10' and '2019-11-19'"
+    },
+    {
+      "term": "",
+      "definition": "cost > 20"
+    },
+    {
+      "term": "",
+      "definition": "name of events refers to event_name"
+    },
+    {
+      "term": "",
+      "definition": "less than average parking cost refers to cost < DIVIDE(SUM(cost), COUNT(event_id)) where category = 'Parking'"
+    },
+    {
+      "term": "",
+      "definition": "spend the most money refers to SUM(expense.cost) for each member"
+    },
+    {
+      "term": "",
+      "definition": "major refers to major name"
+    },
+    {
+      "term": "",
+      "definition": "full name refers to first_name, last name"
+    }
+  ],
+  "questions": [
+    {
+      "id": "b01",
+      "text": "How many students of the Student_Club have attended the event \"Women's Soccer\"?",
+      "sql": "SELECT COUNT(T1.event_id) FROM event AS T1 INNER JOIN attendance AS T2 ON T1.event_id = T2.link_to_event WHERE T1.event_name = 'Women''s Soccer'",
+      "needs_columns": [
+        "event.event_name"
+      ],
+      "concepts": {
+        "event.event_name": "which event is called Women's Soccer"
+      },
+      "needs_docs": []
+    },
+    {
+      "id": "b02",
+      "text": "Please list the event names of all the events attended by Maya Mclean.",
+      "sql": "SELECT T1.event_name FROM event AS T1 INNER JOIN attendance AS T2 ON T1.event_id = T2.link_to_event INNER JOIN member AS T3 ON T2.link_to_member = T3.member_id WHERE T3.first_name = 'Maya' AND T3.last_name = 'Mclean'",
+      "needs_columns": [
+        "event.event_name",
+        "member.first_name",
+        "member.last_name"
+      ],
+      "concepts": {
+        "event.event_name": "the event names",
+        "member.first_name": "each member's first name",
+        "member.last_name": "each member's last name"
+      },
+      "needs_docs": []
+    },
+    {
+      "id": "b03",
+      "text": "Among the events attended by more than 10 members of the Student_Club, how many of them are meetings?",
+      "sql": "SELECT COUNT(*) AS meeting_events_over_10\nFROM event AS e\nWHERE e.type = 'Meeting'\n  AND (SELECT COUNT(*) \n       FROM attendance AS a \n       WHERE a.link_to_event = e.event_id) > 10;",
+      "needs_columns": [
+        "event.type"
+      ],
+      "concepts": {
+        "event.type": "which events are meetings"
+      },
+      "needs_docs": []
+    },
+    {
+      "id": "b04",
+      "text": "What department offers the major that Pierce and Guidi took?",
+      "sql": "SELECT T2.department FROM member AS T1 INNER JOIN major AS T2 ON T1.link_to_major = T2.major_id WHERE T1.last_name = 'Pierce' OR T1.last_name = 'Guidi'",
+      "needs_columns": [
+        "major.department",
+        "member.last_name"
+      ],
+      "concepts": {
+        "major.department": "which department offers the major",
+        "member.last_name": "each member's last name"
+      },
+      "needs_docs": []
+    },
+    {
+      "id": "b05",
+      "text": "What is the total budgeted amount for all category in \"October Speaker\" event?",
+      "sql": "SELECT SUM(T2.amount) FROM event AS T1 INNER JOIN budget AS T2 ON T1.event_id = T2.link_to_event WHERE T1.event_name = 'October Speaker'",
+      "needs_columns": [
+        "budget.amount",
+        "event.event_name"
+      ],
+      "concepts": {
+        "budget.amount": "the budgeted amount",
+        "event.event_name": "which event is the October Speaker"
+      },
+      "needs_docs": []
+    },
+    {
+      "id": "b06",
+      "text": "Was each expense in October Meeting on October 8, 2019 approved?",
+      "sql": "SELECT T3.approved FROM event AS T1 INNER JOIN budget AS T2 ON T1.event_id = T2.link_to_event INNER JOIN expense AS T3 ON T2.budget_id = T3.link_to_budget WHERE T1.event_name = 'October Meeting' AND T1.event_date LIKE '2019-10-08%'",
+      "needs_columns": [
+        "event.event_date",
+        "event.event_name",
+        "expense.approved"
+      ],
+      "concepts": {
+        "event.event_date": "the date of each event",
+        "event.event_name": "which event is the October Meeting",
+        "expense.approved": "whether each expense was approved"
+      },
+      "needs_docs": []
+    },
+    {
+      "id": "b07",
+      "text": "With the biggest budget for the \"Food\", what was the remaining of it?",
+      "sql": "SELECT remaining FROM budget WHERE category = 'Food' AND amount = ( SELECT MAX(amount) FROM budget WHERE category = 'Food' )",
+      "needs_columns": [
+        "budget.amount",
+        "budget.category",
+        "budget.remaining"
+      ],
+      "concepts": {
+        "budget.amount": "how big each budget is",
+        "budget.category": "which budgets are for food",
+        "budget.remaining": "what remains of a budget"
+      },
+      "needs_docs": []
+    },
+    {
+      "id": "b08",
+      "text": "State the date Connor Hilton paid his/her dues.",
+      "sql": "SELECT T2.date_received FROM member AS T1 INNER JOIN income AS T2 ON T1.member_id = T2.link_to_member WHERE T1.first_name = 'Connor' AND T1.last_name = 'Hilton' AND T2.source = 'Dues'",
+      "needs_columns": [
+        "income.date_received",
+        "income.source",
+        "member.first_name",
+        "member.last_name"
+      ],
+      "concepts": {
+        "income.date_received": "the date a payment was made",
+        "income.source": "which payments are dues",
+        "member.first_name": "each member's first name",
+        "member.last_name": "each member's last name"
+      },
+      "needs_docs": []
+    },
+    {
+      "id": "b09",
+      "text": "Who was the first one paid his/her dues? Tell the full name.",
+      "sql": "SELECT T1.first_name, T1.last_name\nFROM member AS T1\nINNER JOIN income AS T2 ON T1.member_id = T2.link_to_member\nWHERE T2.source = 'Dues'\nORDER BY T2.date_received ASC, T1.member_id ASC\nLIMIT 1;",
+      "needs_columns": [
+        "income.date_received",
+        "income.source",
+        "member.first_name",
+        "member.last_name"
+      ],
+      "concepts": {
+        "income.date_received": "the date each payment was made",
+        "income.source": "which payments are dues",
+        "member.first_name": "each member's first name",
+        "member.last_name": "each member's last name"
+      },
+      "needs_docs": []
+    },
+    {
+      "id": "b10",
+      "text": "List all of the College of Humanities and Social Sciences' departments.",
+      "sql": "SELECT DISTINCT department FROM major WHERE college = 'College of Humanities and Social Sciences'",
+      "needs_columns": [
+        "major.college",
+        "major.department"
+      ],
+      "concepts": {
+        "major.college": "which college each department belongs to",
+        "major.department": "the departments"
+      },
+      "needs_docs": []
+    },
+    {
+      "id": "b11",
+      "text": "What does the person with the phone number \"809-555-3360\" major in?",
+      "sql": "SELECT T2.major_name FROM member AS T1 INNER JOIN major AS T2 ON T1.link_to_major = T2.major_id WHERE T1.phone = '809-555-3360'",
+      "needs_columns": [
+        "major.major_name",
+        "member.phone"
+      ],
+      "concepts": {
+        "major.major_name": "what the person majors in",
+        "member.phone": "each person's phone number"
+      },
+      "needs_docs": []
+    },
+    {
+      "id": "b12",
+      "text": "How many meeting events were held in 2020?",
+      "sql": "SELECT COUNT(event_id) FROM event WHERE type = 'Meeting' AND SUBSTR(event_date, 1, 4) = '2020'",
+      "needs_columns": [
+        "event.event_date",
+        "event.type"
+      ],
+      "concepts": {
+        "event.event_date": "when each event was held",
+        "event.type": "which events are meetings"
+      },
+      "needs_docs": []
+    },
+    {
+      "id": "b13",
+      "text": "How many members of the Student_Club have major in 'Physics Teaching'?",
+      "sql": "SELECT COUNT(T2.member_id) FROM major AS T1 INNER JOIN member AS T2 ON T1.major_id = T2.link_to_major WHERE T1.major_name = 'Physics Teaching'",
+      "needs_columns": [
+        "major.major_name"
+      ],
+      "concepts": {
+        "major.major_name": "which major is Physics Teaching"
+      },
+      "needs_docs": []
+    },
+    {
+      "id": "b14",
+      "text": "Provide the number of events attended by Luisa Guidi. What is her major?",
+      "sql": "SELECT COUNT(T3.link_to_event), T1.major_name FROM major AS T1 INNER JOIN member AS T2 ON T1.major_id = T2.link_to_major INNER JOIN attendance AS T3 ON T2.member_id = T3.link_to_member WHERE T2.first_name = 'Luisa' AND T2.last_name = 'Guidi'",
+      "needs_columns": [
+        "major.major_name",
+        "member.first_name",
+        "member.last_name"
+      ],
+      "concepts": {
+        "major.major_name": "her major",
+        "member.first_name": "each member's first name",
+        "member.last_name": "each member's last name"
+      },
+      "needs_docs": []
+    },
+    {
+      "id": "b15",
+      "text": "Among the budgets for Advertising, list out top three which have the most budgeted amount?",
+      "sql": "SELECT budget_id FROM budget WHERE category = 'Advertisement' ORDER BY amount DESC, budget_id ASC LIMIT 3",
+      "needs_columns": [
+        "budget.amount",
+        "budget.category"
+      ],
+      "concepts": {
+        "budget.amount": "the budgeted amount",
+        "budget.category": "which budgets are for advertising"
+      },
+      "needs_docs": []
+    },
+    {
+      "id": "b16",
+      "text": "What kind of expenses incurred by members who have X-Large in size of tee shirt?",
+      "sql": "SELECT T2.expense_description FROM member AS T1 INNER JOIN expense AS T2 ON T1.member_id = T2.link_to_member WHERE T1.t_shirt_size = 'X-Large'",
+      "needs_columns": [
+        "expense.expense_description",
+        "member.t_shirt_size"
+      ],
+      "concepts": {
+        "expense.expense_description": "the kind of each expense",
+        "member.t_shirt_size": "each member's tee shirt size"
+      },
+      "needs_docs": []
+    },
+    {
+      "id": "b17",
+      "text": "State the category of events were held at MU 215.",
+      "sql": "SELECT DISTINCT T2.category FROM event AS T1 INNER JOIN budget AS T2 ON T1.event_id = T2.link_to_event WHERE T1.location = 'MU 215'",
+      "needs_columns": [
+        "budget.category",
+        "event.location"
+      ],
+      "concepts": {
+        "budget.category": "the budget category",
+        "event.location": "where each event was held"
+      },
+      "needs_docs": []
+    },
+    {
+      "id": "b18",
+      "text": "Among the members, how many of them have an extra large t-shirt size?",
+      "sql": "SELECT COUNT(member_id) FROM member WHERE position = 'Member' AND t_shirt_size = 'X-Large'",
+      "needs_columns": [
+        "member.position",
+        "member.t_shirt_size"
+      ],
+      "concepts": {
+        "member.position": "which people hold the position of member",
+        "member.t_shirt_size": "each person's t-shirt size"
+      },
+      "needs_docs": []
+    },
+    {
+      "id": "b19",
+      "text": "Please list the phone numbers of the members who majored in business at the College of Agriculture and Applied Sciences.",
+      "sql": "SELECT T1.phone FROM member AS T1 INNER JOIN major AS T2 ON T2.major_id = T1.link_to_major WHERE T2.major_name = 'Business' AND T2.college = 'College of Agriculture and Applied Sciences'",
+      "needs_columns": [
+        "major.college",
+        "major.major_name",
+        "member.phone"
+      ],
+      "concepts": {
+        "major.college": "which college offers the major",
+        "major.major_name": "who majored in business",
+        "member.phone": "the members' phone numbers"
+      },
+      "needs_docs": []
+    },
+    {
+      "id": "b20",
+      "text": "List emails of people who paid more than 20 dollars from 9/10/2019 to 11/19/2019.",
+      "sql": "SELECT DISTINCT T1.email\nFROM member AS T1\nINNER JOIN expense AS T2 ON T1.member_id = T2.link_to_member\nWHERE date(SUBSTR(T2.expense_date, 1, 10)) BETWEEN '2019-09-10' AND '2019-11-19'\n  AND T2.cost > 20;",
+      "needs_columns": [
+        "expense.cost",
+        "expense.expense_date",
+        "member.email"
+      ],
+      "concepts": {
+        "expense.cost": "how much was paid",
+        "expense.expense_date": "when it was paid",
+        "member.email": "people's email addresses"
+      },
+      "needs_docs": []
+    },
+    {
+      "id": "b21",
+      "text": "Among the members who incurred expenses in more than one event, who paid the most amount?",
+      "sql": "SELECT T2.member_id FROM expense AS T1 INNER JOIN member AS T2 ON T1.link_to_member = T2.member_id INNER JOIN budget AS T3 ON T1.link_to_budget = T3.budget_id INNER JOIN event AS T4 ON T3.link_to_event = T4.event_id GROUP BY T2.member_id HAVING COUNT(DISTINCT T4.event_id) > 1 ORDER BY SUM(T1.cost) DESC LIMIT 1",
+      "needs_columns": [
+        "expense.cost"
+      ],
+      "concepts": {
+        "expense.cost": "the amount each member paid"
+      },
+      "needs_docs": []
+    },
+    {
+      "id": "b22",
+      "text": "List the name of events with less than average parking cost.",
+      "sql": "SELECT T1.event_name FROM event AS T1 INNER JOIN budget AS T2 ON T1.event_id = T2.link_to_event INNER JOIN expense AS T3 ON T2.budget_id = T3.link_to_budget WHERE T2.category = 'Parking' AND T3.cost < (SELECT AVG(cost) FROM expense)",
+      "needs_columns": [
+        "budget.category",
+        "event.event_name",
+        "expense.cost"
+      ],
+      "concepts": {
+        "budget.category": "which budgets are for parking",
+        "event.event_name": "the names of the events",
+        "expense.cost": "the parking cost"
+      },
+      "needs_docs": []
+    },
+    {
+      "id": "b23",
+      "text": "List the full name of the top five members who spend the most money in the descending order of spending.",
+      "sql": "SELECT T2.first_name, T2.last_name FROM expense AS T1 INNER JOIN member AS T2 ON T1.link_to_member = T2.member_id GROUP BY T2.member_id, T2.first_name, T2.last_name ORDER BY SUM(T1.cost) DESC LIMIT 5",
+      "needs_columns": [
+        "expense.cost",
+        "member.first_name",
+        "member.last_name"
+      ],
+      "concepts": {
+        "expense.cost": "how much money each member spends",
+        "member.first_name": "each member's first name",
+        "member.last_name": "each member's last name"
+      },
+      "needs_docs": []
+    },
+    {
+      "id": "b24",
+      "text": "What is the major of Garrett Gerke and which department does it belong to?",
+      "sql": "SELECT T2.major_name, T2.department FROM member AS T1 INNER JOIN major AS T2 ON T2.major_id = T1.link_to_major WHERE T1.first_name = 'Garrett' AND T1.last_name = 'Gerke'",
+      "needs_columns": [
+        "major.department",
+        "major.major_name",
+        "member.first_name",
+        "member.last_name"
+      ],
+      "concepts": {
+        "major.department": "which department the major belongs to",
+        "major.major_name": "the member's major",
+        "member.first_name": "each member's first name",
+        "member.last_name": "each member's last name"
+      },
+      "needs_docs": []
+    },
+    {
+      "id": "b25",
+      "text": "Write the full name of the club member with the position of 'Secretary' and list which college the club member belongs to.",
+      "sql": "SELECT T1.first_name, T1.last_name, college FROM member AS T1 INNER JOIN major AS T2 ON T2.major_id = T1.link_to_major WHERE T1.position = 'Secretary'",
+      "needs_columns": [
+        "major.college",
+        "member.first_name",
+        "member.last_name",
+        "member.position"
+      ],
+      "concepts": {
+        "major.college": "which college the member belongs to",
+        "member.first_name": "each member's first name",
+        "member.last_name": "each member's last name",
+        "member.position": "who holds the position of Secretary"
+      },
+      "needs_docs": []
+    }
+  ],
+  "ambiguous": []
+}

@@ -1,0 +1,12 @@
+n0325 CANNOT: the schema does not state the currency of invoices.amount, so rand cannot be confirmed.
+n0326 CANNOT: no field marks a product as a sofa, and the unit of suppliers.lead_time is not stated.
+n0327 CANNOT: the cars table has no car class column, so "car class" is undefined.
+n0328 CANNOT: the code meaning of titles.kind (what counts as a series) is not given.
+n0329 CANNOT: the contract codes are not defined, so "permanent" cannot be mapped.
+n0330 CANNOT: the rank_code values are not defined, so "full professor" cannot be mapped.
+n0331 CANNOT: no field records a cut or revenue share for instructors.
+n0332 CANNOT: the branches table has no city or location column, so Leeds cannot be identified.
+n0333 CANNOT: the reason codes in returns are not defined, so "changed their mind" cannot be mapped.
+n0334 CANNOT: advertisements has no booked amount column.
+n0335 CANNOT: no field or code identifies interns, and the vets table has no start-date concept beyond hired_on.
+n0336 CANNOT: the channel codes in orders are not defined, so "phone" cannot be mapped.
