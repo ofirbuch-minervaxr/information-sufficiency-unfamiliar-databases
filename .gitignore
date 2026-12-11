@@ -20,3 +20,7 @@ __pycache__/
 Project Notes/sources/
 .env
 Code/env.local.ps1
+
+# Hebrew guides are for the team only, never pushed
+*_HE.*
+*-HE.*
