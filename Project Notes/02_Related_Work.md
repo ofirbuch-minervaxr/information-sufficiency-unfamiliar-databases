@@ -3,6 +3,13 @@
 Citation counts are from **OpenAlex**. Google Scholar numbers are usually higher: re-check on Scholar before putting them on a slide. The 2026 papers are too new to have citations.
 Depth: **F** = read parts of the full text, **A** = abstract only.
 
+**Full-text check, 2026-12-13 (Claude, not the team).** ABISS, AIR, LatentRefusal (arXiv v3), SchemaBridge and CoEval
+were checked against our contribution: underspecification from removed notes, paired controls, naming the missing item,
+tests on unseen domains. None does the combination. ABISS is the closest: its missing-knowledge categories and its
+grading of clarifications overlap with two of the four points (question 31 of `12_QA_Prep.md`). ABISS was read in the
+main sections and only in part in the appendices; CoEval and AIR by text search and the relevant passages. The five
+one-line descriptions on the slide are accurate. Each of you should still open these papers before presenting them.
+
 | # | Paper (venue, year) | Cites | Task | Method / data | Result | What it means for us | Depth |
 |---|---|---|---|---|---|---|---|
 | 1 | **Know What I Don't Know** (Wang et al.; ACL Findings 2023) | 79 | Detect, localise and explain ambiguous/unanswerable text-to-SQL questions | Counterfactuals: delete a schema column for unanswerable; delete it and add two similar columns for ambiguous; WikiSQL/WTQ; weakly supervised DTE tagger | Best on real and generated examples (abstract) | Closest precedent for "remove information, get a label". Single table, column level, encoder tagger. No documentation/keys/samples, no LoRA LLM. | F |
