@@ -1,0 +1,62 @@
+{
+  "set": "audit60",
+  "items": 60,
+  "labelled": {
+    "gilad": 60
+  },
+  "against_construction": {
+    "gilad": {
+      "n": 60,
+      "agreement3": 0.7166666666666667,
+      "kappa3": 0.5065312046444121,
+      "agreement4": 0.6166666666666667,
+      "kappa4": 0.37837837837837834
+    }
+  },
+  "by_variant": {
+    "drop_col": [
+      4,
+      5
+    ],
+    "resolved_other": [
+      1,
+      5
+    ],
+    "amb_drop_r2": [
+      5,
+      9
+    ],
+    "pair_drop_doc": [
+      4,
+      5
+    ],
+    "pair_drop_col": [
+      4,
+      5
+    ],
+    "ambiguous": [
+      1,
+      4
+    ],
+    "drop_doc": [
+      7,
+      9
+    ],
+    "amb_drop_both": [
+      3,
+      4
+    ],
+    "resolved": [
+      5,
+      5
+    ],
+    "blank_plain_doc": [
+      4,
+      4
+    ],
+    "full": [
+      5,
+      5
+    ]
+  }
+}
