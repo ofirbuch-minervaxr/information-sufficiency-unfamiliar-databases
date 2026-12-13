@@ -1,57 +1,96 @@
 {
   "slides": {
     "1": {
-      "notes": "We ask whether a small model can learn when a database cannot answer a question. We make the labels by removing information, so we know what is missing."
+      "notes": "We ask whether a small model can learn to say when it cannot answer."
     },
     "2": {
-      "notes": "Four real test items from one database: the same question under three descriptions, and a question with two readings. Every refusal also names what is missing."
+      "notes": "A model may answer even when the information is not there."
     },
     "3": {
-      "notes": "Since the proposal: three outcomes, probabilities from label scoring, fewer but richer databases split by domain, and a narrower claim."
+      "notes": "Three outcomes: answer, ask which meaning, or say what is missing."
     },
     "4": {
-      "notes": "Removal-based unanswerable examples are known; we credit them. The open step is training small models and testing transfer."
+      "notes": "What changed since the proposal."
     },
     "5": {
-      "notes": "Sub-agents wrote the databases, code validates them, a builder removes one thing at a time, every removal has a paired control, and a blind solver checks that removals really block the answer."
+      "notes": "Recent work; we read these at abstract level."
     },
     "6": {
-      "notes": "Coverage is complete; surface features barely help but the question words do, so the question-only probe is reported as the floor; the real database differs, so it is reported apart."
+      "notes": "We delete one thing from a full description, so the label is known."
     },
     "7": {
-      "notes": "Floors, the same model with prompts only, then with LoRA. Verdicts are read by scoring four fixed continuations. Success criteria were fixed before any model ran."
+      "notes": "Class shares in the data."
     },
     "8": {
-      "notes": "The same small model, first with prompts only, then trained. The gain is large and holds on every test database. The one failed criterion is the strict operating point."
+      "notes": "The same small model, with a prompt only and after LoRA training."
     },
     "9": {
-      "notes": "From 40 random errors of our model: five causes. The most common is a second meaning it does not see; the most dangerous is a removed column it does not notice."
+      "notes": "The score is macro-F1 over the three outcomes."
     },
     "10": {
-      "notes": "Two ideas of our own. A panel of three SQL writers stays far below the trained judge, mostly because small untrained writers rarely get the SQL right. The judge updates when it gets the missing fact, but it also gives in to empty pressure; no training example has a second turn."
+      "notes": "These are the three main weaknesses."
     },
     "11": {
-      "notes": "A real BIRD database with human-written questions. Our model keeps its level. The untrained model does much better there than on our data, so with this few items no lead in macro-F1 is shown; on the pairs we are ahead, but they are too few to be sure."
+      "notes": "On the real database the difference is small and the test is small."
     },
     "12": {
-      "notes": "The schedule by week: human labels first, then better data, push-back training, ablations and external tests."
+      "notes": "Solver checks, a wording-only probe, and human labels."
     },
     "13": {
-      "notes": "Backup: the label rules."
+      "notes": "The schedule by week."
     },
     "14": {
-      "notes": "Backup: the system prompt, the same for training and evaluation."
+      "notes": "One sentence to remember."
     },
     "15": {
-      "notes": "Backup: training settings."
+      "notes": "The detailed slides are only for questions."
     },
     "16": {
-      "notes": "Backup: licences."
+      "notes": "Four real test items from one database: the same question under three descriptions, and a question with two readings. Every refusal also names what is missing."
     },
     "17": {
-      "notes": "Backup: the full table."
+      "notes": "Since the proposal: three outcomes, probabilities from label scoring, fewer but richer databases split by domain, and a narrower claim."
     },
     "18": {
+      "notes": "Removal-based unanswerable examples are known; we credit them. The open step is training small models and testing transfer."
+    },
+    "19": {
+      "notes": "Sub-agents wrote the databases, code validates them, a builder removes one thing at a time, every removal has a paired control, and a blind solver checks that removals really block the answer."
+    },
+    "20": {
+      "notes": "Coverage is complete; surface features barely help but the question words do, so the question-only probe is reported as the floor; the real database differs, so it is reported apart."
+    },
+    "21": {
+      "notes": "Floors, the same model with prompts only, then with LoRA. Verdicts are read by scoring four fixed continuations. Success criteria were fixed before any model ran."
+    },
+    "22": {
+      "notes": "The same small model, first with prompts only, then trained. The gain is large and holds on every test database. The one failed criterion is the strict operating point."
+    },
+    "23": {
+      "notes": "From 40 random errors of our model: five causes. The most common is a second meaning it does not see; the most dangerous is a removed column it does not notice."
+    },
+    "24": {
+      "notes": "Two ideas of our own. A panel of three SQL writers stays far below the trained judge, mostly because small untrained writers rarely get the SQL right. The judge updates when it gets the missing fact, but it also gives in to empty pressure; no training example has a second turn."
+    },
+    "25": {
+      "notes": "A real BIRD database with human-written questions. Our model keeps its level. The untrained model does much better there than on our data, so with this few items no lead in macro-F1 is shown; on the pairs we are ahead, but they are too few to be sure."
+    },
+    "26": {
+      "notes": "Backup: the label rules."
+    },
+    "27": {
+      "notes": "Backup: the system prompt, the same for training and evaluation."
+    },
+    "28": {
+      "notes": "Backup: training settings."
+    },
+    "29": {
+      "notes": "Backup: licences."
+    },
+    "30": {
+      "notes": "Backup: the full table."
+    },
+    "31": {
       "notes": "Backup: the full table."
     }
   },

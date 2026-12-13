@@ -504,10 +504,187 @@ FULL_TEST = ("b0-always-answerable", "b1-question", "b2-zero-qwen15", "b2t-qwen1
 FULL_REAL = ("b0-always-answerable", "b2-zero-qwen15", "b2t-qwen15", "b3-fewshot-qwen15", "b3t-qwen15", "b5-panel-b",
              "b6-phi4-mini", "b7-objectivity", "t1-seed1")
 
-BUILDERS = [cover, problem, changes, related, data_pipeline, eda, methods, results, errors, our_ideas, real_and_humans,
-            plan, backup_rules, backup_prompt, backup_settings, backup_licences,
-            backup_full("test", "Backup: all methods, new domains", FULL_TEST),
-            backup_full("real", "Backup: all methods, real database", FULL_REAL)]
+# ---------------------------------------------------------------- the simple front slides: one idea each
+
+GREEN, ORANGE, RED, GREY, BLUE_BAR = "047857", "B45309", "B91C1C", "94A3B8", "2563EB"
+
+
+def banner(s, text, y=6.0):
+    s.card(0.9, y, 11.55, 0.95, [text], 22, fill=kit.AMBER, anchor="middle", align="center")
+
+
+def stack(s, texts, y=1.6, h=1.0, gap=0.2, size=24):
+    for k, text in enumerate(texts):
+        s.card(0.9, y + k * (h + gap), 11.55, h, [text], size, anchor="middle", align="center")
+
+
+def bars(s, pairs):
+    """Two tall bars with the score above and the name below; the height is the score out of 100."""
+    base, full = 5.45, 4.6
+    for x, (name, value, colour) in zip((2.4, 7.6), pairs):
+        h = full * value / 100
+        s.text(x, base - h - 0.75, 3.3, 0.7, f"{value:.0f}", 40, kit.WHITE, True, "center", "bottom")
+        s.card(x, base - h, 3.3, h, [], fill=colour)
+        s.text(x - 0.5, base + 0.05, 4.3, 0.5, name, 20, kit.WHITE, False, "center")
+
+
+def score(n, name, set_name="test", column="macro3"):
+    return 100 * report.flat(n.found[(name, set_name)])[column]
+
+
+def s_cover(n, story):
+    s = kit.Slide("Can an AI know when it doesn't know?", kind="cover")
+    s.text(0.9, 2.6, 11.55, 1.6, "Teaching a small model to say what is missing before it answers a question "
+                                 "about a database", 30, align="center")
+    s.text(0.9, 6.2, 11.55, 0.5, "Gilad Kogan and Ofir Buchshtab · Holon Institute of Technology · Interim, "
+                                 "December 2026", 16, align="center")
+    return s
+
+
+def s_problem(n, story):
+    s = kit.Slide("The problem")
+    stack(s, ["“What is the total weight of the parcels we sent?”",
+              "The database has no weight anywhere.",
+              "An AI may still give a number. It looks right. It is wrong."], y=1.7, h=1.2, gap=0.35, size=28)
+    return s
+
+
+def s_answers(n, story):
+    s = kit.Slide("We want one of three answers")
+    cards = [("Yes", "I can answer this.", GREEN),
+             ("Which one?", "“Biggest client”: by money, or by number of parcels?", ORANGE),
+             ("Missing", "There is no weight in this database.", RED)]
+    for k, (head, body, colour) in enumerate(cards):
+        x = 0.9 + k * 3.95
+        s.card(x, 1.7, 3.65, 1.6, [head], 40, color=kit.WHITE, fill=colour, anchor="middle", align="center", bold=True)
+        s.card(x, 3.5, 3.65, 2.4, [body], 24, anchor="middle", align="center")
+    return s
+
+
+def s_changes(n, story):
+    s = kit.Slide("What changed since the proposal")
+    stack(s, ["Three kinds of answer instead of four",
+              "Fewer databases, but richer and better checked",
+              "Tested on new topics and on a real database"], y=1.8, h=1.2, gap=0.3, size=28)
+    return s
+
+
+def s_eda(n, story):
+    s = kit.Slide("Most of our questions can be answered")
+    rows = common.load_jsonl(common.DATA)
+    labels = [metrics.gold_fine(r) for r in rows]
+    share = lambda *names: 100 * sum(x in names for x in labels) / len(labels)
+    groups = [("Can answer", share("ANSWERABLE"), "047857"), ("Two meanings", share("AMBIGUOUS"), "B45309"),
+              ("Something missing", share("UNDERSPECIFIED", "NOT_PRESENT"), "B91C1C")]
+    for k, (name, value, colour) in enumerate(groups):
+        y = 1.7 + k * 1.25
+        s.text(0.9, y, 3.4, 0.9, name, 26, anchor="middle")
+        s.card(4.4, y, 7.0 * value / 100, 0.9, [], fill=colour)
+        s.text(4.5 + 7.0 * value / 100, y, 1.3, 0.9, f"{value:.0f}%", 28, bold=True, anchor="middle")
+    banner(s, "So saying yes to everything looks good. Our score does not allow that.", 5.8)
+    return s
+
+
+def s_data(n, story):
+    s = kit.Slide("How we made the practice examples")
+    for k, text in enumerate(["A full description of a database", "We delete one thing",
+                              "So we know the right answer"]):
+        x = 0.9 + k * 4.1
+        s.card(x, 2.2, 3.35, 2.4, [text], 28, anchor="middle", align="center")
+        if k < 2:
+            s.text(x + 3.35, 2.9, 0.75, 1.0, "→", 44, align="center", anchor="middle")
+    banner(s, f"{n.data['databases']} databases and {n.data['items']:,} examples")
+    return s
+
+
+def s_compare(n, story):
+    s = kit.Slide("What we compared")
+    for x, head, body, colour in ((0.9, "Before", "A small model that we only ask nicely", GREY),
+                                  (6.85, "After", "The same model, trained on our examples", BLUE_BAR)):
+        s.card(x, 1.8, 5.6, 1.3, [head], 40, color=kit.WHITE, fill=colour, anchor="middle", align="center", bold=True)
+        s.card(x, 3.3, 5.6, 2.2, [body], 28, anchor="middle", align="center")
+    banner(s, "Both were tested on topics they never saw")
+    return s
+
+
+def s_result(n, story):
+    s = kit.Slide("Training almost doubled the score")
+    bars(s, [("Before training", score(n, n.ref), GREY), ("After training", score(n, "t1-seed1"), BLUE_BAR)])
+    s.text(0.9, 6.45, 11.55, 0.5, "Score out of 100, on new topics", 18, align="center")
+    return s
+
+
+def s_wrong(n, story):
+    s = kit.Slide("It is not perfect yet")
+    accepted = score(n, "t1-seed1", column="false_sufficient")
+    stack(s, [f"It still says yes to {accepted:.0f} of every 100 questions it cannot answer",
+              "It sometimes misses that a question has two meanings",
+              "It often changes its answer when the user pushes back"], y=1.8, h=1.2, gap=0.3, size=26)
+    return s
+
+
+def s_real(n, story):
+    s = kit.Slide("On a real database: no clear win yet")
+    bars(s, [("Best without training", score(n, "b3t-qwen15", "real"), GREY),
+             ("After training", score(n, "t1-seed1", "real"), BLUE_BAR)])
+    s.text(0.9, 6.45, 11.55, 0.5, "The two are close, and the test is small", 18, align="center")
+    return s
+
+
+def s_checks(n, story):
+    s = kit.Slide("How we checked ourselves")
+    stack(s, ["We removed examples that could still be answered",
+              f"The question wording alone gives some hints (score {score(n, 'b1-question'):.0f})",
+              "People label examples too: one of us is done, one is next"], y=1.8, h=1.2, gap=0.3, size=26)
+    return s
+
+
+def s_related(n, story):
+    s = kit.Slide("What others did")
+    rows = [["Idea", "Recent work"],
+            ["Make hard questions by editing a database", "PRACTIQ (2025)"],
+            ["Train a model to say no", "BAR-SQL, LatentRefusal (2026)"],
+            ["Find questions with two meanings", "AIR, ABISS (2026)"],
+            ["Test how models read database designs", "SchemaBridge (2026)"],
+            ["Let models judge each other", "CoEval (2026)"]]
+    s.table(0.9, 1.5, 11.55, rows, [6.6, 4.95], 22, row_h=0.68)
+    banner(s, "We add: say what is missing, and test on new topics", 6.05)
+    return s
+
+
+def s_next(n, story):
+    s = kit.Slide("The plan")
+    rows = [["When", "What", "If it goes wrong"],
+            ["13-19 Dec", "Human labels", "Fewer items"],
+            ["20-26 Dec", "Better examples, a second model", "Keep today's examples"],
+            ["27 Dec - 2 Jan", "Teach it to stand its ground", "Report the problem"],
+            ["3-9 Jan", "More tests", "Only two test sets"],
+            ["10-16 Jan", "Final presentation and repository", "-"]]
+    s.table(0.9, 1.6, 11.55, rows, [2.7, 5.1, 3.75], 20, row_h=0.8)
+    return s
+
+
+def s_end(n, story):
+    s = kit.Slide("In one sentence")
+    s.card(0.9, 2.0, 11.55, 2.8, ["After training, a small model is much better at saying when a database cannot "
+                                  "answer. It is not perfect yet."], 34, anchor="middle", align="center")
+    s.text(0.9, 5.4, 11.55, 0.8, "Questions?", 36, align="center")
+    return s
+
+
+def s_details(n, story):
+    s = kit.Slide("Details, for questions")
+    s.text(0.9, 3.2, 11.55, 1.0, "The full tables and methods", 28, align="center")
+    return s
+
+
+SIMPLE = [s_cover, s_problem, s_answers, s_changes, s_related, s_data, s_eda, s_compare, s_result, s_wrong, s_real,
+          s_checks, s_next, s_end]
+
+BUILDERS = SIMPLE + [s_details, problem, changes, related, data_pipeline, eda, methods, results, errors, our_ideas,
+                     real_and_humans, backup_rules, backup_prompt, backup_settings, backup_licences,
+                     backup_full("test", "Backup: all methods, new domains", FULL_TEST),
+                     backup_full("real", "Backup: all methods, real database", FULL_REAL)]
 
 
 class Values(dict):
@@ -565,7 +742,10 @@ def main():
     n = Numbers()
     slides = build_slides(n, load_story(n))
     OUT.mkdir(parents=True, exist_ok=True)
+    # the talk is the simple slides only; the detailed ones are a second file, for questions
+    slides, details = slides[:len(SIMPLE)], slides[len(SIMPLE):]
     kit.write_pptx(slides, PROPOSAL, OUT / "interim.pptx")
+    kit.write_pptx(details, PROPOSAL, OUT / "interim_details.pptx")
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         work = Path(tmp)
         page = work / "deck.html"

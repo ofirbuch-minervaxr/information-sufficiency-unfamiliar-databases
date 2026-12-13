@@ -100,6 +100,7 @@ def main():
     local = build_deck.OUT / "story_HE.json"
     if not local.exists():
         sys.exit(f"{local.name} is not here: it is kept local, ask a team member for it")
+    slides = slides[:len(build_deck.SIMPLE)]
     values = build_deck.Values(n.values())
     story = build_deck.fill(build_deck.read(local), values)
     OUT.parent.mkdir(parents=True, exist_ok=True)
