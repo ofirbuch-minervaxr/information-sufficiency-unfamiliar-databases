@@ -157,3 +157,13 @@ v1.1 with look-alike columns and more removed notes, then a second model family,
 *If asked about the two reasons for "no":* it mostly cannot tell them apart. When the note of a code or unit is removed it
 usually still refuses, but calls it NOT_PRESENT (50 of 72), not UNDERSPECIFIED (8). The same seen from the "missing" text:
 it names the right thing on 62.1% of removed-column items and on 16.7% of removed-note items.
+
+## Recent work
+
+**31. How is this different from ABISS?**
+ABISS is the closest of the 2026 papers. It has finer kinds of ambiguous and unanswerable questions, including missing
+knowledge, and it checks in a dialogue whether a system asks for the right missing thing. It is a benchmark: we found no
+model training in it, its cases are generated, not made by deleting a note or a column, and we found no test on unseen
+databases. We train a small model on controlled removals with paired controls, and test on new domains.
+*If asked "so naming the missing item is new?":* not as an idea. ABISS grades it in dialogue. What we add is the
+combination.
