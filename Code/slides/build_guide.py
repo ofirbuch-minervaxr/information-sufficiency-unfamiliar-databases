@@ -1,7 +1,7 @@
 """The Hebrew presenter guide (build plan Step 20): Slides/Interim/Presenter-Guide-HE.docx, one part per slide.
 
 Usage (from the repository root):  python Code/slides/build_guide.py
-The text is in Slides/Interim/story.json (for each slide: "he", the sentences to say, and "qa", likely questions with
+The text is in Slides/Interim/story_HE.json, kept local (for each slide: "he", the sentences to say, and "qa", likely questions with
 short answers). Numbers are filled in from the result files, as in the deck. The file is written with the standard
 library only: right-to-left paragraphs, and Latin words kept left-to-right inside them.
 """
@@ -59,17 +59,18 @@ def styles_xml():
 
 
 def body(slides, story):
-    out = [paragraph("מדריך למציג: הצגת הביניים", "Title")]
+    ui = story["ui"]
+    out = [paragraph(ui["title"], "Title")]
     out += [paragraph(line) for line in story.get("intro_he", [])]
     for number, slide in enumerate(slides, 1):
         part = story.get("slides", {}).get(str(number), {})
-        out.append(paragraph(f"שקף {number}: {slide.title}", "Heading1"))
-        out.append(paragraph("מה לומר", "Heading2"))
-        out += [paragraph(f"• {line}", indent=True) for line in part.get("he") or ["(ייכתב אחרי ההרצות)"]]
+        out.append(paragraph(f"{ui['slide']} {number}: {slide.title}", "Heading1"))
+        out.append(paragraph(ui["say"], "Heading2"))
+        out += [paragraph(f"• {line}", indent=True) for line in part.get("he") or [ui["todo"]]]
         if part.get("qa"):
-            out.append(paragraph("שאלות אפשריות", "Heading2"))
+            out.append(paragraph(ui["questions"], "Heading2"))
             for question, answer in part["qa"]:
-                out += [paragraph(f"ש: {question}", bold=True), paragraph(f"ת: {answer}", indent=True)]
+                out += [paragraph(f"{ui['q']}: {question}", bold=True), paragraph(f"{ui['a']}: {answer}", indent=True)]
     section = ('<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" '
                'w:left="1134" w:header="567" w:footer="567" w:gutter="0"/><w:bidi/></w:sectPr>')
     return f'<w:document xmlns:w="{W}"><w:body>{"".join(out)}{section}</w:body></w:document>'
@@ -95,8 +96,13 @@ def package(document):
 
 def main():
     n = build_deck.Numbers()
-    story = build_deck.load_story(n)
-    slides = build_deck.build_slides(n, story)
+    slides = build_deck.build_slides(n, build_deck.load_story(n))
+    local = build_deck.OUT / "story_HE.json"
+    if not local.exists():
+        sys.exit(f"{local.name} is not here: it is kept local, ask a team member for it")
+    slides = slides[:len(build_deck.SIMPLE)]
+    values = build_deck.Values(n.values())
+    story = build_deck.fill(build_deck.read(local), values)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(OUT, "w") as z:
         for name, text in package(body(slides, story)).items():

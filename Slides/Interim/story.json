@@ -1,0 +1,115 @@
+{
+  "slides": {
+    "1": {
+      "notes": "We ask whether a small model can learn to say when it cannot answer."
+    },
+    "2": {
+      "notes": "A model may answer even when the information is not there."
+    },
+    "3": {
+      "notes": "Three outcomes: answer, ask which meaning, or say what is missing."
+    },
+    "4": {
+      "notes": "What changed since the proposal."
+    },
+    "5": {
+      "notes": "Recent work; we read these at abstract level."
+    },
+    "6": {
+      "notes": "We delete one thing from a full description, so the label is known."
+    },
+    "7": {
+      "notes": "Class shares in the data."
+    },
+    "8": {
+      "notes": "The same small model, with a prompt only and after LoRA training."
+    },
+    "9": {
+      "notes": "The score is macro-F1 over the three outcomes."
+    },
+    "10": {
+      "notes": "These are the three main weaknesses."
+    },
+    "11": {
+      "notes": "On the real database the difference is small and the test is small."
+    },
+    "12": {
+      "notes": "Solver checks, a wording-only probe, and human labels."
+    },
+    "13": {
+      "notes": "The schedule by week."
+    },
+    "14": {
+      "notes": "One sentence to remember."
+    },
+    "15": {
+      "notes": "The detailed slides are only for questions."
+    },
+    "16": {
+      "notes": "Four real test items from one database: the same question under three descriptions, and a question with two readings. Every refusal also names what is missing."
+    },
+    "17": {
+      "notes": "Since the proposal: three outcomes, probabilities from label scoring, fewer but richer databases split by domain, and a narrower claim."
+    },
+    "18": {
+      "notes": "Removal-based unanswerable examples are known; we credit them. The open step is training small models and testing transfer."
+    },
+    "19": {
+      "notes": "Sub-agents wrote the databases, code validates them, a builder removes one thing at a time, every removal has a paired control, and a blind solver checks that removals really block the answer."
+    },
+    "20": {
+      "notes": "Coverage is complete; surface features barely help but the question words do, so the question-only probe is reported as the floor; the real database differs, so it is reported apart."
+    },
+    "21": {
+      "notes": "Floors, the same model with prompts only, then with LoRA. Verdicts are read by scoring four fixed continuations. Success criteria were fixed before any model ran."
+    },
+    "22": {
+      "notes": "The same small model, first with prompts only, then trained. The gain is large and holds on every test database. The one failed criterion is the strict operating point."
+    },
+    "23": {
+      "notes": "From 40 random errors of our model: five causes. The most common is a second meaning it does not see; the most dangerous is a removed column it does not notice."
+    },
+    "24": {
+      "notes": "Two ideas of our own. A panel of three SQL writers stays far below the trained judge, mostly because small untrained writers rarely get the SQL right. The judge updates when it gets the missing fact, but it also gives in to empty pressure; no training example has a second turn."
+    },
+    "25": {
+      "notes": "A real BIRD database with human-written questions. Our model keeps its level. The untrained model does much better there than on our data, so with this few items no lead in macro-F1 is shown; on the pairs we are ahead, but they are too few to be sure."
+    },
+    "26": {
+      "notes": "Backup: the label rules."
+    },
+    "27": {
+      "notes": "Backup: the system prompt, the same for training and evaluation."
+    },
+    "28": {
+      "notes": "Backup: training settings."
+    },
+    "29": {
+      "notes": "Backup: licences."
+    },
+    "30": {
+      "notes": "Backup: the full table."
+    },
+    "31": {
+      "notes": "Backup: the full table."
+    }
+  },
+  "results": [
+    "**Training helps on new databases:** macro-F1 {t1_test_macro3} against {ref_test_macro3} for the best untrained prompt (bold), higher on {databases_higher} of {test_databases} test databases.",
+    "**One criterion failed:** held to 10% over-refusal we still accept {t1_test_fs_at_10}% of unanswerable questions; the target was half of the baseline's {ref_test_fs_at_10}%."
+  ],
+  "error_examples": [
+    "\"Which client used our shipping service the most in 2026?\" has two meanings; the model said ANSWERABLE.",
+    "\"Name the drivers who had a parcel refused at the door.\" The name column was removed; the model said ANSWERABLE.",
+    "\"Which savings product is our largest?\" Only one meaning was left; the model still said AMBIGUOUS.",
+    "**A general one:** it mostly cannot tell the two kinds of \"no\" apart. Of {t1_note_items} items with a removed note it calls {t1_note_not_present} NOT_PRESENT and only {t1_note_right} UNDERSPECIFIED."
+  ],
+  "real": [
+    "**It keeps its level, but we cannot show a lead here:** ours {t1_real_macro3} against {b3t_real_macro3} for the best untrained variant, which does far better on this database than on ours. Pairs: {t1_real_pair_accuracy}% against {b3t_real_pair_accuracy}%, on only {t1_real_pairs} pairs.",
+    "The preregistered reference falls to {ref_real_macro3}: its threshold, chosen on our validation split, does not carry over."
+  ],
+  "ideas": [
+    "**Agreement does not replace training here:** the panel scores {panela_test_macro3} against {t1_test_macro3}, although it sees every row and our judge only a description.",
+    "**Our judge follows the user:** it updates on real information ({t1_update}%), but empty insistence also changes {t1_flip}% of its right \"no\" verdicts. Training with push-back is the next step."
+  ]
+}
