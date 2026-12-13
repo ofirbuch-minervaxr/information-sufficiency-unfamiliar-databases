@@ -4,8 +4,8 @@ Usage (from the repository root):
   python Code/slides/build_deck.py [--browser "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"]
                                    [--preview <folder outside the repository>]
 Every number is read from a file. What is not measured yet is shown as such. The sentences that interpret results, the
-speaker notes and the Hebrew presenter text are in Slides/Interim/story.json, so they can be edited without touching
-code. A {name} in a sentence there is replaced by a value from the result files (see Numbers.values).
+speaker notes are in Slides/Interim/story.json, so they can be edited without touching
+code. The presenter text is in story_HE.json beside it, which is kept local (not in git). A {name} in a sentence there is replaced by a value from the result files (see Numbers.values).
 """
 import argparse
 import html
@@ -202,30 +202,24 @@ def changes(n, story):
 
 def related(n, story):
     s = kit.Slide("Previous work")
-    rows = [["Paper", "What they did", "What we reuse or change"],
-            ["Know What I Don't Know (ACL Findings 2023)", "Unanswerable examples by deleting schema columns",
-             "Reuse: removal gives the label"],
-            ["PRACTIQ (NAACL 2025)", "Eight edit recipes for ambiguous and unanswerable text-to-SQL; fine-tuning left as "
-             "future work", "Stricter checks, paired controls, train small models"],
-            ["BAR-SQL (arXiv 2601.10318)", "1.7B model trained on synthetic reject/clarify data, tested on its own "
-             "generator", "Test on unseen domains and a real database"],
-            ["Sufficient Context (ICLR 2025)", "Prompted rater: is the context enough? Models answer anyway",
-             "The same question, for databases"],
-            ["What Predicts Correctness in Text-to-SQL (arXiv 2607.06799)", "Verifiers drop on unseen schemas; sample "
-             "agreement is weak", "Transfer is the headline; we measure the panel"],
-            ["Self-Consistency (ICLR 2023)", "Agreement between samples signals confidence", "Our panel of three "
-             "baseline"],
-            ["Sharma et al., Sycophancy (ICLR 2024)", "\"Are you sure?\" makes models drop right answers",
-             "Two-turn pressure test"]]
-    s.table(0.9, 1.4, 11.55, rows, [3.6, 4.6, 3.35], 12.5, row_h=0.5)
-    cards = [("Reused", "Removing a needed column; a product's prompt as a baseline; FALCON's LoRA settings; "
-                        "log-likelihood label scoring (When2Call)"),
-             ("Adapted", "PRACTIQ's checks and follow-up idea (now the paired control); self-consistency as a panel; "
-                         "the sycophancy test for verdicts"),
-             ("New here", "UNDERSPECIFIED from removed notes; paired controls as test items; naming the missing item; "
-                          "training and testing on different domains")]
-    for k, (head, body) in enumerate(cards):
-        s.card(0.9 + k * 3.9, 5.55, 3.75, 1.55, [f"**{head}**", body], 12.5)
+    rows = [["Recent paper", "What they did", "Next to our work"],
+            ["PRACTIQ (NAACL 2025)", "Edit recipes for ambiguous and unanswerable questions",
+             "Our closest recipe; we train small models"],
+            ["BAR-SQL (arXiv 2026)", "Small model trained to reject or clarify", "We test on unseen domains"],
+            ["AIR (EMNLP 2026)", "Agents compare SQL readings to find ambiguity; no training",
+             "We train one small judge instead"],
+            ["LatentRefusal (ACL Findings 2026)", "Probe on a frozen model's hidden states refuses unanswerable ones",
+             "We also name what is missing"],
+            ["ABISS (arXiv 2607.23340)", "Eight kinds of ambiguous / unanswerable; agent dialogues",
+             "Finer kinds; a source for later tests"],
+            ["SchemaBridge (arXiv 2611.17044)", "Benchmark: how well LLMs understand and design schemas",
+             "Why the schema description matters"],
+            ["CoEval (arXiv 2606.03650)", "Models as teachers, students and judges, without human labels",
+             "A possible extra judge check"]]
+    s.table(0.9, 1.4, 11.55, rows, [3.3, 4.9, 3.35], 14, row_h=0.55)
+    s.card(0.9, 6.1, 11.55, 0.95,
+           ["**Our contribution:** UNDERSPECIFIED from removed notes, paired controls, naming the missing item, "
+            "and testing on unseen domains."], 15, fill=kit.AMBER, anchor="middle")
     return s
 
 
@@ -262,18 +256,13 @@ def eda(n, story):
     real, auc = n.eda["realism"], n.eda["leakage"]["feature_auc"]
     gate = n.eda["leakage"]["gate_g1"]["checks"]["b1-question within 5 macro-F1 points of majority"]["value"]
     coverage = n.eda["coverage"]
-    s.image(0.6, 1.4, 5.9, 3.9, FIG / "eda_2_coverage.png")
-    s.card(0.6, 5.5, 5.9, 1.5,
-           [f"**Coverage.** {len(coverage['variants'])} variants in each of {len(coverage['domain_groups'])} domain groups, "
-            f"{len(coverage['empty_cells'])} empty cells → results can be split by variant, role and domain."], 14)
-    s.image(6.8, 1.4, 5.9, 1.95, FIG / "eda_6_leakage.png")
-    s.card(6.8, 3.45, 5.9, 0.95,
-           [f"**Leakage.** Surface features say little (AUC ≤ {max(auc.values()):.2f}), but the question words alone beat "
-            f"the majority label by {gate:.1f} points → reported as the floor to beat."], 13)
-    s.image(6.8, 4.55, 5.9, 1.65, FIG / "eda_3_realism.png")
-    s.card(6.8, 6.3, 5.9, 0.85,
-           [f"**Realism.** The real database has longer notes ({real['real']['doc_words']:.1f} against "
-            f"{real['synthetic_mean']['doc_words']:.1f} words) and questions → kept apart as a transfer test."], 13)
+    s.image(0.9, 1.5, 7.0, 4.6, FIG / "eda_6_leakage.png")
+    s.card(8.2, 1.5, 4.25, 1.4, [f"**Coverage.** All {len(coverage['variants'])} variants appear in all "
+                                 f"{len(coverage['domain_groups'])} domain groups."], 16)
+    s.card(8.2, 3.1, 4.25, 1.55, [f"**Leakage.** Question words alone beat the majority label by {gate:.1f} points: "
+                                  "our floor to beat."], 16)
+    s.card(8.2, 4.85, 4.25, 1.55, [f"**Realism.** Real notes are longer ({real['real']['doc_words']:.1f} vs "
+                                   f"{real['synthetic_mean']['doc_words']:.1f} words): tested apart."], 16)
     return s
 
 
@@ -313,8 +302,7 @@ def methods(n, story):
 def results(n, story):
     s = kit.Slide("Results on databases from new domains")
     # the panel of three has its own slide
-    wanted = ["b0-always-answerable", "b1-question", "b2-zero-qwen15", "b2t-qwen15", "b3-fewshot-qwen15", "b3t-qwen15",
-              "b6-phi4-mini", "b7-objectivity", "b8-vanna", "b8-practiq", "t1-seed1"]
+    wanted = ["b0-always-answerable", "b1-question", "b2t-qwen15", "b6-phi4-mini", "t1-seed1"]
     rows = [["Test split", "macro-F1", "false-suff.", "over-refusal", "pair acc."]]
     marked, apart = [], report.written_apart(n.found, wanted, "test")
     for name in wanted:
@@ -333,9 +321,9 @@ def results(n, story):
     if seeds:
         rows.append(seeds)
         marked.append(len(rows) - 1)
-    s.table(0.6, 1.45, 7.3, rows, [3.3, 1.0, 1.05, 1.15, 0.9], 12, highlight=marked, row_h=0.33)
+    s.table(0.6, 1.45, 7.3, rows, [3.3, 1.0, 1.05, 1.15, 0.9], 14, highlight=marked, row_h=0.5)
     if apart:
-        s.text(0.6, 1.5 + 0.33 * len(rows), 7.3, 0.25, written_footnote(apart), 10)
+        s.text(0.6, 1.55 + 0.5 * len(rows), 7.3, 0.25, written_footnote(apart), 10)
     s.image(8.1, 1.45, 4.65, 3.9, FIG / "results_tradeoff.png")
     s.card(0.6, 6.0, 12.15, 1.2, story.get("results", ["(the reading of these numbers is written after the runs)"]), 14,
            fill=kit.AMBER, anchor="middle")
@@ -371,13 +359,11 @@ def our_ideas(n, story):
             if r:
                 rows.append(r[:4])
         s.table(0.9, 1.45, 5.5, rows, [2.5, 0.95, 1.1, 0.95], 12.5, row_h=0.4)
-        engineer, checked = report.panel_engineer()
-        s.card(0.9, 3.35, 5.5, 1.95,
-               [f"Engineers: {engineer}" + ("" if checked is None else
-                                            f" (Qwen 1.5B was right on only {pct(checked)}% in a check)") + ".",
-                f"One engineer's SQL is right on {pct(p['one_engineer_right_on_full_items'])}% of full items.",
-                f"All {p['engineers']} agree on {p['all_agree']} items; {pct(p['all_agree_but_not_answerable'])}% "
-                "of those are not answerable.", "The panel sees every row; our judge only a description."], 13)
+        engineer, _ = report.panel_engineer()
+        s.card(0.9, 3.45, 5.5, 1.7,
+               [f"Engineers: {engineer}; one engineer's SQL is right on "
+                f"{pct(p['one_engineer_right_on_full_items'])}% of full items.",
+                "The panel sees every row; our judge only a description."], 15)
     else:
         s.card(0.9, 1.45, 5.5, 3.85, ["**Panel of three** (not measured yet)", "Three sampled SQL attempts; agreement = "
                "answerable, disagreement = ambiguous, all decline = not answerable."], 15)
@@ -393,8 +379,7 @@ def our_ideas(n, story):
 def real_and_humans(n, story):
     s = kit.Slide("A real database, and human agreement")
     rows = [["BIRD student_club", "macro-F1", "false-suff.", "over-refusal", "pair acc."]]
-    wanted = ("b0-always-answerable", "b2-zero-qwen15", "b2t-qwen15", "b3-fewshot-qwen15", "b3t-qwen15",
-              "b5-panel-b", "b6-phi4-mini", "b7-objectivity", "t1-seed1")
+    wanted = ("b0-always-answerable", "b2t-qwen15", "b3t-qwen15", "t1-seed1")
     marked, apart = [], report.written_apart(n.found, wanted, "real")
     for name in wanted:
         r = n.row(name, "real", pairs=False)
@@ -407,43 +392,35 @@ def real_and_humans(n, story):
     if seeds:
         rows.append(seeds)
         marked.append(len(rows) - 1)
-    s.table(0.9, 1.45, 7.7, rows, [3.3, 1.0, 1.05, 1.15, 0.9], 12.5, highlight=marked, row_h=0.37)
+    s.table(0.9, 1.45, 7.7, rows, [3.3, 1.0, 1.05, 1.15, 0.9], 14, highlight=marked, row_h=0.55)
     if apart:
-        s.text(0.9, 1.52 + 0.37 * len(rows), 7.7, 0.3, written_footnote(apart), 10)
+        s.text(0.9, 1.57 + 0.55 * len(rows), 7.7, 0.3, written_footnote(apart), 10)
     counts = {}
     for r in n.real:
         counts[metrics.gold_fine(r)] = counts.get(metrics.gold_fine(r), 0) + 1
-    s.card(8.8, 1.45, 3.65, 2.7,
+    s.card(8.8, 1.45, 3.65, 1.8,
            [f"**{len(n.real)} items**: " + ", ".join(f"{v} {k}" for k, v in counts.items()),
-            "Human-written BIRD questions; our removals.",
-            "No AMBIGUOUS or UNDERSPECIFIED items yet, so macro-F1 here averages the other two outcomes.",
-            "Ambiguous items wait for our own questions; BIRD may be in pre-training."], 13)
+            "Human-written BIRD questions; our removals."], 14)
     done = [f"{k}: kappa {v['between_raters']['kappa3']:.2f} between the two of us"
             for k, v in n.agreement.items() if v and "between_raters" in v]
-    s.card(8.8, 4.3, 3.65, 1.55, ["**Human agreement**"] + (done or ["Label pages are ready; the two of us have not "
-                                                                  "labelled yet."]), 13)
+    s.card(8.8, 3.45, 3.65, 2.4, ["**Human labels**"] + (done or [
+        "On the way: each of us labels 60 synthetic and 60 real items alone.",
+        "Target: kappa at least 0.6.", "Then: more judges than one model family."]), 14)
     s.card(0.9, 6.0, 11.55, 1.1, story.get("real", ["(written after the runs)"]), 14, fill=kit.AMBER, anchor="middle")
     return s
 
 
 def plan(n, story):
-    s = kit.Slide("Plan to the final")
-    rows = [["Task", "Owner", "Due", "Output", "Risk", "Fallback"],
-            ["Data v1.1: twin columns (missed meanings and removals), drop table, drop term", "Ofir", "22 Dec",
-             "rebuilt data, EDA", "AMBIGUOUS vs UNDERSPECIFIED noise", "keep v1.0"],
-            ["SmolLM2 LoRA (3 seeds); ModernBERT", "Ofir", "26 Dec", "rows in the table", "ModernBERT on Windows",
-             "skip ModernBERT"],
-            ["Push-back training and full pressure results", "Gilad", "31 Dec", "flip-rate table",
-             "the model becomes stubborn", "change the mix, report it"],
-            ["Ablations: schema only, + notes, + rows", "Gilad", "3 Jan", "ablation table", "none", "fewer conditions"],
-            ["External transfer (mini-interact, TrustSQL, AmbiQT)", "Ofir", "7 Jan", "transfer table",
-             "label mapping is rough", "two cleanest sets"],
-            ["Calibration; Granite Guardian reference", "Gilad", "7 Jan", "reliability plot", "low value", "cut"],
-            ["Three-seed vote; judge in front of an SQL writer", "Ofir", "10 Jan", "one figure", "time", "cut"],
-            ["Novelty re-scan, final deck, reviewer bot", "both", "12 Jan", "final slides", "a competitor publishes",
-             "adjust the claim"],
-            ["**Final presentation and repository**", "both", "end of term", "validator passes", "-", "-"]]
-    s.table(0.6, 1.4, 12.15, rows, [4.0, 0.8, 1.1, 1.9, 2.35, 2.0], 12, highlight=[len(rows) - 1], row_h=0.52)
+    s = kit.Slide("Schedule to the final")
+    rows = [["Week", "Work", "What we will have"],
+            ["13-19 Dec", "Interim; human labels; our own real-database questions", "agreement score (kappa)"],
+            ["20-26 Dec", "Data v1.1: twin columns, more removal types; second model family", "new data, more rows"],
+            ["27 Dec - 2 Jan", "Training against push-back", "flip-rate table"],
+            ["3-9 Jan", "Ablations; external test sets; more judges", "ablation and transfer tables"],
+            ["10-16 Jan", "Final numbers, slides and repository", "final presentation"]]
+    s.table(0.9, 1.5, 11.55, rows, [2.4, 6.0, 3.15], 16, row_h=0.7)
+    s.card(0.9, 6.0, 11.55, 0.95, ["**If time runs short:** calibration and the extra reference models go first."], 15,
+           fill=kit.AMBER, anchor="middle")
     return s
 
 
@@ -502,8 +479,35 @@ def backup_licences(n, story):
     return s
 
 
+def backup_full(set_name, title, wanted):
+    def build(n, story):
+        s = kit.Slide(title)
+        rows = [["Method", "macro-F1", "false-suff.", "over-refusal", "pair acc."]]
+        apart = report.written_apart(n.found, wanted, set_name)
+        for name in wanted:
+            row = n.row(name, set_name, pairs=False)
+            if row:
+                row[0] = SHORT.get(name, row[0]) + (" †" if name in apart else "")
+                rows.append(row)
+        seeds = n.seed_mean(set_name)
+        if seeds:
+            rows.append(seeds)
+        s.table(0.9, 1.4, 11.55, rows, [5.15, 1.6, 1.6, 1.7, 1.5], 12.5, row_h=0.39)
+        if apart:
+            s.text(0.9, 1.5 + 0.39 * len(rows), 11.55, 0.3, written_footnote(apart), 10)
+        return s
+    return build
+
+
+FULL_TEST = ("b0-always-answerable", "b1-question", "b2-zero-qwen15", "b2t-qwen15", "b3-fewshot-qwen15", "b3t-qwen15",
+             "b6-phi4-mini", "b7-objectivity", "b8-vanna", "b8-practiq", "t1-seed1")
+FULL_REAL = ("b0-always-answerable", "b2-zero-qwen15", "b2t-qwen15", "b3-fewshot-qwen15", "b3t-qwen15", "b5-panel-b",
+             "b6-phi4-mini", "b7-objectivity", "t1-seed1")
+
 BUILDERS = [cover, problem, changes, related, data_pipeline, eda, methods, results, errors, our_ideas, real_and_humans,
-            plan, backup_rules, backup_prompt, backup_settings, backup_licences]
+            plan, backup_rules, backup_prompt, backup_settings, backup_licences,
+            backup_full("test", "Backup: all methods, new domains", FULL_TEST),
+            backup_full("real", "Backup: all methods, real database", FULL_REAL)]
 
 
 class Values(dict):
