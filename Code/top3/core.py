@@ -27,6 +27,7 @@ RESULTS = common.ROOT / "Results" / "top3"
 SECOND_NOTES = common.ROOT / "Data" / "top3" / "second_meaning_notes.json"
 REAL_QUESTIONS = common.ROOT / "Data" / "real" / "student_club_questions.jsonl"
 REAL_DB = "D:/suff_downloads/student_club/validation_database/student_club"   # or set SUFF_REAL_DB
+NOTE_GIVES_THE_SECOND = {"fulfilment_warehouse:a04", "motor_insurance:a07"}   # everywhere else the note gives the first meaning
 KINDS = {"full": "clear", "ambiguous": "two_meanings", "resolved": "settled", "amb_drop_r2": "one_left"}
 LETTERS = "ABCDEFGHIJ"
 MAX_CANDIDATES = 6   # what a judge can still read with care
@@ -43,7 +44,11 @@ def right_answers(row, spec):
             return [{"meaning": "", "sql": q["sql"]}]
     a = next(a for a in spec["ambiguous"] if a["id"] == base)
     gold = [{"meaning": r["gloss"], "sql": r["sql"]} for r in a["readings"]]
-    return gold if row["label"] == "AMBIGUOUS" else gold[:1]   # a note or a missing column leaves the first meaning
+    if row["label"] == "AMBIGUOUS":
+        return gold
+    if row["variant"] == "resolved" and row["base_id"] in NOTE_GIVES_THE_SECOND:
+        return gold[1:]
+    return gold[:1]   # a note or a missing column leaves the first meaning
 
 
 def make_item(row, spec):
@@ -63,14 +68,14 @@ def move_note(context, old, new):
 
 
 def second_meaning(split):
-    """The settled questions of a split once more, with a note that settles the OTHER meaning. In the data the note always
-    points to the first meaning on the list, so a model could be right by habit; here a habit is wrong."""
+    """The settled questions of a split once more, with a note that settles the OTHER meaning. In the data the note points to
+    the first meaning on the list (but for two questions), so a model could be right by habit; here a habit is wrong."""
     notes, out = common.read_json(SECOND_NOTES), []
     for row in common.load_jsonl(common.DATA, split):
         if row["variant"] == "resolved":
             spec = spec_lib.load_spec(common.spec_path(row["db_id"]))
             a = next(a for a in spec["ambiguous"] if a["id"] == row["base_id"].split(":", 1)[1])
-            note, second = notes[row["db_id"]][a["id"]], a["readings"][1]
+            note, second = notes[row["db_id"]][a["id"]], a["readings"][0 if row["base_id"] in NOTE_GIVES_THE_SECOND else 1]
             out.append({"id": f"{row['base_id']}:resolved_second", "db_id": row["db_id"], "kind": "settled", "question": row["question"],
                         "context": move_note(row["context"], a["resolving_note"], note),
                         "gold": [{"meaning": second["gloss"], "sql": second["sql"]}], "drop_columns": []})

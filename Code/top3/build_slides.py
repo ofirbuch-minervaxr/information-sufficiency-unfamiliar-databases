@@ -409,7 +409,7 @@ def backup_habit(n):
         if name in usual and name in other:
             rows.append([label] + [f"{t[name]['settled']['first_right']:.0f}%" for t in (usual, other)])
     s.table(0.9, 1.6, 11.55, rows, [5.0, 2.9, 3.65], 20, highlight=[len(rows) - 1], row_h=0.72)
-    s.card(0.9, 5.45, 11.55, 1.45, ["In our data the note always points to the first of the two meanings, so a model could be right by habit.",
+    s.card(0.9, 5.45, 11.55, 1.45, ["In our data the note points to the first of the two meanings, so a model could be right by habit.",
                                    f"So we asked the same {n.second['questions']} test questions again, with a note for the other meaning."],
            19, anchor="middle", align="center")
     return s

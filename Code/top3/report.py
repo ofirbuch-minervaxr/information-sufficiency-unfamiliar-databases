@@ -44,7 +44,7 @@ def real_block(m):
 def second_block(usual, other):
     pair = lambda name: f"{other['strict'][name]['settled']['first_right']:.1f}% (usual note: {usual['strict'][name]['settled']['first_right']:.1f}%)"  # noqa: E731
     return f"""
-- Reading or habit? In our data the note that settles a question always points to the first of its two meanings. With a note for the other meaning ({other['questions']} questions) the first answer is right in {pair(OLD)} with the existing model and in {pair(NEW)} with the new system."""
+- Reading or habit? In our data the note that settles a question points to the first of its two meanings. With a note for the other meaning ({other['questions']} questions) the first answer is right in {pair(OLD)} with the existing model and in {pair(NEW)} with the new system."""
 
 
 def people_block(agreement):

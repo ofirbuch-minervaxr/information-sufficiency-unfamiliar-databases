@@ -59,5 +59,6 @@ Both learn from the 18 training databases only. A model that was trained on a qu
 | `label_page.py` | the page on which two people judge 50 questions, and kappa |
 | `audit_kappa.py` | kappa between the system and a person's earlier labels |
 | `real_questions.py` | the 158 real questions of BIRD `student_club` |
+| `Data/top3/second_meaning_notes.json` | notes for the control set `test_second`: the note points to the other meaning, so habit does not help |
 
 Models and exact versions: `Code/configs/models.json`. Tests: `python -m pytest Code/tests/test_top3.py`.
