@@ -173,7 +173,8 @@ def main():
     shown = {"existing: one answer": shown_by_model(folder, base, "one_answer", 1)}
     for c in cfg.get("compare", []):
         if (folder / f"drafts.{c['model']}.{c['prompt']}.jsonl").exists():
-            shown[c["name"]] = shown_by_model(folder, c["model"], c["prompt"], c.get("limit", 3))
+            shown[c["name"]] = (shown_without_judges(folder, items, checker.dbs, [c]) if c.get("count_equal_answers") else
+                                shown_by_model(folder, c["model"], c["prompt"], c.get("limit", 3)))
     shown["new system"] = shown_by_system(folder)
     writers = run.for_set(cfg, args.set)["drafts"]
     for k in range(2, len(writers) + 1):      # what each part adds: one writer more at a time, before the judges

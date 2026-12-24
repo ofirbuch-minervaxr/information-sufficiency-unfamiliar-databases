@@ -28,6 +28,8 @@ The test databases were used for no choice, no prompt and no training. They are 
 - **Existing model with three answers:** the same model, asked for its best answer and the two next most likely ones. So
   three answers are compared with three answers, and one with one. Both are also measured with the notes of the database
   repeated beside the question, as our own writers see them.
+- **Existing model asked eight times:** the usual one-answer prompt with some chance (temperature 0.8). Equal results are joined,
+  the most frequent answer comes first, and up to three are shown. Does asking more often do the same as our writers and judges?
 - **New system:** see `Code/top3/README.md` and `Code/top3/config.json`.
 
 ## What we measure

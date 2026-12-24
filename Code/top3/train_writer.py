@@ -28,14 +28,15 @@ def target(gold):
     return "Two meanings.\n" + "\n".join(parts)
 
 
-def examples(split):
-    """Every item of the split that the database can answer, with the query of each meaning."""
+def examples(split, second_notes=False):
+    """Every item of the split that the database can answer, with the query of each meaning. With `second_notes` also every
+    settled question with a note for its other meaning, so that only a writer that reads the note is right."""
     specs, out = {}, []
     for row in common.load_jsonl(common.DATA, split):
         if row["label"] != "NOT_ANSWERABLE":
             spec = specs.setdefault(row["db_id"], spec_lib.load_spec(common.spec_path(row["db_id"])))
             out.append(core.make_item(row, spec))
-    return out
+    return out + (core.second_meaning(split) if second_notes else [])
 
 
 def encode(tok, item, max_len, prompt_name):
@@ -58,7 +59,7 @@ def main():
     from transformers import set_seed
     cfg = common.read_json(args.config)
     set_seed(args.seed)
-    train, val = examples("train"), examples("val")
+    train, val = (examples(split, cfg.get("second_notes", False)) for split in ("train", "val"))
     if args.limit:
         train, val = train[:args.limit], val[:args.limit]
     tok = common.load_tokenizer(cfg["model"])

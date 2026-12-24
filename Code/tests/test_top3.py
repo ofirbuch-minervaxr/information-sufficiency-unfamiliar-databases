@@ -11,6 +11,7 @@ import common  # noqa: E402
 import evaluate  # noqa: E402
 import failures  # noqa: E402
 import report  # noqa: E402
+import run  # noqa: E402
 import spec_lib  # noqa: E402
 
 ITEM = {"id": "t:1", "db_id": "city_hotels"}
@@ -180,3 +181,29 @@ def test_copies_with_a_tie_or_an_empty_answer_are_passed_over():
     assert 1 not in checker.hits(leases, began + " AND l.status = 2")[0]
     found = checker.copies.usable(leases, began)
     assert len(found) == 10 and not any(core.says_little(rows) for _, rows in found)
+
+
+def test_a_model_that_was_asked_eight_times():
+    """Equal results are joined, and the most frequent answer comes first."""
+    assert run.file_name("one_answer_x8") == "one_answer" and run.file_name("trained_writer_notes_two") == "trained_writer_notes"
+    item = next(i for i in core.load_items("val") if i["id"] == "city_hotels:a02:resolved")
+    ask = lambda sql: f"```sql\n{sql}\n```"  # noqa: E731
+    replies = [ask("SELECT 1"), ask("SELECT 2"), ask("SELECT 2 AS two"), ask("SELECT no_such_column FROM guests")]
+    drafts = run.read_drafts(replies, "one_answer_x8", "m")
+    assert [d["source"] for d in drafts] == ["m:1", "m:2", "m:3", "m:4"]
+    answers, failed = core.merge(item, drafts, core.Databases())
+    assert len(failed) == 1 and max(answers, key=lambda a: len(a["sources"]))["sql"] == "SELECT 2"
+
+
+def test_a_note_for_the_other_meaning():
+    """Only the note changes, and the right answer with it."""
+    if not core.SECOND_NOTES.exists():
+        pytest.skip("the notes are not written yet")
+    for split, count in (("val", 24), ("test", 72), ("train", 144)):
+        usual = {i["id"].rsplit(":", 1)[0]: i for i in core.load_items(split) if i["kind"] == "settled"}
+        other = {i["id"].rsplit(":", 1)[0]: i for i in core.load_items(f"{split}_second")}
+        assert len(other) == count and set(other) == set(usual)
+        for q, item in other.items():
+            changed = set(item["context"].split("\n")) ^ set(usual[q]["context"].split("\n"))
+            assert changed and all(ln.startswith("Table ") for ln in changed)
+            assert item["gold"][0]["sql"] != usual[q]["gold"][0]["sql"] and item["question"] == usual[q]["question"]

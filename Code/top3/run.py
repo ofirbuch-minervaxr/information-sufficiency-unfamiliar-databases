@@ -8,6 +8,7 @@ votes.*.jsonl (what each judge said), decisions.jsonl (the three answers and the
 (date, models, prompts, settings).
 """
 import argparse
+import re
 import subprocess
 import sys
 import time
@@ -20,19 +21,25 @@ import core  # noqa: E402
 import common  # noqa: E402
 
 MAX_NEW = {"one_answer": 256, "one_answer_notes": 256, "three_answers": 640, "three_answers_notes": 640, "meanings": 720, "trained_writer": 512,
-           "trained_writer_two": 512, "trained_writer_notes": 512, "trained_writer_notes_two": 512, "describe": 90, "judge": 320}
+           "trained_writer_notes": 512, "describe": 90, "judge": 320}
 # these see the notes of the database once more, beside the question
 WITH_NOTES = ("meanings", "judge", "one_answer_notes", "three_answers_notes", "trained_writer_notes")
 TWO = "Two meanings.\nMeaning 1:"     # a prompt whose name ends in "_two": the reply has to begin like this
+CHANCE = 0.8                          # a prompt whose name ends in "_x8" is asked 8 times, with this much chance (temperature)
 
 
 def log(text):
     print(f"{time.strftime('%H:%M:%S')} {text}", flush=True)
 
 
+def file_name(prompt):
+    """The prompt file behind a name like "trained_writer_two" or "one_answer_x8"."""
+    return re.sub(r"_(two|x\d+)$", "", prompt)
+
+
 def question_text(prompt, item, extra=""):
     """Everything a model sees: the instructions, the description of the database, and the question or the query."""
-    prompt = prompt.removesuffix("_two")
+    prompt = file_name(prompt)
     if prompt == "describe":
         return f"{core.load_prompt(prompt)}\n\nDatabase information:\n{core.without_rows(item['context'])}\n\n{extra}"
     parts = [core.load_prompt(prompt), f"Database information:\n{item['context']}", f"Question: {item['question']}"]
@@ -72,13 +79,16 @@ def cached(path, make):
 def write_drafts(models, items, folder, model, prompt):
     def make():
         texts = [question_text(prompt, i) for i in items]
-        start = TWO if prompt.endswith("_two") else ""
-        replies = models.get(model).generate(texts, max_new=MAX_NEW[prompt], start=start, log=log)
+        start, times = TWO if prompt.endswith("_two") else "", re.search(r"_x(\d+)$", prompt)
+        more = {"samples": int(times[1]), "temperature": CHANCE} if times else {}
+        replies = models.get(model).generate(texts, max_new=MAX_NEW[file_name(prompt)], start=start, log=log, **more)
         return [{"id": i["id"], "reply": r} for i, r in zip(items, replies)]
     return {r["id"]: r["reply"] for r in cached(folder / f"drafts.{model}.{prompt}.jsonl", make)}
 
 
 def read_drafts(reply, prompt, source):
+    if isinstance(reply, list):       # asked several times
+        return [d for k, r in enumerate(reply, 1) for d in read_drafts(r, file_name(prompt), f"{source}:{k}")]
     if prompt.startswith("one_answer"):
         return [{"source": source, "sql": core.read_one(reply), "meaning": ""}]
     found = core.read_many(reply)[:3]
@@ -182,12 +192,12 @@ def run_info(cfg, started):
     """What ran: date, models with their exact versions, prompts word for word, and settings."""
     names = {cfg["existing"]["model"], cfg["describer"], *(j.split("@")[0] for j in cfg["judges"]), "t1",
              *(d["model"] for d in cfg["drafts"] + cfg.get("compare", []))}
-    prompts = {d["prompt"].removesuffix("_two") for d in cfg["drafts"] + cfg.get("compare", [])} | {"describe", "judge"}
+    prompts = {file_name(d["prompt"]) for d in cfg["drafts"] + cfg.get("compare", [])} | {"describe", "judge"}
     models = common.read_json(common.CONFIGS / "models.json")
     commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=common.ROOT).stdout.strip()
     return {"started": started, "finished": time.strftime("%Y-%m-%d %H:%M"), "commit": commit, "config": cfg,
             "models": {n: models[n] for n in sorted(names)}, "prompts": {n: core.load_prompt(n) for n in sorted(prompts)},
-            "settings": {"weights": "4 bits (NF4); models marked full_precision: 16 bits", "choice of words": "the likeliest one, no chance (temperature 0)",
+            "settings": {"weights": "4 bits (NF4); models marked full_precision: 16 bits", "choice of words": f"the likeliest one, no chance (temperature 0); prompts that end in _x8: temperature {CHANCE}, top_p 0.95",
                          "longest reply in tokens": {n: MAX_NEW[n] for n in sorted(prompts)}}}
 
 

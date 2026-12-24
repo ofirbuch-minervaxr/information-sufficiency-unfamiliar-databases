@@ -369,6 +369,7 @@ def backup_table(n):
     labels = {OLD: "Existing model (Qwen2.5-Coder-7B), one answer", OLD3: "Existing model, three answers",
               "existing: one answer, notes repeated": "Existing model, one answer, the notes repeated",
               "existing: three answers, notes repeated": "Existing model, three answers, the notes repeated",
+              "existing: asked 8 times, the most frequent answers": "Existing model, asked 8 times, the most frequent",
               "interim writer: one answer": "Interim writer (Phi-4-mini), one answer",
               "small model, untrained": "Small model (Qwen2.5-1.5B), untrained",
               "small model, trained by us": "Small model, trained by us",
