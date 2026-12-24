@@ -24,6 +24,7 @@ import materialize_db  # noqa: E402
 import spec_lib  # noqa: E402
 
 RESULTS = common.ROOT / "Results" / "top3"
+SECOND_NOTES = common.ROOT / "Data" / "top3" / "second_meaning_notes.json"
 REAL_QUESTIONS = common.ROOT / "Data" / "real" / "student_club_questions.jsonl"
 REAL_DB = "D:/suff_downloads/student_club/validation_database/student_club"   # or set SUFF_REAL_DB
 KINDS = {"full": "clear", "ambiguous": "two_meanings", "resolved": "settled", "amb_drop_r2": "one_left"}
@@ -51,9 +52,37 @@ def make_item(row, spec):
             "drop_columns": sorted(materialize_db.record_drops(row)[0])}
 
 
+def move_note(context, old, new):
+    """The same description with another note: `old` and `new` are {"table": .., "text": ..}."""
+    lines = context.split("\n")
+    k = next(i for i, ln in enumerate(lines) if ln.startswith(f"Table {old['table']}: ") and ln.endswith(old["text"]))
+    lines[k] = lines[k][:-len(old["text"])].rstrip() + ("" if lines[k][:-len(old["text"])].rstrip() != f"Table {old['table']}:" else " ")
+    k = next(i for i, ln in enumerate(lines) if ln.startswith(f"Table {new['table']}: "))
+    lines[k] = f"{lines[k].rstrip()} {new['text']}"
+    return "\n".join(lines)
+
+
+def second_meaning(split):
+    """The settled questions of a split once more, with a note that settles the OTHER meaning. In the data the note always
+    points to the first meaning on the list, so a model could be right by habit; here a habit is wrong."""
+    notes, out = common.read_json(SECOND_NOTES), []
+    for row in common.load_jsonl(common.DATA, split):
+        if row["variant"] == "resolved":
+            spec = spec_lib.load_spec(common.spec_path(row["db_id"]))
+            a = next(a for a in spec["ambiguous"] if a["id"] == row["base_id"].split(":", 1)[1])
+            note, second = notes[row["db_id"]][a["id"]], a["readings"][1]
+            out.append({"id": f"{row['base_id']}:resolved_second", "db_id": row["db_id"], "kind": "settled", "question": row["question"],
+                        "context": move_note(row["context"], a["resolving_note"], note),
+                        "gold": [{"meaning": second["gloss"], "sql": second["sql"]}], "drop_columns": []})
+    return out
+
+
 def load_items(split, kinds=("clear", "two_meanings", "settled")):
     """The questions of a split. "train120" is a fixed sample from the training databases (more questions to develop on),
-    "student_club" the real questions of real_questions.py, "audit" the questions that a person has already labelled."""
+    "student_club" the real questions of real_questions.py, "audit" the questions that a person has already labelled,
+    "val_second" and "test_second" the settled questions with a note for the other meaning."""
+    if split.endswith("_second"):
+        return second_meaning(split.removesuffix("_second"))
     if split == "student_club":     # 158 real questions of BIRD; the database file stays where it was downloaded
         folder = Path(os.environ.get("SUFF_REAL_DB", REAL_DB))
         return [{**r, "db_file": str(folder / "student_club.sqlite")} for r in common.load_jsonl(REAL_QUESTIONS)]
@@ -120,7 +149,7 @@ def clean_sql(text):
     if not m:
         return None
     sql = text[m.start():]
-    sql = re.split(r";|```|\n\s*\n(?=[A-Z#*])", sql)[0].strip()
+    sql = re.split(r";|```|\n\s*\n(?=[A-Z#*])(?!(?:SELECT|WITH|FROM|WHERE|GROUP|HAVING|ORDER|LIMIT|UNION|JOIN|LEFT|INNER)\b)", sql)[0].strip()
     return sql or None
 
 
@@ -252,9 +281,11 @@ def rank(counts):
     return sorted(range(len(counts)), key=lambda i: (-counts[i]["votes"], -counts[i]["fits"], -counts[i]["drafts"], i))
 
 
-def split_vote(counts, enough=4):
-    """The first rule: 5-0 and 4-1 are clear, 3-2 or wider is a sign of two meanings."""
-    return bool(counts) and max(c["votes"] for c in counts) < enough
+def split_vote(counts, others=2):
+    """The first rule: 5-0 and 4-1 are clear, 3-2 or wider is a sign of two meanings. So at least two judges chose another
+    answer than the first one. A vote that cannot be read says nothing."""
+    votes = [c["votes"] for c in counts]
+    return bool(votes) and sum(votes) - max(votes) >= others
 
 
 def second_fits(counts, share, judges):
@@ -265,14 +296,14 @@ def second_fits(counts, share, judges):
 
 def marked(counts, rule, judges, doubt=None):
     """Does the question get the mark "can mean more than one thing"? Any sign named in the config is enough:
-    "best_votes_below": 4                       the best answer has fewer than 4 votes
+    "judges_who_chose_another": 2               at least 2 judges chose another answer than the first one (3-2 or wider)
     "judges_who_accept_a_second_answer": 3      at least 3 judges find another answer reasonable too
     "interim_judge_at_least": 0.4               our interim model gives "two meanings" at least this probability
     "trained_writer_at_least": 0.5              the same for the writer we trained
     "average_of_both_at_least": 0.5             the same for the average of the two
     `doubt`: {"interim": probability, "writer": probability}, as far as they are known."""
     doubt = doubt or {}
-    signs = {"best_votes_below": lambda x: split_vote(counts, x),
+    signs = {"judges_who_chose_another": lambda x: split_vote(counts, x),
              "judges_who_accept_a_second_answer": lambda x: second_fits(counts, x / judges, judges),
              "interim_judge_at_least": lambda x: doubt.get("interim", 0.0) >= x,
              "trained_writer_at_least": lambda x: doubt.get("writer", 0.0) >= x,
@@ -379,36 +410,54 @@ def reshuffled(spec, seed, times=4):
     return {**spec, "tables": tables}
 
 
+LAST_ORDER = re.compile(r"\bORDER\s+BY\b(?:(?!\bORDER\s+BY\b).)*?(\s+LIMIT\s+\d+\s*)$", re.I | re.S)
+
+
+def has_tie(con, back, sql, rows):
+    """Does the answer depend on the order of equal rows? `back` holds the same tables, stored in reverse order."""
+    if not spec_lib.same_result(rows, spec_lib.run_select(back, sql)[0]):
+        return True
+    last = LAST_ORDER.search(sql)
+    if not last or last.group().count("(") != last.group().count(")"):
+        return False
+    by_chance = f"{sql[:last.start(1)]}, RANDOM(){last.group(1)}"
+    return any(not spec_lib.same_result(rows, spec_lib.run_select(con, by_chance)[0]) for _ in range(16))
+
+
+def says_little(rows):
+    """No rows, zero or NULL: many wrong queries give that too."""
+    return not rows or all(v is None or v == 0 for row in rows for v in row)
+
+
 class Copies:
-    """Do two queries give the same rows on the reshuffled copies of the question's database?
+    """Do two queries give the same rows on reshuffled copies of the question's database?
 
-    A copy on which the right query itself has a tie (its answer changes when the rows are stored in reverse order) says
-    nothing and is left out."""
+    Ten copies are used. A copy is passed over, and the next one taken, when the right query has a tie there, or when its
+    answer there says little."""
 
-    def __init__(self, copies=10):
-        self.copies, self.open, self.gold = copies, {}, {}
+    def __init__(self, copies=10, tries=60):
+        self.copies, self.tries, self.open, self.gold = copies, tries, {}, {}
 
-    def get(self, item):
-        key = (item["db_id"], tuple(item.get("drop_columns", ())))
-        if key not in self.open:
-            spec = spec_lib.load_spec(common.spec_path(item["db_id"]))
-            pairs = []
-            for k in range(self.copies):
-                copy = reshuffled(spec, k)
-                back = {**copy, "tables": [{**t, "rows": t["rows"][::-1]} for t in copy["tables"]]}
-                pairs.append([spec_lib.connect(c, item.get("drop_columns", ())) for c in (copy, back)])
-            self.open[key] = pairs
-        return self.open[key]
+    def get(self, item, k):
+        drop = tuple(item.get("drop_columns", ()))
+        if (item["db_id"], drop, k) not in self.open:
+            copy = reshuffled(spec_lib.load_spec(common.spec_path(item["db_id"])), k)
+            back = {**copy, "tables": [{**t, "rows": t["rows"][::-1]} for t in copy["tables"]]}
+            self.open[item["db_id"], drop, k] = [spec_lib.connect(c, drop) for c in (copy, back)]
+        return self.open[item["db_id"], drop, k]
 
     def usable(self, item, gold_sql):
         key = (item["db_id"], tuple(item.get("drop_columns", ())), gold_sql)
         if key not in self.gold:
-            found = []
-            for con, back in self.get(item):
+            good, weak = [], []
+            for k in range(self.tries):
+                if len(good) == self.copies:
+                    break
+                con, back = self.get(item, k)
                 rows = spec_lib.run_select(con, gold_sql)[0]
-                if spec_lib.same_result(rows, spec_lib.run_select(back, gold_sql)[0]):
-                    found.append((con, rows))
-            self.gold[key] = found
+                if not has_tie(con, back, gold_sql, rows):
+                    (weak if says_little(rows) else good).append((con, rows))
+            self.gold[key] = good if 2 * len(good) >= self.copies else (good + weak)[:self.copies]
         return self.gold[key]
 
     def share(self, item, sql, gold_sql):

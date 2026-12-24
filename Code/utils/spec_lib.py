@@ -7,6 +7,7 @@ import hashlib
 import json
 import re
 import sqlite3
+from collections import Counter
 
 # ---------------------------------------------------------------- reading a spec
 
@@ -126,33 +127,23 @@ def same_result(a, b):
 
 def contains_result(bigger, smaller):
     """True when every row of `smaller` is inside its own row of `bigger` (same number of rows, extra columns)."""
-    if bigger is None or smaller is None or len(bigger) != len(smaller) or not smaller:
+    if bigger is None or smaller is None or len(bigger) != len(smaller) or not 0 < len(smaller) <= 200:
         return False
-    big = [list(row) for row in _bag(bigger)]
-    used = [False] * len(big)
+    big, small = [Counter(row) for row in _bag(bigger)], [Counter(row) for row in _bag(smaller)]
+    room = [[j for j, row in enumerate(big) if s <= row] for s in small]
+    owner = {}
 
-    def fits(small_row, big_row):
-        pool = list(big_row)
-        for v in small_row:
-            if v not in pool:
-                return False
-            pool.remove(v)
-        return True
-
-    small = _bag(smaller)
-
-    def place(i):
-        if i == len(small):
-            return True
-        for j, row in enumerate(big):
-            if not used[j] and fits(small[i], row):
-                used[j] = True
-                if place(i + 1):
+    def seat(i, tried):
+        """Find a row of `bigger` for row i; rows that are already seated may move."""
+        for j in room[i]:
+            if j not in tried:
+                tried.add(j)
+                if j not in owner or seat(owner[j], tried):
+                    owner[j] = i
                     return True
-                used[j] = False
         return False
 
-    return len(smaller) <= 200 and place(0)
+    return all(seat(i, set()) for i in range(len(small)))
 
 
 # ---------------------------------------------------------------- where a query uses a column

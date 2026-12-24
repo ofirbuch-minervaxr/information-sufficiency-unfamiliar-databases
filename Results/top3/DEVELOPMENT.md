@@ -3,13 +3,14 @@
 Everything here was measured on development questions only: `val` (87 questions, 3 databases) and `train120` (120 questions
 from the 18 training databases). Right = the strict rule of `evaluate.py`. The sets are small, so a difference of 5 points or
 less says little. The numbers come from `rounds/<round>/development.json` and `development.json`, written by `choose.py`.
+All of them use the check as it is now; what was corrected in it, and when, is told under "The check of our own check".
 
 ## Round 1 (24 December, morning)
 
 - Writers: the existing model (Qwen2.5-Coder-7B) with one answer, the same model asked for up to three meanings, and our
   trained small writer (Qwen2.5-1.5B). Adding Phi-4-mini as a writer changed nothing, so it is not one.
-- One judge (Qwen3-8B) voted on both sets. On `val` its first choice was right on 75.9% of the questions, against 69.0% for the
-  existing model; on `train120` it was right on 71.7%, against 77.5%. So on `train120` the system was **worse**.
+- One judge (Qwen3-8B) voted on both sets. On `val` its first choice was right on 74.7% of the questions, against 67.8% for the
+  existing model; on `train120` it was right on 73.3%, against 78.3%. So on `train120` the system was **worse**.
 - Reading the mistakes showed three causes:
   1. The judge overlooked the note that settles the meaning ("Revenue includes every invoice we send, whether or not it has
      been paid"), which sits in the middle of a long description.
@@ -22,11 +23,11 @@ less says little. The numbers come from `rounds/<round>/development.json` and `d
 - The notes of the database are repeated beside the question, for the judges and for the "up to three meanings" prompt.
 - The describing model no longer sees sample rows and is told not to state values.
 - The judge is told that notes win, that names are better than ids, and that a small database proves nothing.
-- On `val` the same judge is now right on 82.8%, and a second one (Ministral 3 8B) on 83.9%.
-- Repeating the notes for the existing model's one answer changed nothing overall (69.0% before and after), so the comparison
-  with the existing model is not decided by that trick.
+- On `val` the same judge is now right on 82.8%, and a second one (Ministral 3 8B) on 82.8% as well.
+- Repeating the notes for the existing model's one answer changes little overall (67.8% before, 69.0% after: better on settled
+  questions, worse on clear ones), so the comparison with the existing model is not decided by that trick.
 
-What was still missing: on 12 of the 24 `val` questions with two meanings, the answers did not hold both of them.
+What was still missing: on 13 of the 24 `val` questions with two meanings, the answers did not hold both of them.
 
 ## Round 3: the rules, written before its results were seen (24 December, 12:38, while the training ran)
 
@@ -43,3 +44,27 @@ model learned from those databases. So on `val`:
    are more than 5 points better than the best single sign, because 87 questions are few for so many rules.
 4. **Go or stay.** If the first answer (after five votes) and the share of meanings shown are together lower than in round 2,
    the system of round 2 goes to the test.
+
+## The check of our own check (24 December, 13:05, before any test question was run)
+
+A second AI session that had taken no part in the work searched the code for leaks and for errors in the scoring. It found no
+way for a right answer, a label or the name of a writer to reach a model. It found four errors, which we corrected at once:
+
+1. **Ties.** On some of the ten copies two rows were equally good ("the guest with the most visits"), so a right query could show
+   the other one and count as wrong. Copies with a tie are now passed over, and another copy is taken.
+2. **Empty results.** On some copies the right query found nothing, zero or NULL, which many wrong queries give too. Such copies
+   are passed over as well.
+3. **Votes that cannot be read** counted as a disagreement between the judges. Now they say nothing.
+4. Comparing two long results with many equal rows could take minutes. It now takes a fraction of a second, with the same verdicts.
+
+The existing model went from 69.0% to 67.8% on `val`, the system of round 2 from 83.9% to 82.8%.
+
+The session also asked a good question. In our data the note that settles a question always points to the **first** of its two
+meanings, so a model could be right by habit, without reading the note. We test that: 72 test questions and 24 `val` questions
+get a note for the **other** meaning (`test_second`, `val_second`; the notes are in `Data/top3/second_meaning_notes.json`).
+Two more decisions, written before any model saw such a question:
+
+5. **Habit.** If a trained writer is right on `val_second` less often than on the same questions with the usual note, by more than
+   20 points, it has learned the habit. Then it is trained again, with both kinds of notes for the training questions, and round 3
+   is measured with that writer.
+6. The existing model is also asked for three answers with the notes repeated beside the question, as our writers see them.

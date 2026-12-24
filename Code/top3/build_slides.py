@@ -27,11 +27,11 @@ THEME = common.ROOT / "Slides" / "Proposal" / "Information Sufficiency in Unfami
 GREEN, ORANGE, RED, GREY, BLUE = "047857", "B45309", "B91C1C", "64748B", "2563EB"
 OLD, OLD3, NEW = "existing: one answer", "existing: three answers", "new system"
 SIGN = {   # where the mark comes from, by the rule in config.json
-    ("best_votes_below",): "The mark appears when the five judges are split",
+    ("judges_who_chose_another",): "The mark appears when the five judges are split",
     ("interim_judge_at_least",): "The mark comes from the model we trained for the interim, with a lower limit",
     ("trained_writer_at_least",): "The mark comes from the writer we trained: it first decides, one meaning or two",
     ("average_of_both_at_least",): "The mark comes from two models we trained: the interim judge and the new writer",
-    ("best_votes_below", "interim_judge_at_least"): "The mark comes from our interim model, or from a split between the judges"}
+    ("interim_judge_at_least", "judges_who_chose_another"): "The mark comes from our interim model, or from a split between the judges"}
 
 
 def read(name, default=None):
@@ -61,6 +61,7 @@ class Numbers:
         self.answers = {r["id"]: r for r in common.load_jsonl(core.RESULTS / "test" / "answers.jsonl")}
         self.databases = len({v["db"] for v in self.views.values()})
         self.real = read("student_club/metrics.json")
+        self.second = read("test_second/metrics.json")
         self.audit = read("audit/agreement.json")
         self.people = read("test/agreement.json")
         self.training = read("writer_training.json")
@@ -291,7 +292,11 @@ def real_questions(n):
         rows.append([label, f"{r[name]['overall']['first_right']:.0f}%", f"{r[name]['overall']['found']:.0f}%",
                      f"{r[name]['answers_shown']:.1f}"])
     s.table(0.9, 1.75, 11.55, rows, [4.6, 2.4, 2.5, 2.05], 20, highlight=[3], row_h=0.8)
-    source(s, f"{k} questions of BIRD, database student_club (CC BY-SA 4.0); right = the same rows on the real database")
+    lo, hi = r["differences"]["first answer, new minus existing"]["interval_95"]
+    banner(s, "The first answer is right more often here too" if lo > 0 else "The first answer is right less often here" if hi < 0
+           else "For the first answer the difference here is too small to be sure")
+    source(s, f"{k} questions of BIRD, database student_club (CC BY-SA 4.0); right = the same rows on the real database; "
+              f"95% interval of the difference {lo:+.1f} to {hi:+.1f} points")
     return s
 
 
@@ -362,7 +367,8 @@ def the_end(n):
 def backup_table(n):
     s = kit.Slide("Backup: the full table")
     labels = {OLD: "Existing model (Qwen2.5-Coder-7B), one answer", OLD3: "Existing model, three answers",
-              "existing: one answer, notes repeated": "Existing model, the notes repeated",
+              "existing: one answer, notes repeated": "Existing model, one answer, the notes repeated",
+              "existing: three answers, notes repeated": "Existing model, three answers, the notes repeated",
               "interim writer: one answer": "Interim writer (Phi-4-mini), one answer",
               "small model, untrained": "Small model (Qwen2.5-1.5B), untrained",
               "small model, trained by us": "Small model, trained by us",
@@ -390,6 +396,21 @@ def backup_strict(n):
               "So we also run it on ten larger copies with other values. It must be right on at least 8 of 10",
               f"Without this check the first answer would look better: existing model {a:.0f}% instead of {b:.0f}%, "
               f"new system {c:.0f}% instead of {d:.0f}%"], y=1.55, h=1.1, gap=0.17, size=21)
+    return s
+
+
+def backup_habit(n):
+    s = kit.Slide("Backup: does it read the note, or guess by habit?")
+    usual, other = n.s, n.second["strict"]
+    rows = [["First answer right", "Our usual note", "A note for the other meaning"]]
+    for name, label in ((OLD, "Existing model, one answer"), ("small model, trained by us", "Small model, trained by us"),
+                        ("big model, trained by us", "Existing model, trained by us"), (NEW, "New system")):
+        if name in usual and name in other:
+            rows.append([label] + [f"{t[name]['settled']['first_right']:.0f}%" for t in (usual, other)])
+    s.table(0.9, 1.6, 11.55, rows, [5.0, 2.9, 3.65], 20, highlight=[len(rows) - 1], row_h=0.72)
+    s.card(0.9, 5.45, 11.55, 1.45, ["In our data the note always points to the first of the two meanings, so a model could be right by habit.",
+                                   f"So we asked the same {n.second['questions']} test questions again, with a note for the other meaning."],
+           19, anchor="middle", align="center")
     return s
 
 
@@ -437,7 +458,7 @@ def backup_models(n):
 
 TALK = [cover, problem, changed, existing_fails, five_steps, judges, trained_writer, cycles, measured, main_result, fixed_broken,
         the_mark, good_example, bad_example, each_part, real_questions, agreement, limits, the_end]
-BACKUP = [backup_table, backup_strict, backup_related, backup_prompts, backup_models]
+BACKUP = [backup_table, backup_strict, backup_habit, backup_related, backup_prompts, backup_models]
 
 
 def write_pdf(slides, browser, pdf, preview=None):
@@ -477,7 +498,7 @@ def main():
     ap.add_argument("--preview", help="also write one PNG per slide into this folder")
     args = ap.parse_args()
     n = Numbers()
-    slides = [make(n) for make in TALK + BACKUP if not (make is real_questions and not n.real)]
+    slides = [make(n) for make in TALK + BACKUP if not (make is real_questions and not n.real or make is backup_habit and not n.second)]
     OUT.mkdir(parents=True, exist_ok=True)
     kit.write_pptx(slides, THEME, OUT / "closest-answer.pptx")
     write_pdf(slides, args.browser, OUT / "closest-answer.pdf", args.preview)

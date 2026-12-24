@@ -80,10 +80,10 @@ def test_rank_and_the_two_meaning_rules():
     split = core.tally(answers, [vote(1, 0), vote(1, 0), vote(1), vote(0, 1), vote(0, 1)])
     assert core.rank(split) == [1, 0, 2] and core.split_vote(split)
     assert core.second_fits(split, 0.8, 5) and not core.second_fits(clear, 0.6, 5)
-    assert core.marked(split, {"best_votes_below": 4}, 5) and not core.marked(clear, {"best_votes_below": 4}, 5)
+    assert core.marked(split, {"judges_who_chose_another": 2}, 5) and not core.marked(clear, {"judges_who_chose_another": 2}, 5)
     assert core.marked(split, {"judges_who_accept_a_second_answer": 4}, 5)
-    assert not core.marked(clear, {"best_votes_below": 4, "judges_who_accept_a_second_answer": 3}, 5)
-    assert not core.marked([], {"best_votes_below": 4}, 5)
+    assert not core.marked(clear, {"judges_who_chose_another": 2, "judges_who_accept_a_second_answer": 3}, 5)
+    assert not core.marked([], {"judges_who_chose_another": 2}, 5)
     assert core.marked(clear, {"interim_judge_at_least": 0.4}, 5, {"interim": 0.41})
     assert not core.marked(clear, {"interim_judge_at_least": 0.4}, 5, {"interim": 0.2})
     both = {"average_of_both_at_least": 0.5}
@@ -150,3 +150,33 @@ def test_the_readmes_quote_the_stored_numbers():
         pytest.skip("the test set has not run yet")
     for path in report.PAGES:
         assert report.text() in path.read_text(encoding="utf-8"), f"run Code/top3/report.py again: {path}"
+
+
+def test_a_vote_that_cannot_be_read_is_no_disagreement():
+    answers = [{"sources": ["a"]}, {"sources": ["b"]}]
+    vote = lambda best: {"best": best, "also": []}  # noqa: E731
+    assert not core.split_vote(core.tally(answers, [vote(0)] * 3 + [vote(None)] * 2))
+    assert not core.split_vote(core.tally(answers, [vote(None)] * 5))
+    assert core.split_vote(core.tally(answers, [vote(0)] * 2 + [vote(1)] * 2 + [vote(None)]))
+
+
+def test_a_query_with_a_blank_line_is_read_whole():
+    sql = "WITH best AS (\n  SELECT 1 AS a\n)\n\nSELECT a FROM best"
+    assert core.read_one(f"```sql\n{sql};\n```") == sql
+    assert core.read_one("SELECT 1\n\nThis query returns one.") == "SELECT 1"
+
+
+def test_copies_with_a_tie_or_an_empty_answer_are_passed_over():
+    """The most frequent guest, grouped by id: with a tie, another right query (grouped by name) may show another guest."""
+    checker = evaluate.Checker(core.Databases())
+    items = {i["id"]: i for i in core.load_items("val")}
+    guest = items["city_hotels:a02:resolved"]
+    by_name = ("SELECT g.full_name FROM reservations r JOIN guests g ON g.guest_id = r.guest_id WHERE r.status = 2 "
+               "GROUP BY g.full_name ORDER BY COUNT(*) DESC LIMIT 1")
+    assert checker.hits(guest, by_name)[0]
+    leases = items["property_management:a02:ambiguous"]      # few copies have a tenancy that began in that month
+    began = leases["gold"][1]["sql"]
+    assert 1 in checker.hits(leases, began)[0]
+    assert 1 not in checker.hits(leases, began + " AND l.status = 2")[0]
+    found = checker.copies.usable(leases, began)
+    assert len(found) == 10 and not any(core.says_little(rows) for _, rows in found)

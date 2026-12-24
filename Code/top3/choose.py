@@ -18,7 +18,7 @@ import core  # noqa: E402
 import common  # noqa: E402
 import evaluate  # noqa: E402
 
-VOTE_RULES = {"judges split 3-2 or wider": {"best_votes_below": 4}, "any judge disagrees": {"best_votes_below": 5},
+VOTE_RULES = {"judges split 3-2 or wider": {"judges_who_chose_another": 2}, "any judge disagrees": {"judges_who_chose_another": 1},
               **{f"{k} of 5 judges accept a second answer": {"judges_who_accept_a_second_answer": k} for k in (1, 2, 3, 4)}}
 MODEL_RULES = {f"{words} at least {t}": {key: t} for key, words in (
     ("interim_judge_at_least", "interim judge"), ("trained_writer_at_least", "trained writer"),

@@ -3,54 +3,56 @@
     "questions": 87,
     "judges_and_panels": {
       "existing model, one answer": {
-        "first_right": 68.96551724137932,
-        "meaning_shown": 59.195402298850574,
+        "first_right": 67.816091954023,
+        "meaning_shown": 58.62068965517241,
         "first_right_clear": 71.7948717948718,
+        "first_right_settled": 62.5,
+        "first_right_two_meanings": 66.66666666666667
+      },
+      "no judges: the answer that most drafts lead to": {
+        "first_right": 72.41379310344827,
+        "meaning_shown": 78.73563218390805,
+        "first_right_clear": 79.48717948717949,
         "first_right_settled": 62.5,
         "first_right_two_meanings": 70.83333333333333
       },
-      "no judges: the answer that most drafts lead to": {
-        "first_right": 74.71264367816092,
-        "meaning_shown": 80.45977011494253,
-        "first_right_clear": 79.48717948717949,
-        "first_right_settled": 66.66666666666667,
-        "first_right_two_meanings": 75.0
-      },
       "qwen3_8": {
-        "first_right": 75.86206896551724,
-        "meaning_shown": 81.03448275862068,
+        "first_right": 74.71264367816092,
+        "meaning_shown": 79.3103448275862,
         "first_right_clear": 82.05128205128206,
-        "first_right_settled": 54.166666666666664,
+        "first_right_settled": 50.0,
         "first_right_two_meanings": 87.5
       }
     },
-    "marks": {}
+    "marks": {},
+    "chosen_mark": null
   },
   "train120": {
     "questions": 120,
     "judges_and_panels": {
       "existing model, one answer": {
-        "first_right": 77.5,
-        "meaning_shown": 63.75,
+        "first_right": 78.33333333333333,
+        "meaning_shown": 64.16666666666667,
         "first_right_clear": 82.5,
         "first_right_settled": 67.5,
-        "first_right_two_meanings": 82.5
+        "first_right_two_meanings": 85.0
       },
       "no judges: the answer that most drafts lead to": {
-        "first_right": 75.83333333333333,
-        "meaning_shown": 76.66666666666667,
+        "first_right": 76.66666666666667,
+        "meaning_shown": 77.08333333333333,
         "first_right_clear": 80.0,
         "first_right_settled": 65.0,
-        "first_right_two_meanings": 82.5
+        "first_right_two_meanings": 85.0
       },
       "qwen3_8": {
-        "first_right": 71.66666666666667,
-        "meaning_shown": 76.66666666666667,
+        "first_right": 73.33333333333333,
+        "meaning_shown": 77.08333333333333,
         "first_right_clear": 80.0,
-        "first_right_settled": 57.5,
-        "first_right_two_meanings": 77.5
+        "first_right_settled": 60.0,
+        "first_right_two_meanings": 80.0
       }
     },
-    "marks": {}
+    "marks": {},
+    "chosen_mark": null
   }
 }

@@ -15,6 +15,7 @@ answer, up to two more, and a mark for questions with more than one meaning?
 | train120 | 120 (a fixed sample) | 18 | the first round of choices; our trained writers have no say here, because they learned from these databases |
 | **test** | **253** (109 clear, 72 settled by a note, 72 with two meanings) | 9 | **one run, after this file** |
 | audit | 42 | 9 | agreement with the labels a team member gave earlier |
+| test_second | the 72 settled test questions, with a note for the other meaning | 9 | does the system read the note, or is it right by habit? |
 | student_club | 158 questions written by people (BIRD) | 1 | a second test, on a real database |
 
 The test databases were used for no choice, no prompt and no training. They are the ones of the interim (`test` split of
@@ -25,19 +26,22 @@ The test databases were used for no choice, no prompt and no training. They are 
 - **Existing model:** Qwen2.5-Coder-7B with a usual prompt, one answer. The interim had no model that answers the user, so
   this is a stand-in. The small writer of the interim (Phi-4-mini) is measured too.
 - **Existing model with three answers:** the same model, asked for its best answer and the two next most likely ones. So
-  three answers are compared with three answers, and one with one.
+  three answers are compared with three answers, and one with one. Both are also measured with the notes of the database
+  repeated beside the question, as our own writers see them.
 - **New system:** see `Code/top3/README.md` and `Code/top3/config.json`.
 
 ## What we measure
 
 1. **First answer right.** The first query returns the same rows as the right query (extra columns are allowed), on the real
    database and on at least 8 of 10 larger copies with other values. For a question with two meanings, either one counts.
+   A copy on which the right query has a tie, or gives nothing, zero or NULL, is replaced by another copy.
 2. **The user's meaning is shown.** The share of what the user may have meant that is among the answers shown: for a question
    with two meanings, showing one of them counts half.
 3. **Fixed and broken.** How many first answers became right, and how many right ones were lost, over all questions.
 4. **The mark.** How many questions with two meanings get it, and how many others get it by mistake.
 5. **Agreement.** Fleiss' kappa between the judges; Cohen's kappa between the system and a person.
 6. **Every database by itself.** In how many of the 9 test databases the new system has more right first answers.
+7. **Reading or habit.** The first answers on `test_second`, beside those on the same questions with the usual note.
 
 The differences are reported with a 95% interval (2,000 resamplings of the questions; the two versions of one question, with
 and without the note that settles it, are drawn together). No improvement is a result too.

@@ -5,7 +5,8 @@ Usage (from the repository root):
 Writes Results/top3/<set>/metrics.json and per_question.jsonl, and prints the table.
 
 When is a query right? It must return the same rows as the right query, on the real database and on larger reshuffled
-copies of it (at least 8 of 10), so that a lucky hit does not count. "Simple" numbers use the real database only.
+copies of it (at least 8 of 10), so that a lucky hit does not count. A copy says nothing when the right query has a tie
+there, or gives no rows, zero or NULL: another copy is taken. "Simple" numbers use the real database only.
 """
 import argparse
 import random
@@ -159,7 +160,7 @@ def table(rows, n):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--set", default="test", help="val, train120, test, audit or student_club")
+    ap.add_argument("--set", default="test", help="val, train120, test, audit, student_club, val_second or test_second")
     ap.add_argument("--config", default=str(HERE / "config.json"))
     ap.add_argument("--out", default=str(core.RESULTS))
     args = ap.parse_args()
@@ -216,13 +217,13 @@ def main():
                   f"   ({s['marked_right']} of {s['of']} found, {s['marked_wrong']} of {s['clear_questions']} marked wrongly)")
 
     votes = {j: {r["id"]: r for r in common.load_jsonl(folder / f"votes.{j}.jsonl")} for j in cfg["judges"]}
-    asked = [i["id"] for i in items if len(answers[i["id"]]["answers"]) > 1
-             and all(votes[j][i["id"]]["best"] is not None for j in votes)]
+    voted = [i["id"] for i in items if len(answers[i["id"]]["answers"]) > 1]
+    asked = [i for i in voted if all(votes[j][i]["best"] is not None for j in votes)]
     best = [[votes[j][i]["best"] for j in votes] for i in asked]
     more = [[bool(votes[j][i]["also"]) for j in votes] for i in asked]
     result["judges"] = {
         "names": cfg["judges"], "questions_with_one_answer": sum(len(r["answers"]) == 1 for r in answers.values()),
-        "questions_voted_on": len(asked), "unreadable_votes": {j: sum(v["best"] is None for v in votes[j].values()) for j in votes},
+        "questions_voted_on": len(voted), "of_these_every_vote_is_readable": len(asked), "unreadable_votes": {j: sum(v["best"] is None for v in votes[j].values()) for j in votes},
         "best answer": {"pairs_that_agree": core.pairwise(best), "fleiss_kappa": core.fleiss(best)},
         "a second answer also fits": {"pairs_that_agree": core.pairwise(more), "fleiss_kappa": core.fleiss(more)}}
     print("\njudges", core.dump(result["judges"]))

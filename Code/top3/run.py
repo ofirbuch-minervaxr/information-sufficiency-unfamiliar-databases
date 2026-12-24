@@ -19,10 +19,10 @@ sys.path.insert(0, str(HERE.parent / "evaluation"))
 import core  # noqa: E402
 import common  # noqa: E402
 
-MAX_NEW = {"one_answer": 256, "one_answer_notes": 256, "three_answers": 640, "meanings": 720, "trained_writer": 512,
+MAX_NEW = {"one_answer": 256, "one_answer_notes": 256, "three_answers": 640, "three_answers_notes": 640, "meanings": 720, "trained_writer": 512,
            "trained_writer_two": 512, "trained_writer_notes": 512, "trained_writer_notes_two": 512, "describe": 90, "judge": 320}
 # these see the notes of the database once more, beside the question
-WITH_NOTES = ("meanings", "judge", "one_answer_notes", "trained_writer_notes")
+WITH_NOTES = ("meanings", "judge", "one_answer_notes", "three_answers_notes", "trained_writer_notes")
 TWO = "Two meanings.\nMeaning 1:"     # a prompt whose name ends in "_two": the reply has to begin like this
 
 
@@ -193,7 +193,7 @@ def run_info(cfg, started):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--set", default="val", help="val, train120, test, audit or student_club; several with commas")
+    ap.add_argument("--set", default="val", help="val, train120, test, audit, student_club, val_second or test_second; several with commas")
     ap.add_argument("--config", default=str(HERE / "config.json"))
     ap.add_argument("--out", default=str(core.RESULTS))
     ap.add_argument("--drafts-only", action="store_true", help="stop after the writers")

@@ -41,6 +41,12 @@ def real_block(m):
 - On {m['questions']} questions that people wrote about a real database (BIRD `student_club`) the first answer is right in {s[OLD]['overall']['first_right']:.1f}% with the existing model and {s[NEW]['overall']['first_right']:.1f}% with the new system; the right answer is among the three in {s[OLD3]['overall']['found']:.1f}% and {s[NEW]['overall']['found']:.1f}%."""
 
 
+def second_block(usual, other):
+    pair = lambda name: f"{other['strict'][name]['settled']['first_right']:.1f}% (usual note: {usual['strict'][name]['settled']['first_right']:.1f}%)"  # noqa: E731
+    return f"""
+- Reading or habit? In our data the note that settles a question always points to the first of its two meanings. With a note for the other meaning ({other['questions']} questions) the first answer is right in {pair(OLD)} with the existing model and in {pair(NEW)} with the new system."""
+
+
 def people_block(agreement):
     pairs = {k: v for k, v in (agreement or {}).items() if "AI" not in k and isinstance(v, dict)}
     if pairs:
@@ -54,8 +60,9 @@ PAGES = (common.ROOT / "README.md", HERE / "README.md")
 
 def text():
     read = lambda name: common.read_json(core.RESULTS / name) if (core.RESULTS / name).exists() else None  # noqa: E731
-    real = read("student_club/metrics.json")
-    return test_block(read("test/metrics.json")) + (real_block(real) if real else "") + people_block(read("test/agreement.json"))
+    test, second, real = read("test/metrics.json"), read("test_second/metrics.json"), read("student_club/metrics.json")
+    return (test_block(test) + (second_block(test, second) if second else "") + (real_block(real) if real else "")
+            + people_block(read("test/agreement.json")))
 
 
 def main():
