@@ -62,6 +62,13 @@
     },
     {
       "model": "w7",
+      "prompt": "trained_writer_notes",
+      "trained_on": [
+        "train120"
+      ]
+    },
+    {
+      "model": "w7",
       "prompt": "trained_writer_notes_two",
       "trained_on": [
         "train120"

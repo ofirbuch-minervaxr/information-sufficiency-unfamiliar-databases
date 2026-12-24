@@ -6,7 +6,7 @@ question can mean more than one thing.
 
 | Step | What happens | File |
 |---|---|---|
-| 1. write | the existing model writes one query, then up to three for different meanings; the writer we trained adds its own | `run.py` |
+| 1. write | the existing model writes one query; the same model after our training writes two, one for each possible meaning | `run.py` |
 | 2. run | every query runs on the database; the ones that fail are thrown out | `core.py` |
 | 3. merge | queries that return the same rows become one answer, described in one plain sentence | `core.py` |
 | 4. vote | five judges, each a model of another maker, pick the best answer, alone, in shuffled order, not knowing who wrote it | `run.py` |

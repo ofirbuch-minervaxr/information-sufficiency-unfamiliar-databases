@@ -20,6 +20,7 @@ import core  # noqa: E402
 import common  # noqa: E402
 import deck_kit as kit  # noqa: E402
 import demo  # noqa: E402
+import run  # noqa: E402
 
 OUT = common.ROOT / "Slides" / "Final"
 FIG = common.ROOT / "Visuals" / "result_figures"
@@ -161,7 +162,7 @@ def five_steps(n):
     votes = [str(a["votes"]) for a in v["answers"]]
     s = kit.Slide("The new system in five steps")
     s.card(0.9, 1.35, 11.55, 0.8, [f"**“{v['question']}”**"], 24, anchor="middle", align="center")
-    steps = [("1. Write", "Our models write several queries, one for each possible meaning", [f"{written} queries"]),
+    steps = [("1. Write", "The existing model writes one query, and the one we trained two: one for each meaning", [f"{written} queries"]),
              ("2. Run", "Every query runs on the database. Broken ones are thrown out",
               [f"{len(row['failed'])} did not run" if row["failed"] else "all of them ran"]),
              ("3. Merge", "Queries with the same result become one answer", [f"{len(row['answers'])} different answers"]),
@@ -212,7 +213,9 @@ def trained_writer(n):
     pairs = [p for p in pairs if p[2] in n.s]
     bars(s, [(name, n.s[a]["overall"]["first_right"], n.s[b]["overall"]["first_right"]) for name, a, b in pairs])
     t = n.training
-    banner(s, f"{t['questions']:,} practice questions on {t['databases']} other databases. The trained models write for our system")
+    inside = [name for model, name in (("w15", "small"), ("w7", "big")) if any(d["model"] == model for d in n.config["drafts"])]
+    who = "The trained models now write" if len(inside) == 2 else f"The {inside[0]} one now writes"
+    banner(s, f"{t['questions']:,} practice questions on {t['databases']} other databases. {who} for our system")
     source(s, f"First answer right, {n.total} test questions · LoRA training, {t['minutes']} minutes for the small model"
            + (f", {t['minutes_big']} for the big one" if len(pairs) > 1 else "") + ", on one graphics card")
     return s
@@ -323,14 +326,16 @@ def agreement(n):
 WRITER = {"qwen25coder7/meanings": "it is asked for different meanings", "w15/trained_writer": "our trained small model writes too",
           "w7/trained_writer_notes": "our trained model writes too",
           "w7/trained_writer_notes_two": "our trained model has to give two meanings"}
+PROMPTS = {"one_answer": "Existing model, one answer", "three_answers": "Existing model, three answers", "meanings": "Up to three meanings",
+           "trained_writer": "The model we trained", "trained_writer_notes": "The model we trained"}
 
 
 def each_part(n):
     s = kit.Slide("What each part adds")
     rows = [["", "First answer right", "User’s meaning shown", "Both meanings shown"]]
-    parts = [(OLD, "Existing model, one answer")]
+    parts = [(OLD, "Existing model, one answer"), ("big model, trained by us", "The same model after our training, alone")]
     parts += [(name, f"+ {WRITER[name.split(' + ')[-1].split(': ')[-1]]}") for name in n.s if name.startswith("no judges")]
-    parts.append((NEW, "+ five judges choose (the new system)"))
+    parts = [p for p in parts if p[0] in n.s] + [(NEW, "+ five judges choose (the new system)")]
     for name, label in parts:
         rows.append([label, n.pct(name, "overall", "first_right"), n.pct(name, "overall", "found"),
                      n.pct(name, "two_meanings", "all_found")])
@@ -434,8 +439,13 @@ def backup_related(n):
 def backup_prompts(n):
     s = kit.Slide("Backup: the exact prompts")
     lines = lambda name: [x for x in core.load_prompt(name).splitlines() if x.strip() and "```" not in x]  # noqa: E731
-    s.card(0.6, 1.4, 5.95, 1.5, ["**Existing model, one answer**"] + lines("one_answer"), 11)
-    s.card(0.6, 3.0, 5.95, 4.2, ["**Up to three meanings**"] + lines("meanings"), 11)
+    y, room = 1.4, 5.8
+    use = list(dict.fromkeys(["one_answer", "three_answers"] + [run.file_name(d["prompt"]) for d in n.config["drafts"]]))
+    size = {name: 0.45 + sum(1 + len(x) // 92 for x in lines(name)) * 0.23 for name in use}
+    for name in use:
+        h = size[name] * min(1.35, (room - 0.12 * (len(use) - 1)) / sum(size.values()))
+        s.card(0.6, y, 5.95, h, [f"**{PROMPTS[name]}**"] + lines(name), 11)
+        y += h + 0.12
     s.card(6.75, 1.4, 6.0, 4.6, ["**Judge**"] + lines("judge"), 11.5)
     s.card(6.75, 6.1, 6.0, 1.1, ["All prompts: Code/top3/prompts/"], 12, anchor="middle", align="center")
     return s
