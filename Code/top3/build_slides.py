@@ -482,7 +482,8 @@ def backup_prompts(n):
 
 def backup_judge(n):
     s = kit.Slide("Backup: what the judges are asked, word for word")
-    prompt_cards(s, ([("Judge", "judge")], [("One sentence about each answer", "describe")]))
+    more = [("How the answers differ (only the user sees this)", "differences")] if n.config.get("say_how_answers_differ") else []
+    prompt_cards(s, ([("Judge", "judge")], [("One sentence about each answer", "describe"), *more]))
     source(s, "All prompts: Code/top3/prompts/")
     return s
 
