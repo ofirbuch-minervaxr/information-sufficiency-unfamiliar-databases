@@ -76,3 +76,6 @@ Two more decisions, written before any model saw such a question:
    20 points, it has learned the habit. Then it is trained again, with both kinds of notes for the training questions, and round 3
    is measured with that writer.
 6. The existing model is also asked for three answers with the notes repeated beside the question, as our writers see them.
+7. **How long to train** (13:32, before the big writer has answered a question). Its error on the validation questions rose from
+   0.154 after the first pass over the practice questions to 0.190 after the second one, a sign of learning by heart. So the versions
+   after one pass and after two both answer `val`. The one with more right first answers stays; on a tie, the one after one pass.
