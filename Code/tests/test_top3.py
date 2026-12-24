@@ -263,4 +263,6 @@ def test_the_whole_run_without_a_graphics_card(tmp_path):
     assert all(len(d["shown"]) == 2 and sum(c["votes"] for c in d["counts"]) == 5 for d in decisions)
     page = demo.view(items[0], row, decisions[0], "SELECT COUNT(*) * 1 FROM hotels", dbs, evaluate.Checker(dbs))
     assert page["old"]["says"] == "The number of hotels, counted twice." and len(page["answers"]) == 2 and page["old"]["result"]
+    silent = demo.view(items[0], {"answers": row["answers"]}, decisions[0], None, dbs, evaluate.Checker(dbs))      # it wrote no query at all
+    assert silent["old"]["error"] and not silent["old"]["right"] and len(silent["answers"]) == 2
 

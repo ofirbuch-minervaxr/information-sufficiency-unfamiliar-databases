@@ -46,12 +46,13 @@ def settling_notes(items):
 def view(item, row, decision, old_sql, dbs, checker=None, note=""):
     """One question as the page shows it. `row`: its line in answers.jsonl."""
     answers = row["answers"]
+
     def is_right(sql):
         return {"right": bool(checker.hits(item, sql)[0])} if checker else {}
+    said = {a["sql"]: a["describe"] for a in [row.get("existing"), *answers] if a}
     rows, error = dbs.run(item, old_sql) if old_sql else (None, "no SQL in the reply")
     old = {"sql": old_sql, "error": error, "result": core.plain(core.preview(rows)) if rows is not None else "",
-           "says": core.short(next((a["describe"] for a in [*answers, row.get("existing", {})] if a.get("sql") == old_sql), "")),
-           **is_right(old_sql)}
+           "says": core.short(said.get(old_sql, "")), **is_right(old_sql)}
     return {"id": item["id"], "db": item["db_id"], "question": item["question"], "note": note,
             "old": old, "mark": decision["two_meanings"],
             "answers": [{"says": core.short(answers[k]["describe"]), "sql": answers[k]["sql"], "result": core.plain(answers[k]["preview"]),
