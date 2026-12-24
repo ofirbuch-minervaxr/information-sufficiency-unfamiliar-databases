@@ -197,6 +197,11 @@ def main():
             **({"first answer, new minus first of three": bootstrap(items, three, new, "first"),
                 "meaning shown, new minus existing three answers": bootstrap(items, three, new, "found")} if three else {}),
             "first answers right by database": by_database(items, old, new)}
+        if rule == "strict":      # is it the training, the asking again, or the whole system? the new system against each other one
+            result[rule]["differences"]["new minus each other system"] = {
+                name: {"first answer": {**changes(items, s, new), "interval_95": bootstrap(items, s, new, "first")},
+                       "meaning shown": bootstrap(items, s, new, "found")}
+                for name, s in scores.items() if name not in ("new system", "existing: one answer")}
         if rule == "strict":
             common.write_jsonl(folder / "per_question.jsonl", [
                 {"id": i["id"], "kind": i["kind"], "question": i["question"],

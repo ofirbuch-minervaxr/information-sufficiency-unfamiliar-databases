@@ -73,9 +73,11 @@ def stored(split, cfg):
 
 
 def page(split, cfg, live=False, start=None):
+    order = ("Five AI judges voted, each alone. The answer of the model we trained comes first, unless four of them choose another one."
+             if cfg.get("first") else "Five AI judges voted, each alone. The answer with the most votes comes first.")
     data = {"items": stored(split, cfg), "contexts": full_contexts(split), "judges": len(cfg["judges"]), "live": live,
             "start": start, "about": f"Real stored results on {len(core.load_items(split))} test questions about databases "
-            "the models never saw. Each answer was chosen by five AI judges who voted alone."}
+            f"the models never saw. {order}"}
     text = (HERE / "demo_page.html").read_text(encoding="utf-8")
     return text.replace("__DATA__", core.dump(data).replace("</", "<\\/"))
 

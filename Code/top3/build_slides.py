@@ -123,7 +123,9 @@ def example_slide(n, key, title):
         for k, (a, say) in enumerate(zip(v["answers"], says))]
     s.table(4.85, 3.2, 7.6, rows, [0.35, 1.9, 4.0, 0.7, 0.45], 15, row_h=0.62)
     banner(s, e["say"])
-    source(s, f"Stored test question {e['id']}")
+    votes = [a["votes"] for a in v["answers"]]
+    source(s, f"Stored test question {e['id']}" + (" · our trained model’s answer stays first unless four of the five judges choose "
+                                                   "another one" if votes and votes[0] < max(votes) else ""))
     return s
 
 
@@ -167,7 +169,8 @@ def five_steps(n):
               [f"{len(row['failed'])} did not run" if row["failed"] else "all of them ran"]),
              ("3. Merge", "Queries with the same result become one answer", [f"{len(row['answers'])} different answers"]),
              ("4. Vote", "Five AI judges each pick the best answer, alone", ["votes: " + ", ".join(votes)]),
-             ("5. Show", "Most votes first, up to two more, and a mark if there is more than one meaning",
+             ("5. Show", "Our trained model’s answer first, unless 4 judges choose another; up to two more; a mark"
+              if n.config.get("first") else "Most votes first, up to two more, and a mark if there is more than one meaning",
               [f"{k}. {a['result']}" for k, a in enumerate(v["answers"], 1)] + (["⚠ marked"] if v["mark"] else []))]
     w, gap = 2.08, 0.285
     for k, (head, body, example) in enumerate(steps):
@@ -271,6 +274,8 @@ def the_mark(n):
             ["Existing model", "0 (it never says so)", "0", "-"]]
     for name, label in (("judges split 3-2 or wider", "The five judges are split"), ("interim judge (T1)", "Our interim model"),
                         ("new system", "New system")):
+        if name.startswith("judges") and n.config["mark"] == {"judges_who_chose_another": 2}:
+            continue        # the new system uses exactly this sign: one row is enough
         r = marks[name]["against clear and settled"]
         rows.append([label, f"{r['marked_right']} of {r['of']}", f"{r['marked_wrong']} of {r['clear_questions']}",
                      f"{r['precision']:.0f}%" if r["marked_right"] + r["marked_wrong"] else "-"])
@@ -462,7 +467,7 @@ def backup_models(n):
         rows.append([m["id"], m["made_by"], m["license"], what])
     s.table(0.6, 1.5, 12.15, rows, [4.6, 2.9, 1.3, 3.35], 14, row_h=0.5)
     s.card(0.6, 5.75, 12.15, 1.2, ["All models run on one RTX 4080 (16 GB), one after the other, the big ones in 4 bits. "
-                                  "The likeliest words win (temperature 0).",
+                                  "The likeliest words win (temperature 0); only the comparison “asked 8 times” uses chance (0.8).",
                                   "Exact versions: Code/configs/models.json"], 14, anchor="middle")
     return s
 
