@@ -61,11 +61,13 @@ class LLM:
             how["config"] = AutoConfig.from_pretrained(self.model_id, revision=self.revision)
             how["config"].quantization_config["llm_int8_enable_fp32_cpu_offload"] = True
             how["device_map"] = {"": 0, table: "cpu"}
+            os.environ["HF_DEACTIVATE_ASYNC_LOAD"] = "1"             # one part after the other; four at once took 20 GB of main memory
         try:
             self.model = AutoModelForCausalLM.from_pretrained(source, **how)
         except ValueError:   # models that can also read pictures have another class
             self.model = AutoModelForImageTextToText.from_pretrained(source, **how)
         if table:
+            os.environ.pop("HF_DEACTIVATE_ASYNC_LOAD")
             look_up_in_main_memory(self.model.get_submodule(table))
         if "quantization_config" in how:   # the next start reads the small copy instead of the full files
             self.model.save_pretrained(copy)
