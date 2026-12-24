@@ -8,6 +8,56 @@ Settings live in `Code/configs/`: `models.json` (model ids and revisions), `lora
 
 The order of a full run: specs, build, checks, probes, preregistration, baselines, training, evaluation, report.
 
+The first part below is the system of the final presentation. Everything after it belongs to the interim.
+
+## The closest answer, and up to two more (`Code/top3/`)
+
+Its own page, with all commands: [top3/README.md](top3/README.md).
+
+### `run.py`
+- **What:** the whole system on a set of questions: write queries, run them, merge equal results, let five judges vote, decide.
+- **Why:** one command, and every step keeps its file, so a stopped run goes on where it was.
+- **In:** `config.json` (who writes, who judges, the mark), `prompts/`, the questions and their databases.
+- **Out:** `Results/top3/<set>/`: drafts, answers, votes, decisions, and `run_info.json` with date, commit, models and prompts.
+- **Asked:** *Do the judges know which answer is the existing model's?* No. They see the answers in shuffled order, without a name.
+
+### `core.py`
+- **What:** all rules without a model: run a query, compare two results, count votes, set the mark, compute kappa, make the larger copies.
+- **Why:** they are plain functions, so the tests can check them without a graphics card.
+- **In:** queries, rows and votes.
+- **Out:** answers, an order, a mark, numbers.
+- **Asked:** *When is an answer right?* When it returns the rows of the right query, also on at least 8 of 10 larger copies of the
+  database with other values.
+
+### `train_writer.py`
+- **What:** trains our two writers with LoRA, on questions from the 18 training databases.
+- **Why:** the usual model writes one meaning; ours learned to write both when there are two, and to follow the notes.
+- **In:** `train_qwen15.json` or `train_qwen25coder7.json`.
+- **Out:** the trained parts in `runs/top3/` (not committed) and `Results/top3/writer_training.json`.
+- **Asked:** *Could it have learned the test answers?* No. The test databases and their topics are not in the training questions.
+
+### `choose.py`
+- **What:** compares writers, judges, marks and prompts on the development questions, and applies the rules of choice.
+- **Why:** the rules were written before the numbers, and the test questions were never used to choose.
+- **In:** `Results/top3/val/` and `Results/top3/train120/`.
+- **Out:** `Results/top3/development*.json`; the story is in `Results/top3/DEVELOPMENT.md`.
+- **Asked:** *Why five judges and not one?* Five were decided before. On the development questions the best single judge was as good.
+
+### `evaluate.py` and `failures.py`
+- **What:** the comparison table from the stored files, and the reasons why the existing model fails.
+- **Why:** every number on the slides comes from here and can be recalculated without a model.
+- **In:** `Results/top3/<set>/`.
+- **Out:** `metrics.json`, `per_question.jsonl`, `failures.jsonl`.
+- **Asked:** *Is it fair to compare three answers with one?* No. So the existing model may also show up to three, with the prompt that
+  suited it best.
+
+### `demo.py`, `label_page.py`, `figures.py`, `build_slides.py`, `report.py`
+- **What:** the demo page, the page on which people judge 50 questions, the charts, the slides, and the tables in the READMEs.
+- **Why:** all of them read the stored results, so they cannot disagree with each other.
+- **In:** `Results/top3/`.
+- **Out:** `demo.html`, `Data/audit/top3_<name>.html`, `Visuals/`, `Slides/Final/`.
+- **Asked:** *Is the demo staged?* No. It shows every test question with its stored answers, also the ones that went wrong.
+
 ## Data (`Code/data/`)
 
 ### `spec_briefs.py`
