@@ -127,6 +127,17 @@ def changes(items, a, b):
             "broken": sum(a[i]["first"] and not b[i]["first"] for i in ids), "questions": len(ids)}
 
 
+def still_missing(items, new, written):
+    """Where the mistakes that are left come from. `new`: the scores of the new system, `written`: of everything the writers wrote."""
+    wrong = [i["id"] for i in items if not new[i["id"]]["first"]]
+    halves = [i["id"] for i in items if i["kind"] == "two_meanings" and not new[i["id"]]["all"]]
+    return {"first answer wrong": {"questions": len(wrong), "a right answer is shown lower": sum(new[q]["found"] > 0 for q in wrong),
+                                   "a right answer was written, but not shown": sum(written[q]["found"] > new[q]["found"] == 0 for q in wrong),
+                                   "nobody wrote a right answer": sum(not written[q]["found"] for q in wrong)},
+            "two meanings, not both shown": {"questions": len(halves), "both were written": sum(written[q]["all"] for q in halves),
+                                             "nobody wrote both": sum(not written[q]["all"] for q in halves)}}
+
+
 def shown_by_model(folder, model, prompt, limit=3):
     out = {}
     for r in common.load_jsonl(folder / f"drafts.{model}.{prompt}.jsonl"):
@@ -209,7 +220,8 @@ def main():
         scores = {name: score(items, s, checker, rule) for name, s in shown.items()}
         result[rule] = {name: summary(items, s) for name, s in scores.items()}
         pool = {i: [a["sql"] for a in answers[i]["answers"]] for i in answers}
-        result[rule]["all candidates (upper limit)"] = summary(items, score(items, pool, checker, rule))
+        written = score(items, pool, checker, rule)
+        result[rule]["all candidates (upper limit)"] = summary(items, written)
         old, new = scores["existing: one answer"], scores["new system"]
         three = scores.get(several)
         result[rule]["differences"] = {
@@ -223,13 +235,14 @@ def main():
                 name: {"first answer": {**changes(items, s, new), "interval_95": bootstrap(items, s, new, "first")},
                        "meaning shown": bootstrap(items, s, new, "found")}
                 for name, s in scores.items() if name not in ("new system", "existing: one answer")}
-        if rule == "strict":
+            result["still_missing"] = still_missing(items, new, written)
             common.write_jsonl(folder / "per_question.jsonl", [
                 {"id": i["id"], "kind": i["kind"], "question": i["question"],
                  **{name: s[i["id"]] for name, s in scores.items()}} for i in items])
         print(f"\n{rule} rule\n" + table({k: v for k, v in result[rule].items() if k != "differences"}, len(items)))
         print(core.dump(result[rule]["differences"]))
 
+    print("\nstill missing", core.dump(result["still_missing"]))
     flags = {"new system": {i: d["two_meanings"] for i, d in decisions.items()},
              "judges split 3-2 or wider": {i: core.split_vote(d["counts"]) for i, d in decisions.items()}}
     interim = flags_of_interim(args.set, items)

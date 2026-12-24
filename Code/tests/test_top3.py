@@ -272,6 +272,18 @@ def test_the_whole_run_without_a_graphics_card(tmp_path):
     assert silent["old"]["error"] and not silent["old"]["right"] and len(silent["answers"]) == 2
 
 
+def test_where_the_remaining_mistakes_come_from():
+    items = [{"id": "a", "kind": "clear"}, {"id": "b", "kind": "clear"}, {"id": "c", "kind": "clear"}, {"id": "d", "kind": "two_meanings"}]
+    line = lambda first, found: {"first": first, "found": found, "all": found == 1}  # noqa: E731
+    new = {"a": line(True, 1), "b": line(False, 1), "c": line(False, 0), "d": line(True, 0.5)}
+    left = evaluate.still_missing(items, new, {**new, "d": line(True, 1)})
+    assert left["first answer wrong"] == {"questions": 2, "a right answer is shown lower": 1, "a right answer was written, but not shown": 0,
+                                          "nobody wrote a right answer": 1}
+    assert left["two meanings, not both shown"] == {"questions": 1, "both were written": 1, "nobody wrote both": 0}
+    cut = evaluate.still_missing(items, new, {**new, "c": line(False, 1)})["first answer wrong"]
+    assert cut["a right answer was written, but not shown"] == 1 and cut["nobody wrote a right answer"] == 0
+
+
 def test_a_new_question_in_the_browser(monkeypatch):
     """The page's server answers a question, says which step it has reached, and refuses everybody else."""
     context = next(i for i in core.load_items("val") if i["db_id"] == "city_hotels")["context"]

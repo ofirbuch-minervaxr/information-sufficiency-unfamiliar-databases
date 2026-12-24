@@ -359,8 +359,10 @@ def each_part(n):
 
 def limits(n):
     s = kit.Slide("Limits, and what comes next")
-    for x, head, body in ((0.9, "Limits", ["Most databases are small and written by us",
-                                           "The judges are small models and share some habits",
+    left = n.m["still_missing"]["first answer wrong"]
+    for x, head, body in ((0.9, "Limits", [f"{left['questions']} first answers are still wrong. In {left['nobody wrote a right answer']} of them "
+                                           "no model wrote the right query",
+                                           "Most databases are small and written by us",
                                            "A new question takes a few minutes on one card",
                                            "Two people have not judged the answers yet"]),
                           (6.85, "Next", ["Two of us judge 50 questions, each alone",
