@@ -11,6 +11,7 @@ mistake. "Simple" numbers use the real database only. "Soft" numbers are strict,
 columns (the hotel and the room), an answer with only one of them counts too.
 """
 import argparse
+import itertools
 import random
 import sys
 from pathlib import Path
@@ -171,6 +172,20 @@ def shown_by(entry, folder, items, dbs):
     return shown_by_model(folder, entry["model"], entry["prompt"], entry.get("limit", 3))
 
 
+def fewer_judges(items, answers, votes, checker):
+    """How often the first answer is right when the most votes win: each judge by itself, three of them (the average over
+    every group of three), and all of them. One answer needs no vote."""
+    def right(panel):
+        shown = {}
+        for i in items:
+            found = answers[i["id"]]["answers"]
+            ballots = [votes[j][i["id"]] if len(found) > 1 else {"best": 0, "also": []} for j in panel] if found else []
+            shown[i["id"]] = [found[k]["sql"] for k in core.rank(core.tally(found, ballots))[:1]]
+        return mean(s["first"] for s in score(items, shown, checker).values())
+    threes = [right(p) for p in itertools.combinations(votes, 3)]
+    return {"alone": {j: right([j]) for j in votes}, "three": sum(threes) / len(threes) if threes else None, "all": right(list(votes))}
+
+
 def flags_of_interim(split, items):
     """What the interim judge (T1, seed 1) said about the same questions; read from its stored predictions."""
     path = common.ROOT / f"Results/predictions/t1-seed1.{split}.jsonl"
@@ -268,7 +283,8 @@ def main():
         "votes_that_no_answer_is_right": {j: sum(core.says_none(v["reply"]) for v in votes[j].values()) for j in votes},
         "best answer": {"pairs_that_agree": core.pairwise(best), "kappa": core.blind_choice_kappa(best, [len(answers[i]["answers"]) for i in asked]),
                         "fleiss_kappa": core.fleiss(best), "krippendorff_alpha": core.krippendorff([[says(votes[j][i]) for j in votes] for i in voted])},
-        "a second answer also fits": {"pairs_that_agree": core.pairwise(more), "fleiss_kappa": core.fleiss(more)}}
+        "a second answer also fits": {"pairs_that_agree": core.pairwise(more), "fleiss_kappa": core.fleiss(more)},
+        "first answer right when only they vote": fewer_judges(items, answers, votes, checker)}
     print("\njudges", core.dump(result["judges"]))
     common.write_json(folder / "metrics.json", result)
 

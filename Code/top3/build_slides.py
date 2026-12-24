@@ -193,12 +193,15 @@ def five_steps(n):
 
 def judges(n):
     s = kit.Slide("Five judges, each from another maker")
-    rows = [["Judge", "Made by"]] + [[short_name(n.models[j]), n.models[j]["made_by"]] for j in n.config["judges"]]
-    s.table(0.9, 1.6, 6.0, rows, [3.6, 2.4], 18, row_h=0.62)
-    s.card(7.15, 1.6, 5.3, 3.72, ["**Each judge works alone.**", "The answers come in another order for every judge.",
+    right = n.m["judges"]["first answer right when only they vote"]
+    rows = [["Judge", "Made by", "Right alone"]] + [[short_name(n.models[j]), n.models[j]["made_by"], f"{right['alone'][j]:.0f}%"] for j in n.config["judges"]]
+    s.table(0.9, 1.6, 6.9, rows, [2.75, 2.45, 1.7], 18, row_h=0.62)
+    s.card(8.0, 1.6, 4.45, 3.72, ["**Each judge works alone.**", "The answers come in another order for every judge.",
                                   "No judge is told who wrote an answer, or which one is from the existing model.",
                                   "A judge sees the question, the database, the query and its result."], 20, anchor="middle")
     banner(s, "Different judges make different mistakes, so a split vote tells us something")
+    source(s, f"Right alone: the first answer is right when only this judge votes ({n.total} test questions). Groups of three judges: "
+              f"{right['three']:.0f}% on average. All five: {right['all']:.0f}%")
     return s
 
 
