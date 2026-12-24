@@ -89,7 +89,7 @@
     "phi4mini"
   ],
   "mark": {
-    "judges_who_chose_another": 2
+    "average_of_both_at_least": 0.3
   },
   "doubting_writer": {
     "model": "w7",
@@ -98,5 +98,6 @@
       "train120"
     ]
   },
-  "several_answers": "existing: up to three meanings"
+  "several_answers": "existing: up to three meanings",
+  "say_how_answers_differ": true
 }

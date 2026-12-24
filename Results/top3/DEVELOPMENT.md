@@ -146,3 +146,38 @@ With the corrected check the existing model is right first on 69.0% of `val` (be
 One more number for the reader, decided at the same time: a **softer check**, in which one right column is enough when the right
 query has several (the room without its hotel). It shows whether the training only taught the model which columns to show. On
 `val` it gives the existing model 72.4% and the trained one 90.8%, so the gain is not only that.
+
+## Round 3: the judges (24 December, 15:35, before any test question was run)
+
+Five judges voted on the 66 `val` questions that have two or three answers. Right first answers, of all 87 questions:
+
+| Who votes | Right | |
+|---|---|---|
+| nobody: our trained model alone | 75 | 86.2% |
+| Qwen3-8B alone | 79 | 90.8% |
+| Ministral 3 8B alone | 77 | 88.5% |
+| Gemma 4 E4B alone | 77 | 88.5% |
+| OLMo 3 7B alone | 74 | 85.1% |
+| Phi-4-mini alone | 61 | 70.1% |
+| three judges, average of all ten groups | 77 | 88.5% |
+| **all five** | **77** | **88.5%** |
+
+- **Judges (rule 2).** The five stay. Six votes cannot be read (five of OLMo, 8% of its votes, and one of Phi), because the reply was
+  cut before its last line. The limit was 10%.
+- **Five judges are not better than the best single one.** The difference is two questions, too few to say that one judge is enough, and
+  before the vote nobody knew which judge would be the best. The rule was written before, so five go to the test.
+- **Who comes first (rule 8).** The five votes are right on 77 questions, the trained model alone on 75. So the votes decide.
+- **The mark (rule 3).** We started from the idea that judges who split 3-2 or wider show a question with two meanings. That finds only
+  5 of the 24, and marks 2 of the other 63 by mistake: the judges mostly agree on the more usual meaning, also when there is a second
+  one. Our own two models know it better. The interim model and the trained writer each give a probability that the question has two
+  meanings; when the average of the two is at least 0.3, the question gets the mark. That finds 18 of the 24, with 1 mistake (F1 84).
+  The best pair of signs reaches F1 88. That is less than 5 points better, so the single sign stays.
+- **Go or stay (rule 4).** First answer right 88.5% and meaning shown 86.2%, against 83.9% and 81.6% in round 2. So round 3 goes to the test.
+- **What is still wrong.** 10 first answers. In 8 of them no writer wrote a right query, so no judge could have found it. In 9 of the 24
+  questions with two meanings the second meaning is missing, because nobody wrote it.
+
+All panels and all rules for the mark: `development.json`.
+
+**Words for the reader.** On 6 of these 66 questions two answers had the same description, so a user could not tell them apart. One more
+step now writes a few words on how each answer understands the question (`prompts/differences.md`). Only the reader sees them: the judges
+do not, and no answer, order or mark depends on them.

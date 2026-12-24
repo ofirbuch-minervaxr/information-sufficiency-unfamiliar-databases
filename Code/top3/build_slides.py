@@ -199,13 +199,13 @@ def judges(n):
     s.card(8.0, 1.6, 4.45, 3.72, ["**Each judge works alone.**", "The answers come in another order for every judge.",
                                   "No judge is told who wrote an answer, or which one is from the existing model.",
                                   "A judge sees the question, the database, the query and its result."], 20, anchor="middle")
-    banner(s, "Different judges make different mistakes, so a split vote tells us something")
+    banner(s, "Five votes, so no single model decides which answer comes first")
     source(s, f"Right alone: the first answer is right when only this judge votes ({n.total} test questions). Groups of three judges: "
               f"{right['three']:.0f}% on average. All five: {right['all']:.0f}%")
     return s
 
 
-def bars(s, groups, base=5.35, full=3.55):
+def bars(s, groups, base=5.35, full=2.85):
     """Pairs of bars, before and after, with the score above and the name below; the height is the score out of 100."""
     width = 11.55 / len(groups)
     for g, (name, before, after) in enumerate(groups):
@@ -238,7 +238,9 @@ def cycles(n):
     rows = [["", "What we saw", "What we changed", "First answer right"]]
     rows += [[r["name"], r["saw"], r["changed"], f"{r['first_right']:.0f}%"] for r in n.rounds["rounds"]]
     s.table(0.9, 1.5, 11.55, rows, [1.7, 4.0, 4.15, 1.7], 17, highlight=[len(rows) - 1], row_h=0.82)
-    source(s, f"Measured on {n.rounds['questions']} development questions. The test questions were not used for any of these choices")
+    total, (one, five) = n.rounds["questions"], [round(r["first_right"] * n.rounds["questions"] / 100) for r in n.rounds["rounds"][-2:]]
+    source(s, f"Measured on {total} development questions, never on the test questions"
+           + (f". Round 3 and Final: {one} and {five} right, too close to call. “Five judges” was decided before we saw this" if five <= one else ""))
     return s
 
 
@@ -290,7 +292,7 @@ def the_mark(n):
                      f"{r['precision']:.0f}%" if r["marked_right"] + r["marked_wrong"] else "-"])
     s.table(0.9, 1.6, 11.55, rows, [3.3, 2.9, 2.75, 2.6], 20, highlight=[len(rows) - 1], row_h=0.8)
     text = sign_sentence(n.config["mark"])
-    banner(s, text, size=22 if len(text) < 95 else 18)
+    banner(s, text, size=22 if len(text) < 78 else 20 if len(text) < 95 else 18)
     return s
 
 

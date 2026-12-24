@@ -2,82 +2,963 @@
   "val": {
     "questions": 87,
     "judges_and_panels": {
+      "existing model, one answer": {
+        "first_right": 68.96551724137932,
+        "meaning_shown": 59.770114942528735,
+        "first_right_clear": 74.35897435897436,
+        "first_right_settled": 62.5,
+        "first_right_two_meanings": 66.66666666666667
+      },
       "no judges: the answer that most drafts lead to": {
-        "first_right": 77.01149425287356,
-        "meaning_shown": 81.03448275862068,
+        "first_right": 85.05747126436782,
+        "meaning_shown": 86.20689655172414,
         "first_right_clear": 79.48717948717949,
-        "first_right_settled": 75.0,
-        "first_right_two_meanings": 75.0
+        "first_right_settled": 87.5,
+        "first_right_two_meanings": 91.66666666666667
       },
       "qwen3_8": {
-        "first_right": 82.75862068965517,
-        "meaning_shown": 81.03448275862068,
-        "first_right_clear": 84.61538461538461,
-        "first_right_settled": 83.33333333333333,
-        "first_right_two_meanings": 79.16666666666667
+        "first_right": 90.80459770114942,
+        "meaning_shown": 86.20689655172414,
+        "first_right_clear": 87.17948717948718,
+        "first_right_settled": 91.66666666666667,
+        "first_right_two_meanings": 95.83333333333333
       },
       "ministral3_8": {
-        "first_right": 83.9080459770115,
-        "meaning_shown": 81.03448275862068,
+        "first_right": 88.50574712643679,
+        "meaning_shown": 86.20689655172414,
+        "first_right_clear": 82.05128205128206,
+        "first_right_settled": 91.66666666666667,
+        "first_right_two_meanings": 95.83333333333333
+      },
+      "gemma4_e4b": {
+        "first_right": 88.50574712643679,
+        "meaning_shown": 86.20689655172414,
+        "first_right_clear": 82.05128205128206,
+        "first_right_settled": 91.66666666666667,
+        "first_right_two_meanings": 95.83333333333333
+      },
+      "olmo3_7": {
+        "first_right": 85.05747126436782,
+        "meaning_shown": 86.20689655172414,
+        "first_right_clear": 79.48717948717949,
+        "first_right_settled": 83.33333333333333,
+        "first_right_two_meanings": 95.83333333333333
+      },
+      "phi4mini": {
+        "first_right": 70.11494252873563,
+        "meaning_shown": 86.20689655172414,
+        "first_right_clear": 69.23076923076923,
+        "first_right_settled": 58.333333333333336,
+        "first_right_two_meanings": 83.33333333333333
+      },
+      "qwen3_8+ministral3_8+gemma4_e4b": {
+        "first_right": 89.65517241379311,
+        "meaning_shown": 86.20689655172414,
         "first_right_clear": 84.61538461538461,
+        "first_right_settled": 91.66666666666667,
+        "first_right_two_meanings": 95.83333333333333
+      },
+      "qwen3_8+ministral3_8+olmo3_7": {
+        "first_right": 88.50574712643679,
+        "meaning_shown": 86.20689655172414,
+        "first_right_clear": 82.05128205128206,
+        "first_right_settled": 91.66666666666667,
+        "first_right_two_meanings": 95.83333333333333
+      },
+      "qwen3_8+ministral3_8+phi4mini": {
+        "first_right": 88.50574712643679,
+        "meaning_shown": 86.20689655172414,
+        "first_right_clear": 82.05128205128206,
+        "first_right_settled": 91.66666666666667,
+        "first_right_two_meanings": 95.83333333333333
+      },
+      "qwen3_8+gemma4_e4b+olmo3_7": {
+        "first_right": 89.65517241379311,
+        "meaning_shown": 86.20689655172414,
+        "first_right_clear": 84.61538461538461,
+        "first_right_settled": 91.66666666666667,
+        "first_right_two_meanings": 95.83333333333333
+      },
+      "qwen3_8+gemma4_e4b+phi4mini": {
+        "first_right": 89.65517241379311,
+        "meaning_shown": 86.20689655172414,
+        "first_right_clear": 84.61538461538461,
+        "first_right_settled": 91.66666666666667,
+        "first_right_two_meanings": 95.83333333333333
+      },
+      "qwen3_8+olmo3_7+phi4mini": {
+        "first_right": 87.35632183908046,
+        "meaning_shown": 86.20689655172414,
+        "first_right_clear": 82.05128205128206,
         "first_right_settled": 87.5,
-        "first_right_two_meanings": 79.16666666666667
+        "first_right_two_meanings": 95.83333333333333
+      },
+      "ministral3_8+gemma4_e4b+olmo3_7": {
+        "first_right": 88.50574712643679,
+        "meaning_shown": 86.20689655172414,
+        "first_right_clear": 82.05128205128206,
+        "first_right_settled": 91.66666666666667,
+        "first_right_two_meanings": 95.83333333333333
+      },
+      "ministral3_8+gemma4_e4b+phi4mini": {
+        "first_right": 88.50574712643679,
+        "meaning_shown": 86.20689655172414,
+        "first_right_clear": 82.05128205128206,
+        "first_right_settled": 91.66666666666667,
+        "first_right_two_meanings": 95.83333333333333
+      },
+      "ministral3_8+olmo3_7+phi4mini": {
+        "first_right": 87.35632183908046,
+        "meaning_shown": 86.20689655172414,
+        "first_right_clear": 82.05128205128206,
+        "first_right_settled": 87.5,
+        "first_right_two_meanings": 95.83333333333333
+      },
+      "gemma4_e4b+olmo3_7+phi4mini": {
+        "first_right": 87.35632183908046,
+        "meaning_shown": 86.20689655172414,
+        "first_right_clear": 82.05128205128206,
+        "first_right_settled": 87.5,
+        "first_right_two_meanings": 95.83333333333333
+      },
+      "qwen3_8+ministral3_8+gemma4_e4b+olmo3_7+phi4mini": {
+        "first_right": 88.50574712643679,
+        "meaning_shown": 86.20689655172414,
+        "first_right_clear": 82.05128205128206,
+        "first_right_settled": 91.66666666666667,
+        "first_right_two_meanings": 95.83333333333333
+      },
+      "the trained model alone, one answer": {
+        "first_right": 86.20689655172414,
+        "meaning_shown": 72.98850574712644,
+        "first_right_clear": 79.48717948717949,
+        "first_right_settled": 87.5,
+        "first_right_two_meanings": 95.83333333333333
+      },
+      "five judges, but the trained model's answer first unless 4 of 5 agree on another": {
+        "first_right": 89.65517241379311,
+        "meaning_shown": 86.20689655172414,
+        "first_right_clear": 84.61538461538461,
+        "first_right_settled": 91.66666666666667,
+        "first_right_two_meanings": 95.83333333333333
       }
     },
     "marks": {
       "judges split 3-2 or wider": {
-        "marked_right": 24,
-        "marked_wrong": 63,
-        "of": 24,
-        "clear_questions": 63,
-        "precision": 27.586206896551722,
-        "recall": 100.0,
-        "f1": 43.24324324324324
-      },
-      "any judge disagrees": {
-        "marked_right": 24,
-        "marked_wrong": 63,
-        "of": 24,
-        "clear_questions": 63,
-        "precision": 27.586206896551722,
-        "recall": 100.0,
-        "f1": 43.24324324324324
-      },
-      "1 of 5 judges accept a second answer": {
-        "marked_right": 8,
+        "marked_right": 5,
         "marked_wrong": 2,
         "of": 24,
         "clear_questions": 63,
-        "precision": 80.0,
-        "recall": 33.33333333333333,
-        "f1": 47.05882352941176
+        "precision": 71.42857142857143,
+        "recall": 20.833333333333336,
+        "f1": 32.25806451612903
+      },
+      "any judge disagrees": {
+        "marked_right": 14,
+        "marked_wrong": 16,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 46.666666666666664,
+        "recall": 58.333333333333336,
+        "f1": 51.85185185185186
+      },
+      "1 of 5 judges accept a second answer": {
+        "marked_right": 20,
+        "marked_wrong": 24,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 45.45454545454545,
+        "recall": 83.33333333333334,
+        "f1": 58.82352941176471
       },
       "2 of 5 judges accept a second answer": {
-        "marked_right": 0,
-        "marked_wrong": 0,
+        "marked_right": 11,
+        "marked_wrong": 7,
         "of": 24,
         "clear_questions": 63,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0
+        "precision": 61.111111111111114,
+        "recall": 45.83333333333333,
+        "f1": 52.38095238095239
       },
       "3 of 5 judges accept a second answer": {
-        "marked_right": 0,
-        "marked_wrong": 0,
+        "marked_right": 6,
+        "marked_wrong": 1,
         "of": 24,
         "clear_questions": 63,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0
+        "precision": 85.71428571428571,
+        "recall": 25.0,
+        "f1": 38.70967741935483
       },
       "4 of 5 judges accept a second answer": {
         "marked_right": 0,
+        "marked_wrong": 1,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "interim judge at least 0.3": {
+        "marked_right": 20,
+        "marked_wrong": 8,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 71.42857142857143,
+        "recall": 83.33333333333334,
+        "f1": 76.92307692307692
+      },
+      "interim judge at least 0.4": {
+        "marked_right": 19,
+        "marked_wrong": 4,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 82.6086956521739,
+        "recall": 79.16666666666666,
+        "f1": 80.85106382978724
+      },
+      "interim judge at least 0.5": {
+        "marked_right": 15,
+        "marked_wrong": 1,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 93.75,
+        "recall": 62.5,
+        "f1": 75.0
+      },
+      "interim judge at least 0.6": {
+        "marked_right": 11,
+        "marked_wrong": 1,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 91.66666666666666,
+        "recall": 45.83333333333333,
+        "f1": 61.11111111111111
+      },
+      "trained writer at least 0.3": {
+        "marked_right": 11,
+        "marked_wrong": 0,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 100.0,
+        "recall": 45.83333333333333,
+        "f1": 62.857142857142854
+      },
+      "trained writer at least 0.4": {
+        "marked_right": 7,
+        "marked_wrong": 0,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 100.0,
+        "recall": 29.166666666666668,
+        "f1": 45.16129032258064
+      },
+      "trained writer at least 0.5": {
+        "marked_right": 4,
+        "marked_wrong": 0,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 100.0,
+        "recall": 16.666666666666664,
+        "f1": 28.57142857142857
+      },
+      "trained writer at least 0.6": {
+        "marked_right": 0,
         "marked_wrong": 0,
         "of": 24,
         "clear_questions": 63,
         "precision": 0.0,
         "recall": 0.0,
         "f1": 0.0
+      },
+      "average of both at least 0.3": {
+        "marked_right": 18,
+        "marked_wrong": 1,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 94.73684210526315,
+        "recall": 75.0,
+        "f1": 83.72093023255815
+      },
+      "average of both at least 0.4": {
+        "marked_right": 12,
+        "marked_wrong": 0,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 100.0,
+        "recall": 50.0,
+        "f1": 66.66666666666666
+      },
+      "average of both at least 0.5": {
+        "marked_right": 8,
+        "marked_wrong": 0,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 100.0,
+        "recall": 33.33333333333333,
+        "f1": 50.0
+      },
+      "average of both at least 0.6": {
+        "marked_right": 5,
+        "marked_wrong": 0,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 100.0,
+        "recall": 20.833333333333336,
+        "f1": 34.48275862068966
+      },
+      "interim judge at least 0.3, or judges split 3-2 or wider": {
+        "marked_right": 22,
+        "marked_wrong": 9,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 70.96774193548387,
+        "recall": 91.66666666666666,
+        "f1": 80.0
+      },
+      "interim judge at least 0.3, or any judge disagrees": {
+        "marked_right": 23,
+        "marked_wrong": 21,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 52.27272727272727,
+        "recall": 95.83333333333334,
+        "f1": 67.64705882352942
+      },
+      "interim judge at least 0.3, or 1 of 5 judges accept a second answer": {
+        "marked_right": 23,
+        "marked_wrong": 29,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 44.230769230769226,
+        "recall": 95.83333333333334,
+        "f1": 60.526315789473685
+      },
+      "interim judge at least 0.3, or 2 of 5 judges accept a second answer": {
+        "marked_right": 23,
+        "marked_wrong": 14,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 62.16216216216216,
+        "recall": 95.83333333333334,
+        "f1": 75.40983606557377
+      },
+      "interim judge at least 0.3, or 3 of 5 judges accept a second answer": {
+        "marked_right": 22,
+        "marked_wrong": 9,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 70.96774193548387,
+        "recall": 91.66666666666666,
+        "f1": 80.0
+      },
+      "interim judge at least 0.3, or 4 of 5 judges accept a second answer": {
+        "marked_right": 20,
+        "marked_wrong": 9,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 68.96551724137932,
+        "recall": 83.33333333333334,
+        "f1": 75.47169811320755
+      },
+      "interim judge at least 0.4, or judges split 3-2 or wider": {
+        "marked_right": 22,
+        "marked_wrong": 6,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 78.57142857142857,
+        "recall": 91.66666666666666,
+        "f1": 84.61538461538461
+      },
+      "interim judge at least 0.4, or any judge disagrees": {
+        "marked_right": 23,
+        "marked_wrong": 19,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 54.761904761904766,
+        "recall": 95.83333333333334,
+        "f1": 69.6969696969697
+      },
+      "interim judge at least 0.4, or 1 of 5 judges accept a second answer": {
+        "marked_right": 23,
+        "marked_wrong": 27,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 46.0,
+        "recall": 95.83333333333334,
+        "f1": 62.16216216216216
+      },
+      "interim judge at least 0.4, or 2 of 5 judges accept a second answer": {
+        "marked_right": 23,
+        "marked_wrong": 11,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 67.64705882352942,
+        "recall": 95.83333333333334,
+        "f1": 79.3103448275862
+      },
+      "interim judge at least 0.4, or 3 of 5 judges accept a second answer": {
+        "marked_right": 21,
+        "marked_wrong": 5,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 80.76923076923077,
+        "recall": 87.5,
+        "f1": 84.00000000000001
+      },
+      "interim judge at least 0.4, or 4 of 5 judges accept a second answer": {
+        "marked_right": 19,
+        "marked_wrong": 5,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 79.16666666666666,
+        "recall": 79.16666666666666,
+        "f1": 79.16666666666666
+      },
+      "interim judge at least 0.5, or judges split 3-2 or wider": {
+        "marked_right": 18,
+        "marked_wrong": 3,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 85.71428571428571,
+        "recall": 75.0,
+        "f1": 80.0
+      },
+      "interim judge at least 0.5, or any judge disagrees": {
+        "marked_right": 21,
+        "marked_wrong": 17,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 55.26315789473685,
+        "recall": 87.5,
+        "f1": 67.74193548387096
+      },
+      "interim judge at least 0.5, or 1 of 5 judges accept a second answer": {
+        "marked_right": 23,
+        "marked_wrong": 25,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 47.91666666666667,
+        "recall": 95.83333333333334,
+        "f1": 63.88888888888889
+      },
+      "interim judge at least 0.5, or 2 of 5 judges accept a second answer": {
+        "marked_right": 20,
+        "marked_wrong": 8,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 71.42857142857143,
+        "recall": 83.33333333333334,
+        "f1": 76.92307692307692
+      },
+      "interim judge at least 0.5, or 3 of 5 judges accept a second answer": {
+        "marked_right": 17,
+        "marked_wrong": 2,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 89.47368421052632,
+        "recall": 70.83333333333334,
+        "f1": 79.06976744186046
+      },
+      "interim judge at least 0.5, or 4 of 5 judges accept a second answer": {
+        "marked_right": 15,
+        "marked_wrong": 2,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 88.23529411764706,
+        "recall": 62.5,
+        "f1": 73.17073170731709
+      },
+      "interim judge at least 0.6, or judges split 3-2 or wider": {
+        "marked_right": 15,
+        "marked_wrong": 3,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 83.33333333333334,
+        "recall": 62.5,
+        "f1": 71.42857142857143
+      },
+      "interim judge at least 0.6, or any judge disagrees": {
+        "marked_right": 19,
+        "marked_wrong": 17,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 52.77777777777778,
+        "recall": 79.16666666666666,
+        "f1": 63.33333333333333
+      },
+      "interim judge at least 0.6, or 1 of 5 judges accept a second answer": {
+        "marked_right": 21,
+        "marked_wrong": 25,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 45.65217391304348,
+        "recall": 87.5,
+        "f1": 60.0
+      },
+      "interim judge at least 0.6, or 2 of 5 judges accept a second answer": {
+        "marked_right": 17,
+        "marked_wrong": 8,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 68.0,
+        "recall": 70.83333333333334,
+        "f1": 69.38775510204083
+      },
+      "interim judge at least 0.6, or 3 of 5 judges accept a second answer": {
+        "marked_right": 13,
+        "marked_wrong": 2,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 86.66666666666667,
+        "recall": 54.166666666666664,
+        "f1": 66.66666666666667
+      },
+      "interim judge at least 0.6, or 4 of 5 judges accept a second answer": {
+        "marked_right": 11,
+        "marked_wrong": 2,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 84.61538461538461,
+        "recall": 45.83333333333333,
+        "f1": 59.45945945945945
+      },
+      "trained writer at least 0.3, or judges split 3-2 or wider": {
+        "marked_right": 15,
+        "marked_wrong": 2,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 88.23529411764706,
+        "recall": 62.5,
+        "f1": 73.17073170731709
+      },
+      "trained writer at least 0.3, or any judge disagrees": {
+        "marked_right": 20,
+        "marked_wrong": 16,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 55.55555555555556,
+        "recall": 83.33333333333334,
+        "f1": 66.66666666666667
+      },
+      "trained writer at least 0.3, or 1 of 5 judges accept a second answer": {
+        "marked_right": 21,
+        "marked_wrong": 24,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 46.666666666666664,
+        "recall": 87.5,
+        "f1": 60.8695652173913
+      },
+      "trained writer at least 0.3, or 2 of 5 judges accept a second answer": {
+        "marked_right": 18,
+        "marked_wrong": 7,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 72.0,
+        "recall": 75.0,
+        "f1": 73.46938775510205
+      },
+      "trained writer at least 0.3, or 3 of 5 judges accept a second answer": {
+        "marked_right": 13,
+        "marked_wrong": 1,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 92.85714285714286,
+        "recall": 54.166666666666664,
+        "f1": 68.42105263157893
+      },
+      "trained writer at least 0.3, or 4 of 5 judges accept a second answer": {
+        "marked_right": 11,
+        "marked_wrong": 1,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 91.66666666666666,
+        "recall": 45.83333333333333,
+        "f1": 61.11111111111111
+      },
+      "trained writer at least 0.4, or judges split 3-2 or wider": {
+        "marked_right": 12,
+        "marked_wrong": 2,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 85.71428571428571,
+        "recall": 50.0,
+        "f1": 63.1578947368421
+      },
+      "trained writer at least 0.4, or any judge disagrees": {
+        "marked_right": 18,
+        "marked_wrong": 16,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 52.94117647058824,
+        "recall": 75.0,
+        "f1": 62.068965517241395
+      },
+      "trained writer at least 0.4, or 1 of 5 judges accept a second answer": {
+        "marked_right": 20,
+        "marked_wrong": 24,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 45.45454545454545,
+        "recall": 83.33333333333334,
+        "f1": 58.82352941176471
+      },
+      "trained writer at least 0.4, or 2 of 5 judges accept a second answer": {
+        "marked_right": 15,
+        "marked_wrong": 7,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 68.18181818181817,
+        "recall": 62.5,
+        "f1": 65.21739130434783
+      },
+      "trained writer at least 0.4, or 3 of 5 judges accept a second answer": {
+        "marked_right": 10,
+        "marked_wrong": 1,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 90.9090909090909,
+        "recall": 41.66666666666667,
+        "f1": 57.14285714285715
+      },
+      "trained writer at least 0.4, or 4 of 5 judges accept a second answer": {
+        "marked_right": 7,
+        "marked_wrong": 1,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 87.5,
+        "recall": 29.166666666666668,
+        "f1": 43.75000000000001
+      },
+      "trained writer at least 0.5, or judges split 3-2 or wider": {
+        "marked_right": 9,
+        "marked_wrong": 2,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 81.81818181818183,
+        "recall": 37.5,
+        "f1": 51.42857142857142
+      },
+      "trained writer at least 0.5, or any judge disagrees": {
+        "marked_right": 15,
+        "marked_wrong": 16,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 48.38709677419355,
+        "recall": 62.5,
+        "f1": 54.54545454545454
+      },
+      "trained writer at least 0.5, or 1 of 5 judges accept a second answer": {
+        "marked_right": 20,
+        "marked_wrong": 24,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 45.45454545454545,
+        "recall": 83.33333333333334,
+        "f1": 58.82352941176471
+      },
+      "trained writer at least 0.5, or 2 of 5 judges accept a second answer": {
+        "marked_right": 12,
+        "marked_wrong": 7,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 63.1578947368421,
+        "recall": 50.0,
+        "f1": 55.81395348837209
+      },
+      "trained writer at least 0.5, or 3 of 5 judges accept a second answer": {
+        "marked_right": 7,
+        "marked_wrong": 1,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 87.5,
+        "recall": 29.166666666666668,
+        "f1": 43.75000000000001
+      },
+      "trained writer at least 0.5, or 4 of 5 judges accept a second answer": {
+        "marked_right": 4,
+        "marked_wrong": 1,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 80.0,
+        "recall": 16.666666666666664,
+        "f1": 27.586206896551722
+      },
+      "trained writer at least 0.6, or judges split 3-2 or wider": {
+        "marked_right": 5,
+        "marked_wrong": 2,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 71.42857142857143,
+        "recall": 20.833333333333336,
+        "f1": 32.25806451612903
+      },
+      "trained writer at least 0.6, or any judge disagrees": {
+        "marked_right": 14,
+        "marked_wrong": 16,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 46.666666666666664,
+        "recall": 58.333333333333336,
+        "f1": 51.85185185185186
+      },
+      "trained writer at least 0.6, or 1 of 5 judges accept a second answer": {
+        "marked_right": 20,
+        "marked_wrong": 24,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 45.45454545454545,
+        "recall": 83.33333333333334,
+        "f1": 58.82352941176471
+      },
+      "trained writer at least 0.6, or 2 of 5 judges accept a second answer": {
+        "marked_right": 11,
+        "marked_wrong": 7,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 61.111111111111114,
+        "recall": 45.83333333333333,
+        "f1": 52.38095238095239
+      },
+      "trained writer at least 0.6, or 3 of 5 judges accept a second answer": {
+        "marked_right": 6,
+        "marked_wrong": 1,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 85.71428571428571,
+        "recall": 25.0,
+        "f1": 38.70967741935483
+      },
+      "trained writer at least 0.6, or 4 of 5 judges accept a second answer": {
+        "marked_right": 0,
+        "marked_wrong": 1,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "average of both at least 0.3, or judges split 3-2 or wider": {
+        "marked_right": 21,
+        "marked_wrong": 3,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 87.5,
+        "recall": 87.5,
+        "f1": 87.5
+      },
+      "average of both at least 0.3, or any judge disagrees": {
+        "marked_right": 23,
+        "marked_wrong": 17,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 57.49999999999999,
+        "recall": 95.83333333333334,
+        "f1": 71.875
+      },
+      "average of both at least 0.3, or 1 of 5 judges accept a second answer": {
+        "marked_right": 23,
+        "marked_wrong": 25,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 47.91666666666667,
+        "recall": 95.83333333333334,
+        "f1": 63.88888888888889
+      },
+      "average of both at least 0.3, or 2 of 5 judges accept a second answer": {
+        "marked_right": 22,
+        "marked_wrong": 8,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 73.33333333333333,
+        "recall": 91.66666666666666,
+        "f1": 81.48148148148148
+      },
+      "average of both at least 0.3, or 3 of 5 judges accept a second answer": {
+        "marked_right": 20,
+        "marked_wrong": 2,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 90.9090909090909,
+        "recall": 83.33333333333334,
+        "f1": 86.95652173913044
+      },
+      "average of both at least 0.3, or 4 of 5 judges accept a second answer": {
+        "marked_right": 18,
+        "marked_wrong": 2,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 90.0,
+        "recall": 75.0,
+        "f1": 81.81818181818183
+      },
+      "average of both at least 0.4, or judges split 3-2 or wider": {
+        "marked_right": 16,
+        "marked_wrong": 2,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 88.88888888888889,
+        "recall": 66.66666666666666,
+        "f1": 76.1904761904762
+      },
+      "average of both at least 0.4, or any judge disagrees": {
+        "marked_right": 20,
+        "marked_wrong": 16,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 55.55555555555556,
+        "recall": 83.33333333333334,
+        "f1": 66.66666666666667
+      },
+      "average of both at least 0.4, or 1 of 5 judges accept a second answer": {
+        "marked_right": 22,
+        "marked_wrong": 24,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 47.82608695652174,
+        "recall": 91.66666666666666,
+        "f1": 62.857142857142854
+      },
+      "average of both at least 0.4, or 2 of 5 judges accept a second answer": {
+        "marked_right": 19,
+        "marked_wrong": 7,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 73.07692307692307,
+        "recall": 79.16666666666666,
+        "f1": 76.0
+      },
+      "average of both at least 0.4, or 3 of 5 judges accept a second answer": {
+        "marked_right": 14,
+        "marked_wrong": 1,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 93.33333333333333,
+        "recall": 58.333333333333336,
+        "f1": 71.79487179487181
+      },
+      "average of both at least 0.4, or 4 of 5 judges accept a second answer": {
+        "marked_right": 12,
+        "marked_wrong": 1,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 92.3076923076923,
+        "recall": 50.0,
+        "f1": 64.86486486486487
+      },
+      "average of both at least 0.5, or judges split 3-2 or wider": {
+        "marked_right": 12,
+        "marked_wrong": 2,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 85.71428571428571,
+        "recall": 50.0,
+        "f1": 63.1578947368421
+      },
+      "average of both at least 0.5, or any judge disagrees": {
+        "marked_right": 18,
+        "marked_wrong": 16,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 52.94117647058824,
+        "recall": 75.0,
+        "f1": 62.068965517241395
+      },
+      "average of both at least 0.5, or 1 of 5 judges accept a second answer": {
+        "marked_right": 20,
+        "marked_wrong": 24,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 45.45454545454545,
+        "recall": 83.33333333333334,
+        "f1": 58.82352941176471
+      },
+      "average of both at least 0.5, or 2 of 5 judges accept a second answer": {
+        "marked_right": 15,
+        "marked_wrong": 7,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 68.18181818181817,
+        "recall": 62.5,
+        "f1": 65.21739130434783
+      },
+      "average of both at least 0.5, or 3 of 5 judges accept a second answer": {
+        "marked_right": 10,
+        "marked_wrong": 1,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 90.9090909090909,
+        "recall": 41.66666666666667,
+        "f1": 57.14285714285715
+      },
+      "average of both at least 0.5, or 4 of 5 judges accept a second answer": {
+        "marked_right": 8,
+        "marked_wrong": 1,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 88.88888888888889,
+        "recall": 33.33333333333333,
+        "f1": 48.484848484848484
+      },
+      "average of both at least 0.6, or judges split 3-2 or wider": {
+        "marked_right": 10,
+        "marked_wrong": 2,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 83.33333333333334,
+        "recall": 41.66666666666667,
+        "f1": 55.55555555555556
+      },
+      "average of both at least 0.6, or any judge disagrees": {
+        "marked_right": 16,
+        "marked_wrong": 16,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 50.0,
+        "recall": 66.66666666666666,
+        "f1": 57.14285714285715
+      },
+      "average of both at least 0.6, or 1 of 5 judges accept a second answer": {
+        "marked_right": 20,
+        "marked_wrong": 24,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 45.45454545454545,
+        "recall": 83.33333333333334,
+        "f1": 58.82352941176471
+      },
+      "average of both at least 0.6, or 2 of 5 judges accept a second answer": {
+        "marked_right": 13,
+        "marked_wrong": 7,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 65.0,
+        "recall": 54.166666666666664,
+        "f1": 59.09090909090908
+      },
+      "average of both at least 0.6, or 3 of 5 judges accept a second answer": {
+        "marked_right": 8,
+        "marked_wrong": 1,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 88.88888888888889,
+        "recall": 33.33333333333333,
+        "f1": 48.484848484848484
+      },
+      "average of both at least 0.6, or 4 of 5 judges accept a second answer": {
+        "marked_right": 5,
+        "marked_wrong": 1,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 83.33333333333334,
+        "recall": 20.833333333333336,
+        "f1": 33.333333333333336
+      }
+    },
+    "chosen_mark": {
+      "name": "average of both at least 0.3",
+      "rule": {
+        "average_of_both_at_least": 0.3
       }
     }
   }
