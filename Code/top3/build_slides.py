@@ -27,12 +27,17 @@ FIG = common.ROOT / "Visuals" / "result_figures"
 THEME = common.ROOT / "Slides" / "Proposal" / "Information Sufficiency in Unfamiliar Databases.pptx"
 GREEN, ORANGE, RED, GREY, BLUE = "047857", "B45309", "B91C1C", "64748B", "2563EB"
 OLD, OLD3, NEW = "existing: one answer", "existing: three answers", "new system"
-SIGN = {   # where the mark comes from, by the rule in config.json
-    ("judges_who_chose_another",): "The mark appears when the five judges are split",
-    ("interim_judge_at_least",): "The mark comes from the model we trained for the interim, with a lower limit",
-    ("trained_writer_at_least",): "The mark comes from the writer we trained: it first decides, one meaning or two",
-    ("average_of_both_at_least",): "The mark comes from two models we trained: the interim judge and the new writer",
-    ("interim_judge_at_least", "judges_who_chose_another"): "The mark comes from our interim model, or from a split between the judges"}
+
+
+def sign_sentence(rule):
+    """When a question gets the mark, in words, from the rule in config.json."""
+    say = {"judges_who_chose_another": lambda k: "the five judges are split" if k == 2 else "one of the judges chooses another answer",
+           "judges_who_accept_a_second_answer": lambda k: ("at least one judge finds" if k == 1 else f"at least {k} judges find")
+           + " a second answer reasonable too",
+           "interim_judge_at_least": lambda _: "our interim model finds two meanings",
+           "trained_writer_at_least": lambda _: "the writer we trained finds two meanings",
+           "average_of_both_at_least": lambda _: "our interim model and our new writer together find two meanings"}
+    return "The mark appears when " + ", or when ".join(say[sign](k) for sign, k in rule.items())
 
 
 def read(name, default=None):
@@ -280,7 +285,8 @@ def the_mark(n):
         rows.append([label, f"{r['marked_right']} of {r['of']}", f"{r['marked_wrong']} of {r['clear_questions']}",
                      f"{r['precision']:.0f}%" if r["marked_right"] + r["marked_wrong"] else "-"])
     s.table(0.9, 1.6, 11.55, rows, [3.3, 2.9, 2.75, 2.6], 20, highlight=[len(rows) - 1], row_h=0.8)
-    banner(s, SIGN[tuple(sorted(n.config["mark"]))])
+    text = sign_sentence(n.config["mark"])
+    banner(s, text, size=22 if len(text) < 95 else 18)
     return s
 
 
