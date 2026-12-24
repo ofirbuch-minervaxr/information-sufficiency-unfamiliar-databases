@@ -10,6 +10,7 @@ sys.path.insert(0, str(HERE.parent / "evaluation"))
 import common  # noqa: E402  (switches off code from the Hugging Face Hub before transformers is imported)
 
 MEMORY_GB = float(os.environ.get("TOP3_BATCH_GB", 3.5))   # card memory for one batch of texts; lower it on a busy card
+CARD_GB = float(os.environ.get("TOP3_CARD_GB", 0))        # never take more of the card than this (0: no limit), when others use it too
 MAX_TOKENS = 26_000                                       # and never more prompt and answer tokens than this at once
 COPIES = common.ROOT / "runs" / "models_4bit"             # 4-bit copies of models that come in full precision
 
@@ -40,6 +41,8 @@ class LLM:
         import torch
         from transformers import (AutoConfig, AutoModelForCausalLM, AutoModelForImageTextToText, AutoTokenizer,
                                   BitsAndBytesConfig)
+        if CARD_GB:
+            torch.cuda.set_per_process_memory_fraction(min(1.0, CARD_GB * 2**30 / torch.cuda.get_device_properties(0).total_memory))
         self.name = name
         self.model_id, self.revision = common.model_ref(name)
         self.tok = AutoTokenizer.from_pretrained(self.model_id, revision=self.revision)
@@ -104,7 +107,8 @@ class LLM:
             how = {"do_sample": True, "temperature": temperature, "top_p": 0.95, "top_k": None}
         else:
             how = {"do_sample": False, "temperature": None, "top_p": None, "top_k": None}
-        for k, group in enumerate(reversed(groups)):   # the longest first: a full card shows up at once
+
+        def answer(group):
             width = max(len(prompts[i]) for i in group)
             pad = self.tok.pad_token_id
             ids = torch.tensor([[pad] * (width - len(prompts[i])) + prompts[i] for i in group]).cuda()
@@ -112,13 +116,31 @@ class LLM:
             with torch.no_grad():
                 gen = self.model.generate(input_ids=ids, attention_mask=mask, max_new_tokens=max_new,
                                           num_return_sequences=samples, repetition_penalty=1.0, pad_token_id=pad, **how)
-            replies = [start + r for r in self.tok.batch_decode(gen[:, width:], skip_special_tokens=True)]
+            return [start + r for r in self.tok.batch_decode(gen[:, width:], skip_special_tokens=True)]
+
+        todo, k = groups[::-1], 0      # the longest first: a full card shows up at once
+        while todo:
+            group = todo.pop(0)
+            try:
+                replies = answer(group)
+            except torch.cuda.OutOfMemoryError:
+                if len(group) == 1:
+                    raise
+                replies = None
+            torch.cuda.empty_cache()
+            if replies is None:        # the card is full: the same texts in two halves
+                gc.collect()
+                torch.cuda.empty_cache()
+                half = (len(group) + 1) // 2
+                todo[:0] = [group[half:], group[:half]]
+                if log:
+                    log(f"    {self.name}: the card is full, {len(group)} texts in two halves")
+                continue
             for j, i in enumerate(group):
                 out[i] = replies[j] if samples == 1 else replies[j * samples:(j + 1) * samples]
-            del gen, ids, mask
-            torch.cuda.empty_cache()
-            if log and (k % 10 == 0 or k + 1 == len(groups)):
-                log(f"    {self.name}: {k + 1}/{len(groups)} batches")
+            k += 1
+            if log and (k % 10 == 1 or not todo):
+                log(f"    {self.name}: {k}/{k + len(todo)} batches")
         return out
 
     def first_word(self, texts, words, batch_size=8):

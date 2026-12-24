@@ -408,3 +408,29 @@ def test_the_labelled_questions_are_asked_once():
     test, audit = ({i["id"] for i in core.load_items(name)} for name in ("test", "audit"))
     labelled = set(common.read_json(common.ROOT / "Data" / "audit" / "audit60_map.json").values())
     assert not test & audit and len(audit) == 28 and len(labelled & test) == 14
+
+
+def test_a_batch_that_does_not_fit_on_the_card_is_split(monkeypatch):
+    torch = pytest.importorskip("torch")
+    import llm
+    monkeypatch.setattr(torch.Tensor, "cuda", lambda self: self)
+    monkeypatch.setattr(torch.cuda, "empty_cache", lambda: None)
+    sizes = []
+
+    class Model:
+        def generate(self, input_ids, **how):
+            sizes.append(len(input_ids))
+            if len(input_ids) > 2:
+                raise torch.cuda.OutOfMemoryError("full")
+            return torch.cat([input_ids, input_ids[:, -1:] + 100], dim=1)      # the "reply" is the last token plus 100
+
+    class Tok:
+        pad_token_id = 0
+
+        def batch_decode(self, rows, skip_special_tokens):
+            return [str(int(r[0])) for r in rows]
+    m = llm.LLM.__new__(llm.LLM)
+    m.name, m.model, m.tok, m.max_tokens, m.prompt = "fake", Model(), Tok(), 10_000, lambda text: [7] * len(text) + [int(text)]
+    said = []
+    assert m.generate([str(n) for n in range(1, 8)], max_new=3, log=said.append) == [str(n + 100) for n in range(1, 8)]
+    assert max(sizes) == 7 and any("two halves" in s for s in said) and "4/4 batches" in said[-1]
