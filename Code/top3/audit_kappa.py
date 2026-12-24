@@ -1,10 +1,10 @@
 """Does the system's mark agree with a person? Uses the 60 questions that a member of the team labelled for the interim.
 
-Usage (from the repository root), after `run.py --set audit`:
+Usage (from the repository root), after `run.py --set test` and `run.py --set audit`:
   python Code/top3/audit_kappa.py --rater gilad
 The person decided alone, before this system existed, whether each question can be answered, has more than one meaning, or
-cannot be answered. Here only the 42 questions whose answer is in the database count, and of those only the ones that the
-person also found answerable. Writes Results/top3/audit/agreement.json: totals only, so that the other members of the
+cannot be answered. Here only the 42 questions whose answer is in the database count (14 of them are test questions, so their
+marks come from the test run), and of those only the ones that the person also found answerable. Writes Results/top3/audit/agreement.json: totals only, so that the other members of the
 team can still label the same questions without knowing the answers.
 """
 import argparse
@@ -27,7 +27,9 @@ def main():
     names = common.read_json(AUDIT / "audit60_map.json")
     with open(AUDIT / f"answers_{args.rater}_audit60.csv", newline="", encoding="utf-8-sig") as f:
         person = {names[r["jid"]]: r["label"] for r in csv.DictReader(f)}
-    marks = {r["id"]: r["two_meanings"] for r in common.load_jsonl(core.RESULTS / "audit" / "decisions.jsonl")}
+    marks = {r["id"]: r["two_meanings"] for name in ("test", "audit") for r in common.load_jsonl(core.RESULTS / name / "decisions.jsonl")
+             if r["id"] in names.values()}
+    assert len(marks) == 42, "the test set and the audit set have to run first"
     asked = [q for q in marks if person.get(q) in ("ANSWERABLE", "AMBIGUOUS")]
     a, b = [marks[q] for q in asked], [person[q] == "AMBIGUOUS" for q in asked]
     out = {"decision": "does the question have more than one meaning", "rater": args.rater, "questions": len(asked),

@@ -6,7 +6,7 @@ question can mean more than one thing.
 
 | Step | What happens | File |
 |---|---|---|
-| 1. write | the existing model writes one query; the same model after our training writes two, one for each possible meaning | `run.py` |
+| 1. write | the existing model writes one query; the same model after our training is asked twice, and the second time it has to give two meanings | `run.py` |
 | 2. run | every query runs on the database; the ones that fail are thrown out | `core.py` |
 | 3. merge | queries that return the same rows become one answer, described in one plain sentence | `core.py` |
 | 4. vote | five judges, each a model of another maker, pick the best answer, alone, in shuffled order, not knowing who wrote it | `run.py` |
@@ -28,7 +28,8 @@ python Code/top3/demo.py serve                   # the same in a browser, on thi
 ```
 
 Everything a model wrote is stored in `Results/top3/<set>/`, so the numbers can be recalculated without running a model.
-`run.py` skips steps whose file is already there; delete a file to run its step again. The trained models are not in the
+`run.py` skips steps whose file is already there, and stops when the prompts, the models or the settings have changed since that
+file was made; delete a file to run its step again. The trained models are not in the
 repository (`runs/`); the two commands under "Training" make them again.
 
 ## Results
@@ -51,14 +52,14 @@ Both learn from the 18 training databases only. A model that was trained on a qu
 
 | File | What it does |
 |---|---|
-| `config.json` | which model writes, which five judge, when a question is marked |
+| `config.json` | which model writes, which five judge, whose answer comes first, when a question is marked |
 | `prompts/` | the exact prompts |
 | `failures.py` | why the existing model fails, by type |
 | `choose.py` | the choices made on the development questions; `Results/top3/DEVELOPMENT.md` tells the story |
 | `figures.py`, `build_slides.py`, `report.py` | the charts, the slides and the tables in the READMEs, from the stored results |
-| `label_page.py` | the page on which two people judge 50 questions, and kappa |
+| `label_page.py` | the page on which two people judge 50 questions, and how far they agree (kappa) |
 | `audit_kappa.py` | kappa between the system and a person's earlier labels |
-| `real_questions.py` | the 158 real questions of BIRD `student_club` |
+| `real_questions.py` | 153 real questions of BIRD `student_club` |
 | `Data/top3/second_meaning_notes.json` | notes for the control set `test_second`: the note points to the other meaning, so habit does not help |
 
 Models and exact versions: `Code/configs/models.json`. Tests: `python -m pytest Code/tests/test_top3.py`.

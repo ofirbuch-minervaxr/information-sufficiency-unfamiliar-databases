@@ -3,14 +3,15 @@
 Everything here was measured on development questions only: `val` (87 questions, 3 databases) and `train120` (120 questions
 from the 18 training databases). Right = the strict rule of `evaluate.py`. The sets are small, so a difference of 5 points or
 less says little. The numbers come from `rounds/<round>/development.json` and `development.json`, written by `choose.py`.
-All of them use the check as it is now; what was corrected in it, and when, is told under "The check of our own check".
+All of them use the check as it is now; what was corrected in it, and when, is told under "The check of our own check" and
+"The second check".
 
 ## Round 1 (24 December, morning)
 
 - Writers: the existing model (Qwen2.5-Coder-7B) with one answer, the same model asked for up to three meanings, and our
   trained small writer (Qwen2.5-1.5B). Adding Phi-4-mini as a writer changed nothing, so it is not one.
-- One judge (Qwen3-8B) voted on both sets. On `val` its first choice was right on 74.7% of the questions, against 67.8% for the
-  existing model; on `train120` it was right on 73.3%, against 78.3%. So on `train120` the system was **worse**.
+- One judge (Qwen3-8B) voted on both sets. On `val` its first choice was right on 75.9% of the questions, against 69.0% for the
+  existing model; on `train120` it was right on 74.2%, against 79.2%. So on `train120` the system was **worse**.
 - Reading the mistakes showed three causes:
   1. The judge overlooked the note that settles the meaning ("Revenue includes every invoice we send, whether or not it has
      been paid"), which sits in the middle of a long description.
@@ -23,7 +24,7 @@ All of them use the check as it is now; what was corrected in it, and when, is t
 - The notes of the database are repeated beside the question, for the judges and for the "up to three meanings" prompt.
 - The describing model no longer sees sample rows and is told not to state values.
 - The judge is told that notes win, that names are better than ids, and that a small database proves nothing.
-- On `val` the same judge is now right on 82.8%, and a second one (Ministral 3 8B) on 82.8% as well.
+- On `val` the same judge is now right on 83.9%, and a second one (Ministral 3 8B) on 83.9% as well.
 - Repeating the notes for the existing model's one answer changes little overall (67.8% before, 69.0% after: better on settled
   questions, worse on clear ones), so the comparison with the existing model is not decided by that trick.
 
@@ -57,7 +58,8 @@ way for a right answer, a label or the name of a writer to reach a model. It fou
 3. **Votes that cannot be read** counted as a disagreement between the judges. Now they say nothing.
 4. Comparing two long results with many equal rows could take minutes. It now takes a fraction of a second, with the same verdicts.
 
-The existing model went from 69.0% to 67.8% on `val`, the system of round 2 from 83.9% to 82.8%.
+With these corrections the existing model went from 69.0% to 67.8% on `val`, the system of round 2 from 83.9% to 82.8%. (The second
+check, below, brought both back by one question.)
 
 The session also asked a good question. In our data the note that settles a question points to the **first** of its two
 meanings, so a model could be right by habit, without reading the note. We test that: 72 test questions and 24 `val` questions
@@ -82,25 +84,61 @@ Two more decisions, written before any model saw such a question:
 
 ## Round 3: what came out
 
-- **Training helps a lot.** The big model gives the right first answer on 67.8% of `val` before our training (59 of 87) and on 86.2%
+- **Training helps a lot.** The big model gives the right first answer on 69.0% of `val` before our training (60 of 87) and on 86.2%
   after it (75 of 87).
 - **How long (rule 7).** After one pass it is right on 74 questions, after two passes on 75. The version after two passes stays.
 - **Habit (rule 5).** With a note for the other meaning the big writer falls from 21 to 18 right answers of 24 (88% to 75%). That is
   within the limit, so it stays; still, in 5 of the 24 it gave the first meaning against the note. The small writer falls from 14 to
   7 (58% to 29%): it has learned the habit. No set of writers that rule 1 would choose needs it, so we left it out of the system
   instead of training it again.
-- **Writers (rule 1).** The best set shows the user's meaning on 83.3%. Within 2 points of it, the set with the fewest answers is
-  the existing model's one answer plus the big trained model asked for two meanings: 82.2%, with 1.8 answers per question, and both
+- **Writers (rule 1).** The best set shows the user's meaning on 84.5%. Within 2 points of it, the set with the fewest answers is
+  the existing model's one answer plus the big trained model asked for two meanings: 83.3%, with 1.8 answers per question, and both
   meanings on 58% of the questions that have two (all sets: `development_writers.json`).
 
 Three decisions before any judge voted on these answers (13:56 to 14:00):
 
 - **A step away from rule 1.** The trained model is right more often with its one answer (86.2%) than with the first of its two
-  meanings (81.6%). So its one answer joins the writers too. That is the set with the highest share of all (83.3%), and it shows
+  meanings (81.6%). So its one answer joins the writers too. That is the set with the highest share of all (84.5%), and it shows
   1.86 answers per question instead of 1.83. Rule 1 had preferred the other set only because of these 0.03 answers.
 - **Whose query stands for an answer.** When two writers' queries give the same rows, they become one answer, and one of the
   queries stands for it. Until now that was the existing model's; now it is the trained model's, which is right more often. So a
-  right answer is among the candidates on 79 of the 87 questions instead of 77.
+  right answer is among the candidates on 79 of the 87 questions instead of 78.
 8. **Who comes first.** If the five votes put a right answer first on fewer `val` questions than the trained model does alone (75 of
-   87), then the one answer of the trained model comes first, unless at least four of the five judges choose another one. Four of
-   five is the same clear majority that we use for the mark.
+   87), then the one answer of the trained model comes first, unless at least four of the five judges choose the same other answer.
+   Four of five is the same clear majority that we use for the mark.
+
+## The second check (24 December, 14:16, before any judge voted in round 3 and before any test question was run)
+
+Another AI session that had taken no part in the work searched once more: the scoring, the fairness of the comparison, leaks, the
+votes, the kappa, and what can go wrong in a long run. It found no leak, and no error that makes the new system look much
+better than it is. We corrected everything it found:
+
+1. **The existing model's best prompt was missing.** Asked for up to three meanings, the existing model is right first on 64 of the
+   87 questions; with the prompts that we compared, on 60 and 61. Now a rule decides: of all the ways to ask the existing model for
+   several answers, the main comparison uses the one that shows the user's meaning most often on `val` (`choose.py --existing`).
+   All the others stay in the full table.
+2. **The prompts with repeated notes** did not say what the notes are for, while our writers were told. Now they say it, and they
+   were measured again.
+3. **A row that is listed twice** made an answer wrong (the same names, one of them two times). It is no mistake any more; the
+   check that belongs to the BIRD questions does not count repeated rows either. The existing model gained one question by it (60
+   right first answers instead of 59, and one more with its other prompts too), and so did our small model. The big trained model
+   stays at 75.
+4. **Rounding.** SQLite rounds 0.625 to 0.63, our check rounded it to 0.62. Now both round in the same way.
+5. **Names in the copies.** A new building was called "Cedar Court 2", so a query with `LIKE '%Cedar Court%'` found too much there.
+   New names no longer contain an old one.
+6. **"None of the answers is right"** is a clear vote. It was counted as unreadable; now it is counted by itself.
+7. **Kappa.** The usual formula (Fleiss) takes "answer 2" of one question and "answer 2" of the next for the same category, so its
+   value depended on the order in which we store the answers. We report the kappa whose chance level is a blind choice among the
+   answers of each question, and the usual one beside it.
+8. **Long replies.** 2 of 77 votes of one judge were cut before the last line. The judges may now write 512 tokens instead of 320.
+9. **A restart could mix old and new files.** Now every stored step remembers what it was made from, and the run stops when that has
+   changed.
+10. **Five of the 158 real questions** have no single right answer (four ties, one empty value). They are left out; 153 stay.
+11. **14 of the 42 questions that a person had labelled** are test questions too. They are answered once, in the test run.
+
+With the corrected check the existing model is right first on 69.0% of `val` (before: 67.8%), round 1 on 75.9% (74.7%), round 2 on
+83.9% (82.8%), and the trained model on 86.2% (86.2%).
+
+One more number for the reader, decided at the same time: a **softer check**, in which one right column is enough when the right
+query has several (the room without its hotel). It shows whether the training only taught the model which columns to show. On
+`val` it gives the existing model 72.4% and the trained one 90.8%, so the gain is not only that.

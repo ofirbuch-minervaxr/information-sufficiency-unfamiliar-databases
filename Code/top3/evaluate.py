@@ -6,7 +6,9 @@ Writes Results/top3/<set>/metrics.json and per_question.jsonl, and prints the ta
 
 When is a query right? It must return the same rows as the right query, on the real database and on larger reshuffled
 copies of it (at least 8 of 10), so that a lucky hit does not count. A copy says nothing when the right query has a tie
-there, or gives no rows, zero or NULL: another copy is taken. "Simple" numbers use the real database only.
+there, or gives no rows, zero or NULL: another copy is taken. Extra columns are allowed, and a row that is listed twice is no
+mistake. "Simple" numbers use the real database only. "Soft" numbers are strict, but when the right query has several
+columns (the hotel and the room), an answer with only one of them counts too.
 """
 import argparse
 import random
@@ -43,12 +45,26 @@ class Checker:
             self.seen[key] = (strict, simple)
         return self.seen[key]
 
+    def soft_hits(self, item, sql):
+        """The strict rule, but one column of the right query is enough."""
+        found = set(self.hits(item, sql)[0])
+        for k, g in enumerate(item["gold"]):
+            width = len(self.dbs.run(item, g["sql"])[0][0]) if sql and k not in found else 0
+            names = ", ".join(f"c{c}" for c in range(width))
+            for c in range(width) if width > 1 else ():
+                one = f"WITH g({names}) AS ({g['sql'].strip().rstrip(';')}) SELECT c{c} FROM g"
+                if self.hits({**item, "id": f"{item['id']}#{k}.{c}", "gold": [{"sql": one}]}, sql)[0]:
+                    found.add(k)
+                    break
+        return found
 
-def score(items, shown, checker, simple=False):
+
+def score(items, shown, checker, rule="strict"):
     """Per question: was the first answer right, how much of what the user may have meant is among the answers."""
-    out = {}
+    out, right = {}, {"strict": lambda i, q: checker.hits(i, q)[0], "simple": lambda i, q: checker.hits(i, q)[1],
+                      "soft": checker.soft_hits}[rule]
     for i in items:
-        hits = [checker.hits(i, sql)[1 if simple else 0] for sql in shown[i["id"]]]
+        hits = [right(i, sql) for sql in shown[i["id"]]]
         found = set().union(*hits) if hits else set()
         out[i["id"]] = {"first": bool(hits and hits[0]), "found": len(found) / len(i["gold"]),
                         "all": len(found) == len(i["gold"]), "answers": len(hits)}
@@ -139,6 +155,13 @@ def shown_without_judges(folder, items, dbs, writers):
     return out
 
 
+def shown_by(entry, folder, items, dbs):
+    """What the user would see with one entry of "compare" in the config."""
+    if entry.get("count_equal_answers"):
+        return shown_without_judges(folder, items, dbs, [entry])
+    return shown_by_model(folder, entry["model"], entry["prompt"], entry.get("limit", 3))
+
+
 def flags_of_interim(split, items):
     """What the interim judge (T1, seed 1) said about the same questions; read from its stored predictions."""
     path = common.ROOT / f"Results/predictions/t1-seed1.{split}.jsonl"
@@ -173,8 +196,7 @@ def main():
     shown = {"existing: one answer": shown_by_model(folder, base, "one_answer", 1)}
     for c in cfg.get("compare", []):
         if (folder / f"drafts.{c['model']}.{c['prompt']}.jsonl").exists():
-            shown[c["name"]] = (shown_without_judges(folder, items, checker.dbs, [c]) if c.get("count_equal_answers") else
-                                shown_by_model(folder, c["model"], c["prompt"], c.get("limit", 3)))
+            shown[c["name"]] = shown_by(c, folder, items, checker.dbs)
     shown["new system"] = shown_by_system(folder)
     writers = run.for_set(cfg, args.set)["drafts"]
     for k in range(2, len(writers) + 1):      # what each part adds: one writer more at a time, before the judges
@@ -184,18 +206,19 @@ def main():
     decisions = {r["id"]: r for r in common.load_jsonl(folder / "decisions.jsonl")}
 
     result = {"set": args.set, "questions": len(items), "right_means": __doc__.split("When is a query right? ")[1].strip()}
-    for rule in ("strict", "simple"):
-        scores = {name: score(items, s, checker, simple=rule == "simple") for name, s in shown.items()}
+    result["several_answers"] = several = cfg.get("several_answers", "existing: three answers")
+    for rule in ("strict", "simple", "soft"):
+        scores = {name: score(items, s, checker, rule) for name, s in shown.items()}
         result[rule] = {name: summary(items, s) for name, s in scores.items()}
         pool = {i: [a["sql"] for a in answers[i]["answers"]] for i in answers}
-        result[rule]["all candidates (upper limit)"] = summary(items, score(items, pool, checker, rule == "simple"))
+        result[rule]["all candidates (upper limit)"] = summary(items, score(items, pool, checker, rule))
         old, new = scores["existing: one answer"], scores["new system"]
-        three = next((scores[n] for n in scores if n.endswith("three answers")), None)
+        three = scores.get(several)
         result[rule]["differences"] = {
             "first answer, new minus existing": {**changes(items, old, new), "interval_95": bootstrap(items, old, new, "first")},
             "meaning shown, new minus existing one answer": bootstrap(items, old, new, "found"),
-            **({"first answer, new minus first of three": bootstrap(items, three, new, "first"),
-                "meaning shown, new minus existing three answers": bootstrap(items, three, new, "found")} if three else {}),
+            **({"first answer, new minus first of several": bootstrap(items, three, new, "first"),
+                "meaning shown, new minus existing several answers": bootstrap(items, three, new, "found")} if three else {}),
             "first answers right by database": by_database(items, old, new)}
         if rule == "strict":      # is it the training, the asking again, or the whole system? the new system against each other one
             result[rule]["differences"]["new minus each other system"] = {
@@ -224,14 +247,16 @@ def main():
 
     votes = {j: {r["id"]: r for r in common.load_jsonl(folder / f"votes.{j}.jsonl")} for j in cfg["judges"]}
     voted = [i["id"] for i in items if len(answers[i["id"]]["answers"]) > 1]
-    asked = [i for i in voted if all(votes[j][i]["best"] is not None for j in votes)]
-    best = [[votes[j][i]["best"] for j in votes] for i in asked]
+    says = lambda v: "none is right" if core.says_none(v["reply"]) else v["best"]      # None: the vote cannot be read  # noqa: E731
+    asked = [i for i in voted if all(says(votes[j][i]) is not None for j in votes)]
+    best = [[says(votes[j][i]) for j in votes] for i in asked]
     more = [[bool(votes[j][i]["also"]) for j in votes] for i in asked]
     result["judges"] = {
         "names": cfg["judges"], "questions_with_one_answer": sum(len(r["answers"]) == 1 for r in answers.values()),
-        "questions_voted_on": len(voted), "of_these_every_vote_is_readable": len(asked), "unreadable_votes": {j: sum(v["best"] is None for v in votes[j].values()) for j in votes},
-        "best answer": {"pairs_that_agree": core.pairwise(best), "fleiss_kappa": core.fleiss(best),
-                        "krippendorff_alpha": core.krippendorff([[votes[j][i]["best"] for j in votes] for i in voted])},
+        "questions_voted_on": len(voted), "of_these_every_vote_is_readable": len(asked), "unreadable_votes": {j: sum(says(v) is None for v in votes[j].values()) for j in votes},
+        "votes_that_no_answer_is_right": {j: sum(core.says_none(v["reply"]) for v in votes[j].values()) for j in votes},
+        "best answer": {"pairs_that_agree": core.pairwise(best), "kappa": core.blind_choice_kappa(best, [len(answers[i]["answers"]) for i in asked]),
+                        "fleiss_kappa": core.fleiss(best), "krippendorff_alpha": core.krippendorff([[says(votes[j][i]) for j in votes] for i in voted])},
         "a second answer also fits": {"pairs_that_agree": core.pairwise(more), "fleiss_kappa": core.fleiss(more)}}
     print("\njudges", core.dump(result["judges"]))
     common.write_json(folder / "metrics.json", result)

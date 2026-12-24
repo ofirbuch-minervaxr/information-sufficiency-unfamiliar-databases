@@ -74,7 +74,7 @@ def stored(split, cfg):
 
 
 def page(split, cfg, live=False, start=None):
-    order = ("Five AI judges voted, each alone. The answer of the model we trained comes first, unless four of them choose another one."
+    order = ("Five AI judges voted, each alone. The answer of the model we trained comes first, unless four of them agree on another one."
              if cfg.get("first") else "Five AI judges voted, each alone. The answer with the most votes comes first.")
     data = {"items": stored(split, cfg), "contexts": full_contexts(split), "judges": len(cfg["judges"]), "live": live,
             "start": start, "about": f"Real stored results on {len(core.load_items(split))} test questions about databases "

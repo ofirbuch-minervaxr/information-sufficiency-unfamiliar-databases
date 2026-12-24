@@ -5,8 +5,9 @@ Usage (from the repository root):
   python Code/top3/label_page.py score --set test --raters ofir,gilad
 `make` writes Data/audit/top3_<rater>.html, one page per person (open it in a browser, nothing to install). The page keeps
 its answers in the browser; "Save my answers" downloads answers_<rater>_top3.csv, which goes into Data/audit/.
-`score` needs at least one such file and writes Results/top3/<set>/agreement.json: Cohen's kappa between the two people
-and between the AI panel and each person, for two decisions: which answer fits best, and is there a second one that also fits.
+`score` needs at least one such file and writes Results/top3/<set>/agreement.json: how often two people agree, and the five
+judges (their majority) and the system (its first answer) with each person, for two decisions: which answer fits best, and is
+there a second one that also fits. "kappa": 0 = no better than chance, 1 = full agreement.
 """
 import argparse
 import csv
@@ -135,11 +136,14 @@ def read_person(rater, names, answers):
     return out
 
 
-def compare(a, b):
+def compare(a, b, options):
+    """`options`: how many choices each question offers. The answers of two questions have nothing to do with each other, so for
+    "which is best" chance is a blind choice (core.blind_choice_kappa); Cohen's usual kappa is stored beside it."""
     both = sorted(set(a) & set(b))
+    best = [[str(x[q][0]) for x in (a, b)] for q in both]
     return {"questions": len(both),
-            "best answer": {"agree": sum(a[q][0] == b[q][0] for q in both) / len(both),
-                            "kappa": core.cohen([str(a[q][0]) for q in both], [str(b[q][0]) for q in both])},
+            "best answer": {"agree": sum(x == y for x, y in best) / len(both), "kappa": core.blind_choice_kappa(best, [options[q] for q in both]),
+                            "cohen_kappa": core.cohen(*zip(*best))},
             "a second answer also fits": {"agree": sum(a[q][1] == b[q][1] for q in both) / len(both),
                                           "kappa": core.cohen([a[q][1] for q in both], [b[q][1] for q in both])}}
 
@@ -150,11 +154,13 @@ def score(answers, decisions, raters, folder):
     people = {r: p for r, p in people.items() if p}
     if not people:
         sys.exit("No answers yet: each person opens Data/audit/top3_<name>.html, and saves the file into Data/audit/.")
-    ai = {q: (decisions[q]["order"][0], decisions[q]["two_meanings"]) for q in names.values()}
-    result = {f"AI panel and {r}": compare(ai, p) for r, p in people.items()}
+    options = {q: len(answers[q]["answers"]) + 1 for q in names.values()}      # one more: "None of them is right"
+    system = {q: (decisions[q]["order"][0], decisions[q]["two_meanings"]) for q in names.values()}
+    judges = {q: (core.rank(decisions[q]["counts"])[0], core.split_vote(decisions[q]["counts"])) for q in names.values()}
+    result = {f"{who} (AI) and {r}": compare(ai, p, options) for r, p in people.items() for who, ai in (("five judges", judges), ("system", system))}
     done = sorted(people)
     for a, b in itertools.combinations(done, 2):
-        result[f"{a} and {b}"] = compare(people[a], people[b])
+        result[f"{a} and {b}"] = compare(people[a], people[b], options)
     if len(done) < 2:
         result["between two people"] = "not measured yet: only one person has answered"
     common.write_json(folder / "agreement.json", result)

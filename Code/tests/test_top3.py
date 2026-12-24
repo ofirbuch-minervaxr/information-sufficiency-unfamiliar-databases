@@ -68,6 +68,7 @@ def test_a_judge_sees_no_author_and_its_own_order():
     ("**BEST:** Answer A\n**ALSO:** NONE", (2, [])),
     ("BEST: C\nALSO: C", (1, [])),
     ("BEST: H\nALSO: NONE", (None, [])),
+    ("Nothing fits.\nBEST: NONE\nALSO: NONE", (None, [])),
     ("I like the first one.", (None, [])),
 ])
 def test_read_vote_maps_letters_back_to_answers(reply, expected):
@@ -266,3 +267,73 @@ def test_the_whole_run_without_a_graphics_card(tmp_path):
     silent = demo.view(items[0], {"answers": row["answers"]}, decisions[0], None, dbs, evaluate.Checker(dbs))      # it wrote no query at all
     assert silent["old"]["error"] and not silent["old"]["right"] and len(silent["answers"]) == 2
 
+
+def test_what_counts_as_the_same_answer():
+    assert core.is_right([("Ann",), ("Ann",), ("Bob",)], [("Bob",), ("Ann",)])          # a name that is listed twice
+    assert core.is_right([(1, "Ann"), (2, "Ann")], [("Ann",), ("Ann",)])                # one more column
+    assert not core.is_right([("Ann", 1), ("Ann", 2)], [("Ann",)]) and not core.is_right([("Ann",)], [("Ann", 1)])
+    assert core.is_right([(0.63,)], [(0.625,)]) and core.is_right([(-0.63,)], [(-0.625,)]) and not core.is_right([(0.62,)], [(0.63,)])
+    assert core.same_answer([("Ann", 1)], [("Ann",)]) and not core.is_right(None, [(1,)])
+
+
+def test_the_softer_check_accepts_one_right_column():
+    """The right query gives the hotel and the room. Only the room: strictly wrong, softly right. Another room: always wrong."""
+    item = next(i for i in core.load_items("val") if i["id"] == "city_hotels:a01:resolved")
+    checker = evaluate.Checker(core.Databases())
+    room = "SELECT room_no FROM rooms WHERE kind = 3 ORDER BY list_rate {} LIMIT 1"
+    assert not checker.hits(item, room.format("DESC"))[0] and checker.soft_hits(item, room.format("DESC")) == {0}
+    assert not checker.soft_hits(item, room.format("ASC")) and not checker.soft_hits(item, None)
+    assert checker.soft_hits(item, item["gold"][0]["sql"]) == {0}
+
+
+def test_new_names_in_a_copy_do_not_hold_an_old_one():
+    """LIKE '%Cedar Court%' is as right as = 'Cedar Court', so no other building of a copy may contain that name."""
+    spec = spec_lib.load_spec(common.spec_path("property_management"))
+    copy = core.reshuffled(spec, 0)
+    table, before = (next(t for t in x["tables"] if t["name"] == "buildings") for x in (copy, spec))
+    k = next(i for i, c in enumerate(table["columns"]) if c["name"] == "building_name")
+    names, old = [r[k] for r in table["rows"]], {r[k] for r in before["rows"]}
+    assert len(set(names)) == len(names) == 4 * len(old)
+    assert all(sum(o in n for n in names) == 1 for o in old)
+
+
+def test_agreement_beyond_a_blind_choice():
+    """Randolph's free-marginal kappa: with two answers per question chance is one half; the order of the answers plays no role."""
+    table = [[0, 0, 0, 0, 1], [1, 1, 1, 1, 1]]
+    assert core.blind_choice_kappa(table, [2, 2]) == pytest.approx((0.8 - 0.5) / 0.5)
+    assert core.blind_choice_kappa([[1, 1, 1, 1, 0], [1] * 5], [2, 2]) == core.blind_choice_kappa(table, [2, 2])
+    assert core.says_none("I think...\nBEST: NONE\nALSO: NONE") and not core.says_none("None is perfect.\nBEST: A\nALSO: NONE")
+    assert all(f([]) != f([]) for f in (core.fleiss, core.krippendorff, core.pairwise))      # nothing measured is no number
+
+
+def test_a_run_never_mixes_old_and_new(tmp_path):
+    path, rows = tmp_path / "drafts.x.jsonl", [{"id": "q", "reply": "a"}]
+    assert run.cached(path, lambda: rows, "made with prompt 1") == rows
+    assert run.cached(path, lambda: 1 / 0, "made with prompt 1") == rows      # read from disk, not made again
+    with pytest.raises(SystemExit):
+        run.cached(path, lambda: rows, "made with prompt 2")
+    info = {"started": "now", "finished": None, "commit": "1"}
+    run.note_run(tmp_path, info)
+    run.note_run(tmp_path, {**info, "finished": "later"})
+    run.note_run(tmp_path, {**info, "started": "next day", "commit": "2"})
+    assert [(r["commit"], r["finished"]) for r in common.read_json(tmp_path / "run_info.json")] == [("1", "later"), ("2", None)]
+
+
+def test_every_real_question_has_one_right_answer():
+    items = core.load_items("student_club")
+    assert len(items) == 153
+    if not Path(items[0]["db_file"]).exists():
+        pytest.skip("the real database is not on this computer")
+    dbs = core.Databases()
+    for i in items:
+        gold = i["gold"][0]["sql"].strip().rstrip(";")
+        rows, error = dbs.run(i, gold)
+        assert error is None and any(v is not None for row in rows for v in row)
+        assert not core.tie_at_the_limit(dbs.get(i), gold, rows), i["id"]
+
+
+def test_the_labelled_questions_are_asked_once():
+    """14 of the 42 questions that a person has labelled are test questions: their answers come from the test run."""
+    test, audit = ({i["id"] for i in core.load_items(name)} for name in ("test", "audit"))
+    labelled = set(common.read_json(common.ROOT / "Data" / "audit" / "audit60_map.json").values())
+    assert not test & audit and len(audit) == 28 and len(labelled & test) == 14

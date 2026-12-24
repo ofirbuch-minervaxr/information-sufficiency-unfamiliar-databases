@@ -17,7 +17,7 @@ OUT = common.ROOT / "Visuals" / "result_figures"
 INK, SOFT, GRID = "#191919", "#5f5f5f", "#e4e4e4"
 BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"   # a set checked for colour-blind readers
 SYSTEMS = [("existing: one answer", "Existing model, one answer", AQUA),
-           ("existing: three answers", "Existing model, three answers", ORANGE),
+           ("several", "Existing model, up to three answers", ORANGE),      # its best prompt: "several_answers" in the results
            ("new system", "New system, up to three answers", BLUE)]
 
 
@@ -51,7 +51,7 @@ def main_chart(m, path):
     ax = fig.add_subplot()
     for g, (kind, field, _) in enumerate(groups):
         for k, (name, _, colour) in enumerate(SYSTEMS):
-            value, y = s[name][kind][field], g + (k - 1) * 0.27
+            value, y = s[m["several_answers"] if name == "several" else name][kind][field], g + (k - 1) * 0.27
             ax.barh(y, value, height=0.24, color=colour)
             ax.text(value + 0.8, y, f"{value:.0f}%", va="center", fontsize=13)
     ax.set_yticks(range(len(groups)), [t for *_, t in groups])

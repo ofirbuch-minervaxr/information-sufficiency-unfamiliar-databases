@@ -7,7 +7,9 @@ One question goes through five steps:
   4. vote      five judges each pick the best answer, alone, in shuffled order, not knowing who wrote what
   5. decide    the answer with the most votes comes first, up to two more follow; a split vote marks the question
 """
+import functools
 import json
+import math
 import os
 import random
 import re
@@ -88,12 +90,13 @@ def load_items(split, kinds=("clear", "two_meanings", "settled")):
     "val_second" and "test_second" the settled questions with a note for the other meaning."""
     if split.endswith("_second"):
         return second_meaning(split.removesuffix("_second"))
-    if split == "student_club":     # 158 real questions of BIRD; the database file stays where it was downloaded
+    if split == "student_club":     # real questions of BIRD; the database file stays where it was downloaded
         folder = Path(os.environ.get("SUFF_REAL_DB", REAL_DB))
         return [{**r, "db_file": str(folder / "student_club.sqlite")} for r in common.load_jsonl(REAL_QUESTIONS)]
-    if split == "audit":            # the 42 answerable questions among the 60 that a person has already labelled
+    if split == "audit":            # of the 60 questions that a person has already labelled: the answerable ones outside the test set
         ids = set(common.read_json(common.ROOT / "Data" / "audit" / "audit60_map.json").values())
-        rows = [r for r in common.load_jsonl(common.DATA, "test") if r["id"] in ids and r["label"] != "NOT_ANSWERABLE"]
+        rows = [r for r in common.load_jsonl(common.DATA, "test")
+                if r["id"] in ids and r["label"] != "NOT_ANSWERABLE" and KINDS.get(r["variant"]) not in kinds]
         return [make_item(r, spec_lib.load_spec(common.spec_path(r["db_id"]))) for r in rows]
     if split == "train120":
         items, rng = load_items("train"), random.Random(120)
@@ -179,14 +182,33 @@ def read_many(reply):
 
 # ---------------------------------------------------------------- answers
 
-def same_answer(a, b):
-    """The same rows; one of the two may show extra columns."""
-    return (spec_lib.same_result(a, b) or spec_lib.contains_result(a, b) or spec_lib.contains_result(b, a))
+def tidy(rows):
+    """Numbers with two decimals, rounded as SQLite's own ROUND does it: 0.625 becomes 0.63 (Python would say 0.62)."""
+    def two(v):
+        return math.copysign(math.floor(abs(v) * 100 + 0.5 + 1e-7) / 100, v) if isinstance(v, float) and math.isfinite(v) else v
+    return [tuple(two(v) for v in row) for row in rows]
+
+
+def once(rows):
+    """Every row one time."""
+    seen = {}
+    for row in rows:
+        seen.setdefault(tuple(repr(spec_lib._value(v)) for v in row), row)
+    return list(seen.values())
 
 
 def is_right(rows, gold_rows):
-    """The rows the gold SQL returns, extra columns allowed."""
-    return rows is not None and (spec_lib.same_result(rows, gold_rows) or spec_lib.contains_result(rows, gold_rows))
+    """The rows that the right query returns. Extra columns are allowed, and a row that is listed twice is no mistake (the
+    check that belongs to the BIRD questions does not count repeated rows either)."""
+    if rows is None or gold_rows is None:
+        return False
+    a, b = tidy(rows), tidy(gold_rows)
+    return any(spec_lib.same_result(x, y) or spec_lib.contains_result(x, y) for x, y in ((a, b), (once(a), once(b))))
+
+
+def same_answer(a, b):
+    """The same rows; one of the two may show extra columns."""
+    return is_right(a, b) or is_right(b, a)
 
 
 def merge(item, drafts, dbs):
@@ -252,14 +274,20 @@ def ballot(answers, order):
     return "\n\n".join(parts)
 
 
-BEST = re.compile(r"BEST\W*\s*(?:Answer\s*)?\(?([A-J])\b", re.I)
+BEST = re.compile(r"BEST\W*\s*(?:Answer\s*)?\(?(NONE|[A-J])\b", re.I)
 ALSO = re.compile(r"ALSO\W*\s*([^\n]*)", re.I)
+
+
+def says_none(reply):
+    """The judge finds no answer right. That is a clear vote, though not for an answer."""
+    found = BEST.findall(reply)
+    return bool(found) and found[-1].upper() == "NONE"
 
 
 def read_vote(reply, order):
     """(index of the best answer, sorted indices of the others that are also reasonable), or (None, [])."""
     found = BEST.findall(reply)
-    if not found:
+    if not found or says_none(reply):
         return None, []
     n = len(order)
     best = LETTERS.index(found[-1].upper())
@@ -283,7 +311,7 @@ def tally(answers, votes):
 
 def rank(counts, stays=None, unless=4):
     """Most votes first; then the most 'reasonable' marks; then how many drafts led to it; then the first written.
-    `stays`: the answer that comes first all the same, unless at least `unless` judges choose another one."""
+    `stays`: the answer that comes first all the same, unless at least `unless` judges choose the same other one."""
     order = sorted(range(len(counts)), key=lambda i: (-counts[i]["votes"], -counts[i]["fits"], -counts[i]["drafts"], i))
     if stays is None or order[0] == stays or counts[order[0]]["votes"] >= unless:
         return order
@@ -329,6 +357,8 @@ def marked(counts, rule, judges, doubt=None):
 
 def cohen(a, b):
     n = len(a)
+    if not n:
+        return float("nan")
     po = sum(x == y for x, y in zip(a, b)) / n
     ca, cb = Counter(a), Counter(b)
     pe = sum(ca[k] * cb[k] for k in ca) / (n * n)
@@ -337,6 +367,8 @@ def cohen(a, b):
 
 def fleiss(table):
     """Fleiss' kappa. `table`: one list of labels per question, the same number of raters in each."""
+    if not table:
+        return float("nan")
     n, k = len(table), len(table[0])
     labels = sorted({x for row in table for x in row}, key=str)
     counts = [[row.count(x) for x in labels] for row in table]
@@ -351,6 +383,8 @@ def krippendorff(table):
     """Krippendorff's alpha for named answers. Like Fleiss' kappa, but a missing rating (None) is allowed."""
     rows = [[x for x in row if x is not None] for row in table]
     rows = [row for row in rows if len(row) > 1]
+    if not rows:
+        return float("nan")
     total = Counter(x for row in rows for x in row)
     n = sum(total.values())
     seen = sum(sum(c * (len(row) - c) for c in Counter(row).values()) / (len(row) - 1) for row in rows) / n
@@ -360,10 +394,20 @@ def krippendorff(table):
 
 def pairwise(table):
     """The share of judge pairs that agree, averaged over the questions."""
-    k = len(table[0])
-    return sum(sum(c * (c - 1) for c in Counter(row).values()) / (k * (k - 1)) for row in table) / len(table)
+    k = len(table[0]) if table else 0
+    return sum(sum(c * (c - 1) for c in Counter(row).values()) / (k * (k - 1)) for row in table) / len(table) if table else float("nan")
 
 
+def blind_choice_kappa(table, options):
+    """The agreement beyond a blind choice (Randolph's free-marginal kappa): chance is 1 / `options`, the number of answers of
+    each question. Fleiss' kappa expects categories that mean the same in every question; "the second answer" does not."""
+    if not table:
+        return float("nan")
+    by_chance = sum(1 / n for n in options) / len(options)
+    return (pairwise(table) - by_chance) / (1 - by_chance)
+
+
+@functools.lru_cache(maxsize=None)      # read once: an edit while a long run goes on changes nothing in it
 def load_prompt(name):
     return (HERE / "prompts" / f"{name}.md").read_text(encoding="utf-8").strip()
 
@@ -425,8 +469,8 @@ def reshuffled(spec, seed, times=4):
                     columns[name] = new
             elif name not in columns:
                 text = [v for v in values if isinstance(v, str) and not DAY.match(v)]
-                if len(text) == len(values) == len(set(values)):   # names: each stays unique
-                    names = [f"{values[k % len(values)]} {k // len(values) + 2}" for k in range(n - len(values))]
+                if len(text) == len(values) == len(set(values)):   # names: each stays unique, and no new one holds an old one
+                    names = [f"{values[k % len(values)][::-1]} {k // len(values) + 2}" for k in range(n - len(values))]
                     columns[name] = rng.sample(values, len(values)) + rng.sample(names, len(names))
                 else:
                     columns[name] = [_other_value(None, values, rng) for _ in range(n)]
@@ -440,8 +484,11 @@ LAST_ORDER = re.compile(r"\bORDER\s+BY\b(?:(?!\bORDER\s+BY\b).)*?(\s+LIMIT\s+\d+
 
 def has_tie(con, back, sql, rows):
     """Does the answer depend on the order of equal rows? `back` holds the same tables, stored in reverse order."""
-    if not spec_lib.same_result(rows, spec_lib.run_select(back, sql)[0]):
-        return True
+    return not spec_lib.same_result(rows, spec_lib.run_select(back, sql)[0]) or tie_at_the_limit(con, sql, rows)
+
+
+def tie_at_the_limit(con, sql, rows):
+    """Does the last LIMIT cut between equal rows? Then chance decides which of them the query shows."""
     last = LAST_ORDER.search(sql)
     if not last or last.group().count("(") != last.group().count(")"):
         return False

@@ -21,8 +21,9 @@
   for a last name. The set has 90 items.
 
 ## `student_club_questions.jsonl` (December 2026)
-All 158 `student_club` questions for the three-answer system (`Code/top3/`), written by `Code/top3/real_questions.py`. Each
-question gets the full description of the database, and only its own BIRD hint as a business term. Nothing is removed.
+153 of the 158 `student_club` questions, for the three-answer system (`Code/top3/`), written by `Code/top3/real_questions.py`. Each
+question gets the full description of the database, and only its own BIRD hint as a business term. Nothing is removed from the description. Five questions are left out: in four (1318, 1365,
+1388, 1389) two or more rows share the first place and the stored query shows one of them, and one (1391) has an empty value as its answer.
 
 ## Limits (state these on the slide)
 - A model may have seen BIRD in pre-training.

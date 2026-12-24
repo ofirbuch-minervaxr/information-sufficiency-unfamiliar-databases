@@ -49,6 +49,11 @@
       "prompt": "three_answers_notes"
     },
     {
+      "name": "existing: up to three meanings",
+      "model": "qwen25coder7",
+      "prompt": "meanings"
+    },
+    {
       "name": "existing: asked 8 times, the most frequent answers",
       "model": "qwen25coder7",
       "prompt": "one_answer_x8",

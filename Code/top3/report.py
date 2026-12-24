@@ -13,8 +13,11 @@ import core  # noqa: E402
 import common  # noqa: E402
 import demo  # noqa: E402
 
-OLD, OLD3, NEW = "existing: one answer", "existing: three answers", "new system"
-TRAINED = "big model, trained by us"
+OLD, NEW, TRAINED = "existing: one answer", "new system", "big model, trained by us"
+HOW = {"existing: three answers": "asked for its three best answers",      # the best of these on the development questions: config.json, "several_answers"
+       "existing: three answers, notes repeated": "asked for its three best answers, with the notes of the database beside the question",
+       "existing: up to three meanings": "asked for up to three different meanings, with the notes of the database beside the question",
+       "existing: asked 8 times, the most frequent answers": "asked eight times, and its most frequent answers are shown"}
 
 
 def example_block(example, view):
@@ -33,13 +36,13 @@ def example_block(example, view):
 
 
 def test_block(m):
-    s, d, mark = m["strict"], m["strict"]["differences"], m["two_meanings_mark"][NEW]["against clear and settled"]
+    s, d, mark, several = m["strict"], m["strict"]["differences"], m["two_meanings_mark"][NEW]["against clear and settled"], m["several_answers"]
     first, databases = d["first answer, new minus existing"], d["first answers right by database"]
-    pct = lambda kind, field: " | ".join(f"{s[x][kind][field]:.1f}%" for x in (OLD, OLD3, NEW))  # noqa: E731
+    pct = lambda kind, field: " | ".join(f"{s[x][kind][field]:.1f}%" for x in (OLD, several, NEW))  # noqa: E731
     better, same = (sum(f(r["new"], r["existing"]) for r in databases.values()) for f in (int.__gt__, int.__eq__))
-    low3, high3 = d["meaning shown, new minus existing three answers"]
+    low3, high3 = d["meaning shown, new minus existing several answers"]
     n = s[NEW]["n"]
-    return f"""| {m['questions']} test questions on {len(databases)} databases that we never trained on | Existing model, one answer | Existing model, three answers | New system |
+    return f"""| {m['questions']} test questions on {len(databases)} databases that we never trained on | Existing model, one answer | Existing model, up to three answers | New system |
 |---|---|---|---|
 | The first answer is right | {pct('overall', 'first_right')} |
 | What the user meant is among the answers | {pct('overall', 'found')} |
@@ -47,8 +50,8 @@ def test_block(m):
 | Marked “this can mean more than one thing” | never | never | {mark['marked_right']} of {mark['of']}, and {mark['marked_wrong']} of the other {mark['clear_questions']} by mistake |
 
 - First answers against the existing model: {first['fixed']} fixed, {first['broken']} broken (95% interval of the difference {first['interval_95'][0]:+.1f} to {first['interval_95'][1]:+.1f} points). More right answers in {better} of {len(databases)} databases, as many in {same}.
-- Three answers against three: the difference in “what the user meant is among the answers” is {low3:+.1f} to {high3:+.1f} points (95% interval).
-- The existing model is Qwen2.5-Coder-7B with a usual prompt. The interim had no model that answers the user, so it is a stand-in.
+- Up to three answers against up to three: the difference in “what the user meant is among the answers” is {low3:+.1f} to {high3:+.1f} points (95% interval).
+- The existing model is Qwen2.5-Coder-7B with a usual prompt. The interim had no model that answers the user, so it is a stand-in. For up to three answers it is {HOW[several]}: of all the ways that we tried, this one did best on our development questions.
 - An answer is right when it returns the same rows as the right query, on the database and on at least 8 of 10 larger copies of it."""
 
 
@@ -57,13 +60,13 @@ def parts_block(m):
     s, d = m["strict"], m["strict"]["differences"]["new minus each other system"][TRAINED]
     first, (lo, hi), (low, high) = d["first answer"], d["first answer"]["interval_95"], d["meaning shown"]
     return f"""
-- Where the gain comes from: the same existing model after our training, alone and with one answer, is right first in {s[TRAINED]['overall']['first_right']:.1f}% and shows what the user meant in {s[TRAINED]['overall']['found']:.1f}%. The whole system: {s[NEW]['overall']['first_right']:.1f}% ({first['fixed']} fixed, {first['broken']} broken, {lo:+.1f} to {hi:+.1f} points) and {s[NEW]['overall']['found']:.1f}% ({low:+.1f} to {high:+.1f} points)."""
+- Where the gain comes from: the same existing model after our training, alone, is right first in {s[TRAINED]['overall']['first_right']:.1f}% and shows what the user meant in {s[TRAINED]['overall']['found']:.1f}%. The whole system: {s[NEW]['overall']['first_right']:.1f}% ({first['fixed']} fixed, {first['broken']} broken, {lo:+.1f} to {hi:+.1f} points) and {s[NEW]['overall']['found']:.1f}% ({low:+.1f} to {high:+.1f} points)."""
 
 
 def real_block(m):
-    s = m["simple"]
+    s, several = m["simple"], m["several_answers"]
     return f"""
-- On {m['questions']} questions that people wrote about a real database (BIRD `student_club`) the first answer is right in {s[OLD]['overall']['first_right']:.1f}% with the existing model and {s[NEW]['overall']['first_right']:.1f}% with the new system; the right answer is among the three in {s[OLD3]['overall']['found']:.1f}% and {s[NEW]['overall']['found']:.1f}%."""
+- On {m['questions']} questions that people wrote about a real database (BIRD `student_club`) the first answer is right in {s[OLD]['overall']['first_right']:.1f}% with the existing model and {s[NEW]['overall']['first_right']:.1f}% with the new system; the right answer is among the answers shown in {s[several]['overall']['found']:.1f}% and {s[NEW]['overall']['found']:.1f}%."""
 
 
 def second_block(usual, other):

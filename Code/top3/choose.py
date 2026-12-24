@@ -1,10 +1,11 @@
-"""Choices made on the development questions only: which judges to keep, and when to mark a question.
+"""Choices made on the development questions only: the prompt of the existing model, our writers, the judges, and the mark.
 
 Usage (from the repository root):
+  python Code/top3/choose.py --existing                # the best prompt for the existing model, when it may show three answers
   python Code/top3/choose.py --writers                 # which writers: every set of them, before any judge votes
   python Code/top3/choose.py --sets val                # every judge, every panel and every rule for the mark
   python Code/top3/choose.py --sets val,train120 --root Results/top3/rounds/1 --judges qwen3_8     # an earlier round
-Reads stored files only. Writes <root>/development_writers.json and <root>/development.json. The rules of choice were
+Reads stored files only. Writes development_existing.json, development_writers.json and development.json. The rules of choice were
 written down before the last round was measured: Results/top3/DEVELOPMENT.md.
 """
 import argparse
@@ -25,6 +26,24 @@ MODEL_RULES = {f"{words} at least {t}": {key: t} for key, words in (
     ("average_of_both_at_least", "average of both")) for t in (0.3, 0.4, 0.5, 0.6)}
 RULES = {**VOTE_RULES, **MODEL_RULES,
          **{f"{a}, or {b}": {**x, **y} for a, x in MODEL_RULES.items() for b, y in VOTE_RULES.items()}}
+
+def existing(root, cfg, split="val"):
+    """Fair play: of all ways to ask the existing model for several answers, the main comparison uses the one that shows the
+    user's meaning most often on the development questions (on a tie, the one with more right first answers)."""
+    items, dbs = core.load_items(split), core.Databases()
+    checker, rows = evaluate.Checker(dbs), {}
+    for c in cfg["compare"]:
+        if c["model"] == cfg["existing"]["model"]:
+            shown = evaluate.shown_by(c, core.RESULTS / split, items, dbs)
+            s = evaluate.summary(items, evaluate.score(items, shown, checker))
+            rows[c["name"]] = {**brief(s), "both_meanings": s["two_meanings"]["all_found"], "answers_shown": s["answers_shown"]}
+    several = [c["name"] for c in cfg["compare"] if c["name"] in rows and c.get("limit") != 1]
+    best = max(several, key=lambda name: (rows[name]["meaning_shown"], rows[name]["first_right"]))
+    for name, r in rows.items():
+        print(f"{'->' if name == best else '  '} {name:55s} first {r['first_right']:5.1f}   meaning shown {r['meaning_shown']:5.1f}   "
+              f"both {r['both_meanings']:5.1f}   answers {r['answers_shown']:.2f}")
+    common.write_json(Path(root) / "development_existing.json", {"set": split, "questions": len(items), "chosen": best, "all": rows})
+
 
 ALWAYS = ("qwen25coder7", "one_answer")
 OPTIONAL = [("qwen25coder7", "meanings"), ("w15", "trained_writer"), ("w7", "trained_writer_notes"),
@@ -85,7 +104,7 @@ def brief(s):
 
 
 FIRST = {"draft": "w7.trained_writer_notes:1", "unless_votes": 4}      # rule 8 of DEVELOPMENT.md
-FIRST_NAME = "five judges, but the trained model's answer first unless 4 of 5 choose another"
+FIRST_NAME = "five judges, but the trained model's answer first unless 4 of 5 agree on another"
 
 
 def measure(items, answers, votes, panel, checker, first=None):
@@ -107,11 +126,14 @@ def best_mark(marks):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--sets", default="val")
+    ap.add_argument("--existing", action="store_true", help="compare the prompts of the existing model")
     ap.add_argument("--writers", action="store_true", help="compare the sets of writers instead of judges and rules")
     ap.add_argument("--config", default=str(HERE / "config.json"))
     ap.add_argument("--root", default=str(core.RESULTS), help="the folder that holds the sets")
     ap.add_argument("--judges", help="all judges that have voted (default: those of the config)")
     args = ap.parse_args()
+    if args.existing:
+        return existing(args.root, common.read_json(args.config))
     if args.writers:
         return writers(args.root)
     judges = args.judges.split(",") if args.judges else common.read_json(args.config)["judges"]

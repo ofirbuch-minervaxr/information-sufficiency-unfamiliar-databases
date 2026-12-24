@@ -26,7 +26,7 @@ OUT = common.ROOT / "Slides" / "Final"
 FIG = common.ROOT / "Visuals" / "result_figures"
 THEME = common.ROOT / "Slides" / "Proposal" / "Information Sufficiency in Unfamiliar Databases.pptx"
 GREEN, ORANGE, RED, GREY, BLUE = "047857", "B45309", "B91C1C", "64748B", "2563EB"
-OLD, OLD3, NEW = "existing: one answer", "existing: three answers", "new system"
+OLD, NEW = "existing: one answer", "new system"
 
 
 def sign_sentence(rule):
@@ -61,6 +61,7 @@ class Numbers:
         self.models = common.read_json(common.CONFIGS / "models.json")
         self.m = read("test/metrics.json")
         self.s, self.n, self.total = self.m["strict"], self.m["strict"][NEW]["n"], self.m["questions"]
+        self.old3 = self.m["several_answers"]      # the existing model with up to three answers: its best prompt on the development questions
         self.failures = read("test/failures_counts.json")
         self.examples = read("examples.json", [])
         self.views = {v["id"]: v for v in demo.stored("test", self.config)}
@@ -129,8 +130,8 @@ def example_slide(n, key, title):
     s.table(4.85, 3.2, 7.6, rows, [0.35, 1.9, 4.0, 0.7, 0.45], 15, row_h=0.62)
     banner(s, e["say"])
     votes = [a["votes"] for a in v["answers"]]
-    source(s, f"Stored test question {e['id']}" + (" · our trained model’s answer stays first unless four of the five judges choose "
-                                                   "another one" if votes and votes[0] < max(votes) else ""))
+    source(s, f"Stored test question {e['id']}" + (" · our trained model’s answer stays first unless four of the five judges agree "
+                                                   "on another one" if votes and votes[0] < max(votes) else ""))
     return s
 
 
@@ -174,7 +175,7 @@ def five_steps(n):
               [f"{len(row['failed'])} did not run" if row["failed"] else "all of them ran"]),
              ("3. Merge", "Queries with the same result become one answer", [f"{len(row['answers'])} different answers"]),
              ("4. Vote", "Five AI judges each pick the best answer, alone", ["votes: " + ", ".join(votes)]),
-             ("5. Show", "Our trained model’s answer first, unless 4 judges choose another; up to two more; a mark"
+             ("5. Show", "Our trained model’s answer first, unless 4 judges agree on another; up to two more; a mark"
               if n.config.get("first") else "Most votes first, up to two more, and a mark if there is more than one meaning",
               [f"{k}. {a['result']}" for k, a in enumerate(v["answers"], 1)] + (["⚠ marked"] if v["mark"] else []))]
     w, gap = 2.08, 0.285
@@ -243,7 +244,7 @@ def measured(n):
     stack(s, [f"**{n.total} test questions** on {n.databases} databases that no model was trained on: {n.n['clear']} clear, "
               f"{n.n['settled']} settled by a note, {n.n['two_meanings']} with two meanings",
               "**Right** means: the same rows as the correct query, also on ten larger copies of the database",
-              "**Fair**: the existing model may also show three answers",
+              "**Fair**: the existing model may also show up to three answers, with the prompt that suited it best",
               "All choices were made on other questions. The test ran once"], y=1.55, h=0.98, gap=0.15, size=20)
     return s
 
@@ -251,10 +252,10 @@ def measured(n):
 def main_result(n):
     s = kit.Slide("The user finds the right meaning more often")
     s.image(0.9, 1.4, 11.55, 4.55, FIG / "top3_main.png")
-    d = n.s["differences"]["meaning shown, new minus existing three answers"]
-    banner(s, f"Three answers against three answers: {n.pct(OLD3, 'overall', 'found')} → {n.pct(NEW, 'overall', 'found')} "
+    d = n.s["differences"]["meaning shown, new minus existing several answers"]
+    banner(s, f"Up to three answers on both sides: {n.pct(n.old3, 'overall', 'found')} → {n.pct(NEW, 'overall', 'found')} "
               f"over all {n.total} questions")
-    source(s, f"95% interval of the difference against three answers of the existing model: {d[0]:+.0f} to {d[1]:+.0f} points")
+    source(s, f"95% interval of the difference between the orange and the blue bars, all questions: {d[0]:+.0f} to {d[1]:+.0f} points")
     return s
 
 
@@ -302,7 +303,7 @@ def real_questions(n):
     s = kit.Slide("Questions that real people wrote")
     r, k = n.real["simple"], n.real["questions"]
     rows = [["", "First answer right", "Right answer shown", "Answers shown"]]
-    for name, label in ((OLD, "Existing model, one answer"), (OLD3, "Existing model, three answers"), (NEW, "New system")):
+    for name, label in ((OLD, "Existing model, one answer"), (n.old3, "Existing model, up to three answers"), (NEW, "New system")):
         rows.append([label, f"{r[name]['overall']['first_right']:.0f}%", f"{r[name]['overall']['found']:.0f}%",
                      f"{r[name]['answers_shown']:.1f}"])
     s.table(0.9, 1.75, 11.55, rows, [4.6, 2.4, 2.5, 2.05], 20, highlight=[3], row_h=0.8)
@@ -319,7 +320,7 @@ def agreement(n):
     s = kit.Slide("Do the judges agree?")
     rows = [["Who", "On what", "Agree", "Kappa"],
             ["The five AI judges", "which answer is best", f"{100 * j['best answer']['pairs_that_agree']:.0f}%",
-             f"{j['best answer']['fleiss_kappa']:.2f}"]]
+             f"{j['best answer']['kappa']:.2f}"]]
     if n.audit:
         a = n.audit
         rows.append(["Our system and Gilad", "does the question have more than one meaning", f"{100 * a['agree']:.0f}%",
@@ -330,14 +331,15 @@ def agreement(n):
     s.table(0.9, 1.75, 11.55, rows, [3.4, 5.0, 1.5, 1.65], 20, row_h=0.85)
     if not pair:
         banner(s, "The page for 50 questions is ready. Two of us still have to fill it in, each alone")
-    source(s, "Kappa: 0 = no better than chance, 1 = full agreement")
+    source(s, "Kappa: 0 = no better than chance, 1 = full agreement. For “which answer is best”, chance is a blind choice among the answers")
     return s
 
 
 WRITER = {"qwen25coder7/one_answer": "the existing model writes too", "qwen25coder7/meanings": "it is asked for different meanings", "w15/trained_writer": "our trained small model writes too",
           "w7/trained_writer_notes": "our trained model writes too",
           "w7/trained_writer_notes_two": "it also has to give two meanings"}
-PROMPTS = {"one_answer": "Existing model, one answer", "three_answers": "Existing model, three answers", "meanings": "Up to three meanings",
+PROMPTS = {"one_answer": "Existing model, one answer", "one_answer_x8": "Existing model, asked 8 times", "three_answers": "Existing model, three answers",
+           "three_answers_notes": "Existing model, three answers", "meanings": "Existing model, up to three meanings",
            "trained_writer": "The model we trained", "trained_writer_notes": "The model we trained"}
 
 
@@ -382,9 +384,11 @@ def the_end(n):
 
 def backup_table(n):
     s = kit.Slide("Backup: the full table")
-    labels = {OLD: "Existing model (Qwen2.5-Coder-7B), one answer", OLD3: "Existing model, three answers",
+    labels = {OLD: "Existing model (Qwen2.5-Coder-7B), one answer",
               "existing: one answer, notes repeated": "Existing model, one answer, the notes repeated",
+              "existing: three answers": "Existing model, three answers",
               "existing: three answers, notes repeated": "Existing model, three answers, the notes repeated",
+              "existing: up to three meanings": "Existing model, up to three meanings",
               "existing: asked 8 times, the most frequent answers": "Existing model, asked 8 times, the most frequent",
               "interim writer: one answer": "Interim writer (Phi-4-mini), one answer",
               "small model, untrained": "Small model (Qwen2.5-1.5B), untrained",
@@ -396,11 +400,12 @@ def backup_table(n):
         if name not in n.s:
             continue
         r = n.s[name]
-        rows.append([label] + [f"{r[k][f]:.0f}" for f in ("first_right", "found") for k in ("clear", "settled", "two_meanings")]
+        rows.append([label + (" *" if name == n.old3 else "")] + [f"{r[k][f]:.0f}" for f in ("first_right", "found") for k in ("clear", "settled", "two_meanings")]
                     + [f"{r['two_meanings']['all_found']:.0f}", f"{r['answers_shown']:.1f}"])
-    s.table(0.6, 1.5, 12.15, rows, [4.3, 1.15, 0.9, 0.75, 1.35, 0.9, 0.75, 0.75, 0.8], 14, highlight=[len(rows) - 2], row_h=0.46)
-    s.text(0.6, 6.05, 12.15, 0.9, f"Percent of {n.n['clear']} clear, {n.n['settled']} settled and {n.n['two_meanings']} "
-           "two-meaning questions. “First right” on a two-meaning question: one of its two meanings.", 14)
+    s.table(0.6, 1.4, 12.15, rows, [4.3, 1.15, 0.9, 0.75, 1.35, 0.9, 0.75, 0.75, 0.8], 13, highlight=[len(rows) - 2], row_h=0.37)
+    s.text(0.6, 6.45, 12.15, 0.95, f"Percent of {n.n['clear']} clear, {n.n['settled']} settled and {n.n['two_meanings']} "
+           "two-meaning questions. “First right” on a two-meaning question: one of its two meanings. "
+           "* The best way to ask the existing model on the development questions, so the main comparison uses it.", 13)
     return s
 
 
@@ -447,18 +452,30 @@ def backup_related(n):
     return s
 
 
+def prompt_cards(s, columns, room=5.5):
+    """The prompts word for word, in two columns. `columns`: per column the (title, prompt) pairs."""
+    lines = lambda name: [x for x in core.load_prompt(name).splitlines() if x.strip()]  # noqa: E731
+    for x, pairs in zip((0.6, 6.75), columns):
+        size, y = [0.55 + sum(1 + len(t) // 88 for t in lines(name)) * 0.235 for _, name in pairs], 1.4
+        fit = min(1.0, (room - 0.12 * (len(pairs) - 1)) / sum(size)) if pairs else 1
+        for (title, name), h in zip(pairs, size):
+            s.card(x, y, 6.0, h * fit, [f"**{title}**"] + lines(name), 11.5)
+            y += h * fit + 0.12
+
+
 def backup_prompts(n):
-    s = kit.Slide("Backup: the exact prompts")
-    lines = lambda name: [x for x in core.load_prompt(name).splitlines() if x.strip() and "```" not in x]  # noqa: E731
-    y, room = 1.4, 5.8
-    use = list(dict.fromkeys(["one_answer", "three_answers"] + [run.file_name(d["prompt"]) for d in n.config["drafts"]]))
-    size = {name: 0.45 + sum(1 + len(x) // 92 for x in lines(name)) * 0.23 for name in use}
-    for name in use:
-        h = size[name] * min(1.35, (room - 0.12 * (len(use) - 1)) / sum(size.values()))
-        s.card(0.6, y, 5.95, h, [f"**{PROMPTS[name]}**"] + lines(name), 11)
-        y += h + 0.12
-    s.card(6.75, 1.4, 6.0, 4.6, ["**Judge**"] + lines("judge"), 11.5)
-    s.card(6.75, 6.1, 6.0, 1.1, ["All prompts: Code/top3/prompts/"], 12, anchor="middle", align="center")
+    s = kit.Slide("Backup: what the writers are asked, word for word")
+    several = run.file_name(next(c["prompt"] for c in n.config["compare"] if c["name"] == n.old3))
+    ours = list(dict.fromkeys(run.file_name(d["prompt"]) for d in n.config["drafts"]))
+    prompt_cards(s, ([(PROMPTS[p], p) for p in dict.fromkeys(["one_answer", *ours])], [(PROMPTS[several], several)] if several != "one_answer" else []))
+    source(s, "After these lines come the description of the database, the question and, except for the usual one-answer prompt, the notes of the database")
+    return s
+
+
+def backup_judge(n):
+    s = kit.Slide("Backup: what the judges are asked, word for word")
+    prompt_cards(s, ([("Judge", "judge")], [("One sentence about each answer", "describe")]))
+    source(s, "All prompts: Code/top3/prompts/")
     return s
 
 
@@ -480,7 +497,7 @@ def backup_models(n):
 
 TALK = [cover, problem, changed, existing_fails, five_steps, judges, trained_writer, cycles, measured, main_result, fixed_broken,
         the_mark, good_example, bad_example, each_part, real_questions, agreement, limits, the_end]
-BACKUP = [backup_table, backup_strict, backup_habit, backup_related, backup_prompts, backup_models]
+BACKUP = [backup_table, backup_strict, backup_habit, backup_related, backup_prompts, backup_judge, backup_models]
 
 
 def write_pdf(slides, browser, pdf, preview=None):

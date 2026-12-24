@@ -1,6 +1,6 @@
 {
   "questions": 87,
-  "not_fully_answered": 44,
+  "not_fully_answered": 43,
   "read_by_hand": 0,
   "types": {
     "one_of_two_meanings": {
@@ -40,8 +40,8 @@
     },
     "wrong_logic": {
       "meaning": "The right columns, but a wrong condition, unit or calculation",
-      "all": 10,
-      "clear": 5,
+      "all": 9,
+      "clear": 4,
       "settled": 1,
       "two_meanings": 4
     },
