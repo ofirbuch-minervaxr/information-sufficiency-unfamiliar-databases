@@ -79,3 +79,17 @@ Two more decisions, written before any model saw such a question:
 7. **How long to train** (13:32, before the big writer has answered a question). Its error on the validation questions rose from
    0.154 after the first pass over the practice questions to 0.190 after the second one, a sign of learning by heart. So the versions
    after one pass and after two both answer `val`. The one with more right first answers stays; on a tie, the one after one pass.
+
+## Round 3: what came out
+
+- **Training helps a lot.** The big model gives the right first answer on 67.8% of `val` before our training (59 of 87) and on 86.2%
+  after it (75 of 87).
+- **How long (rule 7).** After one pass it is right on 74 questions, after two passes on 75. The version after two passes stays.
+- **Habit (rule 5).** With a note for the other meaning the big writer falls from 21 to 18 right answers of 24 (88% to 75%). That is
+  within the limit, so it stays; still, in 5 of the 24 it gave the first meaning against the note. The small writer falls from 14 to
+  7 (58% to 29%): it has learned the habit. No set of writers that rule 1 would choose needs it, so we left it out of the system
+  instead of training it again.
+- **Writers (rule 1).** The best set shows the user's meaning on 83.3%. Within 2 points of it, the set with the fewest answers is
+  the existing model's one answer plus the big trained model asked for two meanings: 82.2%, with 1.8 answers per question, and both
+  meanings on 58% of the questions that have two (all sets: `development_writers.json`).
+

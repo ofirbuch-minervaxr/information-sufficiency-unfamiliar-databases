@@ -30,10 +30,29 @@
       ]
     },
     {
+      "name": "big model, trained by us",
+      "model": "w7",
+      "prompt": "trained_writer_notes",
+      "trained_on": [
+        "train120"
+      ]
+    },
+    {
       "name": "existing: one answer, notes repeated",
       "model": "qwen25coder7",
       "prompt": "one_answer_notes",
       "limit": 1
+    },
+    {
+      "name": "existing: three answers, notes repeated",
+      "model": "qwen25coder7",
+      "prompt": "three_answers_notes"
+    },
+    {
+      "name": "existing: asked 8 times, the most frequent answers",
+      "model": "qwen25coder7",
+      "prompt": "one_answer_x8",
+      "count_equal_answers": true
     }
   ],
   "drafts": [
@@ -42,12 +61,8 @@
       "prompt": "one_answer"
     },
     {
-      "model": "qwen25coder7",
-      "prompt": "meanings"
-    },
-    {
-      "model": "w15",
-      "prompt": "trained_writer",
+      "model": "w7",
+      "prompt": "trained_writer_notes_two",
       "trained_on": [
         "train120"
       ]
@@ -63,5 +78,12 @@
   ],
   "mark": {
     "judges_who_chose_another": 2
+  },
+  "doubting_writer": {
+    "model": "w7",
+    "prompt": "trained_writer_notes",
+    "trained_on": [
+      "train120"
+    ]
   }
 }
