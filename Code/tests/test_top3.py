@@ -242,6 +242,8 @@ class PretendModels:
 
     def generate(self, texts, max_new, start="", log=None, **more):
         def reply(text):
+            if self.name == "existing" and "Query B:" in text:
+                return "Here:\n**A:** all hotels\nB. every room of the hotels."
             if self.name == "existing" and "SQL query:" in text:
                 return "The query returns the number of hotels, counted twice." if "* 1" in text else "The number of hotels."
             if self.name == "existing":
@@ -263,6 +265,7 @@ def test_the_whole_run_without_a_graphics_card(tmp_path):
     assert [a["sql"] for a in row["answers"]] == ["SELECT COUNT(*) FROM hotels", "SELECT COUNT(*) FROM rooms"]
     assert row["answers"][0]["sources"] == ["trained.trained_writer_notes:1", "existing.one_answer"]
     assert row["existing"] == {"sql": "SELECT COUNT(*) * 1 FROM hotels", "describe": "The query returns the number of hotels, counted twice."}
+    assert run.make_differences(models, items, answers, tmp_path, cfg)[items[0]["id"]] == ["all hotels", "every room of the hotels"]
     votes = {j: run.make_votes(models, items, answers, tmp_path, j) for j in cfg["judges"]}
     decisions = run.decide(items, answers, votes, cfg, {i["id"]: {} for i in items})
     assert all(len(d["shown"]) == 2 and sum(c["votes"] for c in d["counts"]) == 5 for d in decisions)
@@ -279,6 +282,14 @@ def test_the_existing_model_gets_its_best_prompt(monkeypatch, tmp_path):
     choose.main()
     found = common.read_json(tmp_path / "development_existing.json")
     assert found["chosen"] == "existing: up to three meanings" and found["all"][found["chosen"]]["first_right"] == 100
+
+
+def test_the_words_that_tell_answers_apart():
+    read = core.read_differences
+    assert read("A: by the number of seats.\nB: by the floor space", 2) == ["by the number of seats", "by the floor space"]
+    assert read("Query A: all rooms\n- Query B: only open rooms\nC: x", 2) == ["all rooms", "only open rooms"]
+    assert read("A: all rooms\nB: All rooms\nC: only open rooms", 3) == ["", "", "only open rooms"]      # the same words say nothing
+    assert read("Both count rooms.", 2) == ["", ""] and read("A: one", 2) == ["one", ""]
 
 
 def test_where_the_remaining_mistakes_come_from():
@@ -300,7 +311,7 @@ def test_a_new_question_in_the_browser(monkeypatch):
     monkeypatch.setattr(demo.run, "Models", PretendModels)
     cfg = {"existing": {"model": "existing", "prompt": "one_answer"}, "describer": "existing", "judges": [f"judge{k}" for k in range(5)],
            "drafts": [{"model": "existing", "prompt": "one_answer"}, {"model": "trained", "prompt": "trained_writer_notes"}],
-           "mark": {"judges_who_chose_another": 2}}
+           "mark": {"judges_who_chose_another": 2}, "say_how_answers_differ": True}
     server = demo.ThreadingHTTPServer(("127.0.0.1", 0), None)
     port = server.server_address[1]
     server.RequestHandlerClass = demo.make_handler("<p>page</p>", cfg, port)
@@ -321,6 +332,7 @@ def test_a_new_question_in_the_browser(monkeypatch):
         status, text = call("/ask", {"db": "city_hotels", "question": "How many hotels are there?"})
         found = json.loads(text)
         assert status == 200 and len(found["answers"]) == 2 and sum(a["votes"] for a in found["answers"]) == 5 and "gold" not in found
+        assert sorted(a["how"] for a in found["answers"]) == ["all hotels", "every room of the hotels"]
         assert found["old"]["sql"] == "SELECT COUNT(*) * 1 FROM hotels" and json.loads(call("/step")[1]) == {"text": "judge 5 of 5"}
     finally:
         server.shutdown()

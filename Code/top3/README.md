@@ -8,7 +8,7 @@ question can mean more than one thing.
 |---|---|---|
 | 1. write | the existing model writes one query; the same model after our training is asked twice, and the second time it has to give two meanings | `run.py` |
 | 2. run | every query runs on the database; the ones that fail are thrown out | `core.py` |
-| 3. merge | queries that return the same rows become one answer, described in one plain sentence | `core.py` |
+| 3. merge | queries that return the same rows become one answer, described in one plain sentence; a few more words tell the user how the answers differ (the judges do not see those) | `core.py`, `run.py` |
 | 4. vote | five judges, each a model of another maker, pick the best answer, alone, in shuffled order, not knowing who wrote it | `run.py` |
 | 5. decide | most votes first, up to two more after it; the mark follows the rule in `config.json` | `core.py` |
 

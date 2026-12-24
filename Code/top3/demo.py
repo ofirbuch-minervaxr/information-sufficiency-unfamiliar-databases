@@ -44,8 +44,8 @@ def settling_notes(items):
     return out
 
 
-def view(item, row, decision, old_sql, dbs, checker=None, note=""):
-    """One question as the page shows it. `row`: its line in answers.jsonl."""
+def view(item, row, decision, old_sql, dbs, checker=None, note="", differ=None):
+    """One question as the page shows it. `row`: its line in answers.jsonl, `differ`: how each answer understands the question."""
     answers = row["answers"]
 
     def is_right(sql):
@@ -56,7 +56,7 @@ def view(item, row, decision, old_sql, dbs, checker=None, note=""):
            "says": core.short(said.get(old_sql, "")), **is_right(old_sql)}
     return {"id": item["id"], "db": item["db_id"], "question": item["question"], "note": note,
             "old": old, "mark": decision["two_meanings"],
-            "answers": [{"says": core.short(answers[k]["describe"]), "sql": answers[k]["sql"], "result": core.plain(answers[k]["preview"]),
+            "answers": [{"says": core.short(answers[k]["describe"]), "how": differ[k] if differ else "", "sql": answers[k]["sql"], "result": core.plain(answers[k]["preview"]),
                          "votes": decision["counts"][k]["votes"], **is_right(answers[k]["sql"])} for k in decision["shown"]],
             **({"gold": [{"meaning": g["meaning"], "result": core.plain(core.preview(dbs.run(item, g["sql"])[0]))}
                          for g in item["gold"]]} if item["gold"] else {})}
@@ -68,9 +68,9 @@ def stored(split, cfg):
     answers = {r["id"]: r for r in common.load_jsonl(folder / "answers.jsonl")}
     decisions = {r["id"]: r for r in common.load_jsonl(folder / "decisions.jsonl")}
     old = evaluate.shown_by_model(folder, cfg["existing"]["model"], "one_answer", 1)
-    items = core.load_items(split)
-    settled = settling_notes(items)
-    return [view(i, answers[i["id"]], decisions[i["id"]], old[i["id"]][0], dbs, checker, settled.get(i["id"], ""))
+    items, words = core.load_items(split), folder / "differences.jsonl"
+    settled, differ = settling_notes(items), {r["id"]: r["says"] for r in common.load_jsonl(words)} if words.exists() else {}
+    return [view(i, answers[i["id"]], decisions[i["id"]], old[i["id"]][0], dbs, checker, settled.get(i["id"], ""), differ.get(i["id"]))
             for i in items]
 
 
@@ -97,12 +97,13 @@ def ask(db_id, question, cfg, models, tell=lambda text: None):
         folder, votes = Path(tmp), {}
         tell("writing queries and running them")
         answers = run.make_answers(models, [item], folder, cfg, dbs)
+        differ = run.make_differences(models, [item], answers, folder, cfg) if cfg.get("say_how_answers_differ") else {}
         for k, j in enumerate(cfg["judges"], 1):
             tell(f"judge {k} of {len(cfg['judges'])}")
             votes[j] = run.make_votes(models, [item], answers, folder, j)
         doubts = run.make_doubts(models, [item], folder, "live", cfg)
         old = evaluate.shown_by_model(folder, cfg["existing"]["model"], "one_answer", 1)[item["id"]][0]
-    return view(item, answers[item["id"]], run.decide([item], answers, votes, cfg, doubts)[0], old, dbs)
+    return view(item, answers[item["id"]], run.decide([item], answers, votes, cfg, doubts)[0], old, dbs, differ=differ.get(item["id"]))
 
 
 def as_text(x):
@@ -112,7 +113,7 @@ def as_text(x):
         lines.append("  ! This question can mean more than one thing. "
                      + ("Check which answer you meant." if len(x["answers"]) > 1 else "Only one meaning was found."))
     for k, a in enumerate(x["answers"]):
-        lines.append(f"  {'Closest answer' if not k else 'Also possible '}  {a['result']}    {a['says']}    ({a['votes']} votes)")
+        lines.append(f"  {'Closest answer' if not k else 'Also possible '}  {a['result']}    {a['says']}{' [' + a['how'] + ']' if a['how'] else ''}    ({a['votes']} votes)")
     return "\n".join(lines)
 
 

@@ -274,6 +274,18 @@ def ballot(answers, order):
     return "\n\n".join(parts)
 
 
+def queries(answers):
+    """The queries of all answers, for the model that says how they differ."""
+    return "\n\n".join(f"Query {letter}:\n{' '.join(a['sql'].split())}" for letter, a in zip(LETTERS, answers))
+
+
+def read_differences(reply, n):
+    """One short text per answer. An answer without a line, or with the same words as another one, gets an empty text."""
+    lines = dict(re.findall(r"^\W*(?:Query\s+)?([A-J])\W*[:.)]\s*(\S.*?)\s*$", reply, re.M))
+    found = [lines.get(letter, "").strip(" .*`\"'") for letter in LETTERS[:n]]
+    return [t if [x.casefold() for x in found].count(t.casefold()) == 1 else "" for t in found]
+
+
 BEST = re.compile(r"BEST\W*\s*(?:Answer\s*)?\(?(NONE|[A-J])\b", re.I)
 ALSO = re.compile(r"ALSO\W*\s*([^\n]*)", re.I)
 

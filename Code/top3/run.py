@@ -5,7 +5,7 @@ Usage (from the repository root):
   python Code/top3/run.py --set test
   python Code/top3/run.py --set val,train120      (the development questions)
 Writes Results/top3/<set>/: drafts.*.jsonl (what the writers wrote), answers.jsonl (after running and merging),
-votes.*.jsonl (what each judge said), decisions.jsonl (the three answers and the mark for two meanings), run_info.json (every
+differences.jsonl (for the reader: how each answer understands the question), votes.*.jsonl (what each judge said), decisions.jsonl (the three answers and the mark for two meanings), run_info.json (every
 run: date, commit, models, prompts, settings) and made_from.json (a fingerprint of what each stored step was made from).
 """
 import argparse
@@ -24,7 +24,7 @@ import core  # noqa: E402
 import common  # noqa: E402
 
 MAX_NEW = {"one_answer": 256, "one_answer_notes": 256, "three_answers": 640, "three_answers_notes": 640, "meanings": 720, "trained_writer": 512,
-           "trained_writer_notes": 512, "describe": 90, "judge": 512}
+           "trained_writer_notes": 512, "describe": 90, "differences": 200, "judge": 512}
 # these see the notes of the database once more, beside the question
 WITH_NOTES = ("meanings", "judge", "one_answer_notes", "three_answers_notes", "trained_writer_notes")
 TWO = "Two meanings.\nMeaning 1:"     # a prompt whose name ends in "_two": the reply has to begin like this
@@ -45,6 +45,9 @@ def question_text(prompt, item, extra=""):
     prompt = file_name(prompt)
     if prompt == "describe":
         return f"{core.load_prompt(prompt)}\n\nDatabase information:\n{core.without_rows(item['context'])}\n\n{extra}"
+    if prompt == "differences":
+        return (f"{core.load_prompt(prompt)}\n\nDatabase information:\n{core.without_rows(item['context'])}\n\n"
+                f"Question: {item['question']}\n\n{extra}")
     parts = [core.load_prompt(prompt), f"Database information:\n{item['context']}", f"Question: {item['question']}"]
     if prompt in WITH_NOTES and core.notes(item["context"]):
         parts.append("Notes of this database:\n" + "\n".join(f"- {n}" for n in core.notes(item["context"])))
@@ -158,6 +161,19 @@ def make_answers(models, items, folder, cfg, dbs, name="answers"):
     return {r["id"]: r for r in cached(folder / f"{name}.jsonl", make, made_from)}
 
 
+def make_differences(models, items, answers, folder, cfg):
+    """For the reader only: a few words on how each answer understands the question. The judges do not see them, and they
+    change no answer, no order and no mark. Returns question id -> one text per answer."""
+    asked = [i for i in items if len(answers[i["id"]]["answers"]) > 1]
+    texts = [question_text("differences", i, core.queries(answers[i["id"]]["answers"])) for i in asked]
+
+    def make():
+        replies = models.get(cfg["describer"]).generate(texts, max_new=MAX_NEW["differences"], log=log)
+        return [{"id": i["id"], "says": core.read_differences(r, len(answers[i["id"]]["answers"])), "reply": r} for i, r in zip(asked, replies)]
+    made_from = digest(print_of(cfg["describer"]), texts, MAX_NEW["differences"])
+    return {r["id"]: r["says"] for r in cached(folder / "differences.jsonl", make, made_from)}
+
+
 def make_votes(models, items, answers, folder, judge):
     """Step 4 for one judge. A question with a single answer needs no vote.
 
@@ -240,7 +256,7 @@ def run_info(cfg):
     """What runs: date, commit, models with their exact versions, prompts word for word, and settings."""
     names = {cfg["existing"]["model"], cfg["describer"], *(j.split("@")[0] for j in cfg["judges"]), "t1",
              *(d["model"] for d in cfg["drafts"] + cfg.get("compare", []))}
-    prompts = {file_name(d["prompt"]) for d in cfg["drafts"] + cfg.get("compare", [])} | {"describe", "judge"}
+    prompts = {file_name(d["prompt"]) for d in cfg["drafts"] + cfg.get("compare", [])} | {"describe", "judge"} | ({"differences"} if cfg.get("say_how_answers_differ") else set())
     commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=common.ROOT).stdout.strip()
     return {"started": time.strftime("%Y-%m-%d %H:%M"), "finished": None, "commit": commit, "config": cfg,
             "models": {n: {**KNOWN[n], "fingerprint": print_of(n)} for n in sorted(names)}, "prompts": {n: core.load_prompt(n) for n in sorted(prompts)},
@@ -277,6 +293,9 @@ def main():
     if args.drafts_only:
         return
     answers = {name: make_answers(models, items, folder, for_set(cfg, name), dbs) for name, items, folder in work}
+    if cfg.get("say_how_answers_differ"):
+        for name, items, folder in work:
+            make_differences(models, items, answers[name], folder, cfg)
     votes = {name: {} for name, _, _ in work}
     for judge in cfg["judges"]:
         for name, items, folder in work:
