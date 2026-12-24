@@ -10,6 +10,13 @@
       "settled": 0,
       "two_meanings": 17
     },
+    "ignored_the_note": {
+      "meaning": "A note settles the meaning, but the model answered the other one",
+      "all": 3,
+      "clear": 0,
+      "settled": 3,
+      "two_meanings": 0
+    },
     "did_not_run": {
       "meaning": "The query did not run",
       "all": 2,
@@ -19,9 +26,9 @@
     },
     "wrong_column": {
       "meaning": "Another table or column than the question needs",
-      "all": 7,
+      "all": 6,
       "clear": 3,
-      "settled": 3,
+      "settled": 2,
       "two_meanings": 1
     },
     "added_condition": {
@@ -33,9 +40,9 @@
     },
     "wrong_logic": {
       "meaning": "The right columns, but a wrong condition, unit or calculation",
-      "all": 12,
+      "all": 10,
       "clear": 5,
-      "settled": 3,
+      "settled": 1,
       "two_meanings": 4
     },
     "gold_error": {

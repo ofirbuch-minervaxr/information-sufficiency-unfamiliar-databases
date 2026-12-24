@@ -48,13 +48,13 @@ def view(item, answers, decision, old_sql, dbs, checker=None, note=""):
     def is_right(sql):
         return {"right": bool(checker.hits(item, sql)[0])} if checker else {}
     rows, error = dbs.run(item, old_sql) if old_sql else (None, "no SQL in the reply")
-    old = {"sql": old_sql, "error": error, "result": core.preview(rows) if rows is not None else "",
+    old = {"sql": old_sql, "error": error, "result": core.plain(core.preview(rows)) if rows is not None else "",
            "says": core.short(next((a["describe"] for a in answers if a["sql"] == old_sql), "")), **is_right(old_sql)}
     return {"id": item["id"], "db": item["db_id"], "question": item["question"], "note": note,
             "old": old, "mark": decision["two_meanings"],
-            "answers": [{"says": core.short(answers[k]["describe"]), "sql": answers[k]["sql"], "result": answers[k]["preview"],
+            "answers": [{"says": core.short(answers[k]["describe"]), "sql": answers[k]["sql"], "result": core.plain(answers[k]["preview"]),
                          "votes": decision["counts"][k]["votes"], **is_right(answers[k]["sql"])} for k in decision["shown"]],
-            **({"gold": [{"meaning": g["meaning"], "result": core.preview(dbs.run(item, g["sql"])[0])}
+            **({"gold": [{"meaning": g["meaning"], "result": core.plain(core.preview(dbs.run(item, g["sql"])[0]))}
                          for g in item["gold"]]} if item["gold"] else {})}
 
 

@@ -6,6 +6,12 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "top3"))
 import core  # noqa: E402
+import choose  # noqa: E402
+import common  # noqa: E402
+import evaluate  # noqa: E402
+import failures  # noqa: E402
+import report  # noqa: E402
+import spec_lib  # noqa: E402
 
 ITEM = {"id": "t:1", "db_id": "city_hotels"}
 
@@ -121,3 +127,26 @@ def test_the_copies_catch_a_lucky_match():
     dbs = core.Databases()
     assert core.is_right(dbs.run(item, lucky)[0], dbs.run(item, gold)[0])
     assert core.Copies().share(item, lucky, gold) < 0.8
+
+
+def test_an_overlooked_note_is_its_own_type():
+    item = next(i for i in core.load_items("val") if i["id"] == "property_management:a05:resolved")   # "How big is Cedar Court?"
+    spec, checker = spec_lib.load_spec(common.spec_path(item["db_id"])), evaluate.Checker(core.Databases())
+    from_where = "FROM units u JOIN buildings b ON b.building_id = u.building_id WHERE b.building_name = 'Cedar Court'"
+    assert checker.hits(item, f"SELECT COUNT(*) {from_where}")[0]                       # the note: size is the number of flats
+    kind = failures.first_type(item, f"SELECT SUM(u.floor_area) {from_where}", None, False, spec, checker)
+    assert kind == "ignored_the_note"
+
+
+def test_two_signs_must_be_clearly_better_than_one():
+    f1 = lambda x: {"f1": x}  # noqa: E731
+    one, other, two = "interim judge at least 0.4", "interim judge at least 0.6", "interim judge at least 0.4, or any judge disagrees"
+    assert choose.best_mark({one: f1(80), other: f1(79), two: f1(84)}) == one
+    assert choose.best_mark({one: f1(80), other: f1(79), two: f1(86)}) == two
+
+
+def test_the_readmes_quote_the_stored_numbers():
+    if not (core.RESULTS / "test" / "metrics.json").exists():
+        pytest.skip("the test set has not run yet")
+    for path in report.PAGES:
+        assert report.text() in path.read_text(encoding="utf-8"), f"run Code/top3/report.py again: {path}"

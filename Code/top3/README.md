@@ -31,6 +31,13 @@ Everything a model wrote is stored in `Results/top3/<set>/`, so the numbers can 
 `run.py` skips steps whose file is already there; delete a file to run its step again. The trained models are not in the
 repository (`runs/`); the two commands under "Training" make them again.
 
+## Results
+
+<!-- BEGIN closest -->
+<!-- END closest -->
+
+The full table, with every part measured alone: `python Code/top3/evaluate.py --set test`.
+
 ## Training
 
 ```bash
@@ -48,7 +55,7 @@ Both learn from the 18 training databases only. A model that was trained on a qu
 | `prompts/` | the exact prompts |
 | `failures.py` | why the existing model fails, by type |
 | `choose.py` | the choices made on the development questions; `Results/top3/DEVELOPMENT.md` tells the story |
-| `figures.py`, `build_slides.py` | the charts and the slides, from the stored results |
+| `figures.py`, `build_slides.py`, `report.py` | the charts, the slides and the tables in the READMEs, from the stored results |
 | `label_page.py` | the page on which two people judge 50 questions, and kappa |
 | `audit_kappa.py` | kappa between the system and a person's earlier labels |
 | `real_questions.py` | the 158 real questions of BIRD `student_club` |

@@ -39,6 +39,7 @@ model learned from those databases. So on `val`:
    among the first three answers wins, before any judge votes. If two sets differ by less than 2 points, the one that gives
    fewer answers wins.
 2. **Judges.** They stay five, each from another maker, unless one of them cannot be read on more than 10% of the questions.
-3. **The mark.** The rule with the highest F1 against clear and settled questions. On a tie the simpler rule wins.
+3. **The mark.** The rule with the highest F1 against clear and settled questions. Two signs together are taken only when they
+   are more than 5 points better than the best single sign, because 87 questions are few for so many rules.
 4. **Go or stay.** If the first answer (after five votes) and the share of meanings shown are together lower than in round 2,
    the system of round 2 goes to the test.

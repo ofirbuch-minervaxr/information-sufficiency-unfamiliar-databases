@@ -1,9 +1,11 @@
 """Choices made on the development questions only: which judges to keep, and when to mark a question.
 
 Usage (from the repository root):
-  python Code/top3/choose.py --sets val,train120
+  python Code/top3/choose.py --writers                 # which writers: every set of them, before any judge votes
+  python Code/top3/choose.py --sets val                # every judge, every panel and every rule for the mark
   python Code/top3/choose.py --sets val,train120 --root Results/top3/rounds/1 --judges qwen3_8     # an earlier round
-Reads the stored votes, prints every judge, every panel and every rule, and writes <root>/development.json.
+Reads stored files only. Writes <root>/development_writers.json and <root>/development.json. The rules of choice were
+written down before the last round was measured: Results/top3/DEVELOPMENT.md.
 """
 import argparse
 import itertools
@@ -23,6 +25,30 @@ MODEL_RULES = {f"{words} at least {t}": {key: t} for key, words in (
     ("average_of_both_at_least", "average of both")) for t in (0.3, 0.4, 0.5, 0.6)}
 RULES = {**VOTE_RULES, **MODEL_RULES,
          **{f"{a}, or {b}": {**x, **y} for a, x in MODEL_RULES.items() for b, y in VOTE_RULES.items()}}
+
+ALWAYS = ("qwen25coder7", "one_answer")
+OPTIONAL = [("qwen25coder7", "meanings"), ("w15", "trained_writer"), ("w7", "trained_writer_notes"),
+            ("w7", "trained_writer_notes_two")]
+
+
+def writers(root, split="val"):
+    """The set of writers that shows the user's meaning most often among the first three answers; within 2 points of the
+    best one, the set that gives fewer answers."""
+    items, dbs = core.load_items(split), core.Databases()
+    checker, rows = evaluate.Checker(dbs), []
+    for size in range(len(OPTIONAL) + 1):
+        for extra in itertools.combinations(OPTIONAL, size):
+            use = [{"model": m, "prompt": p} for m, p in (ALWAYS, *extra)]
+            shown = evaluate.shown_without_judges(core.RESULTS / split, items, dbs, use)
+            s = evaluate.summary(items, evaluate.score(items, shown, checker))
+            rows.append({"writers": [f"{d['model']}/{d['prompt']}" for d in use], **brief(s),
+                         "both_meanings": s["two_meanings"]["all_found"], "answers_shown": s["answers_shown"]})
+    best = max(r["meaning_shown"] for r in rows)
+    winner = min((r for r in rows if r["meaning_shown"] > best - 2), key=lambda r: (r["answers_shown"], -r["meaning_shown"]))
+    for r in sorted(rows, key=lambda r: -r["meaning_shown"]):
+        print(f"{'->' if r is winner else '  '} meaning shown {r['meaning_shown']:5.1f}   both {r['both_meanings']:5.1f}   "
+              f"first {r['first_right']:5.1f}   answers {r['answers_shown']:.2f}   {' + '.join(r['writers'])}")
+    common.write_json(Path(root) / "development_writers.json", {"set": split, "questions": len(items), "chosen": winner, "all": rows})
 
 
 def load(split, judges, root=core.RESULTS):
@@ -64,13 +90,25 @@ def measure(items, answers, votes, panel, checker):
     return brief(evaluate.summary(items, evaluate.score(items, shown, checker)))
 
 
+def best_mark(marks):
+    """The rule with the highest F1. Two signs together are taken only when they are more than 5 points better than one;
+    on a tie the limit nearest to one half wins."""
+    def best(names):
+        return max(names, key=lambda n: (marks[n]["f1"], -sum(abs(t - 0.5) for t in RULES[n].values() if t < 1)), default=None)
+    one, two = best([n for n in marks if len(RULES[n]) == 1]), best([n for n in marks if len(RULES[n]) == 2])
+    return two if two and marks[two]["f1"] > marks[one]["f1"] + 5 else one
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--sets", default="val,train120")
+    ap.add_argument("--sets", default="val")
+    ap.add_argument("--writers", action="store_true", help="compare the sets of writers instead of judges and rules")
     ap.add_argument("--config", default=str(HERE / "config.json"))
     ap.add_argument("--root", default=str(core.RESULTS), help="the folder that holds the sets")
     ap.add_argument("--judges", help="all judges that have voted (default: those of the config)")
     args = ap.parse_args()
+    if args.writers:
+        return writers(args.root)
     judges = args.judges.split(",") if args.judges else common.read_json(args.config)["judges"]
     checker, result = evaluate.Checker(core.Databases()), {}
     for split in args.sets.split(","):
@@ -94,10 +132,13 @@ def main():
         for name, rule in RULES.items() if len(five) == 5 else ():
             if all(needs.get(sign, set()) <= known for sign in rule):
                 flags = {q: core.marked(c, rule, len(five), doubts.get(q)) for q, c in counts.items()}
-                marks[name] = f = evaluate.flag_scores(items, flags)
-                print(f"  {name:78s} precision {f['precision']:5.1f}  recall {f['recall']:5.1f}  F1 {f['f1']:5.1f}"
-                      f"   ({f['marked_right']} right, {f['marked_wrong']} wrong)")
-        result[split] = {"questions": len(items), "judges_and_panels": rows, "marks": marks}
+                marks[name] = evaluate.flag_scores(items, flags)
+        chosen = best_mark(marks) if marks else None
+        for name, f in marks.items():
+            print(f"{'->' if name == chosen else '  '} {name:78s} precision {f['precision']:5.1f}  recall {f['recall']:5.1f}"
+                  f"  F1 {f['f1']:5.1f}   ({f['marked_right']} right, {f['marked_wrong']} wrong)")
+        result[split] = {"questions": len(items), "judges_and_panels": rows, "marks": marks,
+                         "chosen_mark": {"name": chosen, "rule": RULES[chosen]} if chosen else None}
     common.write_json(Path(args.root) / "development.json", result)
 
 

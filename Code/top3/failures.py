@@ -20,6 +20,7 @@ import spec_lib  # noqa: E402
 
 TYPES = {
     "one_of_two_meanings": "The question has two meanings; the model gave one and did not say so",
+    "ignored_the_note": "A note settles the meaning, but the model answered the other one",
     "did_not_run": "The query did not run",
     "wrong_column": "Another table or column than the question needs",
     "added_condition": "A condition the question does not ask for",
@@ -43,12 +44,21 @@ def keys(spec):
     return out | {x.split(".")[1].lower() for pair in spec.get("foreign_keys", []) for x in pair}
 
 
-def first_type(item, sql, error, hit, spec):
+def ruled_out(item, spec):
+    """The meanings that a note has ruled out for a settled question."""
+    pair = next((a for a in spec["ambiguous"] if a["id"] == item["id"].split(":")[1]), None)
+    return [{"meaning": r["gloss"], "sql": r["sql"]} for r in pair["readings"][1:]] if item["kind"] == "settled" and pair else []
+
+
+def first_type(item, sql, error, hit, spec, checker):
     """The automatic type: a first guess that a reader can correct."""
     if hit and item["kind"] == "two_meanings":
         return "one_of_two_meanings"
     if error:
         return "did_not_run"
+    other = ruled_out(item, spec)
+    if other and checker.hits({**item, "id": item["id"] + ":other", "gold": other}, sql)[0]:
+        return "ignored_the_note"
     skip = keys(spec)
     _, used, used_where = names_used(sql, spec)
     best = None
@@ -81,7 +91,7 @@ def main():
         if len(hits) == len(i["gold"]):
             continue
         spec = spec_lib.load_spec(common.spec_path(i["db_id"]))
-        guess = first_type(i, sql or "", error, bool(hits), spec)
+        guess = first_type(i, sql or "", error, bool(hits), spec, checker)
         kind, why = read.get(i["id"], [guess, ""])
         rows.append({"id": i["id"], "kind": i["kind"], "question": i["question"], "type": kind, "automatic_type": guess,
                      "why": why, "lucky_on_the_real_rows": bool(simple) and not hits, "sql": sql, "error": error,

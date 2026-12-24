@@ -80,20 +80,34 @@ def flag_scores(items, flags, against=("clear", "settled")):
             "recall": 100 * r, "f1": 100 * (2 * p * r / (p + r) if p + r else 0.0)}
 
 
-def bootstrap(items, a, b, field, kinds, rounds=2000):
-    """95% interval of the difference b - a in points, resampling questions."""
-    ids = [i["id"] for i in items if i["kind"] in kinds]
-    rng, diffs = random.Random(11), []
+def bootstrap(items, a, b, field, rounds=2000):
+    """95% interval of the difference b - a in points, resampling questions. The two versions of one question (with and
+    without the note that settles it) are drawn together, because they are not independent."""
+    groups = {}
+    for i in items:
+        groups.setdefault(":".join(i["id"].split(":")[:2]), []).append(float(b[i["id"]][field]) - float(a[i["id"]][field]))
+    groups, rng, diffs = list(groups.values()), random.Random(11), []
     for _ in range(rounds):
-        pick = [rng.choice(ids) for _ in ids]
-        diffs.append(100 * sum(float(b[i][field]) - float(a[i][field]) for i in pick) / len(pick))
+        pick = [d for _ in groups for d in rng.choice(groups)]
+        diffs.append(100 * sum(pick) / len(pick))
     diffs.sort()
     return [round(diffs[int(0.025 * rounds)], 1), round(diffs[int(0.975 * rounds)], 1)]
 
 
-def changes(items, a, b, kinds):
+def by_database(items, a, b):
+    """First answers right in each database, before and after."""
+    out = {}
+    for i in items:
+        d = out.setdefault(i["db_id"], {"questions": 0, "existing": 0, "new": 0})
+        d["questions"] += 1
+        d["existing"] += a[i["id"]]["first"]
+        d["new"] += b[i["id"]]["first"]
+    return out
+
+
+def changes(items, a, b):
     """First answers that became right, and right ones that were lost."""
-    ids = [i["id"] for i in items if i["kind"] in kinds]
+    ids = [i["id"] for i in items]
     return {"fixed": sum(b[i]["first"] and not a[i]["first"] for i in ids),
             "broken": sum(a[i]["first"] and not b[i]["first"] for i in ids), "questions": len(ids)}
 
@@ -174,14 +188,13 @@ def main():
         pool = {i: [a["sql"] for a in answers[i]["answers"]] for i in answers}
         result[rule]["all candidates (upper limit)"] = summary(items, score(items, pool, checker, rule == "simple"))
         old, new = scores["existing: one answer"], scores["new system"]
-        every = ("clear", "two_meanings", "settled")
         three = next((scores[n] for n in scores if n.endswith("three answers")), None)
         result[rule]["differences"] = {
-            "first answer, new minus existing": {**changes(items, old, new, every),
-                                                 "interval_95": bootstrap(items, old, new, "first", every)},
-            "meaning shown, new minus existing one answer": bootstrap(items, old, new, "found", every),
-            **({"meaning shown, new minus existing three answers": bootstrap(items, three, new, "found", every)}
-               if three else {})}
+            "first answer, new minus existing": {**changes(items, old, new), "interval_95": bootstrap(items, old, new, "first")},
+            "meaning shown, new minus existing one answer": bootstrap(items, old, new, "found"),
+            **({"first answer, new minus first of three": bootstrap(items, three, new, "first"),
+                "meaning shown, new minus existing three answers": bootstrap(items, three, new, "found")} if three else {}),
+            "first answers right by database": by_database(items, old, new)}
         if rule == "strict":
             common.write_jsonl(folder / "per_question.jsonl", [
                 {"id": i["id"], "kind": i["kind"], "question": i["question"],
@@ -189,7 +202,8 @@ def main():
         print(f"\n{rule} rule\n" + table({k: v for k, v in result[rule].items() if k != "differences"}, len(items)))
         print(core.dump(result[rule]["differences"]))
 
-    flags = {"new system": {i: d["two_meanings"] for i, d in decisions.items()}}
+    flags = {"new system": {i: d["two_meanings"] for i, d in decisions.items()},
+             "judges split 3-2 or wider": {i: core.split_vote(d["counts"]) for i, d in decisions.items()}}
     interim = flags_of_interim(args.set, items)
     if len(interim) == len(items):
         flags["interim judge (T1)"] = interim
@@ -198,7 +212,7 @@ def main():
     print("\nmark for two meanings")
     for name, r in result["two_meanings_mark"].items():
         for against, s in r.items():
-            print(f"  {name:22s} {against:27s} precision {s['precision']:5.1f}  recall {s['recall']:5.1f}  F1 {s['f1']:5.1f}"
+            print(f"  {name:26s} {against:27s} precision {s['precision']:5.1f}  recall {s['recall']:5.1f}  F1 {s['f1']:5.1f}"
                   f"   ({s['marked_right']} of {s['of']} found, {s['marked_wrong']} of {s['clear_questions']} marked wrongly)")
 
     votes = {j: {r["id"]: r for r in common.load_jsonl(folder / f"votes.{j}.jsonl")} for j in cfg["judges"]}

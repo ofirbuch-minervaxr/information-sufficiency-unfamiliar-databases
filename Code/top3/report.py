@@ -1,0 +1,73 @@
+"""Write the results into the two READMEs (README.md and Code/top3/README.md), between the marks BEGIN closest / END closest.
+
+Usage (from the repository root): python Code/top3/report.py
+Every number comes from Results/top3/<set>/metrics.json. Run it after evaluate.py.
+"""
+import re
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import core  # noqa: E402
+import common  # noqa: E402
+
+OLD, OLD3, NEW = "existing: one answer", "existing: three answers", "new system"
+
+
+def test_block(m):
+    s, d, mark = m["strict"], m["strict"]["differences"], m["two_meanings_mark"][NEW]["against clear and settled"]
+    first, databases = d["first answer, new minus existing"], d["first answers right by database"]
+    pct = lambda kind, field: " | ".join(f"{s[x][kind][field]:.1f}%" for x in (OLD, OLD3, NEW))  # noqa: E731
+    better, same = (sum(f(r["new"], r["existing"]) for r in databases.values()) for f in (int.__gt__, int.__eq__))
+    low3, high3 = d["meaning shown, new minus existing three answers"]
+    n = s[NEW]["n"]
+    return f"""| {m['questions']} test questions on {len(databases)} databases that we never trained on | Existing model, one answer | Existing model, three answers | New system |
+|---|---|---|---|
+| The first answer is right | {pct('overall', 'first_right')} |
+| What the user meant is among the answers | {pct('overall', 'found')} |
+| Both meanings are shown ({n['two_meanings']} questions with two) | {pct('two_meanings', 'all_found')} |
+| Marked “this can mean more than one thing” | never | never | {mark['marked_right']} of {mark['of']}, and {mark['marked_wrong']} of the other {mark['clear_questions']} by mistake |
+
+- First answers against the existing model: {first['fixed']} fixed, {first['broken']} broken (95% interval of the difference {first['interval_95'][0]:+.1f} to {first['interval_95'][1]:+.1f} points). More right answers in {better} of {len(databases)} databases, as many in {same}.
+- Three answers against three: the difference in “what the user meant is among the answers” is {low3:+.1f} to {high3:+.1f} points (95% interval).
+- The existing model is Qwen2.5-Coder-7B with a usual prompt. The interim had no model that answers the user, so it is a stand-in.
+- An answer is right when it returns the same rows as the right query, on the database and on at least 8 of 10 larger copies of it."""
+
+
+def real_block(m):
+    s = m["simple"]
+    return f"""
+- On {m['questions']} questions that people wrote about a real database (BIRD `student_club`) the first answer is right in {s[OLD]['overall']['first_right']:.1f}% with the existing model and {s[NEW]['overall']['first_right']:.1f}% with the new system; the right answer is among the three in {s[OLD3]['overall']['found']:.1f}% and {s[NEW]['overall']['found']:.1f}%."""
+
+
+def people_block(agreement):
+    pairs = {k: v for k, v in (agreement or {}).items() if "AI" not in k and isinstance(v, dict)}
+    if pairs:
+        return "".join(f"\n- Two people ({k}) judged {v['questions']} questions alone. Which answer is best: they agree on "
+                       f"{100 * v['best answer']['agree']:.0f}%, kappa {v['best answer']['kappa']:.2f}." for k, v in pairs.items())
+    return "\n- Two people have not judged the questions yet, so there is no kappa between people for this system."
+
+
+PAGES = (common.ROOT / "README.md", HERE / "README.md")
+
+
+def text():
+    read = lambda name: common.read_json(core.RESULTS / name) if (core.RESULTS / name).exists() else None  # noqa: E731
+    real = read("student_club/metrics.json")
+    return test_block(read("test/metrics.json")) + (real_block(real) if real else "") + people_block(read("test/agreement.json"))
+
+
+def main():
+    block = text()
+    for path in PAGES:
+        new, count = re.subn(r"(<!-- BEGIN closest -->\n).*?(<!-- END closest -->)", lambda k: k[1] + block + "\n" + k[2],
+                             path.read_text(encoding="utf-8"), flags=re.S)
+        if count != 1:
+            raise SystemExit(f"{path}: the marks BEGIN closest / END closest are missing")
+        path.write_text(new, encoding="utf-8", newline="\n")
+        print("wrote", common.rel(path))
+
+
+if __name__ == "__main__":
+    main()

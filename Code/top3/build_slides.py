@@ -58,12 +58,15 @@ class Numbers:
         self.failures = read("test/failures_counts.json")
         self.examples = read("examples.json", [])
         self.views = {v["id"]: v for v in demo.stored("test", self.config)}
+        self.answers = {r["id"]: r for r in common.load_jsonl(core.RESULTS / "test" / "answers.jsonl")}
         self.databases = len({v["db"] for v in self.views.values()})
         self.real = read("student_club/metrics.json")
         self.audit = read("audit/agreement.json")
         self.people = read("test/agreement.json")
         self.training = read("writer_training.json")
-        self.rounds = read("rounds.json")
+        self.rounds = read("rounds.json")     # the words; the numbers come from the stored measurement of each round
+        for r in self.rounds["rounds"]:
+            r["first_right"] = read(r["file"])["val"]["judges_and_panels"][r["row"]]["first_right"]
 
     def pct(self, system, kind, field, rule="strict"):
         return f"{self.m[rule][system][kind][field]:.0f}%"
@@ -150,20 +153,30 @@ def existing_fails(n):
 
 
 def five_steps(n):
+    """The visual abstract: the five steps, and what happened to one real test question in each of them."""
+    e = next((e for e in n.examples if e["use"] == "steps"), next(e for e in n.examples if e["use"] == "problem"))
+    v, row = n.views[e["id"]], n.answers[e["id"]]
+    written = sum(len(a["sources"]) for a in row["answers"]) + len(row["failed"])
+    votes = [str(a["votes"]) for a in v["answers"]]
     s = kit.Slide("The new system in five steps")
-    steps = [("1. Write", "The models write several queries, one for each possible meaning"),
-             ("2. Run", "Every query runs on the database. Broken ones are thrown out"),
-             ("3. Merge", "Queries with the same result become one answer"),
-             ("4. Vote", "Five AI judges each pick the best answer, alone"),
-             ("5. Show", "Most votes first, up to two more, and a mark if there is more than one meaning")]
+    s.card(0.9, 1.35, 11.55, 0.8, [f"**“{v['question']}”**"], 24, anchor="middle", align="center")
+    steps = [("1. Write", "Our models write several queries, one for each possible meaning", [f"{written} queries"]),
+             ("2. Run", "Every query runs on the database. Broken ones are thrown out",
+              [f"{len(row['failed'])} did not run" if row["failed"] else "all of them ran"]),
+             ("3. Merge", "Queries with the same result become one answer", [f"{len(row['answers'])} different answers"]),
+             ("4. Vote", "Five AI judges each pick the best answer, alone", ["votes: " + ", ".join(votes)]),
+             ("5. Show", "Most votes first, up to two more, and a mark if there is more than one meaning",
+              [f"{k}. {a['result']}" for k, a in enumerate(v["answers"], 1)] + (["⚠ marked"] if v["mark"] else []))]
     w, gap = 2.08, 0.285
-    for k, (head, body) in enumerate(steps):
+    for k, (head, body, example) in enumerate(steps):
         x = 0.9 + k * (w + gap)
-        s.card(x, 1.9, w, 0.85, [head], 23, color=kit.WHITE, fill=BLUE, anchor="middle", align="center", bold=True)
-        s.card(x, 2.85, w, 2.6, [body], 18, anchor="middle", align="center")
+        s.card(x, 2.35, w, 0.65, [head], 22, color=kit.WHITE, fill=BLUE, anchor="middle", align="center", bold=True)
+        s.card(x, 3.05, w, 1.6, [body], 15, anchor="middle", align="center")
+        s.card(x, 4.75, w, 1.15, example, 13 if len(example) > 2 else 18, fill="DCEBFA", anchor="middle", align="center", bold=True)
         if k < 4:
-            s.text(x + w - 0.09, 3.75, gap + 0.18, 0.7, "→", 24, align="center", anchor="middle")
+            s.text(x + w - 0.09, 3.5, gap + 0.18, 0.7, "→", 24, align="center", anchor="middle")
     banner(s, "One graphics card, only open models, one command")
+    source(s, f"In light blue: what really happened to test question {e['id']}")
     return s
 
 
@@ -249,15 +262,15 @@ def fixed_broken(n):
 
 def the_mark(n):
     marks = n.m["two_meanings_mark"]
-    new, old = (marks[k]["against clear and settled"] for k in ("new system", "interim judge (T1)"))
     s = kit.Slide("The mark: “this can mean more than one thing”")
     rows = [["", "Two meanings, and marked", "One meaning, but marked", "Mark is right when shown"],
-            ["Existing model", "0 (it never says so)", "0", "-"],
-            ["Our interim judge", f"{old['marked_right']} of {old['of']}", f"{old['marked_wrong']} of {old['clear_questions']}",
-             f"{old['precision']:.0f}%"],
-            ["New system", f"{new['marked_right']} of {new['of']}", f"{new['marked_wrong']} of {new['clear_questions']}",
-             f"{new['precision']:.0f}%"]]
-    s.table(0.9, 1.75, 11.55, rows, [2.7, 3.1, 3.0, 2.75], 20, highlight=[3], row_h=0.85)
+            ["Existing model", "0 (it never says so)", "0", "-"]]
+    for name, label in (("judges split 3-2 or wider", "The five judges are split"), ("interim judge (T1)", "Our interim model"),
+                        ("new system", "New system")):
+        r = marks[name]["against clear and settled"]
+        rows.append([label, f"{r['marked_right']} of {r['of']}", f"{r['marked_wrong']} of {r['clear_questions']}",
+                     f"{r['precision']:.0f}%" if r["marked_right"] + r["marked_wrong"] else "-"])
+    s.table(0.9, 1.6, 11.55, rows, [3.3, 2.9, 2.75, 2.6], 20, highlight=[len(rows) - 1], row_h=0.8)
     banner(s, SIGN[tuple(sorted(n.config["mark"]))])
     return s
 
@@ -447,11 +460,14 @@ def write_pdf(slides, browser, pdf, preview=None):
         if preview:
             folder = Path(preview)
             folder.mkdir(parents=True, exist_ok=True)
-            for k in range(len(slides)):
-                single = work / f"slide{k}.html"
-                single.write_text(kit.to_html(slides[k:k + 1], look), encoding="utf-8")
-                kit.browser(browser, profile, f"--screenshot={folder / f'p{k + 1:02d}.png'}", "--window-size=1280,720",
-                            single.as_uri())
+            from PIL import Image
+            for first in range(0, len(slides), 12):      # one tall picture of twelve slides, then cut
+                part = slides[first:first + 12]
+                page.write_text(kit.to_html(part, look), encoding="utf-8")
+                kit.browser(browser, profile, f"--screenshot={work / 'tall.png'}", f"--window-size=1280,{720 * len(part)}", page.as_uri())
+                with Image.open(work / "tall.png") as tall:
+                    for k in range(len(part)):
+                        tall.crop((0, 720 * k, 1280, 720 * (k + 1))).save(folder / f"p{first + k + 1:02d}.png")
 
 
 def main():

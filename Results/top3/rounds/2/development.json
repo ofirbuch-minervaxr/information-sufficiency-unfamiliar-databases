@@ -1,0 +1,36 @@
+{
+  "val": {
+    "questions": 87,
+    "judges_and_panels": {
+      "existing model, one answer": {
+        "first_right": 68.96551724137932,
+        "meaning_shown": 59.195402298850574,
+        "first_right_clear": 71.7948717948718,
+        "first_right_settled": 62.5,
+        "first_right_two_meanings": 70.83333333333333
+      },
+      "no judges: the answer that most drafts lead to": {
+        "first_right": 77.01149425287356,
+        "meaning_shown": 81.03448275862068,
+        "first_right_clear": 79.48717948717949,
+        "first_right_settled": 75.0,
+        "first_right_two_meanings": 75.0
+      },
+      "qwen3_8": {
+        "first_right": 82.75862068965517,
+        "meaning_shown": 81.03448275862068,
+        "first_right_clear": 84.61538461538461,
+        "first_right_settled": 83.33333333333333,
+        "first_right_two_meanings": 79.16666666666667
+      },
+      "ministral3_8": {
+        "first_right": 83.9080459770115,
+        "meaning_shown": 81.03448275862068,
+        "first_right_clear": 84.61538461538461,
+        "first_right_settled": 87.5,
+        "first_right_two_meanings": 79.16666666666667
+      }
+    },
+    "marks": {}
+  }
+}

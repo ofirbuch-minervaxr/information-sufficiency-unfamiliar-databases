@@ -10,6 +10,7 @@ and between the AI panel and each person, for two decisions: which answer fits b
 """
 import argparse
 import csv
+import itertools
 import random
 import sys
 from pathlib import Path
@@ -110,7 +111,7 @@ def make(items, answers, raters):
             found = answers[q]["answers"]
             page.append({"jid": names[q], "question": by_id[q]["question"], "context": by_id[q]["context"],
                          "notes": core.notes(by_id[q]["context"]),
-                         "answers": [{"letter": letter, "describe": core.short(found[k]["describe"]), "result": found[k]["preview"]}
+                         "answers": [{"letter": letter, "describe": core.short(found[k]["describe"]), "result": core.plain(found[k]["preview"])}
                                      for letter, k in zip(core.LETTERS, core.shuffled(len(found), q, rater))]})
         data = core.dump({"rater": rater, "items": page}).replace("</", "<\\/")
         path = AUDIT / f"top3_{rater}.html"
@@ -152,9 +153,9 @@ def score(answers, decisions, raters, folder):
     ai = {q: (decisions[q]["order"][0], decisions[q]["two_meanings"]) for q in names.values()}
     result = {f"AI panel and {r}": compare(ai, p) for r, p in people.items()}
     done = sorted(people)
-    if len(done) >= 2:
-        result[f"{done[0]} and {done[1]}"] = compare(people[done[0]], people[done[1]])
-    else:
+    for a, b in itertools.combinations(done, 2):
+        result[f"{a} and {b}"] = compare(people[a], people[b])
+    if len(done) < 2:
         result["between two people"] = "not measured yet: only one person has answered"
     common.write_json(folder / "agreement.json", result)
     for pair, r in result.items():

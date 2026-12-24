@@ -69,7 +69,7 @@ def failures_chart(counts, path):
     """Why the existing model does not give the full answer."""
     names = {"one_of_two_meanings": "Two meanings, only one shown", "added_condition": "Adds a condition nobody asked for",
              "wrong_logic": "Wrong condition, code or calculation", "wrong_column": "Wrong table or column",
-             "did_not_run": "The query does not run", "gold_error": "Our stored answer is arguable"}
+             "did_not_run": "The query does not run", "ignored_the_note": "Ignores a note in the description", "gold_error": "Our stored answer is arguable"}
     rows = sorted(((r["all"], names[t]) for t, r in counts["types"].items() if r["all"]), reverse=True)
     plt, fig = start(10, 0.75 * len(rows) + 0.9)
     ax = fig.add_subplot()

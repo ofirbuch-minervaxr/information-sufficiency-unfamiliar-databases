@@ -186,6 +186,11 @@ def preview(rows, limit=PREVIEW_ROWS):
     return shown if len(rows) <= limit else f"{shown}; ... ({len(rows)} rows)"
 
 
+def plain(result):
+    """The short result in words a business user knows."""
+    return {"NULL": "no value", "no rows": "nothing found"}.get(result, result)
+
+
 def short(text):
     """A description without its opening words ("The query returns the name of..." -> "The name of...")."""
     out = re.sub(r"^(?:The|This) (?:SQL )?query (?:returns|lists|retrieves|shows|finds|gives|calculates|computes|identifies|selects)\s+", "",

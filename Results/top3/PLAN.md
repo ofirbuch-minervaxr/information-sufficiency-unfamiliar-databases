@@ -11,8 +11,8 @@ answer, up to two more, and a mark for questions with more than one meaning?
 
 | Set | Questions | Databases | Used for |
 |---|---|---|---|
-| validation | 87 | 3 | all choices |
-| train120 | 120 (a fixed sample) | 18 | all choices; our trained writer is left out here, because it learned from these databases |
+| validation | 87 (39 clear, 24 settled by a note, 24 with two meanings) | 3 | all choices |
+| train120 | 120 (a fixed sample) | 18 | the first round of choices; our trained writers have no say here, because they learned from these databases |
 | **test** | **253** (109 clear, 72 settled by a note, 72 with two meanings) | 9 | **one run, after this file** |
 | audit | 42 | 9 | agreement with the labels a team member gave earlier |
 | student_club | 158 questions written by people (BIRD) | 1 | a second test, on a real database |
@@ -37,6 +37,8 @@ The test databases were used for no choice, no prompt and no training. They are 
 3. **Fixed and broken.** How many first answers became right, and how many right ones were lost, over all questions.
 4. **The mark.** How many questions with two meanings get it, and how many others get it by mistake.
 5. **Agreement.** Fleiss' kappa between the judges; Cohen's kappa between the system and a person.
+6. **Every database by itself.** In how many of the 9 test databases the new system has more right first answers.
 
-The differences are reported with a 95% interval (2,000 resamplings of the questions). No improvement is a result too.
+The differences are reported with a 95% interval (2,000 resamplings of the questions; the two versions of one question, with
+and without the note that settles it, are drawn together). No improvement is a result too.
 
