@@ -12,7 +12,7 @@
     "first_right_settled": 66.66666666666667,
     "first_right_two_meanings": 75.0,
     "both_meanings": 58.333333333333336,
-    "answers_shown": 1.83
+    "answers_shown": 1.82
   },
   "all": [
     {
@@ -64,7 +64,7 @@
       "first_right_settled": 62.5,
       "first_right_two_meanings": 70.83333333333333,
       "both_meanings": 25.0,
-      "answers_shown": 1.28
+      "answers_shown": 1.26
     },
     {
       "writers": [
@@ -77,7 +77,7 @@
       "first_right_settled": 66.66666666666667,
       "first_right_two_meanings": 75.0,
       "both_meanings": 58.333333333333336,
-      "answers_shown": 1.83
+      "answers_shown": 1.82
     },
     {
       "writers": [
@@ -105,7 +105,7 @@
       "first_right_settled": 79.16666666666667,
       "first_right_two_meanings": 75.0,
       "both_meanings": 50.0,
-      "answers_shown": 2.36
+      "answers_shown": 2.34
     },
     {
       "writers": [
@@ -133,7 +133,7 @@
       "first_right_settled": 75.0,
       "first_right_two_meanings": 79.16666666666667,
       "both_meanings": 29.166666666666668,
-      "answers_shown": 1.45
+      "answers_shown": 1.44
     },
     {
       "writers": [
@@ -155,13 +155,13 @@
         "w7/trained_writer_notes",
         "w7/trained_writer_notes_two"
       ],
-      "first_right": 79.3103448275862,
+      "first_right": 80.45977011494253,
       "meaning_shown": 84.48275862068965,
-      "first_right_clear": 79.48717948717949,
+      "first_right_clear": 82.05128205128206,
       "first_right_settled": 75.0,
       "first_right_two_meanings": 83.33333333333333,
       "both_meanings": 58.333333333333336,
-      "answers_shown": 1.86
+      "answers_shown": 1.85
     },
     {
       "writers": [
@@ -170,13 +170,13 @@
         "w15/trained_writer",
         "w7/trained_writer_notes"
       ],
-      "first_right": 81.60919540229885,
+      "first_right": 82.75862068965517,
       "meaning_shown": 83.9080459770115,
-      "first_right_clear": 82.05128205128206,
+      "first_right_clear": 84.61538461538461,
       "first_right_settled": 83.33333333333333,
       "first_right_two_meanings": 79.16666666666667,
       "both_meanings": 50.0,
-      "answers_shown": 2.44
+      "answers_shown": 2.43
     },
     {
       "writers": [
@@ -185,9 +185,9 @@
         "w15/trained_writer",
         "w7/trained_writer_notes_two"
       ],
-      "first_right": 78.16091954022988,
+      "first_right": 79.3103448275862,
       "meaning_shown": 83.9080459770115,
-      "first_right_clear": 79.48717948717949,
+      "first_right_clear": 82.05128205128206,
       "first_right_settled": 75.0,
       "first_right_two_meanings": 79.16666666666667,
       "both_meanings": 50.0,
@@ -215,9 +215,9 @@
         "w7/trained_writer_notes",
         "w7/trained_writer_notes_two"
       ],
-      "first_right": 82.75862068965517,
+      "first_right": 83.9080459770115,
       "meaning_shown": 84.48275862068965,
-      "first_right_clear": 79.48717948717949,
+      "first_right_clear": 82.05128205128206,
       "first_right_settled": 83.33333333333333,
       "first_right_two_meanings": 87.5,
       "both_meanings": 58.333333333333336,
@@ -231,9 +231,9 @@
         "w7/trained_writer_notes",
         "w7/trained_writer_notes_two"
       ],
-      "first_right": 82.75862068965517,
+      "first_right": 83.9080459770115,
       "meaning_shown": 83.9080459770115,
-      "first_right_clear": 82.05128205128206,
+      "first_right_clear": 84.61538461538461,
       "first_right_settled": 87.5,
       "first_right_two_meanings": 79.16666666666667,
       "both_meanings": 50.0,

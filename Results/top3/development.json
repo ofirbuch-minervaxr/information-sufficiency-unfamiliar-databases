@@ -10,9 +10,9 @@
         "first_right_two_meanings": 66.66666666666667
       },
       "no judges: the answer that most drafts lead to": {
-        "first_right": 85.05747126436782,
+        "first_right": 86.20689655172414,
         "meaning_shown": 86.20689655172414,
-        "first_right_clear": 79.48717948717949,
+        "first_right_clear": 82.05128205128206,
         "first_right_settled": 87.5,
         "first_right_two_meanings": 91.66666666666667
       },
@@ -24,121 +24,121 @@
         "first_right_two_meanings": 95.83333333333333
       },
       "ministral3_8": {
-        "first_right": 88.50574712643679,
+        "first_right": 89.65517241379311,
         "meaning_shown": 86.20689655172414,
-        "first_right_clear": 82.05128205128206,
+        "first_right_clear": 84.61538461538461,
         "first_right_settled": 91.66666666666667,
         "first_right_two_meanings": 95.83333333333333
       },
       "gemma4_e4b": {
-        "first_right": 88.50574712643679,
+        "first_right": 89.65517241379311,
         "meaning_shown": 86.20689655172414,
-        "first_right_clear": 82.05128205128206,
+        "first_right_clear": 84.61538461538461,
         "first_right_settled": 91.66666666666667,
         "first_right_two_meanings": 95.83333333333333
       },
       "olmo3_7": {
-        "first_right": 85.05747126436782,
+        "first_right": 86.20689655172414,
         "meaning_shown": 86.20689655172414,
-        "first_right_clear": 79.48717948717949,
+        "first_right_clear": 82.05128205128206,
         "first_right_settled": 83.33333333333333,
         "first_right_two_meanings": 95.83333333333333
       },
       "phi4mini": {
-        "first_right": 70.11494252873563,
+        "first_right": 71.26436781609195,
         "meaning_shown": 86.20689655172414,
-        "first_right_clear": 69.23076923076923,
+        "first_right_clear": 71.7948717948718,
         "first_right_settled": 58.333333333333336,
         "first_right_two_meanings": 83.33333333333333
       },
       "qwen3_8+ministral3_8+gemma4_e4b": {
-        "first_right": 89.65517241379311,
+        "first_right": 90.80459770114942,
         "meaning_shown": 86.20689655172414,
-        "first_right_clear": 84.61538461538461,
+        "first_right_clear": 87.17948717948718,
         "first_right_settled": 91.66666666666667,
         "first_right_two_meanings": 95.83333333333333
       },
       "qwen3_8+ministral3_8+olmo3_7": {
-        "first_right": 88.50574712643679,
+        "first_right": 89.65517241379311,
         "meaning_shown": 86.20689655172414,
-        "first_right_clear": 82.05128205128206,
+        "first_right_clear": 84.61538461538461,
         "first_right_settled": 91.66666666666667,
         "first_right_two_meanings": 95.83333333333333
       },
       "qwen3_8+ministral3_8+phi4mini": {
-        "first_right": 88.50574712643679,
+        "first_right": 89.65517241379311,
         "meaning_shown": 86.20689655172414,
-        "first_right_clear": 82.05128205128206,
+        "first_right_clear": 84.61538461538461,
         "first_right_settled": 91.66666666666667,
         "first_right_two_meanings": 95.83333333333333
       },
       "qwen3_8+gemma4_e4b+olmo3_7": {
-        "first_right": 89.65517241379311,
+        "first_right": 90.80459770114942,
         "meaning_shown": 86.20689655172414,
-        "first_right_clear": 84.61538461538461,
+        "first_right_clear": 87.17948717948718,
         "first_right_settled": 91.66666666666667,
         "first_right_two_meanings": 95.83333333333333
       },
       "qwen3_8+gemma4_e4b+phi4mini": {
-        "first_right": 89.65517241379311,
+        "first_right": 90.80459770114942,
         "meaning_shown": 86.20689655172414,
-        "first_right_clear": 84.61538461538461,
+        "first_right_clear": 87.17948717948718,
         "first_right_settled": 91.66666666666667,
         "first_right_two_meanings": 95.83333333333333
       },
       "qwen3_8+olmo3_7+phi4mini": {
-        "first_right": 87.35632183908046,
+        "first_right": 88.50574712643679,
         "meaning_shown": 86.20689655172414,
-        "first_right_clear": 82.05128205128206,
+        "first_right_clear": 84.61538461538461,
         "first_right_settled": 87.5,
         "first_right_two_meanings": 95.83333333333333
       },
       "ministral3_8+gemma4_e4b+olmo3_7": {
-        "first_right": 88.50574712643679,
+        "first_right": 89.65517241379311,
         "meaning_shown": 86.20689655172414,
-        "first_right_clear": 82.05128205128206,
+        "first_right_clear": 84.61538461538461,
         "first_right_settled": 91.66666666666667,
         "first_right_two_meanings": 95.83333333333333
       },
       "ministral3_8+gemma4_e4b+phi4mini": {
-        "first_right": 88.50574712643679,
+        "first_right": 89.65517241379311,
         "meaning_shown": 86.20689655172414,
-        "first_right_clear": 82.05128205128206,
+        "first_right_clear": 84.61538461538461,
         "first_right_settled": 91.66666666666667,
         "first_right_two_meanings": 95.83333333333333
       },
       "ministral3_8+olmo3_7+phi4mini": {
-        "first_right": 87.35632183908046,
+        "first_right": 88.50574712643679,
         "meaning_shown": 86.20689655172414,
-        "first_right_clear": 82.05128205128206,
+        "first_right_clear": 84.61538461538461,
         "first_right_settled": 87.5,
         "first_right_two_meanings": 95.83333333333333
       },
       "gemma4_e4b+olmo3_7+phi4mini": {
-        "first_right": 87.35632183908046,
+        "first_right": 88.50574712643679,
         "meaning_shown": 86.20689655172414,
-        "first_right_clear": 82.05128205128206,
+        "first_right_clear": 84.61538461538461,
         "first_right_settled": 87.5,
         "first_right_two_meanings": 95.83333333333333
       },
       "qwen3_8+ministral3_8+gemma4_e4b+olmo3_7+phi4mini": {
-        "first_right": 88.50574712643679,
+        "first_right": 89.65517241379311,
         "meaning_shown": 86.20689655172414,
-        "first_right_clear": 82.05128205128206,
+        "first_right_clear": 84.61538461538461,
         "first_right_settled": 91.66666666666667,
         "first_right_two_meanings": 95.83333333333333
       },
       "the trained model alone, one answer": {
-        "first_right": 86.20689655172414,
-        "meaning_shown": 72.98850574712644,
-        "first_right_clear": 79.48717948717949,
+        "first_right": 87.35632183908046,
+        "meaning_shown": 74.13793103448276,
+        "first_right_clear": 82.05128205128206,
         "first_right_settled": 87.5,
         "first_right_two_meanings": 95.83333333333333
       },
       "five judges, but the trained model's answer first unless 4 of 5 agree on another": {
-        "first_right": 89.65517241379311,
+        "first_right": 90.80459770114942,
         "meaning_shown": 86.20689655172414,
-        "first_right_clear": 84.61538461538461,
+        "first_right_clear": 87.17948717948718,
         "first_right_settled": 91.66666666666667,
         "first_right_two_meanings": 95.83333333333333
       }

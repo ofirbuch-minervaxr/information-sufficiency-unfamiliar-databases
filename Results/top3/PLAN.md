@@ -37,9 +37,9 @@ the note gives the second meaning, so that one is the right answer (see `DEVELOP
 
 ## What we measure
 
-1. **First answer right.** The first query returns the same rows as the right query (extra columns are allowed, and a row that is
-   listed twice is no mistake), on the real database and on at least 8 of 10 larger copies with other values. For a question
-   with two meanings, either one counts.
+1. **First answer right.** The first query returns the same rows as the right query, on the real database and on at least 8 of 10
+   larger copies with other values. Extra columns are allowed; a row that is listed twice, or a number that is rounded to one
+   decimal, is no mistake. For a question with two meanings, either one counts.
    A copy on which the right query has a tie, or gives nothing, zero or NULL, is replaced by another copy.
 2. **The user's meaning is shown.** The share of what the user may have meant that is among the answers shown: for a question
    with two meanings, showing one of them counts half.

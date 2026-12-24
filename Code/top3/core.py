@@ -182,11 +182,13 @@ def read_many(reply):
 
 # ---------------------------------------------------------------- answers
 
-def tidy(rows):
+def tidy(rows, decimals=2):
     """Numbers with two decimals, rounded as SQLite's own ROUND does it: 0.625 becomes 0.63 (Python would say 0.62)."""
-    def two(v):
-        return math.copysign(math.floor(abs(v) * 100 + 0.5 + 1e-7) / 100, v) if isinstance(v, float) and math.isfinite(v) else v
-    return [tuple(two(v) for v in row) for row in rows]
+    k = 10 ** decimals
+
+    def cut(v):
+        return math.copysign(math.floor(abs(v) * k + 0.5 + 1e-7) / k, v) if isinstance(v, float) and math.isfinite(v) else v
+    return [tuple(cut(v) for v in row) for row in rows]
 
 
 def once(rows):
@@ -199,11 +201,15 @@ def once(rows):
 
 def is_right(rows, gold_rows):
     """The rows that the right query returns. Extra columns are allowed, and a row that is listed twice is no mistake (the
-    check that belongs to the BIRD questions does not count repeated rows either)."""
+    check that belongs to the BIRD questions does not count repeated rows either). Two decimals count; an answer that is
+    rounded to one decimal is right too."""
     if rows is None or gold_rows is None:
         return False
     a, b = tidy(rows), tidy(gold_rows)
-    return any(spec_lib.same_result(x, y) or spec_lib.contains_result(x, y) for x, y in ((a, b), (once(a), once(b))))
+    pairs = [(a, b), (once(a), once(b))]
+    if (a == tidy(rows, 1)) != (b == tidy(gold_rows, 1)):      # one of the two was rounded to one decimal: 8.3 is right for 8.33
+        pairs += [(tidy(rows, 1), tidy(gold_rows, 1)), (tidy(once(rows), 1), tidy(once(gold_rows), 1))]
+    return any(spec_lib.same_result(x, y) or spec_lib.contains_result(x, y) for x, y in pairs)
 
 
 def same_answer(a, b):

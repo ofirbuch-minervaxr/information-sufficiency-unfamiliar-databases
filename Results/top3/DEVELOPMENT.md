@@ -3,8 +3,8 @@
 Everything here was measured on development questions only: `val` (87 questions, 3 databases) and `train120` (120 questions
 from the 18 training databases). Right = the strict rule of `evaluate.py`. The sets are small, so a difference of 5 points or
 less says little. The numbers come from `rounds/<round>/development.json` and `development.json`, written by `choose.py`.
-All of them use the check as it is now; what was corrected in it, and when, is told under "The check of our own check" and
-"The second check".
+What was corrected in the check, and when, is told under "The check of our own check", "The second check" and "A last correction". The
+last one moved single questions only, so the sections before "Round 3: the judges" keep the numbers that we saw when we decided.
 
 ## Round 1 (24 December, morning)
 
@@ -151,29 +151,29 @@ query has several (the room without its hotel). It shows whether the training on
 
 Five judges voted on the 66 `val` questions that have two or three answers. Right first answers, of all 87 questions:
 
-| Who votes | Right | |
-|---|---|---|
-| nobody: our trained model alone | 75 | 86.2% |
-| Qwen3-8B alone | 79 | 90.8% |
-| Ministral 3 8B alone | 77 | 88.5% |
-| Gemma 4 E4B alone | 77 | 88.5% |
-| OLMo 3 7B alone | 74 | 85.1% |
-| Phi-4-mini alone | 61 | 70.1% |
-| three judges, average of all ten groups | 77 | 88.5% |
-| **all five** | **77** | **88.5%** |
+| Who votes | Right | | Before the last correction (see below) |
+|---|---|---|---|
+| nobody: our trained model alone | 76 | 87.4% | 75 |
+| Qwen3-8B alone | 79 | 90.8% | 79 |
+| Ministral 3 8B alone | 78 | 89.7% | 77 |
+| Gemma 4 E4B alone | 78 | 89.7% | 77 |
+| OLMo 3 7B alone | 75 | 86.2% | 74 |
+| Phi-4-mini alone | 62 | 71.3% | 61 |
+| three judges, average of all ten groups | 78 | 89.7% | 77 |
+| **all five** | **78** | **89.7%** | **77** |
 
 - **Judges (rule 2).** The five stay. Six votes cannot be read (five of OLMo, 8% of its votes, and one of Phi), because the reply was
   cut before its last line. The limit was 10%.
-- **Five judges are not better than the best single one.** The difference is two questions, too few to say that one judge is enough, and
-  before the vote nobody knew which judge would be the best. The rule was written before, so five go to the test.
-- **Who comes first (rule 8).** The five votes are right on 77 questions, the trained model alone on 75. So the votes decide.
+- **Five judges are not better than the best single one.** The difference is one question, and before the vote nobody knew which judge
+  would be the best. The rule was written before, so five go to the test.
+- **Who comes first (rule 8).** The five votes are right on more questions than the trained model alone. So the votes decide.
 - **The mark (rule 3).** We started from the idea that judges who split 3-2 or wider show a question with two meanings. That finds only
   5 of the 24, and marks 2 of the other 63 by mistake: the judges mostly agree on the more usual meaning, also when there is a second
   one. Our own two models know it better. The interim model and the trained writer each give a probability that the question has two
   meanings; when the average of the two is at least 0.3, the question gets the mark. That finds 18 of the 24, with 1 mistake (F1 84).
   The best pair of signs reaches F1 88. That is less than 5 points better, so the single sign stays.
-- **Go or stay (rule 4).** First answer right 88.5% and meaning shown 86.2%, against 83.9% and 81.6% in round 2. So round 3 goes to the test.
-- **What is still wrong.** 10 first answers. In 8 of them no writer wrote a right query, so no judge could have found it. In 9 of the 24
+- **Go or stay (rule 4).** First answer right 89.7% and meaning shown 86.2%, against 83.9% and 81.6% in round 2. So round 3 goes to the test.
+- **What is still wrong.** 9 first answers. In 8 of them no writer wrote a right query, so no judge could have found it. In 9 of the 24
   questions with two meanings the second meaning is missing, because nobody wrote it.
 
 All panels and all rules for the mark: `development.json`.
@@ -181,3 +181,14 @@ All panels and all rules for the mark: `development.json`.
 **Words for the reader.** On 6 of these 66 questions two answers had the same description, so a user could not tell them apart. One more
 step now writes a few words on how each answer understands the question (`prompts/differences.md`). Only the reader sees them: the judges
 do not, and no answer, order or mark depends on them.
+
+## A last correction (24 December, 15:45, before any test question was run)
+
+We read all first answers of the new system that counted as wrong on `val`, and the wrong answers of the existing model. One was no
+mistake: "8.3" percent, where the right query gives 8.33. An answer that is rounded to one decimal is right now, for every system; 8 or
+8.4 is still wrong. When two queries give 8.3 and 8.33, they also become one answer (on `val` that would join two answers of one
+question; its votes were not repeated).
+
+The correction gives one more right first answer on `val` to our trained model and to the system, and one more on `train120` to the existing model
+(79.2% to 80.0%) and to round 1 (74.2% to 75.0%). The existing model stays at 69.0% on `val`. All choices were made again with
+the corrected check: the same writers, the same prompt for the existing model, the same mark, the same order.

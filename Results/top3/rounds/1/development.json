@@ -31,23 +31,23 @@
     "questions": 120,
     "judges_and_panels": {
       "existing model, one answer": {
-        "first_right": 79.16666666666667,
-        "meaning_shown": 65.0,
-        "first_right_clear": 85.0,
+        "first_right": 80.0,
+        "meaning_shown": 65.83333333333333,
+        "first_right_clear": 87.5,
         "first_right_settled": 67.5,
         "first_right_two_meanings": 85.0
       },
       "no judges: the answer that most drafts lead to": {
-        "first_right": 77.5,
-        "meaning_shown": 77.91666666666667,
-        "first_right_clear": 82.5,
+        "first_right": 78.33333333333333,
+        "meaning_shown": 78.75,
+        "first_right_clear": 85.0,
         "first_right_settled": 65.0,
         "first_right_two_meanings": 85.0
       },
       "qwen3_8": {
-        "first_right": 74.16666666666667,
-        "meaning_shown": 77.91666666666667,
-        "first_right_clear": 82.5,
+        "first_right": 75.0,
+        "meaning_shown": 78.75,
+        "first_right_clear": 85.0,
         "first_right_settled": 60.0,
         "first_right_two_meanings": 80.0
       }

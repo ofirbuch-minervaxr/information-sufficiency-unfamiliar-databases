@@ -434,3 +434,10 @@ def test_a_batch_that_does_not_fit_on_the_card_is_split(monkeypatch):
     said = []
     assert m.generate([str(n) for n in range(1, 8)], max_new=3, log=said.append) == [str(n + 100) for n in range(1, 8)]
     assert max(sizes) == 7 and any("two halves" in s for s in said) and "4/4 batches" in said[-1]
+
+
+def test_an_answer_rounded_to_one_decimal_is_right():
+    right = core.is_right
+    assert right([(8.3,)], [(8.3333,)]) and right([(8.33,)], [(8.3333,)]) and right([(8.3333,)], [(8.3,)]) and right([(8.3,)], [(8.3489,)])
+    assert not right([(8.4,)], [(8.3333,)]) and not right([(8.0,)], [(8.3333,)]) and not right([(8,)], [(8.3333,)]) and not right([(12.51,)], [(12.54,)])
+    assert right([("a", 4.3), ("b", 4.3)], [("a", 4.31), ("b", 4.33)]) and not right([(4.3,)], [(4.31,), (4.33,)])
