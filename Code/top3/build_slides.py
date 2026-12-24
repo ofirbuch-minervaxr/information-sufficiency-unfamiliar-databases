@@ -109,10 +109,10 @@ def example_slide(n, key, title):
     e = next(e for e in n.examples if e["use"] == key)
     v = n.views[e["id"]]
     s.card(0.9, 1.4, 11.55, 0.95, [f"**“{v['question']}”**"], 24, anchor="middle", align="center")
-    old = v["old"]
+    old, two = v["old"], len(v["gold"]) > 1
     s.card(0.9, 2.55, 3.75, 0.6, ["Existing model"], 20, color=kit.WHITE, fill=GREY, anchor="middle", align="center", bold=True)
     s.card(0.9, 3.2, 3.75, 2.65, [f"**{old['result'] or 'the query did not run'}**", e.get("old", old["says"]),
-                                 "✓ right" if old["right"] else "✗ wrong"], 17, anchor="top")
+                                 ("✓ one of the two meanings" if two else "✓ right") if old["right"] else "✗ wrong"], 17, anchor="top")
     s.card(4.85, 2.55, 7.6, 0.6, ["New system" + ("   ⚠ can mean more than one thing" if v["mark"] else "")], 20,
            color=kit.WHITE, fill=BLUE, anchor="middle", align="center", bold=True)
     says = e.get("new", [a["says"] for a in v["answers"]])
@@ -429,7 +429,7 @@ def backup_models(n):
         m = n.models[name]
         rows.append([m["id"], m["made_by"], m["license"], what])
     s.table(0.6, 1.5, 12.15, rows, [4.6, 2.9, 1.3, 3.35], 14, row_h=0.5)
-    s.card(0.6, 5.75, 12.15, 1.2, ["All models run on one RTX 4080 (16 GB), in 4 bits, one after the other. "
+    s.card(0.6, 5.75, 12.15, 1.2, ["All models run on one RTX 4080 (16 GB), one after the other, the big ones in 4 bits. "
                                   "The likeliest words win (temperature 0).",
                                   "Exact versions: Code/configs/models.json"], 14, anchor="middle")
     return s

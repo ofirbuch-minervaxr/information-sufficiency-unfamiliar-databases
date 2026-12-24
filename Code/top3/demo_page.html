@@ -50,7 +50,7 @@
 const D = JSON.parse(document.getElementById('data').textContent), $ = id => document.getElementById(id);
 let now = null, open = false;
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
-function answer(a, tag, first) {
+function answer(a, tag, first, alone) {
   const c = el('div', 'card' + (first ? ' first' : ''));
   if (tag) c.append(el('div', 'tag', tag));
   if (a.says) c.append(el('div', 'says', a.says));
@@ -58,14 +58,14 @@ function answer(a, tag, first) {
   if (a.votes !== undefined) {
     const v = el('div', 'votes'), d = el('span', 'dot', '●'.repeat(a.votes) + '○'.repeat(D.judges - a.votes));
     d.setAttribute('aria-hidden', 'true'); v.append(d, ' ' + a.votes + ' of ' + D.judges + ' judges chose it'); c.append(v); }
-  if (open && a.right !== undefined) c.append(el('div', a.right ? 'ok' : 'no', a.right ? '✓ right' : '✗ not what was asked'));
+  if (open && a.right !== undefined) c.append(el('div', a.right ? 'ok' : 'no', a.right ? (alone ? '✓ right, but only one of the two meanings' : '✓ right') : '✗ not what was asked'));
   const s = el('details'); s.append(el('summary', '', 'SQL'), el('pre', '', a.sql || a.error)); c.append(s);
   return c;
 }
 function show() {
   const x = now; $('question').textContent = x.question; $('context').textContent = D.contexts[x.db];
   $('note').textContent = x.note ? 'Note in the database: ' + x.note : ''; $('note').hidden = !x.note;
-  $('old').replaceChildren(x.old ? answer(x.old) : el('div', 'soft', '-'));
+  $('old').replaceChildren(x.old ? answer(x.old, '', false, x.gold && x.gold.length > 1) : el('div', 'soft', '-'));
   const out = [];
   if (x.mark) out.push(el('div', 'mark', 'This question can mean more than one thing. Check which answer you meant.'));
   if (!x.answers.length) out.push(el('div', 'card', 'No query ran, so there is no answer.'));

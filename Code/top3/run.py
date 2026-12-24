@@ -4,9 +4,11 @@ Usage (from the repository root):
   python Code/top3/run.py --set test
   python Code/top3/run.py --set val,train120      (the development questions)
 Writes Results/top3/<set>/: drafts.*.jsonl (what the writers wrote), answers.jsonl (after running and merging),
-votes.*.jsonl (what each judge said) and decisions.jsonl (the three answers and the mark for two meanings).
+votes.*.jsonl (what each judge said), decisions.jsonl (the three answers and the mark for two meanings) and run_info.json
+(date, models, prompts, settings).
 """
 import argparse
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -176,6 +178,19 @@ def decide(items, answers, votes, cfg, doubts):
     return out
 
 
+def run_info(cfg, started):
+    """What ran: date, models with their exact versions, prompts word for word, and settings."""
+    names = {cfg["existing"]["model"], cfg["describer"], *(j.split("@")[0] for j in cfg["judges"]), "t1",
+             *(d["model"] for d in cfg["drafts"] + cfg.get("compare", []))}
+    prompts = {d["prompt"].removesuffix("_two") for d in cfg["drafts"] + cfg.get("compare", [])} | {"describe", "judge"}
+    models = common.read_json(common.CONFIGS / "models.json")
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=common.ROOT).stdout.strip()
+    return {"started": started, "finished": time.strftime("%Y-%m-%d %H:%M"), "commit": commit, "config": cfg,
+            "models": {n: models[n] for n in sorted(names)}, "prompts": {n: core.load_prompt(n) for n in sorted(prompts)},
+            "settings": {"weights": "4 bits (NF4); models marked full_precision: 16 bits", "choice of words": "the likeliest one, no chance (temperature 0)",
+                         "longest reply in tokens": {n: MAX_NEW[n] for n in sorted(prompts)}}}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--set", default="val", help="val, train120, test, audit or student_club; several with commas")
@@ -183,7 +198,7 @@ def main():
     ap.add_argument("--out", default=str(core.RESULTS))
     ap.add_argument("--drafts-only", action="store_true", help="stop after the writers")
     args = ap.parse_args()
-    cfg, dbs, models = common.read_json(args.config), core.Databases(), Models()
+    cfg, dbs, models, started = common.read_json(args.config), core.Databases(), Models(), time.strftime("%Y-%m-%d %H:%M")
     work = [(name, core.load_items(name), Path(args.out).resolve() / name) for name in args.set.split(",")]
     log(", ".join(f"{name}: {len(items)} questions" for name, items, _ in work))
     writers = {(d["model"], d["prompt"]): d for d in cfg.get("compare", []) + cfg["drafts"]}
@@ -201,6 +216,7 @@ def main():
     for name, items, folder in work:
         doubts = make_doubts(models, items, folder, name, cfg)
         common.write_jsonl(folder / "decisions.jsonl", decide(items, answers[name], votes[name], cfg, doubts))
+        common.write_json(folder / "run_info.json", run_info(cfg, started))
         log(f"done: {common.rel(folder / 'decisions.jsonl')}")
 
 
