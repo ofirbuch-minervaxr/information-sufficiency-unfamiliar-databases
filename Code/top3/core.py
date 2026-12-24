@@ -281,9 +281,18 @@ def tally(answers, votes):
     return [{"votes": best[i], "fits": fits[i], "drafts": len(a["sources"])} for i, a in enumerate(answers)]
 
 
-def rank(counts):
-    """Most votes first; then the most 'reasonable' marks; then how many drafts led to it; then the first written."""
-    return sorted(range(len(counts)), key=lambda i: (-counts[i]["votes"], -counts[i]["fits"], -counts[i]["drafts"], i))
+def rank(counts, stays=None, unless=4):
+    """Most votes first; then the most 'reasonable' marks; then how many drafts led to it; then the first written.
+    `stays`: the answer that comes first all the same, unless at least `unless` judges choose another one."""
+    order = sorted(range(len(counts)), key=lambda i: (-counts[i]["votes"], -counts[i]["fits"], -counts[i]["drafts"], i))
+    if stays is None or order[0] == stays or counts[order[0]]["votes"] >= unless:
+        return order
+    return [stays] + [i for i in order if i != stays]
+
+
+def who_stays(answers, first):
+    """The answer that the config puts first ("first": {"draft": "w7.trained_writer_notes:1", "unless_votes": 4}), if any."""
+    return next((k for k, a in enumerate(answers) if first and first["draft"] in a["sources"]), None)
 
 
 def split_vote(counts, others=2):
@@ -336,6 +345,17 @@ def fleiss(table):
     pe = sum(p * p for p in share)
     po = sum(per_item) / n
     return float("nan") if pe == 1 else (po - pe) / (1 - pe)
+
+
+def krippendorff(table):
+    """Krippendorff's alpha for named answers. Like Fleiss' kappa, but a missing rating (None) is allowed."""
+    rows = [[x for x in row if x is not None] for row in table]
+    rows = [row for row in rows if len(row) > 1]
+    total = Counter(x for row in rows for x in row)
+    n = sum(total.values())
+    seen = sum(sum(c * (len(row) - c) for c in Counter(row).values()) / (len(row) - 1) for row in rows) / n
+    by_chance = sum(c * (n - c) for c in total.values()) / (n * (n - 1))
+    return float("nan") if by_chance == 0 else 1 - seen / by_chance
 
 
 def pairwise(table):

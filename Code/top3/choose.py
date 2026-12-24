@@ -84,9 +84,14 @@ def brief(s):
             **{f"first_right_{k}": s[k]["first_right"] for k in ("clear", "settled", "two_meanings")}}
 
 
-def measure(items, answers, votes, panel, checker):
+FIRST = {"draft": "w7.trained_writer_notes:1", "unless_votes": 4}      # rule 8 of DEVELOPMENT.md
+FIRST_NAME = "five judges, but the trained model's answer first unless 4 of 5 choose another"
+
+
+def measure(items, answers, votes, panel, checker, first=None):
     counts = counts_of(items, answers, votes, panel)
-    shown = {i["id"]: [answers[i["id"]][k]["sql"] for k in core.rank(counts[i["id"]])[:3]] for i in items}
+    shown = {i["id"]: [answers[i["id"]][k]["sql"] for k in core.rank(counts[i["id"]], core.who_stays(answers[i["id"]], first))[:3]]
+             for i in items}
     return brief(evaluate.summary(items, evaluate.score(items, shown, checker)))
 
 
@@ -122,8 +127,12 @@ def main():
         for size in (1, 3, 5):
             for p in itertools.combinations(judges, size):
                 rows["+".join(p)] = measure(items, answers, votes, p, checker)
+        if len(five) == 5 and any(core.who_stays(a, FIRST) is not None for a in answers.values()):
+            alone = {i["id"]: [a["sql"] for a in answers[i["id"]] if FIRST["draft"] in a["sources"]] for i in items}
+            rows["the trained model alone, one answer"] = brief(evaluate.summary(items, evaluate.score(items, alone, checker)))
+            rows[FIRST_NAME] = measure(items, answers, votes, five, checker, FIRST)
         for name, m in rows.items():
-            print(f"{name:72s}{m['first_right_clear']:6.1f}{m['first_right_settled']:7.1f}{m['first_right_two_meanings']:7.1f}"
+            print(f"{name:82s}{m['first_right_clear']:6.1f}{m['first_right_settled']:7.1f}{m['first_right_two_meanings']:7.1f}"
                   f"{m['first_right']:7.1f}{m['meaning_shown']:12.1f}")
         counts, marks = counts_of(items, answers, votes, five), {}
         known = {who for d in doubts.values() for who in d}

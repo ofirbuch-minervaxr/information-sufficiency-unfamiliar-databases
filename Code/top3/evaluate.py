@@ -225,7 +225,8 @@ def main():
     result["judges"] = {
         "names": cfg["judges"], "questions_with_one_answer": sum(len(r["answers"]) == 1 for r in answers.values()),
         "questions_voted_on": len(voted), "of_these_every_vote_is_readable": len(asked), "unreadable_votes": {j: sum(v["best"] is None for v in votes[j].values()) for j in votes},
-        "best answer": {"pairs_that_agree": core.pairwise(best), "fleiss_kappa": core.fleiss(best)},
+        "best answer": {"pairs_that_agree": core.pairwise(best), "fleiss_kappa": core.fleiss(best),
+                        "krippendorff_alpha": core.krippendorff([[votes[j][i]["best"] for j in votes] for i in voted])},
         "a second answer also fits": {"pairs_that_agree": core.pairwise(more), "fleiss_kappa": core.fleiss(more)}}
     print("\njudges", core.dump(result["judges"]))
     common.write_json(folder / "metrics.json", result)

@@ -181,7 +181,7 @@ def decide(items, answers, votes, cfg, doubts):
         else:
             ballots = [{"best": 0, "also": []} for _ in cfg["judges"]] if found else []
         counts = core.tally(found, ballots)
-        order = core.rank(counts)
+        order = core.rank(counts, core.who_stays(found, cfg.get("first")), cfg.get("first", {}).get("unless_votes", 4))
         out.append({"id": i["id"], "order": order, "counts": counts, "shown": order[:3],
                     "doubt": doubts[i["id"]],
                     "two_meanings": core.marked(counts, cfg["mark"], len(cfg["judges"]), doubts[i["id"]])})

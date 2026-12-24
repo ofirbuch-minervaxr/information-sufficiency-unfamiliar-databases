@@ -108,6 +108,12 @@ def test_kappas():
              [7, 7, 0, 0, 0], [3, 2, 6, 3, 0], [2, 5, 3, 2, 2], [6, 5, 2, 1, 0], [0, 2, 2, 3, 7]]
     raters = [[label for label, n in enumerate(row) for _ in range(n)] for row in table]
     assert core.fleiss(raters) == pytest.approx(0.210, abs=0.001)
+    # Krippendorff 2011, "Computing Krippendorff's Alpha-Reliability": two observers, and four observers with gaps
+    assert core.krippendorff([*zip("aabbdcccedda", "babbbccceddd")]) == pytest.approx(0.692, abs=0.001)
+    x = None
+    four = zip([1, 2, 3, 3, 2, 1, 4, 1, 2, x, x, x], [1, 2, 3, 3, 2, 2, 4, 1, 2, 5, x, 3],
+               [x, 3, 3, 3, 2, 3, 4, 2, 2, 5, 1, x], [1, 2, 3, 3, 2, 4, 4, 1, 2, 5, 1, x])
+    assert core.krippendorff([list(r) for r in four]) == pytest.approx(0.743, abs=0.001)
 
 
 def test_every_right_query_runs_and_agrees_with_itself_on_the_copies():
@@ -207,3 +213,15 @@ def test_a_note_for_the_other_meaning():
             changed = set(item["context"].split("\n")) ^ set(usual[q]["context"].split("\n"))
             assert changed and all(ln.startswith("Table ") for ln in changed)
             assert item["gold"][0]["sql"] != usual[q]["gold"][0]["sql"] and item["question"] == usual[q]["question"]
+
+
+def test_who_comes_first():
+    """The trained model's answer stays first unless four of five judges choose another one."""
+    answers = [{"sources": ["a"]}, {"sources": ["w7.trained_writer_notes:1", "b"]}, {"sources": ["c"]}]
+    vote = lambda best: {"best": best, "also": []}  # noqa: E731
+    first = {"draft": "w7.trained_writer_notes:1", "unless_votes": 4}
+    stays = core.who_stays(answers, first)
+    assert stays == 1 and core.who_stays(answers, None) is None and core.who_stays(answers[:1], first) is None
+    three, four = core.tally(answers, [vote(0)] * 3 + [vote(2)] * 2), core.tally(answers, [vote(0)] * 4 + [vote(2)])
+    assert core.rank(three) == [0, 2, 1] and core.rank(three, stays) == [1, 0, 2]
+    assert core.rank(four, stays) == [0, 2, 1]
