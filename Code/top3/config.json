@@ -97,5 +97,6 @@
     "trained_on": [
       "train120"
     ]
-  }
+  },
+  "several_answers": "existing: up to three meanings"
 }

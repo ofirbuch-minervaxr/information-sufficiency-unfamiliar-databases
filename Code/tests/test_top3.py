@@ -272,6 +272,15 @@ def test_the_whole_run_without_a_graphics_card(tmp_path):
     assert silent["old"]["error"] and not silent["old"]["right"] and len(silent["answers"]) == 2
 
 
+def test_the_existing_model_gets_its_best_prompt(monkeypatch, tmp_path):
+    right = lambda c, folder, items, dbs: {i["id"]: [i["gold"][0]["sql"] if c["prompt"] == "meanings" else None] for i in items}  # noqa: E731
+    monkeypatch.setattr(choose.evaluate, "shown_by", right)
+    monkeypatch.setattr(sys, "argv", ["choose.py", "--existing", "--root", str(tmp_path)])
+    choose.main()
+    found = common.read_json(tmp_path / "development_existing.json")
+    assert found["chosen"] == "existing: up to three meanings" and found["all"][found["chosen"]]["first_right"] == 100
+
+
 def test_where_the_remaining_mistakes_come_from():
     items = [{"id": "a", "kind": "clear"}, {"id": "b", "kind": "clear"}, {"id": "c", "kind": "clear"}, {"id": "d", "kind": "two_meanings"}]
     line = lambda first, found: {"first": first, "found": found, "all": found == 1}  # noqa: E731

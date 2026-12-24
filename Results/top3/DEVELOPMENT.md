@@ -25,8 +25,9 @@ All of them use the check as it is now; what was corrected in it, and when, is t
 - The describing model no longer sees sample rows and is told not to state values.
 - The judge is told that notes win, that names are better than ids, and that a small database proves nothing.
 - On `val` the same judge is now right on 83.9%, and a second one (Ministral 3 8B) on 83.9% as well.
-- Repeating the notes for the existing model's one answer changes little overall (67.8% before, 69.0% after: better on settled
-  questions, worse on clear ones), so the comparison with the existing model is not decided by that trick.
+- Repeating the notes for the existing model's one answer changes little overall: 71.3% instead of 69.0% (measured again with the
+  corrected prompt, see "The second check"). It is better on settled questions (83% instead of 63%) and worse on clear ones (67%
+  instead of 74%), so the comparison with the existing model is not decided by that trick.
 
 What was still missing: on 13 of the 24 `val` questions with two meanings, the answers did not hold both of them.
 
@@ -116,7 +117,9 @@ better than it is. We corrected everything it found:
 1. **The existing model's best prompt was missing.** Asked for up to three meanings, the existing model is right first on 64 of the
    87 questions; with the prompts that we compared, on 60 and 61. Now a rule decides: of all the ways to ask the existing model for
    several answers, the main comparison uses the one that shows the user's meaning most often on `val` (`choose.py --existing`).
-   All the others stay in the full table.
+   All the others stay in the full table. **Result (14:49): "up to three meanings"**, with the user's meaning shown on 73.6% and a
+   right first answer on 73.6%. Asking eight times shows it equally often, with fewer right first answers (69.0%); three answers
+   give 73.0%, and 69.5% with the notes repeated (`development_existing.json`).
 2. **The prompts with repeated notes** did not say what the notes are for, while our writers were told. Now they say it, and they
    were measured again.
 3. **A row that is listed twice** made an answer wrong (the same names, one of them two times). It is no mistake any more; the
