@@ -162,7 +162,7 @@ def five_steps(n):
     votes = [str(a["votes"]) for a in v["answers"]]
     s = kit.Slide("The new system in five steps")
     s.card(0.9, 1.35, 11.55, 0.8, [f"**“{v['question']}”**"], 24, anchor="middle", align="center")
-    steps = [("1. Write", "The existing model writes one query, and the one we trained two: one for each meaning", [f"{written} queries"]),
+    steps = [("1. Write", "The existing model and the one we trained write queries, one for each meaning", [f"{written} queries"]),
              ("2. Run", "Every query runs on the database. Broken ones are thrown out",
               [f"{len(row['failed'])} did not run" if row["failed"] else "all of them ran"]),
              ("3. Merge", "Queries with the same result become one answer", [f"{len(row['answers'])} different answers"]),
@@ -323,9 +323,9 @@ def agreement(n):
     return s
 
 
-WRITER = {"qwen25coder7/meanings": "it is asked for different meanings", "w15/trained_writer": "our trained small model writes too",
+WRITER = {"qwen25coder7/one_answer": "the existing model writes too", "qwen25coder7/meanings": "it is asked for different meanings", "w15/trained_writer": "our trained small model writes too",
           "w7/trained_writer_notes": "our trained model writes too",
-          "w7/trained_writer_notes_two": "our trained model has to give two meanings"}
+          "w7/trained_writer_notes_two": "it also has to give two meanings"}
 PROMPTS = {"one_answer": "Existing model, one answer", "three_answers": "Existing model, three answers", "meanings": "Up to three meanings",
            "trained_writer": "The model we trained", "trained_writer_notes": "The model we trained"}
 

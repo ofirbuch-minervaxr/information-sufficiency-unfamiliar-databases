@@ -57,10 +57,6 @@
   ],
   "drafts": [
     {
-      "model": "qwen25coder7",
-      "prompt": "one_answer"
-    },
-    {
       "model": "w7",
       "prompt": "trained_writer_notes",
       "trained_on": [
@@ -73,6 +69,10 @@
       "trained_on": [
         "train120"
       ]
+    },
+    {
+      "model": "qwen25coder7",
+      "prompt": "one_answer"
     }
   ],
   "describer": "qwen25coder7",

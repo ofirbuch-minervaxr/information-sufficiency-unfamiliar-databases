@@ -96,7 +96,9 @@ def read_drafts(reply, prompt, source):
 
 
 def make_answers(models, items, folder, cfg, dbs, name="answers"):
-    """Steps 1 to 3: write, run, merge; then one plain sentence about each different answer."""
+    """Steps 1 to 3: write, run, merge; then one plain sentence about each different answer. When the existing model's query
+    led to an answer for which another writer's query stands, the demo still needs a sentence about it ("existing")."""
+    base = f"{cfg['existing']['model']}.{cfg['existing']['prompt']}"
     drafts = {i["id"]: [] for i in items}
     for d in cfg["drafts"]:
         replies = write_drafts(models, items, folder, d["model"], d["prompt"])
@@ -110,9 +112,14 @@ def make_answers(models, items, folder, cfg, dbs, name="answers"):
             answers = sorted(answers, key=lambda a: -len(a["sources"]))[:core.MAX_CANDIDATES]
             out.append({"id": i["id"], "answers": answers, "failed": failed})
             todo += [(i, a) for a in answers]
+            own = next((d["sql"] for d in drafts[i["id"]] if d["source"] == base and any(base in a["sources"] for a in answers)), None)
+            if own and all(a["sql"] != own for a in answers):
+                out[-1]["existing"] = {"sql": own}
+                todo.append((i, out[-1]["existing"]))
         texts = [question_text("describe", i, f"SQL query:\n{a['sql']}") for i, a in todo]
         for (_, a), reply in zip(todo, models.get(cfg["describer"]).generate(texts, max_new=MAX_NEW["describe"], log=log)):
             a["describe"] = " ".join(reply.split())
+        for a in (a for r in out for a in r["answers"]):
             a["n_rows"], a["preview"] = len(a["rows"]), core.preview(a["rows"])
             a["rows"] = [list(r) for r in a["rows"][:50]]
         return out

@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "top3"))
 import core  # noqa: E402
 import choose  # noqa: E402
 import common  # noqa: E402
+import demo  # noqa: E402
 import evaluate  # noqa: E402
 import failures  # noqa: E402
 import report  # noqa: E402
@@ -225,3 +226,41 @@ def test_who_comes_first():
     three, four = core.tally(answers, [vote(0)] * 3 + [vote(2)] * 2), core.tally(answers, [vote(0)] * 4 + [vote(2)])
     assert core.rank(three) == [0, 2, 1] and core.rank(three, stays) == [1, 0, 2]
     assert core.rank(four, stays) == [0, 2, 1]
+
+
+class PretendModels:
+    """Stands in for the models, so that the whole run can be tested without a graphics card."""
+
+    def get(self, name):
+        self.name = name
+        return self
+
+    def generate(self, texts, max_new, start="", log=None, **more):
+        def reply(text):
+            if self.name == "existing" and "SQL query:" in text:
+                return "The query returns the number of hotels, counted twice." if "* 1" in text else "The number of hotels."
+            if self.name == "existing":
+                return "```sql\nSELECT COUNT(*) * 1 FROM hotels\n```"
+            if self.name == "trained":
+                return "Two meanings.\nMeaning 1: hotels\n```sql\nSELECT COUNT(*) FROM hotels\n```\nMeaning 2: rooms\n```sql\nSELECT COUNT(*) FROM rooms\n```"
+            return "I counted.\nBEST: A\nALSO: NONE"
+        return [reply(t) for t in texts]
+
+
+def test_the_whole_run_without_a_graphics_card(tmp_path):
+    items, dbs = [i for i in core.load_items("val") if i["db_id"] == "city_hotels"][:3], core.Databases()
+    cfg = {"existing": {"model": "existing", "prompt": "one_answer"}, "describer": "existing", "judges": [f"judge{k}" for k in range(5)],
+           "drafts": [{"model": "trained", "prompt": "trained_writer_notes"}, {"model": "existing", "prompt": "one_answer"}],
+           "mark": {"judges_who_chose_another": 2}, "first": {"draft": "trained.trained_writer_notes:1", "unless_votes": 4}}
+    models = PretendModels()
+    answers = run.make_answers(models, items, tmp_path, cfg, dbs)
+    row = answers[items[0]["id"]]
+    assert [a["sql"] for a in row["answers"]] == ["SELECT COUNT(*) FROM hotels", "SELECT COUNT(*) FROM rooms"]
+    assert row["answers"][0]["sources"] == ["trained.trained_writer_notes:1", "existing.one_answer"]
+    assert row["existing"] == {"sql": "SELECT COUNT(*) * 1 FROM hotels", "describe": "The query returns the number of hotels, counted twice."}
+    votes = {j: run.make_votes(models, items, answers, tmp_path, j) for j in cfg["judges"]}
+    decisions = run.decide(items, answers, votes, cfg, {i["id"]: {} for i in items})
+    assert all(len(d["shown"]) == 2 and sum(c["votes"] for c in d["counts"]) == 5 for d in decisions)
+    page = demo.view(items[0], row, decisions[0], "SELECT COUNT(*) * 1 FROM hotels", dbs, evaluate.Checker(dbs))
+    assert page["old"]["says"] == "The number of hotels, counted twice." and len(page["answers"]) == 2 and page["old"]["result"]
+

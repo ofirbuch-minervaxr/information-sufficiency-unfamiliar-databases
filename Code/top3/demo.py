@@ -43,13 +43,15 @@ def settling_notes(items):
     return out
 
 
-def view(item, answers, decision, old_sql, dbs, checker=None, note=""):
-    """One question as the page shows it."""
+def view(item, row, decision, old_sql, dbs, checker=None, note=""):
+    """One question as the page shows it. `row`: its line in answers.jsonl."""
+    answers = row["answers"]
     def is_right(sql):
         return {"right": bool(checker.hits(item, sql)[0])} if checker else {}
     rows, error = dbs.run(item, old_sql) if old_sql else (None, "no SQL in the reply")
     old = {"sql": old_sql, "error": error, "result": core.plain(core.preview(rows)) if rows is not None else "",
-           "says": core.short(next((a["describe"] for a in answers if a["sql"] == old_sql), "")), **is_right(old_sql)}
+           "says": core.short(next((a["describe"] for a in [*answers, row.get("existing", {})] if a.get("sql") == old_sql), "")),
+           **is_right(old_sql)}
     return {"id": item["id"], "db": item["db_id"], "question": item["question"], "note": note,
             "old": old, "mark": decision["two_meanings"],
             "answers": [{"says": core.short(answers[k]["describe"]), "sql": answers[k]["sql"], "result": core.plain(answers[k]["preview"]),
@@ -61,7 +63,7 @@ def view(item, answers, decision, old_sql, dbs, checker=None, note=""):
 def stored(split, cfg):
     folder, dbs = core.RESULTS / split, core.Databases()
     checker = evaluate.Checker(dbs)
-    answers = {r["id"]: r["answers"] for r in common.load_jsonl(folder / "answers.jsonl")}
+    answers = {r["id"]: r for r in common.load_jsonl(folder / "answers.jsonl")}
     decisions = {r["id"]: r for r in common.load_jsonl(folder / "decisions.jsonl")}
     old = evaluate.shown_by_model(folder, cfg["existing"]["model"], "one_answer", 1)
     items = core.load_items(split)
@@ -89,7 +91,7 @@ def ask(db_id, question, cfg, models):
         votes = {j: run.make_votes(models, [item], answers, folder, j) for j in cfg["judges"]}
         doubts = run.make_doubts(models, [item], folder, "live", cfg)
         old = evaluate.shown_by_model(folder, cfg["existing"]["model"], "one_answer", 1)[item["id"]][0]
-    return view(item, answers[item["id"]]["answers"], run.decide([item], answers, votes, cfg, doubts)[0], old, dbs)
+    return view(item, answers[item["id"]], run.decide([item], answers, votes, cfg, doubts)[0], old, dbs)
 
 
 def as_text(x):

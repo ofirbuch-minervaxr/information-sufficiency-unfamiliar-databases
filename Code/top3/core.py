@@ -192,8 +192,8 @@ def is_right(rows, gold_rows):
 def merge(item, drafts, dbs):
     """Run the drafts [{source, sql, meaning}] and join those that give the same answer.
 
-    Returns (answers, failed). An answer keeps its first query (the shortest result wins among equals), all its sources
-    and how many drafts led to it."""
+    Returns (answers, failed). An answer keeps its first query, so the config names the most reliable writer first, and all
+    its sources."""
     answers, failed = [], []
     for d in drafts:
         rows, error = dbs.run(item, d["sql"]) if d["sql"] else (None, "no SQL in the reply")

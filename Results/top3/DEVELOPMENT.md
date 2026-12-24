@@ -93,11 +93,14 @@ Two more decisions, written before any model saw such a question:
   the existing model's one answer plus the big trained model asked for two meanings: 82.2%, with 1.8 answers per question, and both
   meanings on 58% of the questions that have two (all sets: `development_writers.json`).
 
-Two decisions before any judge voted on these answers (13:56):
+Three decisions before any judge voted on these answers (13:56 to 14:00):
 
 - **A step away from rule 1.** The trained model is right more often with its one answer (86.2%) than with the first of its two
   meanings (81.6%). So its one answer joins the writers too. That is the set with the highest share of all (83.3%), and it shows
   1.86 answers per question instead of 1.83. Rule 1 had preferred the other set only because of these 0.03 answers.
+- **Whose query stands for an answer.** When two writers' queries give the same rows, they become one answer, and one of the
+  queries stands for it. Until now that was the existing model's; now it is the trained model's, which is right more often. So a
+  right answer is among the candidates on 79 of the 87 questions instead of 77.
 8. **Who comes first.** If the five votes put a right answer first on fewer `val` questions than the trained model does alone (75 of
    87), then the one answer of the trained model comes first, unless at least four of the five judges choose another one. Four of
    five is the same clear majority that we use for the mark.
