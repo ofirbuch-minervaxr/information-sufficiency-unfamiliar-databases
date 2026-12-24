@@ -68,7 +68,7 @@ function show() {
   $('note').textContent = x.note ? 'Note in the database: ' + x.note : ''; $('note').hidden = !x.note;
   $('old').replaceChildren(x.old ? answer(x.old, '', false, x.gold && x.gold.length > 1) : el('div', 'soft', '-'));
   const out = [];
-  if (x.mark) out.push(el('div', 'mark', 'This question can mean more than one thing. Check which answer you meant.'));
+  if (x.mark) out.push(el('div', 'mark', 'This question can mean more than one thing. ' + (x.answers.length > 1 ? 'Check which answer you meant.' : 'Only one meaning was found.')));
   if (!x.answers.length) out.push(el('div', 'card', 'No query ran, so there is no answer.'));
   x.answers.forEach((a, k) => out.push(answer(a, k ? 'Also possible' : 'Closest answer', !k)));
   $('new').replaceChildren(...out);

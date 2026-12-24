@@ -109,7 +109,8 @@ def as_text(x):
     lines = [f"Question: {x['question']}", "", "Existing model, one answer:",
              f"  {x['old']['result'] or x['old']['error']}    {' '.join((x['old']['sql'] or '').split())}", "", "New system:"]
     if x["mark"]:
-        lines.append("  ! This question can mean more than one thing. Check which answer you meant.")
+        lines.append("  ! This question can mean more than one thing. "
+                     + ("Check which answer you meant." if len(x["answers"]) > 1 else "Only one meaning was found."))
     for k, a in enumerate(x["answers"]):
         lines.append(f"  {'Closest answer' if not k else 'Also possible '}  {a['result']}    {a['says']}    ({a['votes']} votes)")
     return "\n".join(lines)
