@@ -11,9 +11,25 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import core  # noqa: E402
 import common  # noqa: E402
+import demo  # noqa: E402
 
 OLD, OLD3, NEW = "existing: one answer", "existing: three answers", "new system"
 TRAINED = "big model, trained by us"
+
+
+def example_block(example, view):
+    """One real test question: what goes in, and what each system gives back."""
+    cell = lambda a, say: " ".join(f"**{a['result']}** {say}".replace("|", "/").split())  # noqa: E731
+    says = example.get("new", [a["says"] for a in view["answers"]])
+    new = (["⚠ This question can mean more than one thing."] if view["mark"] else []) + [
+        f"{k}. {cell(a, say)}" for k, (a, say) in enumerate(zip(view["answers"], says), 1)]
+    return f"""A real test question (`{example['id']}`): **“{view['question']}”**
+
+| Existing model | New system |
+|---|---|
+| {cell(view['old'], example.get('old', view['old']['says']))} | {'<br>'.join(new)} |
+
+"""
 
 
 def test_block(m):
@@ -70,7 +86,10 @@ PAGES = (common.ROOT / "README.md", HERE / "README.md")
 def text():
     read = lambda name: common.read_json(core.RESULTS / name) if (core.RESULTS / name).exists() else None  # noqa: E731
     test, second, real = read("test/metrics.json"), read("test_second/metrics.json"), read("student_club/metrics.json")
-    return (test_block(test) + (parts_block(test) if TRAINED in test["strict"] else "")
+    example = next((e for e in read("examples.json") or [] if e["use"] == "problem"), None)
+    views = {v["id"]: v for v in demo.stored("test", common.read_json(HERE / "config.json"))} if example else {}
+    return ((example_block(example, views[example["id"]]) if example else "")
+            + test_block(test) + (parts_block(test) if TRAINED in test["strict"] else "")
             + (second_block(test, second) if second else "") + (real_block(real) if real else "")
             + people_block(read("test/agreement.json")))
 
