@@ -13,6 +13,7 @@ import core  # noqa: E402
 import common  # noqa: E402
 
 OLD, OLD3, NEW = "existing: one answer", "existing: three answers", "new system"
+TRAINED = "big model, trained by us"
 
 
 def test_block(m):
@@ -33,6 +34,14 @@ def test_block(m):
 - Three answers against three: the difference in “what the user meant is among the answers” is {low3:+.1f} to {high3:+.1f} points (95% interval).
 - The existing model is Qwen2.5-Coder-7B with a usual prompt. The interim had no model that answers the user, so it is a stand-in.
 - An answer is right when it returns the same rows as the right query, on the database and on at least 8 of 10 larger copies of it."""
+
+
+def parts_block(m):
+    """How much comes from the training, and how much from the rest of the system."""
+    s, d = m["strict"], m["strict"]["differences"]["new minus each other system"][TRAINED]
+    first, (lo, hi), (low, high) = d["first answer"], d["first answer"]["interval_95"], d["meaning shown"]
+    return f"""
+- Where the gain comes from: the same existing model after our training, alone and with one answer, is right first in {s[TRAINED]['overall']['first_right']:.1f}% and shows what the user meant in {s[TRAINED]['overall']['found']:.1f}%. The whole system: {s[NEW]['overall']['first_right']:.1f}% ({first['fixed']} fixed, {first['broken']} broken, {lo:+.1f} to {hi:+.1f} points) and {s[NEW]['overall']['found']:.1f}% ({low:+.1f} to {high:+.1f} points)."""
 
 
 def real_block(m):
@@ -61,7 +70,8 @@ PAGES = (common.ROOT / "README.md", HERE / "README.md")
 def text():
     read = lambda name: common.read_json(core.RESULTS / name) if (core.RESULTS / name).exists() else None  # noqa: E731
     test, second, real = read("test/metrics.json"), read("test_second/metrics.json"), read("student_club/metrics.json")
-    return (test_block(test) + (second_block(test, second) if second else "") + (real_block(real) if real else "")
+    return (test_block(test) + (parts_block(test) if TRAINED in test["strict"] else "")
+            + (second_block(test, second) if second else "") + (real_block(real) if real else "")
             + people_block(read("test/agreement.json")))
 
 
