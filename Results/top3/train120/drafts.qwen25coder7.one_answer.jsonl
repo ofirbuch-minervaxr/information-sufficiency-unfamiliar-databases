@@ -1,0 +1,120 @@
+{"id": "online_courses:q03:full", "reply": "```sql\nSELECT SUM(enrolments.fee_paid) AS total_fees\nFROM enrolments\nJOIN learners ON enrolments.learner_id = learners.learner_id\nWHERE learners.funding = 2;\n```"}
+{"id": "electronics_store:q12:full", "reply": "```sql\nSELECT COUNT(sale_id) AS blue_ribbon_sales\nFROM sales\nJOIN products ON sales.product_id = products.product_id\nWHERE sold_on >= '2026-10-01' AND guarantee_months >= 24;\n```"}
+{"id": "clinic:q10:full", "reply": "```sql\nSELECT patient_name\nFROM patients\nWHERE birth_year < 1960;\n```"}
+{"id": "restaurant_chain:q08:full", "reply": "```sql\nSELECT item_name FROM menu_items WHERE allergens & 2 = 2;\n```"}
+{"id": "streaming_service:q10:full", "reply": "```sql\nSELECT p.plan_name, SUM(i.amount) AS total_billed\nFROM plans p\nJOIN subscribers s ON p.plan_id = s.plan_id\nJOIN invoices i ON s.subscriber_id = i.subscriber_id\nWHERE i.billed_on BETWEEN '2026-10-01' AND '2026-10-31'\nGROUP BY p.plan_name\nORDER BY total_billed DESC\nLIMIT 1;\n```"}
+{"id": "pharmacy:q09:full", "reply": "```sql\nSELECT SUM(packs) AS total_packs_handed_out\nFROM prescriptions\nJOIN branches ON prescriptions.branch_id = branches.branch_id\nWHERE branches.town IN ('Skipton', 'Harrogate');\n```"}
+{"id": "sports_shop:q04:full", "reply": "```sql\nSELECT COUNT(*) AS trailhead_reviews\nFROM reviews\nWHERE stars = 5 AND review_state = 8;\n```"}
+{"id": "newspaper_publisher:q02:full", "reply": "```sql\nSELECT COUNT(*) FROM deliveries WHERE status = 2;\n```"}
+{"id": "bike_share:q11:full", "reply": "```sql\nSELECT COUNT(*) AS founding_rider_rides\nFROM members m\nJOIN trips t ON m.member_id = t.member_id\nWHERE m.joined_on < '2025-01-01';\n```"}
+{"id": "furniture_retailer:q03:full", "reply": "```sql\nSELECT model_name\nFROM products\nWHERE make_code = 1;\n```"}
+{"id": "university:q01:full", "reply": "```sql\nSELECT COUNT(*) FROM instructors WHERE contract_type = 4;\n```"}
+{"id": "electronics_store:q03:full", "reply": "```sql\nSELECT SUM(paid) AS total_paid\nFROM sales\nWHERE channel = 2 AND sold_on BETWEEN '2026-10-01' AND '2026-10-31';\n```"}
+{"id": "electronics_store:q06:full", "reply": "```sql\nSELECT SUM(lab_cost) AS total_lab_cost\nFROM claims\nWHERE outcome = 2;\n```"}
+{"id": "electronics_store:q13:full", "reply": "```sql\nSELECT AVG(julianday(r.returned_on) - julianday(s.sold_on)) AS average_days\nFROM returns r\nJOIN sales s ON r.sale_id = s.sale_id\nWHERE r.reason = 1;\n```"}
+{"id": "streaming_service:q08:full", "reply": "```sql\nSELECT genre, AVG(critic_score) AS average_critic_score\nFROM titles\nGROUP BY genre;\n```"}
+{"id": "furniture_retailer:q05:full", "reply": "```sql\nSELECT SUM(paid - price) AS unpaid_amount\nFROM orders\nJOIN deliveries ON orders.order_id = deliveries.order_id\nWHERE deliveries.arrived_on IS NOT NULL AND orders.paid < orders.price;\n```"}
+{"id": "language_school:q05:full", "reply": "```sql\nSELECT s.student_name\nFROM students s\nJOIN enrolments e ON s.student_id = e.student_id\nJOIN exams ex ON e.enrolment_id = ex.enrolment_id\nWHERE ex.score >= 90 AND ex.kind = 1;\n```"}
+{"id": "streaming_service:q12:full", "reply": "```sql\nSELECT DISTINCT s.full_name\nFROM subscribers s\nJOIN sessions ss ON s.subscriber_id = ss.subscriber_id\nWHERE ss.watch_time >= 7200;\n```"}
+{"id": "clinic:q03:full", "reply": "```sql\nSELECT COUNT(*) \nFROM appointments \nWHERE status = 3;\n```"}
+{"id": "catering_company:q02:full", "reply": "```sql\nSELECT SUM(d.food_cost * mi.portions) AS total_cost\nFROM events e\nJOIN menu_items mi ON e.event_id = mi.event_id\nJOIN dishes d ON mi.dish_id = d.dish_id\nWHERE e.title = 'Winter Ball';\n```"}
+{"id": "streaming_service:q03:full", "reply": "```sql\nSELECT SUM(CAST(watch_time AS REAL) / 3600) AS total_hours_watched\nFROM sessions\nJOIN subscribers ON sessions.subscriber_id = subscribers.subscriber_id\nJOIN titles ON sessions.title_id = titles.title_id\nWHERE titles.genre = 'Drama'\n  AND sessions.started_at BETWEEN '2026-10-01' AND '2026-10-31';\n```"}
+{"id": "sports_shop:q05:full", "reply": "```sql\nSELECT COUNT(order_id) AS refunded_orders\nFROM orders\nWHERE order_status = 21 AND placed_on BETWEEN '2026-01-01' AND '2026-06-30';\n```"}
+{"id": "furniture_retailer:q04:full", "reply": "```sql\nSELECT SUM(price) AS total_price\nFROM orders\nWHERE channel = 2;\n```"}
+{"id": "flights:q12:full", "reply": "```sql\nSELECT name\nFROM passengers\nWHERE tier IN (2, 3) AND birth_year < 1960;\n```"}
+{"id": "catering_company:q07:full", "reply": "```sql\nSELECT SUM(guests) AS total_guests\nFROM events\nJOIN clients ON events.client_id = clients.client_id\nWHERE clients.segment = 2;\n```"}
+{"id": "flights:q08:full", "reply": "```sql\nSELECT COUNT(*) FROM flights WHERE status = 1 AND arr_delta > 0;\n```"}
+{"id": "flights:q09:full", "reply": "```sql\nSELECT COUNT(*) FROM bookings WHERE channel = 3;\n```"}
+{"id": "flights:q10:full", "reply": "```sql\nSELECT p.name\nFROM passengers p\nJOIN bookings b ON p.passenger_id = b.passenger_id\nJOIN flights f ON b.flight_id = f.flight_id\nJOIN airports a ON f.origin_id = a.airport_id\nWHERE a.city = 'Lisbon' AND f.dest_id = (SELECT airport_id FROM airports WHERE city = 'New York');\n```"}
+{"id": "electronics_store:q04:full", "reply": "```sql\nSELECT p.brand, SUM(s.paid) AS total_sales\nFROM sales s\nJOIN products p ON s.product_id = p.product_id\nGROUP BY p.brand\nORDER BY total_sales DESC\nLIMIT 1;\n```"}
+{"id": "veterinary_hospital:q11:full", "reply": "```sql\nSELECT o.owner_name, SUM(v.amount_paid) AS total_owed\nFROM owners o\nJOIN animals a ON o.owner_id = a.owner_id\nJOIN visits v ON a.animal_id = v.animal_id\nWHERE v.amount_paid < (SELECT SUM(charge) FROM treatments WHERE visit_id = v.visit_id)\nGROUP BY o.owner_id;\n```"}
+{"id": "newspaper_publisher:q12:full", "reply": "```sql\nSELECT COUNT(*) FROM editions WHERE page_count > 30;\n```"}
+{"id": "online_courses:q02:full", "reply": "```sql\nSELECT DISTINCT i.instructor_name\nFROM instructors i\nJOIN courses c ON i.instructor_id = c.instructor_id\nWHERE c.mode = 'B';\n```"}
+{"id": "university:q09:full", "reply": "```sql\nSELECT instructor_name\nFROM instructors\nJOIN courses ON instructors.instructor_id = courses.instructor_id\nWHERE course_title = 'Linear Algebra';\n```"}
+{"id": "catering_company:q04:full", "reply": "```sql\nSELECT SUM(duration) / 4 AS total_hours\nFROM shifts\nJOIN staff ON shifts.staff_id = staff.staff_id\nWHERE staff.role = 3;\n```"}
+{"id": "library_loans:q05:full", "reply": "```sql\nSELECT COUNT(*) FROM books WHERE category = 4;\n```"}
+{"id": "electronics_store:q02:full", "reply": "```sql\nSELECT SUM(refund) AS total_refund\nFROM returns\nWHERE reason = 2;\n```"}
+{"id": "clinic:q13:full", "reply": "```sql\nSELECT DISTINCT p.drug\nFROM prescriptions p\nJOIN appointments a ON p.appt_id = a.appt_id\nJOIN doctors d ON a.doctor_id = d.doctor_id\nWHERE d.employed_since < '2019-01-01';\n```"}
+{"id": "streaming_service:q02:full", "reply": "```sql\nSELECT title_name\nFROM titles\nWHERE kind = 2 AND release_year >= 2023;\n```"}
+{"id": "bakery_wholesale:q08:full", "reply": "```sql\nSELECT product_name\nFROM products\nORDER BY shelf_life_hours DESC\nLIMIT 1;\n```"}
+{"id": "bike_share:q12:full", "reply": "```sql\nSELECT COUNT(*) \nFROM trips \nJOIN stations ON trips.start_station_id = stations.station_id \nWHERE stations.precinct IN ('Central', 'Campus');\n```"}
+{"id": "bakery_wholesale:a02:ambiguous", "reply": "```sql\nSELECT SUM(products.unit_price_ils * order_lines.units_supplied) AS total_order_value\nFROM orders\nJOIN order_lines ON orders.order_id = order_lines.order_id\nJOIN products ON order_lines.product_id = products.product_id\nWHERE orders.order_date LIKE '2026-10-%';\n```"}
+{"id": "streaming_service:a03:ambiguous", "reply": "```sql\nSELECT title_name\nFROM titles\nJOIN sessions ON titles.title_id = sessions.title_id\nGROUP BY title_name\nORDER BY SUM(watch_time) DESC\nLIMIT 1;\n```"}
+{"id": "restaurant_chain:a03:ambiguous", "reply": "```sql\nSELECT COUNT(*) \nFROM order_lines \nJOIN menu_items ON order_lines.item_id = menu_items.item_id \nWHERE menu_items.item_name = 'Hainanese Chicken Rice';\n```"}
+{"id": "restaurant_chain:a06:ambiguous", "reply": "```sql\nSELECT branch_name\nFROM branches\nWHERE branch_id = (\n    SELECT branch_id\n    FROM shifts\n    GROUP BY branch_id\n    ORDER BY SUM(hours) DESC\n    LIMIT 1\n);\n```"}
+{"id": "sports_shop:a08:ambiguous", "reply": "```sql\nSELECT COUNT(DISTINCT product_id) AS product_count\nFROM orders\nJOIN order_items ON orders.order_id = order_items.order_id\nJOIN customers ON orders.customer_id = customers.customer_id\nWHERE customers.full_name = 'Omer Cohen';\n```"}
+{"id": "veterinary_hospital:a06:ambiguous", "reply": "```sql\nSELECT owner_name\nFROM owners\nWHERE registered_on BETWEEN '2026-01-01' AND '2026-12-31';\n```"}
+{"id": "restaurant_chain:a02:ambiguous", "reply": "```sql\nSELECT item_name\nFROM menu_items\nJOIN order_lines ON menu_items.item_id = order_lines.item_id\nGROUP BY item_name\nORDER BY SUM(qty) DESC\nLIMIT 1;\n```"}
+{"id": "catering_company:a07:ambiguous", "reply": "```sql\nSELECT title, held_on, booked_on\nFROM events\nORDER BY booked_on DESC\nLIMIT 1;\n```"}
+{"id": "veterinary_hospital:a08:ambiguous", "reply": "```sql\nSELECT visit_id, visit_date, amount_paid\nFROM visits\nWHERE amount_paid = 0;\n```"}
+{"id": "bakery_wholesale:a08:ambiguous", "reply": "```sql\nSELECT dispatch_slot\nFROM deliveries\nORDER BY delay_minutes ASC\nLIMIT 1;\n```"}
+{"id": "restaurant_chain:a05:ambiguous", "reply": "```sql\nSELECT staff_name, SUM(hours * hourly_rate) AS total_earnings\nFROM shifts\nGROUP BY staff_name\nORDER BY total_earnings DESC\nLIMIT 1;\n```"}
+{"id": "pharmacy:a04:ambiguous", "reply": "```sql\nSELECT COUNT(*) FROM prescriptions\nJOIN patients ON prescriptions.patient_id = patients.patient_id\nWHERE patients.home_town = 'Wakefield';\n```"}
+{"id": "newspaper_publisher:a03:ambiguous", "reply": "```sql\nSELECT zone_code\nFROM routes\nGROUP BY zone_code\nORDER BY COUNT(*) DESC\nLIMIT 1;\n```"}
+{"id": "furniture_retailer:a07:ambiguous", "reply": "```sql\nSELECT SUM(price) AS total_sales\nFROM orders\nWHERE ordered_on BETWEEN '2026-03-01' AND '2026-03-31';\n```"}
+{"id": "electronics_store:a04:ambiguous", "reply": "```sql\nSELECT s.store_name, COUNT(w.warranty_id) AS warranty_sales\nFROM stores s\nJOIN sales sa ON s.store_id = sa.store_id\nJOIN warranties w ON sa.sale_id = w.sale_id\nGROUP BY s.store_id\nORDER BY warranty_sales DESC\nLIMIT 1;\n```"}
+{"id": "veterinary_hospital:a03:ambiguous", "reply": "```sql\nSELECT v.vet_name\nFROM vets v\nJOIN visits vi ON v.vet_id = vi.vet_id\nWHERE vi.visit_date LIKE '2026%'\nGROUP BY v.vet_id\nORDER BY COUNT(vi.visit_id) DESC\nLIMIT 1;\n```"}
+{"id": "sports_shop:a04:ambiguous", "reply": "```sql\nSELECT COUNT(customer_id) AS premium_members\nFROM customers\nWHERE tier = 4;\n```"}
+{"id": "streaming_service:a05:ambiguous", "reply": "```sql\nSELECT genre\nFROM titles\nGROUP BY genre\nORDER BY COUNT(*) DESC\nLIMIT 1;\n```"}
+{"id": "newspaper_publisher:a02:ambiguous", "reply": "```sql\nSELECT r.route_name\nFROM routes r\nJOIN deliveries d ON r.route_id = d.route_id\nWHERE d.status = 2\nGROUP BY r.route_id\nORDER BY COUNT(d.delivery_id) DESC\nLIMIT 1;\n```"}
+{"id": "flights:a02:ambiguous", "reply": "```sql\nSELECT COUNT(*) FROM flights WHERE departs_at LIKE '2027-01-%';\n```"}
+{"id": "language_school:a06:ambiguous", "reply": "```sql\nSELECT teacher_name\nFROM teachers\nWHERE contract = 2\nORDER BY exp_years DESC\nLIMIT 1;\n```"}
+{"id": "restaurant_chain:a04:ambiguous", "reply": "```sql\nSELECT SUM(order_lines.qty * menu_items.price - order_lines.discount) AS order_value\nFROM orders\nJOIN order_lines ON orders.order_id = order_lines.order_id\nJOIN menu_items ON order_lines.item_id = menu_items.item_id\nWHERE orders.order_id = 1004;\n```"}
+{"id": "electronics_store:a02:ambiguous", "reply": "```sql\nSELECT SUM(fee) AS total_warranty_revenue\nFROM warranties;\n```"}
+{"id": "flights:a05:ambiguous", "reply": "```sql\nSELECT channel, SUM(fare) AS total_sales\nFROM bookings\nGROUP BY channel\nORDER BY total_sales DESC\nLIMIT 1;\n```"}
+{"id": "pharmacy:a01:ambiguous", "reply": "```sql\nSELECT COUNT(branch_id) AS number_of_pharmacies\nFROM branches\nWHERE town = 'Leeds';\n```"}
+{"id": "university:a03:ambiguous", "reply": "```sql\nSELECT students.student_name, SUM(fee_payments.amount) AS total_late_penalties\nFROM students\nJOIN fee_payments ON students.student_id = fee_payments.student_id\nWHERE fee_payments.kind = 2\nGROUP BY students.student_id\nORDER BY total_late_penalties DESC\nLIMIT 1;\n```"}
+{"id": "university:a02:ambiguous", "reply": "```sql\nSELECT s.student_id, s.student_name, COUNT(e.course_id) AS course_count\nFROM students s\nJOIN enrolments e ON s.student_id = e.student_id\nGROUP BY s.student_id, s.student_name\nORDER BY course_count DESC\nLIMIT 1;\n```"}
+{"id": "streaming_service:a06:ambiguous", "reply": "```sql\nSELECT full_name\nFROM subscribers\nWHERE country = 'Germany'\nORDER BY birth_year ASC\nLIMIT 1;\n```"}
+{"id": "online_courses:a06:ambiguous", "reply": "```sql\nSELECT learner_name\nFROM learners\nWHERE country = 'Brazil'\nORDER BY enrolled_on DESC\nLIMIT 1;\n```"}
+{"id": "furniture_retailer:a01:ambiguous", "reply": "```sql\nSELECT c.full_name\nFROM customers c\nJOIN orders o ON c.customer_id = o.customer_id\nJOIN deliveries d ON o.order_id = d.order_id\nWHERE c.acct_type = 2 AND d.arrived_on BETWEEN '2026-03-01' AND '2026-03-31';\n```"}
+{"id": "taxi_fleet:a07:ambiguous", "reply": "```sql\nSELECT driver_name\nFROM drivers\nWHERE driver_id = (\n    SELECT driver_id\n    FROM rides\n    ORDER BY ride_day DESC\n    LIMIT 1\n);\n```"}
+{"id": "library_loans:a01:ambiguous", "reply": "```sql\nSELECT branch_name\nFROM branches\nWHERE branch_id IN (\n    SELECT branch_id\n    FROM loans\n    WHERE loaned_on BETWEEN '2027-01-01' AND '2027-12-31'\n    GROUP BY branch_id\n    ORDER BY COUNT(*) DESC\n    LIMIT 1\n)\nAND city = 'Leeds';\n```"}
+{"id": "veterinary_hospital:a04:ambiguous", "reply": "```sql\nSELECT s.service_name\nFROM services s\nJOIN treatments t ON s.service_id = t.service_id\nGROUP BY s.service_name\nORDER BY SUM(t.charge) DESC\nLIMIT 1;\n```"}
+{"id": "restaurant_chain:a07:ambiguous", "reply": "```sql\nSELECT SUM(seats) AS total_seats\nFROM branches\nWHERE format = 1;\n```"}
+{"id": "streaming_service:a01:ambiguous", "reply": "```sql\nSELECT COUNT(subscriber_id) AS spanish_accounts\nFROM subscribers\nWHERE country = 'Spain';\n```"}
+{"id": "flights:a06:ambiguous", "reply": "```sql\nSELECT a.tail, COUNT(b.booking_id) AS passenger_count\nFROM aircraft a\nJOIN flights f ON a.aircraft_id = f.aircraft_id\nJOIN bookings b ON f.flight_id = b.flight_id\nGROUP BY a.tail\nORDER BY passenger_count DESC\nLIMIT 1;\n```"}
+{"id": "bakery_wholesale:a07:ambiguous", "reply": "```sql\nSELECT product_name FROM products ORDER BY unit_price_ils DESC LIMIT 1\n```"}
+{"id": "taxi_fleet:a05:ambiguous", "reply": "```sql\nSELECT ride_day\nFROM rides\nWHERE ride_status = 2\nGROUP BY ride_day\nORDER BY COUNT(*) DESC\nLIMIT 1;\n```"}
+{"id": "library_loans:a07:ambiguous", "reply": "```sql\nSELECT COUNT(*) \nFROM loans \nJOIN members ON loans.member_id = members.member_id \nWHERE members.full_name = 'Hannah Berg';\n```"}
+{"id": "clinic:a05:ambiguous", "reply": "```sql\nSELECT dept, COUNT(doctor_id) AS doctor_count\nFROM doctors\nGROUP BY dept\nORDER BY doctor_count DESC\nLIMIT 1;\n```"}
+{"id": "veterinary_hospital:a03:resolved", "reply": "```sql\nSELECT v.vet_name\nFROM vets v\nJOIN visits vs ON v.vet_id = vs.vet_id\nWHERE vs.visit_date BETWEEN '2026-01-01' AND '2026-12-31'\nGROUP BY v.vet_id\nORDER BY COUNT(vs.visit_id) DESC\nLIMIT 1;\n```"}
+{"id": "language_school:a05:resolved", "reply": "```sql\nSELECT COUNT(*) AS total_exams\nFROM exams\nWHERE sat_on BETWEEN '2026-01-01' AND '2026-12-31';\n```"}
+{"id": "online_courses:a06:resolved", "reply": "```sql\nSELECT learner_name\nFROM learners\nWHERE country = 'Brazil'\nORDER BY last_enrolled DESC\nLIMIT 1;\n```"}
+{"id": "online_courses:a05:resolved", "reply": "```sql\nSELECT AVG(score) AS average_score\nFROM quiz_attempts\nJOIN enrolments ON quiz_attempts.enrolment_id = enrolments.enrolment_id\nJOIN courses ON enrolments.course_id = courses.course_id\nWHERE courses.category = 'Data';\n```"}
+{"id": "university:a07:resolved", "reply": "```sql\nSELECT instructor_name\nFROM instructors\nJOIN departments ON instructors.dept_id = departments.dept_id\nWHERE dept_name = 'Computer Science'\nORDER BY hire_year ASC\nLIMIT 1;\n```"}
+{"id": "newspaper_publisher:a04:resolved", "reply": "```sql\nSELECT edition_id, edition_title, page_count\nFROM editions\nORDER BY page_count DESC\nLIMIT 1;\n```"}
+{"id": "electronics_store:a08:resolved", "reply": "```sql\nSELECT COUNT(*) FROM sales WHERE store_id = 1;\n```"}
+{"id": "catering_company:a05:resolved", "reply": "```sql\nSELECT c.client_name\nFROM clients c\nJOIN events e ON c.client_id = e.client_id\nWHERE c.segment = 2\nGROUP BY c.client_id\nORDER BY COUNT(e.event_id) DESC\nLIMIT 1;\n```"}
+{"id": "bakery_wholesale:a02:resolved", "reply": "```sql\nSELECT SUM(order_lines.units_supplied * products.unit_price_ils) AS total_order_value\nFROM orders\nJOIN order_lines ON orders.order_id = order_lines.order_id\nJOIN products ON order_lines.product_id = products.product_id\nWHERE orders.order_date LIKE '2026-10-%';\n```"}
+{"id": "online_courses:a07:resolved", "reply": "```sql\nSELECT instructor_name\nFROM instructors\nWHERE instructor_id = (\n    SELECT instructor_id\n    FROM courses\n    GROUP BY instructor_id\n    ORDER BY COUNT(course_id) DESC\n    LIMIT 1\n);\n```"}
+{"id": "veterinary_hospital:a07:resolved", "reply": "```sql\nSELECT v.vet_name\nFROM vets v\nJOIN visits vi ON v.vet_id = vi.vet_id\nGROUP BY v.vet_id\nORDER BY COUNT(vi.visit_id) DESC\nLIMIT 1;\n```"}
+{"id": "clinic:a02:resolved", "reply": "```sql\nSELECT drug\nFROM prescriptions\nGROUP BY drug\nORDER BY COUNT(*) DESC\nLIMIT 1;\n```"}
+{"id": "language_school:a08:resolved", "reply": "```sql\nSELECT city\nFROM students\nGROUP BY city\nORDER BY COUNT(*) DESC\nLIMIT 1;\n```"}
+{"id": "electronics_store:a03:resolved", "reply": "```sql\nSELECT SUM(refund) AS total_returns\nFROM returns\nWHERE returned_on BETWEEN '2026-10-01' AND '2026-10-31';\n```"}
+{"id": "sports_shop:a03:resolved", "reply": "```sql\nSELECT c.full_name, c.city, COUNT(o.order_id) AS order_count\nFROM customers c\nJOIN orders o ON c.customer_id = o.customer_id\nGROUP BY c.customer_id\nORDER BY order_count DESC\nLIMIT 1;\n```"}
+{"id": "bike_share:a07:resolved", "reply": "```sql\nSELECT COUNT(*) FROM members WHERE suburb = 'Lakeside';\n```"}
+{"id": "electronics_store:a05:resolved", "reply": "```sql\nSELECT p.product_name\nFROM products p\nJOIN sales s ON p.product_id = s.product_id\nJOIN warranties w ON s.sale_id = w.sale_id\nJOIN claims c ON w.warranty_id = c.warranty_id\nWHERE p.category = 'Laptop'\nAND c.outcome = 1\nORDER BY c.claim_id DESC\nLIMIT 1;\n```"}
+{"id": "streaming_service:a04:resolved", "reply": "```sql\nSELECT SUM(amount) AS revenue\nFROM invoices\nWHERE STRFTIME('%Y-%m', billed_on) = '2026-10';\n```"}
+{"id": "language_school:a04:resolved", "reply": "```sql\nSELECT COUNT(*) FROM enrolments WHERE course_id = (SELECT course_id FROM courses WHERE course_name = 'Willow');\n```"}
+{"id": "taxi_fleet:a05:resolved", "reply": "```sql\nSELECT ride_day\nFROM rides\nGROUP BY ride_day\nORDER BY COUNT(*) DESC\nLIMIT 1;\n```"}
+{"id": "bike_share:a03:resolved", "reply": "```sql\nSELECT m.suburb\nFROM members m\nJOIN trips t ON m.member_id = t.member_id\nGROUP BY m.suburb\nORDER BY COUNT(t.trip_id) DESC\nLIMIT 1;\n```"}
+{"id": "taxi_fleet:a06:resolved", "reply": "```sql\nSELECT car_id, SUM(fare_amount) AS total_earnings\nFROM rides\nGROUP BY car_id\nORDER BY total_earnings DESC\nLIMIT 1;\n```"}
+{"id": "bakery_wholesale:a04:resolved", "reply": "```sql\nSELECT order_id, SUM(units_supplied) AS total_units\nFROM order_lines\nGROUP BY order_id\nORDER BY total_units DESC\nLIMIT 1;\n```"}
+{"id": "bike_share:a06:resolved", "reply": "```sql\nSELECT precinct\nFROM stations\nGROUP BY precinct\nORDER BY COUNT(*) DESC\nLIMIT 1;\n```"}
+{"id": "veterinary_hospital:a08:resolved", "reply": "```sql\nSELECT visit_id, animal_id, vet_id, visit_date, kind, slots, amount_paid\nFROM visits\nWHERE amount_paid = 0;\n```"}
+{"id": "sports_shop:a04:resolved", "reply": "```sql\nSELECT COUNT(customer_id) AS premium_member_count\nFROM customers\nWHERE tier = 4;\n```"}
+{"id": "university:a05:resolved", "reply": "```sql\nSELECT paid_on, SUM(amount) AS total_amount\nFROM fee_payments\nGROUP BY paid_on\nORDER BY total_amount DESC\nLIMIT 1;\n```"}
+{"id": "catering_company:a04:resolved", "reply": "```sql\nSELECT dish_name, SUM(food_cost * portions) AS total_cost\nFROM dishes\nJOIN menu_items ON dishes.dish_id = menu_items.dish_id\nGROUP BY dish_name\nORDER BY total_cost DESC\nLIMIT 1;\n```"}
+{"id": "library_loans:a06:resolved", "reply": "```sql\nSELECT m.full_name\nFROM members m\nJOIN loans l ON m.member_id = l.member_id\nJOIN fines f ON l.loan_id = f.loan_id\nWHERE f.reason = 1\nGROUP BY m.member_id\nORDER BY COUNT(f.fine_id) DESC\nLIMIT 1;\n```"}
+{"id": "flights:a07:resolved", "reply": "```sql\nSELECT COUNT(*) FROM flights WHERE status = 3;\n```"}
+{"id": "flights:a03:resolved", "reply": "```sql\nSELECT COUNT(*) AS passenger_count\nFROM bookings\nJOIN flights ON bookings.flight_id = flights.flight_id\nWHERE flights.departs_at LIKE '2027-01-%';\n```"}
+{"id": "clinic:a05:resolved", "reply": "```sql\nSELECT dept, COUNT(doctor_id) AS doctor_count\nFROM doctors\nGROUP BY dept\nORDER BY doctor_count DESC\nLIMIT 1;\n```"}
+{"id": "language_school:a06:resolved", "reply": "```sql\nSELECT teacher_name\nFROM teachers\nWHERE contract = 2\nORDER BY hired_on ASC\nLIMIT 1;\n```"}
+{"id": "sports_shop:a02:resolved", "reply": "```sql\nSELECT COUNT(DISTINCT customer_id) AS number_of_shoppers\nFROM orders;\n```"}
+{"id": "restaurant_chain:a03:resolved", "reply": "```sql\nSELECT SUM(qty) AS total_ordered\nFROM order_lines\nJOIN menu_items ON order_lines.item_id = menu_items.item_id\nWHERE item_name = 'Hainanese Chicken Rice';\n```"}
+{"id": "clinic:a03:resolved", "reply": "```sql\nSELECT SUM(invoices.amount) AS total_spent\nFROM invoices\nJOIN appointments ON invoices.appt_id = appointments.appt_id\nJOIN patients ON appointments.patient_id = patients.patient_id\nWHERE patients.patient_name = 'Marcus Bell';\n```"}
+{"id": "sports_shop:a06:resolved", "reply": "```sql\nSELECT AVG(unit_price) AS average_price\nFROM products\nWHERE line_code = 41;\n```"}
+{"id": "restaurant_chain:a08:resolved", "reply": "```sql\nSELECT b.branch_name\nFROM branches b\nJOIN orders o ON b.branch_id = o.branch_id\nJOIN order_lines ol ON o.order_id = ol.order_id\nGROUP BY b.branch_id\nORDER BY SUM(ol.discount) DESC\nLIMIT 1;\n```"}
+{"id": "library_loans:a04:resolved", "reply": "```sql\nSELECT COUNT(*) FROM loans\nJOIN copies ON loans.copy_id = copies.copy_id\nJOIN books ON copies.book_id = books.book_id\nWHERE books.category = 4;\n```"}
+{"id": "library_loans:a07:resolved", "reply": "```sql\nSELECT COUNT(*) \nFROM loans \nJOIN members ON loans.member_id = members.member_id \nWHERE members.full_name = 'Hannah Berg';\n```"}

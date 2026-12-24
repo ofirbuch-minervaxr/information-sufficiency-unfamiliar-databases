@@ -20,6 +20,10 @@
   `Results/experiment_logs/necessity_real/`): `budget.amount` is `spent + remaining`, and an email address can stand in
   for a last name. The set has 90 items.
 
+## `student_club_questions.jsonl` (December 2026)
+All 158 `student_club` questions for the three-answer system (`Code/top3/`), written by `Code/top3/real_questions.py`. Each
+question gets the full description of the database, and only its own BIRD hint as a business term. Nothing is removed.
+
 ## Limits (state these on the slide)
 - A model may have seen BIRD in pre-training.
 - The columns explain themselves, so no BIRD question needs a column doc: **there are no UNDERSPECIFIED items.**

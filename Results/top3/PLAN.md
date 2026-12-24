@@ -1,0 +1,42 @@
+# What we fixed before the test ran
+
+Written on 24 December 2026, before any answer of the new system on the test questions existed.
+
+## The question
+
+A usual Text-to-SQL model gives one answer. Does the user find what they meant more often when a system shows the closest
+answer, up to two more, and a mark for questions with more than one meaning?
+
+## The questions we test on
+
+| Set | Questions | Databases | Used for |
+|---|---|---|---|
+| validation | 87 | 3 | all choices |
+| train120 | 120 (a fixed sample) | 18 | all choices; our trained writer is left out here, because it learned from these databases |
+| **test** | **253** (109 clear, 72 settled by a note, 72 with two meanings) | 9 | **one run, after this file** |
+| audit | 42 | 9 | agreement with the labels a team member gave earlier |
+| student_club | 158 questions written by people (BIRD) | 1 | a second test, on a real database |
+
+The test databases were used for no choice, no prompt and no training. They are the ones of the interim (`test` split of
+`Data/processed/suff_v1.jsonl`), and never changed since.
+
+## What we compare
+
+- **Existing model:** Qwen2.5-Coder-7B with a usual prompt, one answer. The interim had no model that answers the user, so
+  this is a stand-in. The small writer of the interim (Phi-4-mini) is measured too.
+- **Existing model with three answers:** the same model, asked for its best answer and the two next most likely ones. So
+  three answers are compared with three answers, and one with one.
+- **New system:** see `Code/top3/README.md` and `Code/top3/config.json`.
+
+## What we measure
+
+1. **First answer right.** The first query returns the same rows as the right query (extra columns are allowed), on the real
+   database and on at least 8 of 10 larger copies with other values. For a question with two meanings, either one counts.
+2. **The user's meaning is shown.** The share of what the user may have meant that is among the answers shown: for a question
+   with two meanings, showing one of them counts half.
+3. **Fixed and broken.** How many first answers became right, and how many right ones were lost, over all questions.
+4. **The mark.** How many questions with two meanings get it, and how many others get it by mistake.
+5. **Agreement.** Fleiss' kappa between the judges; Cohen's kappa between the system and a person.
+
+The differences are reported with a 95% interval (2,000 resamplings of the questions). No improvement is a result too.
+

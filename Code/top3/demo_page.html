@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The closest answer, and two more</title>
+<style>
+ :root{--ink:#16202e;--soft:#5b6675;--line:#d5dbe3;--blue:#1f5fbf;--amber:#9a5b00;--amber-bg:#fff4dd;--green:#17733a;--red:#b3261e}
+ *{box-sizing:border-box}[hidden]{display:none!important}
+ body{font:18px/1.5 system-ui,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff;margin:0}
+ main{max-width:1240px;margin:0 auto;padding:18px 24px 60px}
+ h1{font-size:26px;margin:4px 0 2px}.soft{color:var(--soft)}
+ .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:14px 0}
+ label{display:grid;gap:3px;font-size:14px;color:var(--soft)}
+ select,input,button{font:inherit;font-size:17px;padding:8px 10px;border:1px solid #9aa5b3;border-radius:8px;background:#fff;color:var(--ink)}
+ select{max-width:100%}button{cursor:pointer}button.main{background:var(--blue);border-color:var(--blue);color:#fff}
+ button:disabled{opacity:.5;cursor:default}
+ :focus-visible{outline:3px solid #8db4f0;outline-offset:2px}
+ .q{font-size:32px;line-height:1.25;font-weight:680;margin:18px 0 10px}#note{margin:0 0 14px}
+ .cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:28px}
+ @media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}.q{font-size:25px}}
+ h2{font-size:19px;margin:0 0 8px}
+ .card{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 12px}
+ .card.first{border:2px solid var(--blue)}
+ .tag{font-size:14px;color:var(--soft)}.says{font-size:19px;margin:2px 0 6px}
+ .res{font:600 21px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+ .votes{font-size:15px;color:var(--soft);margin-top:6px}.dot{letter-spacing:2px;color:var(--blue)}
+ .mark{background:var(--amber-bg);color:var(--amber);border-radius:12px;padding:12px 16px;margin:0 0 12px;font-weight:600}
+ .ok{color:var(--green);font-weight:650}.no{color:var(--red);font-weight:650}
+ details{margin-top:6px}summary{cursor:pointer;color:var(--soft);font-size:15px}
+ pre{background:#f5f7f9;border:1px solid var(--line);border-radius:8px;padding:10px;white-space:pre-wrap;font-size:14px;overflow-wrap:anywhere}
+</style></head><body><main>
+<h1>The closest answer, and up to two more</h1>
+<div class="soft" id="about"></div>
+<div class="bar">
+ <label>Database<select id="db"></select></label>
+ <label>Question<select id="pick"></select></label>
+ <button id="random">Another question</button>
+ <button id="truth" class="main">Show the right answer</button>
+</div>
+<div class="bar" id="own" hidden>
+ <label style="flex:1 1 420px">Ask your own question about this database<input id="text" style="width:100%"></label>
+ <button id="ask" class="main">Ask</button><span id="wait" class="soft" role="status"></span>
+</div>
+<div class="q" id="question"></div>
+<div class="soft" id="note"></div>
+<div class="cols"><section><h2>Existing model: one answer</h2><div id="old"></div></section>
+<section><h2>New system</h2><div id="new"></div></section></div>
+<div id="right"></div>
+<details><summary>What the database holds</summary><pre id="context"></pre></details>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent), $ = id => document.getElementById(id);
+let now = null, open = false;
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+function answer(a, tag, first) {
+  const c = el('div', 'card' + (first ? ' first' : ''));
+  if (tag) c.append(el('div', 'tag', tag));
+  if (a.says) c.append(el('div', 'says', a.says));
+  c.append(el('div', 'res', a.error ? 'The query did not run' : a.result));
+  if (a.votes !== undefined) {
+    const v = el('div', 'votes'), d = el('span', 'dot', '●'.repeat(a.votes) + '○'.repeat(D.judges - a.votes));
+    d.setAttribute('aria-hidden', 'true'); v.append(d, ' ' + a.votes + ' of ' + D.judges + ' judges chose it'); c.append(v); }
+  if (open && a.right !== undefined) c.append(el('div', a.right ? 'ok' : 'no', a.right ? '✓ right' : '✗ not what was asked'));
+  const s = el('details'); s.append(el('summary', '', 'SQL'), el('pre', '', a.sql || a.error)); c.append(s);
+  return c;
+}
+function show() {
+  const x = now; $('question').textContent = x.question; $('context').textContent = D.contexts[x.db];
+  $('note').textContent = x.note ? 'Note in the database: ' + x.note : ''; $('note').hidden = !x.note;
+  $('old').replaceChildren(x.old ? answer(x.old) : el('div', 'soft', '-'));
+  const out = [];
+  if (x.mark) out.push(el('div', 'mark', 'This question can mean more than one thing. Check which answer you meant.'));
+  if (!x.answers.length) out.push(el('div', 'card', 'No query ran, so there is no answer.'));
+  x.answers.forEach((a, k) => out.push(answer(a, k ? 'Also possible' : 'Closest answer', !k)));
+  $('new').replaceChildren(...out);
+  const r = []; if (open && x.gold) { r.push(el('h2', '', x.gold.length > 1 ? 'The question has two meanings' : 'The right answer'));
+    x.gold.forEach(g => { const c = el('div', 'card'); if (g.meaning) c.append(el('div', 'says', g.meaning)); c.append(el('div', 'res', g.result)); r.push(c); }); }
+  $('right').replaceChildren(...r);
+  $('truth').textContent = open ? 'Hide the right answer' : 'Show the right answer'; $('truth').disabled = !x.gold;
+}
+const mine = () => D.items.filter(x => x.db === $('db').value);
+function list() { $('pick').replaceChildren(...mine().map((x, k) => { const o = el('option', '', x.question + (x.note ? ' (with a note)' : '')); o.value = k; return o; })); choose(0); }
+function choose(k) { $('pick').value = k; now = mine()[k]; open = false; show(); }
+$('db').replaceChildren(...[...new Set(D.items.map(x => x.db))].map(d => { const o = el('option', '', d.replaceAll('_', ' ')); o.value = d; return o; }));
+$('db').onchange = list; $('pick').onchange = () => choose(+$('pick').value);
+$('random').onclick = () => { const x = D.items[Math.floor(Math.random() * D.items.length)]; $('db').value = x.db; list(); choose(mine().indexOf(x)); };
+$('truth').onclick = () => { open = !open; show(); };
+$('about').textContent = D.about;
+if (D.live) { $('own').hidden = false;
+  $('ask').onclick = async () => {
+    if (!$('text').value.trim()) return;
+    $('ask').disabled = true; const t0 = Date.now();
+    const clock = setInterval(() => { $('wait').textContent = 'working, ' + Math.round((Date.now() - t0) / 1000) + ' seconds'; }, 1000);
+    try { const r = await fetch('/ask', {method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({db: $('db').value, question: $('text').value})});
+      const x = await r.json(); if (!r.ok) throw new Error(x.error); now = x; open = false; show(); $('wait').textContent = '';
+    } catch (e) { $('wait').textContent = 'Failed: ' + e.message; } finally { clearInterval(clock); $('ask').disabled = false; } }; }
+if (D.start) { const x = D.items.find(y => y.id === D.start); $('db').value = x.db; list(); choose(mine().indexOf(x)); } else list();
+</script></main></body></html>

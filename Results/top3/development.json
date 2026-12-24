@@ -1,0 +1,84 @@
+{
+  "val": {
+    "questions": 87,
+    "judges_and_panels": {
+      "no judges: the answer that most drafts lead to": {
+        "first_right": 77.01149425287356,
+        "meaning_shown": 81.03448275862068,
+        "first_right_clear": 79.48717948717949,
+        "first_right_settled": 75.0,
+        "first_right_two_meanings": 75.0
+      },
+      "qwen3_8": {
+        "first_right": 82.75862068965517,
+        "meaning_shown": 81.03448275862068,
+        "first_right_clear": 84.61538461538461,
+        "first_right_settled": 83.33333333333333,
+        "first_right_two_meanings": 79.16666666666667
+      },
+      "ministral3_8": {
+        "first_right": 83.9080459770115,
+        "meaning_shown": 81.03448275862068,
+        "first_right_clear": 84.61538461538461,
+        "first_right_settled": 87.5,
+        "first_right_two_meanings": 79.16666666666667
+      }
+    },
+    "marks": {
+      "judges split 3-2 or wider": {
+        "marked_right": 24,
+        "marked_wrong": 63,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 27.586206896551722,
+        "recall": 100.0,
+        "f1": 43.24324324324324
+      },
+      "any judge disagrees": {
+        "marked_right": 24,
+        "marked_wrong": 63,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 27.586206896551722,
+        "recall": 100.0,
+        "f1": 43.24324324324324
+      },
+      "1 of 5 judges accept a second answer": {
+        "marked_right": 8,
+        "marked_wrong": 2,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 80.0,
+        "recall": 33.33333333333333,
+        "f1": 47.05882352941176
+      },
+      "2 of 5 judges accept a second answer": {
+        "marked_right": 0,
+        "marked_wrong": 0,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "3 of 5 judges accept a second answer": {
+        "marked_right": 0,
+        "marked_wrong": 0,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "4 of 5 judges accept a second answer": {
+        "marked_right": 0,
+        "marked_wrong": 0,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    }
+  }
+}

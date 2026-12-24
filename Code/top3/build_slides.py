@@ -1,0 +1,472 @@
+"""The slides about the three-answer system: Slides/Final/closest-answer.pptx and .pdf, in the design of our earlier decks.
+
+Usage (from the repository root):
+  python Code/top3/build_slides.py [--browser <path of Edge or Chrome>] [--preview <folder for one picture per slide>]
+Every number is read from Results/top3/. The examples are picked in Results/top3/examples.json.
+"""
+import argparse
+import html
+import json
+import shutil
+import sys
+import tempfile
+import zipfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent / "slides"))
+import core  # noqa: E402
+import common  # noqa: E402
+import deck_kit as kit  # noqa: E402
+import demo  # noqa: E402
+
+OUT = common.ROOT / "Slides" / "Final"
+FIG = common.ROOT / "Visuals" / "result_figures"
+THEME = common.ROOT / "Slides" / "Proposal" / "Information Sufficiency in Unfamiliar Databases.pptx"
+GREEN, ORANGE, RED, GREY, BLUE = "047857", "B45309", "B91C1C", "64748B", "2563EB"
+OLD, OLD3, NEW = "existing: one answer", "existing: three answers", "new system"
+SIGN = {   # where the mark comes from, by the rule in config.json
+    ("best_votes_below",): "The mark appears when the five judges are split",
+    ("interim_judge_at_least",): "The mark comes from the model we trained for the interim, with a lower limit",
+    ("trained_writer_at_least",): "The mark comes from the writer we trained: it first decides, one meaning or two",
+    ("average_of_both_at_least",): "The mark comes from two models we trained: the interim judge and the new writer",
+    ("best_votes_below", "interim_judge_at_least"): "The mark comes from our interim model, or from a split between the judges"}
+
+
+def read(name, default=None):
+    path = core.RESULTS / name
+    return common.read_json(path) if path.exists() else default
+
+
+def short_name(model):
+    """The name people know, without the words that say how a copy was packed."""
+    name = model["id"].split("/")[-1]
+    for part in ("-unsloth", "-bnb-4bit", "-Instruct", "-instruct", "-it", "-2512"):
+        name = name.replace(part, "")
+    return name.replace("gemma", "Gemma")
+
+
+class Numbers:
+    """Everything the slides quote, read from the stored results."""
+
+    def __init__(self):
+        self.config = common.read_json(HERE / "config.json")
+        self.models = common.read_json(common.CONFIGS / "models.json")
+        self.m = read("test/metrics.json")
+        self.s, self.n, self.total = self.m["strict"], self.m["strict"][NEW]["n"], self.m["questions"]
+        self.failures = read("test/failures_counts.json")
+        self.examples = read("examples.json", [])
+        self.views = {v["id"]: v for v in demo.stored("test", self.config)}
+        self.databases = len({v["db"] for v in self.views.values()})
+        self.real = read("student_club/metrics.json")
+        self.audit = read("audit/agreement.json")
+        self.people = read("test/agreement.json")
+        self.training = read("writer_training.json")
+        self.rounds = read("rounds.json")
+
+    def pct(self, system, kind, field, rule="strict"):
+        return f"{self.m[rule][system][kind][field]:.0f}%"
+
+
+def banner(s, text, y=6.05, size=22):
+    s.card(0.9, y, 11.55, 0.95, [text], size, fill=kit.AMBER, anchor="middle", align="center")
+
+
+def stack(s, texts, y=1.6, h=1.0, gap=0.2, size=24):
+    for k, text in enumerate(texts):
+        s.card(0.9, y + k * (h + gap), 11.55, h, [text], size, anchor="middle", align="center")
+
+
+def big(s, x, w, number, text, colour, y=1.8, h=2.7):
+    s.card(x, y, w, h, [], fill=colour)
+    s.text(x, y + 0.12, w, 1.35, number, 60, kit.WHITE, True, "center", "middle")
+    s.text(x + 0.2, y + 1.45, w - 0.4, h - 1.5, text, 20, kit.WHITE, False, "center", "top")
+
+
+def source(s, text):
+    s.text(0.9, 7.03, 11.55, 0.35, text, 11, "DCEBFA", align="center", anchor="middle")
+
+
+# ---------------------------------------------------------------- the talk, one idea per slide
+
+def cover(n):
+    s = kit.Slide("The closest answer, and up to two more", kind="cover")
+    s.text(0.9, 2.0, 11.55, 1.0, "“Who is our largest customer?”", 40, bold=True, align="center")
+    s.text(0.9, 3.3, 11.55, 1.6, "What should a computer do when a question about a database can mean more than one thing?",
+           30, align="center")
+    s.text(0.9, 6.2, 11.55, 0.5, "Gilad Kogan and Ofir Buchshtab · LLM course, Holon Institute of Technology · "
+                                 "Final presentation, January 2027", 16, align="center")
+    return s
+
+
+def example_slide(n, key, title):
+    """One stored test question: what the existing model said, what the new system shows, and what was right."""
+    s = kit.Slide(title)
+    e = next(e for e in n.examples if e["use"] == key)
+    v = n.views[e["id"]]
+    s.card(0.9, 1.4, 11.55, 0.95, [f"**“{v['question']}”**"], 24, anchor="middle", align="center")
+    old = v["old"]
+    s.card(0.9, 2.55, 3.75, 0.6, ["Existing model"], 20, color=kit.WHITE, fill=GREY, anchor="middle", align="center", bold=True)
+    s.card(0.9, 3.2, 3.75, 2.65, [f"**{old['result'] or 'the query did not run'}**", e.get("old", old["says"]),
+                                 "✓ right" if old["right"] else "✗ wrong"], 17, anchor="top")
+    s.card(4.85, 2.55, 7.6, 0.6, ["New system" + ("   ⚠ can mean more than one thing" if v["mark"] else "")], 20,
+           color=kit.WHITE, fill=BLUE, anchor="middle", align="center", bold=True)
+    says = e.get("new", [a["says"] for a in v["answers"]])
+    rows = [["", "Answer", "What it means", "Votes", ""]] + [
+        [str(k + 1), f"**{a['result']}**", say, str(a["votes"]), "✓" if a["right"] else "✗"]
+        for k, (a, say) in enumerate(zip(v["answers"], says))]
+    s.table(4.85, 3.2, 7.6, rows, [0.35, 1.9, 4.0, 0.7, 0.45], 15, row_h=0.62)
+    banner(s, e["say"])
+    source(s, f"Stored test question {e['id']}")
+    return s
+
+
+def problem(n):
+    return example_slide(n, "problem", "The problem: one question, two meanings")
+
+
+def changed(n):
+    s = kit.Slide("What changed since the interim")
+    for x, head, body, colour in (
+            (0.9, "Interim", ["The model says: can this question be answered, or not?", "It writes no answer itself."], GREY),
+            (6.85, "Now", ["The system answers: the closest answer, and up to two more.",
+                           "A mark tells the user that the question can mean more than one thing."], BLUE)):
+        s.card(x, 1.7, 5.6, 1.1, [head], 34, color=kit.WHITE, fill=colour, anchor="middle", align="center", bold=True)
+        s.card(x, 2.95, 5.6, 2.7, body, 24, anchor="middle", align="center")
+    banner(s, "Same databases, same test questions, same rule: test topics are never seen in training")
+    return s
+
+
+def existing_fails(n):
+    f = n.failures
+    s = kit.Slide(f"The existing model falls short on {f['not_fully_answered']} of {f['questions']} questions")
+    s.image(0.9, 1.45, 11.55, 4.4, FIG / "top3_failures.png")
+    top = max(f["types"].values(), key=lambda t: t["all"])
+    banner(s, f"The largest group ({top['all']}): the question has two meanings, and the user is shown only one"
+           if top is f["types"]["one_of_two_meanings"] else f"The largest group ({top['all']}): {top['meaning'].lower()}")
+    source(s, "Questions that Qwen2.5-Coder-7B, asked for one answer, did not fully answer, by reason (test set)")
+    return s
+
+
+def five_steps(n):
+    s = kit.Slide("The new system in five steps")
+    steps = [("1. Write", "The models write several queries, one for each possible meaning"),
+             ("2. Run", "Every query runs on the database. Broken ones are thrown out"),
+             ("3. Merge", "Queries with the same result become one answer"),
+             ("4. Vote", "Five AI judges each pick the best answer, alone"),
+             ("5. Show", "Most votes first, up to two more, and a mark if there is more than one meaning")]
+    w, gap = 2.08, 0.285
+    for k, (head, body) in enumerate(steps):
+        x = 0.9 + k * (w + gap)
+        s.card(x, 1.9, w, 0.85, [head], 23, color=kit.WHITE, fill=BLUE, anchor="middle", align="center", bold=True)
+        s.card(x, 2.85, w, 2.6, [body], 18, anchor="middle", align="center")
+        if k < 4:
+            s.text(x + w - 0.09, 3.75, gap + 0.18, 0.7, "→", 24, align="center", anchor="middle")
+    banner(s, "One graphics card, only open models, one command")
+    return s
+
+
+def judges(n):
+    s = kit.Slide("Five judges, each from another maker")
+    rows = [["Judge", "Made by"]] + [[short_name(n.models[j]), n.models[j]["made_by"]] for j in n.config["judges"]]
+    s.table(0.9, 1.6, 6.0, rows, [3.6, 2.4], 18, row_h=0.62)
+    s.card(7.15, 1.6, 5.3, 3.72, ["**Each judge works alone.**", "The answers come in another order for every judge.",
+                                  "No judge is told who wrote an answer, or which one is from the existing model.",
+                                  "A judge sees the question, the database, the query and its result."], 20, anchor="middle")
+    banner(s, "Different judges make different mistakes, so a split vote tells us something")
+    return s
+
+
+def bars(s, groups, base=5.35, full=3.55):
+    """Pairs of bars, before and after, with the score above and the name below; the height is the score out of 100."""
+    width = 11.55 / len(groups)
+    for g, (name, before, after) in enumerate(groups):
+        middle = 0.9 + (g + 0.5) * width
+        for x, value, colour, label in ((middle - 2.2, before, "94A3B8", "before"), (middle + 0.1, after, BLUE, "after training")):
+            h = full * value / 100
+            s.text(x, base - h - 0.68, 2.1, 0.65, f"{value:.0f}%", 34, kit.WHITE, True, "center", "bottom")
+            s.card(x, base - h, 2.1, h, [], fill=colour)
+            s.text(x, base + 0.02, 2.1, 0.36, label, 14, "DCEBFA", False, "center")
+        s.text(middle - width / 2, 1.3, width, 0.45, name, 20, kit.WHITE, True, "center")
+
+
+def trained_writer(n):
+    s = kit.Slide("We trained our own models to write queries")
+    pairs = [("Small model (Qwen2.5-1.5B)", "small model, untrained", "small model, trained by us"),
+             ("Big model (Qwen2.5-Coder-7B)", OLD, "big model, trained by us")]
+    pairs = [p for p in pairs if p[2] in n.s]
+    bars(s, [(name, n.s[a]["overall"]["first_right"], n.s[b]["overall"]["first_right"]) for name, a, b in pairs])
+    t = n.training
+    banner(s, f"{t['questions']:,} practice questions on {t['databases']} other databases. The trained models write for our system")
+    source(s, f"First answer right, {n.total} test questions · LoRA training, {t['minutes']} minutes for the small model"
+           + (f", {t['minutes_big']} for the big one" if len(pairs) > 1 else "") + ", on one graphics card")
+    return s
+
+
+def cycles(n):
+    s = kit.Slide("We improved it step by step")
+    rows = [["", "What we saw", "What we changed", "First answer right"]]
+    rows += [[r["name"], r["saw"], r["changed"], f"{r['first_right']:.0f}%"] for r in n.rounds["rounds"]]
+    s.table(0.9, 1.5, 11.55, rows, [1.7, 4.0, 4.15, 1.7], 17, highlight=[len(rows) - 1], row_h=0.82)
+    source(s, f"Measured on {n.rounds['questions']} development questions. The test questions were not used for any of these choices")
+    return s
+
+
+def measured(n):
+    s = kit.Slide("How we measured")
+    stack(s, [f"**{n.total} test questions** on {n.databases} databases that no model was trained on: {n.n['clear']} clear, "
+              f"{n.n['settled']} settled by a note, {n.n['two_meanings']} with two meanings",
+              "**Right** means: the same rows as the correct query, also on ten larger copies of the database",
+              "**Fair**: the existing model may also show three answers",
+              "All choices were made on other questions. The test ran once"], y=1.55, h=0.98, gap=0.15, size=20)
+    return s
+
+
+def main_result(n):
+    s = kit.Slide("The user finds the right meaning more often")
+    s.image(0.9, 1.4, 11.55, 4.55, FIG / "top3_main.png")
+    d = n.s["differences"]["meaning shown, new minus existing three answers"]
+    banner(s, f"Three answers against three answers: {n.pct(OLD3, 'overall', 'found')} → {n.pct(NEW, 'overall', 'found')} "
+              f"over all {n.total} questions")
+    source(s, f"95% interval of the difference against three answers of the existing model: {d[0]:+.0f} to {d[1]:+.0f} points")
+    return s
+
+
+def fixed_broken(n):
+    c = n.s["differences"]["first answer, new minus existing"]
+    s = kit.Slide("What got better, and what got worse")
+    big(s, 0.9, 3.65, str(c["fixed"]), "first answers were wrong and are now right", GREEN)
+    big(s, 4.85, 3.65, str(c["broken"]), "first answers were right and are now wrong", RED)
+    big(s, 8.8, 3.65, f"{c['questions'] - c['fixed'] - c['broken']}", "stayed the same", GREY)
+    s.card(0.9, 4.75, 11.55, 1.1, [f"The first answer alone is right in {n.pct(NEW, 'overall', 'first_right')} of the questions, "
+                                  f"before {n.pct(OLD, 'overall', 'first_right')}"], 24, anchor="middle", align="center")
+    lo, hi = c["interval_95"]
+    banner(s, "One answer against one answer: " + ("a real improvement" if lo > 0 else "too close to call" if hi > 0 else "worse"))
+    source(s, f"{c['questions']} test questions; 95% interval of the difference {lo:+.1f} to {hi:+.1f} points")
+    return s
+
+
+def the_mark(n):
+    marks = n.m["two_meanings_mark"]
+    new, old = (marks[k]["against clear and settled"] for k in ("new system", "interim judge (T1)"))
+    s = kit.Slide("The mark: “this can mean more than one thing”")
+    rows = [["", "Two meanings, and marked", "One meaning, but marked", "Mark is right when shown"],
+            ["Existing model", "0 (it never says so)", "0", "-"],
+            ["Our interim judge", f"{old['marked_right']} of {old['of']}", f"{old['marked_wrong']} of {old['clear_questions']}",
+             f"{old['precision']:.0f}%"],
+            ["New system", f"{new['marked_right']} of {new['of']}", f"{new['marked_wrong']} of {new['clear_questions']}",
+             f"{new['precision']:.0f}%"]]
+    s.table(0.9, 1.75, 11.55, rows, [2.7, 3.1, 3.0, 2.75], 20, highlight=[3], row_h=0.85)
+    banner(s, SIGN[tuple(sorted(n.config["mark"]))])
+    return s
+
+
+def good_example(n):
+    return example_slide(n, "good", "An example that got better")
+
+
+def bad_example(n):
+    return example_slide(n, "bad", "An example where the new system fails")
+
+
+def real_questions(n):
+    s = kit.Slide("Questions that real people wrote")
+    r, k = n.real["simple"], n.real["questions"]
+    rows = [["", "First answer right", "Right answer shown", "Answers shown"]]
+    for name, label in ((OLD, "Existing model, one answer"), (OLD3, "Existing model, three answers"), (NEW, "New system")):
+        rows.append([label, f"{r[name]['overall']['first_right']:.0f}%", f"{r[name]['overall']['found']:.0f}%",
+                     f"{r[name]['answers_shown']:.1f}"])
+    s.table(0.9, 1.75, 11.55, rows, [4.6, 2.4, 2.5, 2.05], 20, highlight=[3], row_h=0.8)
+    source(s, f"{k} questions of BIRD, database student_club (CC BY-SA 4.0); right = the same rows on the real database")
+    return s
+
+
+def agreement(n):
+    j = n.m["judges"]
+    s = kit.Slide("Do the judges agree?")
+    rows = [["Who", "On what", "Agree", "Kappa"],
+            ["The five AI judges", "which answer is best", f"{100 * j['best answer']['pairs_that_agree']:.0f}%",
+             f"{j['best answer']['fleiss_kappa']:.2f}"]]
+    if n.audit:
+        a = n.audit
+        rows.append(["Our system and Gilad", "does the question have more than one meaning", f"{100 * a['agree']:.0f}%",
+                     f"{a['kappa']:.2f}"])
+    pair = next((v for k, v in (n.people or {}).items() if "AI" not in k and isinstance(v, dict)), None)
+    rows.append(["Two people", "which answer is best"] + ([f"{100 * pair['best answer']['agree']:.0f}%",
+                f"{pair['best answer']['kappa']:.2f}"] if pair else ["not yet", "not yet"]))
+    s.table(0.9, 1.75, 11.55, rows, [3.4, 5.0, 1.5, 1.65], 20, row_h=0.85)
+    if not pair:
+        banner(s, "The page for 50 questions is ready. Two of us still have to fill it in, each alone")
+    source(s, "Kappa: 0 = no better than chance, 1 = full agreement")
+    return s
+
+
+WRITER = {"qwen25coder7/meanings": "it is asked for different meanings", "w15/trained_writer": "our trained small model writes too",
+          "w7/trained_writer_notes": "our trained model writes too",
+          "w7/trained_writer_notes_two": "our trained model has to give two meanings"}
+
+
+def each_part(n):
+    s = kit.Slide("What each part adds")
+    rows = [["", "First answer right", "User’s meaning shown", "Both meanings shown"]]
+    parts = [(OLD, "Existing model, one answer")]
+    parts += [(name, f"+ {WRITER[name.split(' + ')[-1].split(': ')[-1]]}") for name in n.s if name.startswith("no judges")]
+    parts.append((NEW, "+ five judges choose (the new system)"))
+    for name, label in parts:
+        rows.append([label, n.pct(name, "overall", "first_right"), n.pct(name, "overall", "found"),
+                     n.pct(name, "two_meanings", "all_found")])
+    s.table(0.9, 1.65, 11.55, rows, [5.2, 2.1, 2.25, 2.0], 20, highlight=[len(rows) - 1], row_h=0.75)
+    source(s, f"{n.total} test questions; both meanings: the {n.n['two_meanings']} questions that have two")
+    return s
+
+
+def limits(n):
+    s = kit.Slide("Limits, and what comes next")
+    for x, head, body in ((0.9, "Limits", ["Most databases are small and written by us",
+                                           "The judges are small models and share some habits",
+                                           "A new question takes a few minutes on one card",
+                                           "Two people have not judged the answers yet"]),
+                          (6.85, "Next", ["Two of us judge 50 questions, each alone",
+                                          "Train on more questions that have two meanings",
+                                          "Ask the user one short question instead of showing three answers",
+                                          "More real databases"])):
+        s.card(x, 1.6, 5.6, 0.85, [head], 28, color=kit.WHITE, fill=BLUE, anchor="middle", align="center", bold=True)
+        s.card(x, 2.6, 5.6, 3.9, ["• " + b for b in body], 21, anchor="middle")
+    return s
+
+
+def the_end(n):
+    s = kit.Slide("In one sentence")
+    s.card(0.9, 2.0, 11.55, 2.8, ["When a question can mean more than one thing, showing up to three checked answers and "
+                                  "saying so helps the user more than one confident answer."], 32, anchor="middle", align="center")
+    s.text(0.9, 5.4, 11.55, 0.8, "Questions?", 36, align="center")
+    return s
+
+
+# ---------------------------------------------------------------- for questions
+
+def backup_table(n):
+    s = kit.Slide("Backup: the full table")
+    labels = {OLD: "Existing model (Qwen2.5-Coder-7B), one answer", OLD3: "Existing model, three answers",
+              "existing: one answer, notes repeated": "Existing model, the notes repeated",
+              "interim writer: one answer": "Interim writer (Phi-4-mini), one answer",
+              "small model, untrained": "Small model (Qwen2.5-1.5B), untrained",
+              "small model, trained by us": "Small model, trained by us",
+              "big model, trained by us": "Existing model, trained by us", NEW: "**New system**",
+              "all candidates (upper limit)": "All written answers (upper limit)"}
+    rows = [["", "First right: clear", "settled", "two", "Meaning shown: clear", "settled", "two", "Both", "Shown"]]
+    for name, label in labels.items():
+        if name not in n.s:
+            continue
+        r = n.s[name]
+        rows.append([label] + [f"{r[k][f]:.0f}" for f in ("first_right", "found") for k in ("clear", "settled", "two_meanings")]
+                    + [f"{r['two_meanings']['all_found']:.0f}", f"{r['answers_shown']:.1f}"])
+    s.table(0.6, 1.5, 12.15, rows, [4.3, 1.15, 0.9, 0.75, 1.35, 0.9, 0.75, 0.75, 0.8], 14, highlight=[len(rows) - 2], row_h=0.46)
+    s.text(0.6, 6.05, 12.15, 0.9, f"Percent of {n.n['clear']} clear, {n.n['settled']} settled and {n.n['two_meanings']} "
+           "two-meaning questions. “First right” on a two-meaning question: one of its two meanings.", 14)
+    return s
+
+
+def backup_strict(n):
+    s = kit.Slide("Backup: when is an answer right?")
+    a, b = (n.m[r][OLD]["overall"]["first_right"] for r in ("simple", "strict"))
+    c, d = (n.m[r][NEW]["overall"]["first_right"] for r in ("simple", "strict"))
+    stack(s, ["The query must return the same rows as the correct query. Extra columns are allowed",
+              "Our databases are small, so a wrong query can hit the right number by luck",
+              "So we also run it on ten larger copies with other values. It must be right on at least 8 of 10",
+              f"Without this check the first answer would look better: existing model {a:.0f}% instead of {b:.0f}%, "
+              f"new system {c:.0f}% instead of {d:.0f}%"], y=1.55, h=1.1, gap=0.17, size=21)
+    return s
+
+
+def backup_related(n):
+    s = kit.Slide("Backup: earlier work that we build on")
+    rows = [["Work", "What it does", "What we use"],
+            ["AmbiQT (EMNLP 2023)", "3,000 questions with two meanings each. Are both queries among a model’s top answers?",
+             "The measure “both meanings are shown”"],
+            ["AIR (EMNLP 2026)", "Two AI agents look for different meanings. Running the queries proves that they differ",
+             "Queries with the same result are one answer"],
+            ["CHASE-SQL (ICLR 2025)", "Writes many queries for one question, and a trained model picks the best",
+             "Write several queries first, choose later"],
+            ["Replacing Judges with Juries (2024)", "Three judges from different model families instead of one large judge",
+             "Five judges, each from another maker"]]
+    s.table(0.6, 1.5, 12.15, rows, [3.2, 5.3, 3.65], 16, row_h=0.8)
+    banner(s, "New here: the user sees up to three checked answers and a mark, on databases new to the models", size=19)
+    return s
+
+
+def backup_prompts(n):
+    s = kit.Slide("Backup: the exact prompts")
+    lines = lambda name: [x for x in core.load_prompt(name).splitlines() if x.strip() and "```" not in x]  # noqa: E731
+    s.card(0.6, 1.4, 5.95, 1.5, ["**Existing model, one answer**"] + lines("one_answer"), 11)
+    s.card(0.6, 3.0, 5.95, 4.2, ["**Up to three meanings**"] + lines("meanings"), 11)
+    s.card(6.75, 1.4, 6.0, 4.6, ["**Judge**"] + lines("judge"), 11.5)
+    s.card(6.75, 6.1, 6.0, 1.1, ["All prompts: Code/top3/prompts/"], 12, anchor="middle", align="center")
+    return s
+
+
+def backup_models(n):
+    s = kit.Slide("Backup: models and settings")
+    use = {n.config["existing"]["model"]: "existing model; writer; one-sentence descriptions",
+           **{d["model"]: "writer, trained by us" for d in n.config["drafts"] if "adapter" in n.models[d["model"]]},
+           **{j: "judge" for j in n.config["judges"]}}
+    rows = [["Model", "Made by", "Licence", "Used as"]]
+    for name, what in use.items():
+        m = n.models[name]
+        rows.append([m["id"], m["made_by"], m["license"], what])
+    s.table(0.6, 1.5, 12.15, rows, [4.6, 2.9, 1.3, 3.35], 14, row_h=0.5)
+    s.card(0.6, 5.75, 12.15, 1.2, ["All models run on one RTX 4080 (16 GB), in 4 bits, one after the other. "
+                                  "The likeliest words win (temperature 0).",
+                                  "Exact versions: Code/configs/models.json"], 14, anchor="middle")
+    return s
+
+
+TALK = [cover, problem, changed, existing_fails, five_steps, judges, trained_writer, cycles, measured, main_result, fixed_broken,
+        the_mark, good_example, bad_example, each_part, real_questions, agreement, limits, the_end]
+BACKUP = [backup_table, backup_strict, backup_related, backup_prompts, backup_models]
+
+
+def write_pdf(slides, browser, pdf, preview=None):
+    """Print the HTML twin of the slides, and report every box whose text does not fit."""
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+        work = Path(tmp)
+        with zipfile.ZipFile(THEME) as z:
+            (work / "overlay.png").write_bytes(z.read("ppt/media/image2.png"))
+        look = ("0097C4", "012354", work / "overlay.png", 0.3)
+        page = work / "deck.html"
+        page.write_text(kit.to_html(slides, look), encoding="utf-8")
+        profile = work / "profile"
+        dom = kit.browser(browser, profile, "--dump-dom", page.as_uri()).stdout
+        start = dom.rfind('<pre id="check"')
+        problems = json.loads(html.unescape(dom[dom.index(">", start) + 1:dom.index("</pre>", start)])) if start >= 0 else None
+        print("layout check:", "not run" if problems is None else problems or "every box fits")
+        result = kit.browser(browser, profile, "--no-pdf-header-footer", f"--print-to-pdf={pdf}", page.as_uri())
+        if not pdf.exists():
+            print(result.stderr[-800:])
+        if preview:
+            folder = Path(preview)
+            folder.mkdir(parents=True, exist_ok=True)
+            for k in range(len(slides)):
+                single = work / f"slide{k}.html"
+                single.write_text(kit.to_html(slides[k:k + 1], look), encoding="utf-8")
+                kit.browser(browser, profile, f"--screenshot={folder / f'p{k + 1:02d}.png'}", "--window-size=1280,720",
+                            single.as_uri())
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--browser", default=shutil.which("msedge") or shutil.which("chrome") or
+                    "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe")
+    ap.add_argument("--preview", help="also write one PNG per slide into this folder")
+    args = ap.parse_args()
+    n = Numbers()
+    slides = [make(n) for make in TALK + BACKUP if not (make is real_questions and not n.real)]
+    OUT.mkdir(parents=True, exist_ok=True)
+    kit.write_pptx(slides, THEME, OUT / "closest-answer.pptx")
+    write_pdf(slides, args.browser, OUT / "closest-answer.pdf", args.preview)
+    print(f"{len(slides)} slides -> {common.rel(OUT)}")
+
+
+if __name__ == "__main__":
+    main()

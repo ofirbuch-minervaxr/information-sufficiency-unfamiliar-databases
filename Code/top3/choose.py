@@ -1,0 +1,105 @@
+"""Choices made on the development questions only: which judges to keep, and when to mark a question.
+
+Usage (from the repository root):
+  python Code/top3/choose.py --sets val,train120
+  python Code/top3/choose.py --sets val,train120 --root Results/top3/rounds/1 --judges qwen3_8     # an earlier round
+Reads the stored votes, prints every judge, every panel and every rule, and writes <root>/development.json.
+"""
+import argparse
+import itertools
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import core  # noqa: E402
+import common  # noqa: E402
+import evaluate  # noqa: E402
+
+VOTE_RULES = {"judges split 3-2 or wider": {"best_votes_below": 4}, "any judge disagrees": {"best_votes_below": 5},
+              **{f"{k} of 5 judges accept a second answer": {"judges_who_accept_a_second_answer": k} for k in (1, 2, 3, 4)}}
+MODEL_RULES = {f"{words} at least {t}": {key: t} for key, words in (
+    ("interim_judge_at_least", "interim judge"), ("trained_writer_at_least", "trained writer"),
+    ("average_of_both_at_least", "average of both")) for t in (0.3, 0.4, 0.5, 0.6)}
+RULES = {**VOTE_RULES, **MODEL_RULES,
+         **{f"{a}, or {b}": {**x, **y} for a, x in MODEL_RULES.items() for b, y in VOTE_RULES.items()}}
+
+
+def load(split, judges, root=core.RESULTS):
+    folder = Path(root) / split
+    answers = {r["id"]: r["answers"] for r in common.load_jsonl(folder / "answers.jsonl")}
+    votes = {j: {r["id"]: r for r in common.load_jsonl(folder / f"votes.{j}.jsonl")} for j in judges}
+    return core.load_items(split), answers, votes
+
+
+def doubts_of(split):
+    """What our two trained models say; they learned from the databases of train120, so there they have no say.
+    The files are the same in every round."""
+    out = {}
+    for path in sorted((core.RESULTS / split).glob("doubts.*.jsonl")) if split != "train120" else ():
+        who = "interim" if path.name == "doubts.interim.jsonl" else "writer"
+        for r in common.load_jsonl(path):
+            out.setdefault(r["id"], {})[who] = r["doubt"]
+    return out
+
+
+def counts_of(items, answers, votes, panel):
+    """Votes per answer for one panel; a question with one answer is a clear vote for it."""
+    out = {}
+    for i in items:
+        found = answers[i["id"]]
+        ballots = [votes[j][i["id"]] if len(found) > 1 else {"best": 0, "also": []} for j in panel] if found else []
+        out[i["id"]] = core.tally(found, ballots)
+    return out
+
+
+def brief(s):
+    return {"first_right": s["overall"]["first_right"], "meaning_shown": s["overall"]["found"],
+            **{f"first_right_{k}": s[k]["first_right"] for k in ("clear", "settled", "two_meanings")}}
+
+
+def measure(items, answers, votes, panel, checker):
+    counts = counts_of(items, answers, votes, panel)
+    shown = {i["id"]: [answers[i["id"]][k]["sql"] for k in core.rank(counts[i["id"]])[:3]] for i in items}
+    return brief(evaluate.summary(items, evaluate.score(items, shown, checker)))
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--sets", default="val,train120")
+    ap.add_argument("--config", default=str(HERE / "config.json"))
+    ap.add_argument("--root", default=str(core.RESULTS), help="the folder that holds the sets")
+    ap.add_argument("--judges", help="all judges that have voted (default: those of the config)")
+    args = ap.parse_args()
+    judges = args.judges.split(",") if args.judges else common.read_json(args.config)["judges"]
+    checker, result = evaluate.Checker(core.Databases()), {}
+    for split in args.sets.split(","):
+        items, answers, votes = load(split, judges, args.root)
+        doubts, five = doubts_of(split), judges[:5]
+        print(f"\n== {split}, {len(items)} questions\n{'':62s}first right: clear settled two   all   meaning shown")
+        first = {i["id"]: [a["sql"] for a in answers[i["id"]][:3]] for i in items}
+        existing = evaluate.shown_by_model(core.RESULTS / split, "qwen25coder7", "one_answer", 1)
+        rows = {name: brief(evaluate.summary(items, evaluate.score(items, shown, checker))) for name, shown in (
+            ("existing model, one answer", existing), ("no judges: the answer that most drafts lead to", first))}
+        for size in (1, 3, 5):
+            for p in itertools.combinations(judges, size):
+                rows["+".join(p)] = measure(items, answers, votes, p, checker)
+        for name, m in rows.items():
+            print(f"{name:72s}{m['first_right_clear']:6.1f}{m['first_right_settled']:7.1f}{m['first_right_two_meanings']:7.1f}"
+                  f"{m['first_right']:7.1f}{m['meaning_shown']:12.1f}")
+        counts, marks = counts_of(items, answers, votes, five), {}
+        known = {who for d in doubts.values() for who in d}
+        needs = {"interim_judge_at_least": {"interim"}, "trained_writer_at_least": {"writer"},
+                 "average_of_both_at_least": {"interim", "writer"}}
+        for name, rule in RULES.items() if len(five) == 5 else ():
+            if all(needs.get(sign, set()) <= known for sign in rule):
+                flags = {q: core.marked(c, rule, len(five), doubts.get(q)) for q, c in counts.items()}
+                marks[name] = f = evaluate.flag_scores(items, flags)
+                print(f"  {name:78s} precision {f['precision']:5.1f}  recall {f['recall']:5.1f}  F1 {f['f1']:5.1f}"
+                      f"   ({f['marked_right']} right, {f['marked_wrong']} wrong)")
+        result[split] = {"questions": len(items), "judges_and_panels": rows, "marks": marks}
+    common.write_json(Path(args.root) / "development.json", result)
+
+
+if __name__ == "__main__":
+    main()

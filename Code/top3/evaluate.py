@@ -1,0 +1,219 @@
+"""Compare the existing model with the new system on the same questions. Reads stored files only, needs no graphics card.
+
+Usage (from the repository root):
+  python Code/top3/evaluate.py --set test
+Writes Results/top3/<set>/metrics.json and per_question.jsonl, and prints the table.
+
+When is a query right? It must return the same rows as the right query, on the real database and on larger reshuffled
+copies of it (at least 8 of 10), so that a lucky hit does not count. "Simple" numbers use the real database only.
+"""
+import argparse
+import random
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import core  # noqa: E402
+import common  # noqa: E402
+import run  # noqa: E402
+
+ENOUGH_COPIES = 0.8
+
+
+class Checker:
+    """Which of a question's right answers does a query give? Remembers what it has checked."""
+
+    def __init__(self, dbs):
+        self.dbs, self.copies, self.seen = dbs, core.Copies(), {}
+
+    def hits(self, item, sql):
+        """(indices of the meanings it answers under the strict rule, the same with the real database only)."""
+        key = (item["id"], sql)
+        if key not in self.seen:
+            strict, simple = set(), set()
+            rows = self.dbs.run(item, sql)[0] if sql else None
+            if rows is not None:
+                for k, g in enumerate(item["gold"]):
+                    if core.is_right(rows, self.dbs.run(item, g["sql"])[0]):
+                        simple.add(k)
+                        if item.get("db_file") or self.copies.share(item, sql, g["sql"]) >= ENOUGH_COPIES:
+                            strict.add(k)
+            self.seen[key] = (strict, simple)
+        return self.seen[key]
+
+
+def score(items, shown, checker, simple=False):
+    """Per question: was the first answer right, how much of what the user may have meant is among the answers."""
+    out = {}
+    for i in items:
+        hits = [checker.hits(i, sql)[1 if simple else 0] for sql in shown[i["id"]]]
+        found = set().union(*hits) if hits else set()
+        out[i["id"]] = {"first": bool(hits and hits[0]), "found": len(found) / len(i["gold"]),
+                        "all": len(found) == len(i["gold"]), "answers": len(hits)}
+    return out
+
+
+def mean(values):
+    values = list(values)
+    return 100 * sum(values) / len(values) if values else float("nan")
+
+
+def summary(items, s):
+    kinds = {k: [i["id"] for i in items if i["kind"] == k] for k in sorted({i["kind"] for i in items})}
+    out = {"n": {k: len(v) for k, v in kinds.items()}, "answers_shown": round(mean(s[i["id"]]["answers"] for i in items) / 100, 2)}
+    for k, ids in kinds.items():
+        out[k] = {"first_right": mean(s[i]["first"] for i in ids), "found": mean(s[i]["found"] for i in ids),
+                  "all_found": mean(s[i]["all"] for i in ids)}
+    every = [i["id"] for i in items]
+    out["overall"] = {"first_right": mean(s[i]["first"] for i in every), "found": mean(s[i]["found"] for i in every)}
+    return out
+
+
+def flag_scores(items, flags, against=("clear", "settled")):
+    """How well a mark for two meanings finds the questions that have two."""
+    yes = [i["id"] for i in items if i["kind"] == "two_meanings"]
+    no = [i["id"] for i in items if i["kind"] in against]
+    tp, fp = sum(flags[i] for i in yes), sum(flags[i] for i in no)
+    p, r = tp / (tp + fp) if tp + fp else 0.0, tp / len(yes) if yes else float("nan")
+    return {"marked_right": tp, "marked_wrong": fp, "of": len(yes), "clear_questions": len(no), "precision": 100 * p,
+            "recall": 100 * r, "f1": 100 * (2 * p * r / (p + r) if p + r else 0.0)}
+
+
+def bootstrap(items, a, b, field, kinds, rounds=2000):
+    """95% interval of the difference b - a in points, resampling questions."""
+    ids = [i["id"] for i in items if i["kind"] in kinds]
+    rng, diffs = random.Random(11), []
+    for _ in range(rounds):
+        pick = [rng.choice(ids) for _ in ids]
+        diffs.append(100 * sum(float(b[i][field]) - float(a[i][field]) for i in pick) / len(pick))
+    diffs.sort()
+    return [round(diffs[int(0.025 * rounds)], 1), round(diffs[int(0.975 * rounds)], 1)]
+
+
+def changes(items, a, b, kinds):
+    """First answers that became right, and right ones that were lost."""
+    ids = [i["id"] for i in items if i["kind"] in kinds]
+    return {"fixed": sum(b[i]["first"] and not a[i]["first"] for i in ids),
+            "broken": sum(a[i]["first"] and not b[i]["first"] for i in ids), "questions": len(ids)}
+
+
+def shown_by_model(folder, model, prompt, limit=3):
+    out = {}
+    for r in common.load_jsonl(folder / f"drafts.{model}.{prompt}.jsonl"):
+        out[r["id"]] = [d["sql"] for d in run.read_drafts(r["reply"], prompt, "")][:limit]
+    return out
+
+
+def shown_by_system(folder):
+    """The answers of the new system, in its own order."""
+    answers = {r["id"]: r["answers"] for r in common.load_jsonl(folder / "answers.jsonl")}
+    return {r["id"]: [answers[r["id"]][k]["sql"] for k in r["shown"]]
+            for r in common.load_jsonl(folder / "decisions.jsonl")}
+
+
+def shown_without_judges(folder, items, dbs, writers):
+    """What the user would see with these writers and no judges: the answer that most drafts lead to comes first."""
+    replies = [(d, {r["id"]: r["reply"] for r in common.load_jsonl(folder / f"drafts.{d['model']}.{d['prompt']}.jsonl")})
+               for d in writers]
+    out = {}
+    for i in items:
+        drafts = [x for d, r in replies for x in run.read_drafts(r[i["id"]], d["prompt"], d["model"])]
+        found = core.merge(i, drafts, dbs)[0]
+        out[i["id"]] = [a["sql"] for a in sorted(found, key=lambda a: -len(a["sources"]))][:3]
+    return out
+
+
+def flags_of_interim(split, items):
+    """What the interim judge (T1, seed 1) said about the same questions; read from its stored predictions."""
+    path = common.ROOT / f"Results/predictions/t1-seed1.{split}.jsonl"
+    stored = {r["id"]: r for r in common.load_jsonl(path)} if path.exists() else {}
+    return {i["id"]: stored[i["id"]]["scored"] == "AMBIGUOUS" for i in items if i["id"] in stored}
+
+
+def table(rows, n):
+    head = (f"{'':74s}{'first answer right':>20s}{'  user meaning shown':>21s}{'both meanings':>15s}{'answers':>9s}\n"
+            f"{'':74s}{'clear   settled   all':>22s}{'clear   two   all':>19s}{'two':>13s}{'shown':>11s}")
+    lines = [f"questions: {n}", head]
+    for name, s in rows.items():
+        g = lambda kind, field: s.get(kind, {}).get(field, float("nan"))  # noqa: E731
+        lines.append(f"{name:74s}{g('clear', 'first_right'):7.1f}{g('settled', 'first_right'):9.1f}"
+                     f"{g('overall', 'first_right'):7.1f}{g('clear', 'found'):9.1f}{g('two_meanings', 'found'):7.1f}"
+                     f"{g('overall', 'found'):7.1f}{g('two_meanings', 'all_found'):12.1f}{s['answers_shown']:11.2f}")
+    return "\n".join(lines)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--set", default="test", help="val, train120, test, audit or student_club")
+    ap.add_argument("--config", default=str(HERE / "config.json"))
+    ap.add_argument("--out", default=str(core.RESULTS))
+    args = ap.parse_args()
+    cfg = common.read_json(args.config)
+    folder = Path(args.out) / args.set
+    items = core.load_items(args.set)
+    checker = Checker(core.Databases())
+    base = cfg["existing"]["model"]
+
+    shown = {"existing: one answer": shown_by_model(folder, base, "one_answer", 1)}
+    for c in cfg.get("compare", []):
+        if (folder / f"drafts.{c['model']}.{c['prompt']}.jsonl").exists():
+            shown[c["name"]] = shown_by_model(folder, c["model"], c["prompt"], c.get("limit", 3))
+    shown["new system"] = shown_by_system(folder)
+    writers = run.for_set(cfg, args.set)["drafts"]
+    for k in range(2, len(writers) + 1):      # what each part adds: one writer more at a time, before the judges
+        name = "no judges, writers: " + " + ".join(f"{d['model']}/{d['prompt']}" for d in writers[:k])
+        shown[name] = shown_without_judges(folder, items, checker.dbs, writers[:k])
+    answers = {r["id"]: r for r in common.load_jsonl(folder / "answers.jsonl")}
+    decisions = {r["id"]: r for r in common.load_jsonl(folder / "decisions.jsonl")}
+
+    result = {"set": args.set, "questions": len(items), "right_means": __doc__.split("When is a query right? ")[1].strip()}
+    for rule in ("strict", "simple"):
+        scores = {name: score(items, s, checker, simple=rule == "simple") for name, s in shown.items()}
+        result[rule] = {name: summary(items, s) for name, s in scores.items()}
+        pool = {i: [a["sql"] for a in answers[i]["answers"]] for i in answers}
+        result[rule]["all candidates (upper limit)"] = summary(items, score(items, pool, checker, rule == "simple"))
+        old, new = scores["existing: one answer"], scores["new system"]
+        every = ("clear", "two_meanings", "settled")
+        three = next((scores[n] for n in scores if n.endswith("three answers")), None)
+        result[rule]["differences"] = {
+            "first answer, new minus existing": {**changes(items, old, new, every),
+                                                 "interval_95": bootstrap(items, old, new, "first", every)},
+            "meaning shown, new minus existing one answer": bootstrap(items, old, new, "found", every),
+            **({"meaning shown, new minus existing three answers": bootstrap(items, three, new, "found", every)}
+               if three else {})}
+        if rule == "strict":
+            common.write_jsonl(folder / "per_question.jsonl", [
+                {"id": i["id"], "kind": i["kind"], "question": i["question"],
+                 **{name: s[i["id"]] for name, s in scores.items()}} for i in items])
+        print(f"\n{rule} rule\n" + table({k: v for k, v in result[rule].items() if k != "differences"}, len(items)))
+        print(core.dump(result[rule]["differences"]))
+
+    flags = {"new system": {i: d["two_meanings"] for i, d in decisions.items()}}
+    interim = flags_of_interim(args.set, items)
+    if len(interim) == len(items):
+        flags["interim judge (T1)"] = interim
+    result["two_meanings_mark"] = {name: {"against clear questions": flag_scores(items, f, ("clear",)),
+                                          "against clear and settled": flag_scores(items, f)} for name, f in flags.items()}
+    print("\nmark for two meanings")
+    for name, r in result["two_meanings_mark"].items():
+        for against, s in r.items():
+            print(f"  {name:22s} {against:27s} precision {s['precision']:5.1f}  recall {s['recall']:5.1f}  F1 {s['f1']:5.1f}"
+                  f"   ({s['marked_right']} of {s['of']} found, {s['marked_wrong']} of {s['clear_questions']} marked wrongly)")
+
+    votes = {j: {r["id"]: r for r in common.load_jsonl(folder / f"votes.{j}.jsonl")} for j in cfg["judges"]}
+    asked = [i["id"] for i in items if len(answers[i["id"]]["answers"]) > 1
+             and all(votes[j][i["id"]]["best"] is not None for j in votes)]
+    best = [[votes[j][i]["best"] for j in votes] for i in asked]
+    more = [[bool(votes[j][i]["also"]) for j in votes] for i in asked]
+    result["judges"] = {
+        "names": cfg["judges"], "questions_with_one_answer": sum(len(r["answers"]) == 1 for r in answers.values()),
+        "questions_voted_on": len(asked), "unreadable_votes": {j: sum(v["best"] is None for v in votes[j].values()) for j in votes},
+        "best answer": {"pairs_that_agree": core.pairwise(best), "fleiss_kappa": core.fleiss(best)},
+        "a second answer also fits": {"pairs_that_agree": core.pairwise(more), "fleiss_kappa": core.fleiss(more)}}
+    print("\njudges", core.dump(result["judges"]))
+    common.write_json(folder / "metrics.json", result)
+
+
+if __name__ == "__main__":
+    main()

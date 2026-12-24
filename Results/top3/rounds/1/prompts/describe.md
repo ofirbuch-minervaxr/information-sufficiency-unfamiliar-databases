@@ -1,0 +1,1 @@
+You see a description of a database and one SQL query on it. Say what the query returns in one short sentence that a business user understands: what is counted, summed or listed, and every condition it applies. Use the meaning of codes, not the codes. Do not mention SQL, tables or joins. Reply with that sentence only.

@@ -1,0 +1,123 @@
+"""Tests of the three-answer system: reading replies, merging answers, votes, the decision, the strict check."""
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "top3"))
+import core  # noqa: E402
+
+ITEM = {"id": "t:1", "db_id": "city_hotels"}
+
+
+class FakeDatabases:
+    """Answers by query text, so that merging can be tested without a database."""
+
+    def __init__(self, rows):
+        self.rows = rows
+
+    def run(self, item, sql):
+        return (self.rows[sql], None) if sql in self.rows else (None, "no such column: x")
+
+
+def draft(source, sql, meaning=""):
+    return {"source": source, "sql": sql, "meaning": meaning}
+
+
+def test_read_one_takes_the_first_statement_only():
+    assert core.read_one("Sure:\n```sql\nSELECT a FROM t;\nDROP TABLE t;\n```") == "SELECT a FROM t"
+    assert core.read_one("SELECT 1") == "SELECT 1"
+    assert core.read_one("I cannot answer that.") is None
+
+
+def test_read_many_pairs_each_meaning_with_its_query():
+    reply = ("Meaning 1: every order\n```sql\nSELECT COUNT(*) FROM orders;\n```\n"
+             "**Meaning 2:** only shipped orders\n```sql\nWITH x AS (SELECT 1) SELECT * FROM x\n```")
+    assert core.read_many(reply) == [("every order", "SELECT COUNT(*) FROM orders"),
+                                     ("only shipped orders", "WITH x AS (SELECT 1) SELECT * FROM x")]
+
+
+def test_merge_joins_equal_results_and_drops_failures():
+    dbs = FakeDatabases({"q1": [(5,)], "q2": [(5,)], "q3": [(7,)]})
+    drafts = [draft("a", "q1"), draft("b", "q2", "all"), draft("c", "q3"), draft("d", "bad"), draft("e", None)]
+    answers, failed = core.merge(ITEM, drafts, dbs)
+    assert [a["sources"] for a in answers] == [["a", "b"], ["c"]]
+    assert answers[0]["meaning"] == "all"
+    assert [f["source"] for f in failed] == ["d", "e"]
+
+
+def test_a_judge_sees_no_author_and_its_own_order():
+    answers = [{"sql": f"SELECT {k}", "rows": [(k,)], "sources": ["existing"], "describe": f"number {k}"} for k in range(3)]
+    order = core.shuffled(3, "t:1", "judge-a")
+    text = core.ballot(answers, order)
+    assert "existing" not in text and text.index("number " + str(order[0])) < text.index("number " + str(order[1]))
+    assert order == core.shuffled(3, "t:1", "judge-a")
+    assert len({tuple(core.shuffled(4, "t:1", f"judge-{k}")) for k in range(20)}) > 5
+
+
+@pytest.mark.parametrize("reply, expected", [
+    ("Because.\nBEST: B\nALSO: A, C", (0, [1, 2])),
+    ("**BEST:** Answer A\n**ALSO:** NONE", (2, [])),
+    ("BEST: C\nALSO: C", (1, [])),
+    ("BEST: H\nALSO: NONE", (None, [])),
+    ("I like the first one.", (None, [])),
+])
+def test_read_vote_maps_letters_back_to_answers(reply, expected):
+    assert core.read_vote(reply, [2, 0, 1]) == expected
+
+
+def test_rank_and_the_two_meaning_rules():
+    answers = [{"sources": ["a"]}, {"sources": ["b", "c"]}, {"sources": ["d"]}]
+    vote = lambda best, *also: {"best": best, "also": list(also)}  # noqa: E731
+    clear = core.tally(answers, [vote(1)] * 4 + [vote(0)])
+    assert core.rank(clear) == [1, 0, 2] and not core.split_vote(clear)
+    split = core.tally(answers, [vote(1, 0), vote(1, 0), vote(1), vote(0, 1), vote(0, 1)])
+    assert core.rank(split) == [1, 0, 2] and core.split_vote(split)
+    assert core.second_fits(split, 0.8, 5) and not core.second_fits(clear, 0.6, 5)
+    assert core.marked(split, {"best_votes_below": 4}, 5) and not core.marked(clear, {"best_votes_below": 4}, 5)
+    assert core.marked(split, {"judges_who_accept_a_second_answer": 4}, 5)
+    assert not core.marked(clear, {"best_votes_below": 4, "judges_who_accept_a_second_answer": 3}, 5)
+    assert not core.marked([], {"best_votes_below": 4}, 5)
+    assert core.marked(clear, {"interim_judge_at_least": 0.4}, 5, {"interim": 0.41})
+    assert not core.marked(clear, {"interim_judge_at_least": 0.4}, 5, {"interim": 0.2})
+    both = {"average_of_both_at_least": 0.5}
+    assert core.marked(clear, both, 5, {"interim": 0.3, "writer": 0.8}) and not core.marked(clear, both, 5, {"interim": 0.3, "writer": 0.6})
+    assert not core.marked(clear, both, 5)
+
+
+def test_short_descriptions():
+    assert core.short("The query returns the names of all company clients.") == "The names of all company clients."
+    assert core.short("The query counts the number of repair requests.") == "The number of repair requests."
+    assert core.short("The average floor area is calculated.") == "The average floor area is calculated."
+
+
+def test_kappas():
+    assert core.cohen([1, 1, 0, 0], [1, 1, 0, 0]) == pytest.approx(1)
+    assert core.cohen([1, 1, 0, 0], [1, 0, 0, 0]) == pytest.approx(0.5)
+    assert core.fleiss([[1, 1, 1], [0, 0, 0]]) == pytest.approx(1)
+    assert core.pairwise([[1, 1, 0], [2, 2, 2]]) == pytest.approx((1 / 3 + 1) / 2)
+    # Fleiss 1971, the worked example: 10 subjects, 14 raters, 5 categories, kappa 0.210
+    table = [[0, 0, 0, 0, 14], [0, 2, 6, 4, 2], [0, 0, 3, 5, 6], [0, 3, 9, 2, 0], [2, 2, 8, 1, 1],
+             [7, 7, 0, 0, 0], [3, 2, 6, 3, 0], [2, 5, 3, 2, 2], [6, 5, 2, 1, 0], [0, 2, 2, 3, 7]]
+    raters = [[label for label, n in enumerate(row) for _ in range(n)] for row in table]
+    assert core.fleiss(raters) == pytest.approx(0.210, abs=0.001)
+
+
+def test_every_right_query_runs_and_agrees_with_itself_on_the_copies():
+    items = core.load_items("val")
+    dbs, copies = core.Databases(), core.Copies(copies=3)
+    assert len(items) == 87
+    for i in items:
+        for g in i["gold"]:
+            rows, error = dbs.run(i, g["sql"])
+            assert error is None and rows
+            assert copies.agree(i, g["sql"], g["sql"])
+
+
+def test_the_copies_catch_a_lucky_match():
+    item = next(i for i in core.load_items("val") if i["question"].startswith("Give me the lowest list price per night"))
+    gold = item["gold"][0]["sql"]
+    lucky = gold + " AND hotel_id IN (SELECT hotel_id FROM hotels WHERE city IN ('Lisbon', 'Porto'))"
+    dbs = core.Databases()
+    assert core.is_right(dbs.run(item, lucky)[0], dbs.run(item, gold)[0])
+    assert core.Copies().share(item, lucky, gold) < 0.8

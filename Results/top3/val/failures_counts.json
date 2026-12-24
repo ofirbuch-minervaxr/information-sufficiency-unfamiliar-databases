@@ -1,0 +1,49 @@
+{
+  "questions": 87,
+  "not_fully_answered": 44,
+  "read_by_hand": 0,
+  "types": {
+    "one_of_two_meanings": {
+      "meaning": "The question has two meanings; the model gave one and did not say so",
+      "all": 17,
+      "clear": 0,
+      "settled": 0,
+      "two_meanings": 17
+    },
+    "did_not_run": {
+      "meaning": "The query did not run",
+      "all": 2,
+      "clear": 0,
+      "settled": 1,
+      "two_meanings": 1
+    },
+    "wrong_column": {
+      "meaning": "Another table or column than the question needs",
+      "all": 7,
+      "clear": 3,
+      "settled": 3,
+      "two_meanings": 1
+    },
+    "added_condition": {
+      "meaning": "A condition the question does not ask for",
+      "all": 6,
+      "clear": 3,
+      "settled": 2,
+      "two_meanings": 1
+    },
+    "wrong_logic": {
+      "meaning": "The right columns, but a wrong condition, unit or calculation",
+      "all": 12,
+      "clear": 5,
+      "settled": 3,
+      "two_meanings": 4
+    },
+    "gold_error": {
+      "meaning": "The stored right answer is itself wrong or arguable",
+      "all": 0,
+      "clear": 0,
+      "settled": 0,
+      "two_meanings": 0
+    }
+  }
+}
