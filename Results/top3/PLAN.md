@@ -19,7 +19,8 @@ answer, up to two more, and a mark for questions with more than one meaning?
 | student_club | 153 questions written by people (BIRD) | 1 | a second test, on a real database |
 
 The test databases were used for no choice, no prompt and no training. They are the ones of the interim (`test` split of
-`Data/processed/suff_v1.jsonl`), and never changed since. One correction, made before the test ran: for two settled questions
+`Data/processed/suff_v1.jsonl`), and never changed since. The interim model, which gives half of the mark now, was measured on them
+then; no choice here used that result. One correction, made before the test ran: for two settled questions
 the note gives the second meaning, so that one is the right answer (see `DEVELOPMENT.md`).
 
 ## What we compare

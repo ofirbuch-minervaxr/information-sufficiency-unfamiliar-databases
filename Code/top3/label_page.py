@@ -41,7 +41,7 @@ PAGE = """<!doctype html>
  .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
 </style></head><body>
 <h1>Which answer fits the question? <span class="muted" id="who"></span></h1>
-<p class="muted">Work alone. For each question mark the <b>one answer that fits best</b>. If another answer is also a
+<p class="muted">Work alone, and before you open the demo page: it shows the right answers. For each question mark the <b>one answer that fits best</b>. If another answer is also a
 reasonable way to understand the question, mark it too. If no answer is right, press "None of them is right".</p>
 <div class="bar"><button id="prev">Back</button><button id="next">Next</button><button id="todo">First open question</button>
 <button id="save">Save my answers</button><span id="progress" class="muted"></span></div>
@@ -91,11 +91,14 @@ show();
 """
 
 
-def pick(items, answers):
-    """The same fifty questions for everyone, drawn by chance among those with at least two different answers."""
+def pick(items, answers, seen=()):
+    """The same fifty questions for everyone, drawn by chance among those with at least two different answers. Not the examples
+    of the slides (`seen`, with or without the note that settles them): people already know what is right there."""
+    known = {q.rsplit(":", 1)[0] for q in seen}
     rng, out = random.Random(20261224), []
     for kind, n in SAMPLE.items():
-        ids = sorted(i["id"] for i in items if i["kind"] == kind and len(answers[i["id"]]["answers"]) > 1)
+        ids = sorted(i["id"] for i in items if i["kind"] == kind and len(answers[i["id"]]["answers"]) > 1
+                     and i["id"].rsplit(":", 1)[0] not in known)
         out += rng.sample(ids, min(n, len(ids)))
     rng.shuffle(out)
     return out
@@ -103,7 +106,8 @@ def pick(items, answers):
 
 def make(items, answers, raters, differ):
     """`differ`: a few words on how each answer understands the question. The AI judges read the query instead."""
-    chosen = pick(items, answers)
+    slides = core.RESULTS / "examples.json"
+    chosen = pick(items, answers, [e["id"] for e in common.read_json(slides)] if slides.exists() else [])
     by_id = {i["id"]: i for i in items}
     names = {q: f"q{k:02d}" for k, q in enumerate(chosen, 1)}
     common.write_json(AUDIT / "top3_map.json", {names[q]: q for q in chosen})

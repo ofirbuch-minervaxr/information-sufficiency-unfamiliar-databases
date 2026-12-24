@@ -441,3 +441,14 @@ def test_an_answer_rounded_to_one_decimal_is_right():
     assert right([(8.3,)], [(8.3333,)]) and right([(8.33,)], [(8.3333,)]) and right([(8.3333,)], [(8.3,)]) and right([(8.3,)], [(8.3489,)])
     assert not right([(8.4,)], [(8.3333,)]) and not right([(8.0,)], [(8.3333,)]) and not right([(8,)], [(8.3333,)]) and not right([(12.51,)], [(12.54,)])
     assert right([("a", 4.3), ("b", 4.3)], [("a", 4.31), ("b", 4.33)]) and not right([(4.3,)], [(4.31,), (4.33,)])
+
+
+def test_people_do_not_judge_the_examples_of_the_slides():
+    import label_page
+    items = core.load_items("val")
+    answers = {i["id"]: {"answers": [{}, {}]} for i in items}
+    before = label_page.pick(items, answers)
+    twin = next(q for q in before if q.endswith(":ambiguous"))
+    after = label_page.pick(items, answers, [twin])
+    assert len(before) == len(after) == len(set(after)) == sum(label_page.SAMPLE.values())
+    assert not any(q.startswith(twin.rsplit(":", 1)[0] + ":") for q in after)
