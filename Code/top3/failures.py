@@ -47,7 +47,8 @@ def keys(spec):
 def ruled_out(item, spec):
     """The meanings that a note has ruled out for a settled question."""
     pair = next((a for a in spec["ambiguous"] if a["id"] == item["id"].split(":")[1]), None)
-    return [{"meaning": r["gloss"], "sql": r["sql"]} for r in pair["readings"][1:]] if item["kind"] == "settled" and pair else []
+    right = {g["sql"] for g in item["gold"]}
+    return [{"meaning": r["gloss"], "sql": r["sql"]} for r in pair["readings"] if r["sql"] not in right] if item["kind"] == "settled" and pair else []
 
 
 def first_type(item, sql, error, hit, spec, checker):

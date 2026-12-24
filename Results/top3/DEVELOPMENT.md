@@ -62,11 +62,13 @@ The existing model went from 69.0% to 67.8% on `val`, the system of round 2 from
 The session also asked a good question. In our data the note that settles a question points to the **first** of its two
 meanings, so a model could be right by habit, without reading the note. We test that: 72 test questions and 24 `val` questions
 get a note for the **other** meaning (`test_second`, `val_second`; the notes are in `Data/top3/second_meaning_notes.json`).
-The notes were written by one AI session that saw neither the system nor a result, and read blindly by another one.
+The notes were written by one AI session that saw neither the system nor a result.
 
 Writing them showed two mistakes in our own test data: the notes of `fulfilment_warehouse:a04` ("a bin's fullness is the plain
 number of units") and `motor_insurance:a07` ("business fleet cars, taxis and rentals alike") settle the **second** meaning, not the
 first. We corrected the right answer of these two settled questions before the test ran (`core.py`, `NOTE_GIVES_THE_SECOND`).
+Then another AI session read every note of `val` and test, the usual and the new ones, in mixed order and without our labels: for
+all 192 it named the meaning that we count as right.
 
 Two more decisions, written before any model saw such a question:
 
