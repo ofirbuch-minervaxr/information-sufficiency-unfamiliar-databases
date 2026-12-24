@@ -1,5 +1,9 @@
 """Tests of the three-answer system: reading replies, merging answers, votes, the decision, the strict check."""
+import json
 import sys
+import threading
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 import pytest
@@ -266,6 +270,40 @@ def test_the_whole_run_without_a_graphics_card(tmp_path):
     assert page["old"]["says"] == "The number of hotels, counted twice." and len(page["answers"]) == 2 and page["old"]["result"]
     silent = demo.view(items[0], {"answers": row["answers"]}, decisions[0], None, dbs, evaluate.Checker(dbs))      # it wrote no query at all
     assert silent["old"]["error"] and not silent["old"]["right"] and len(silent["answers"]) == 2
+
+
+def test_a_new_question_in_the_browser(monkeypatch):
+    """The page's server answers a question, says which step it has reached, and refuses everybody else."""
+    context = next(i for i in core.load_items("val") if i["db_id"] == "city_hotels")["context"]
+    monkeypatch.setattr(demo, "full_contexts", lambda split="test": {"city_hotels": context})
+    monkeypatch.setattr(demo.run, "Models", PretendModels)
+    cfg = {"existing": {"model": "existing", "prompt": "one_answer"}, "describer": "existing", "judges": [f"judge{k}" for k in range(5)],
+           "drafts": [{"model": "existing", "prompt": "one_answer"}, {"model": "trained", "prompt": "trained_writer_notes"}],
+           "mark": {"judges_who_chose_another": 2}}
+    server = demo.ThreadingHTTPServer(("127.0.0.1", 0), None)
+    port = server.server_address[1]
+    server.RequestHandlerClass = demo.make_handler("<p>page</p>", cfg, port)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+
+    def call(path, body=None, host=None):
+        ask = urllib.request.Request(f"http://127.0.0.1:{port}{path}", json.dumps(body).encode() if body else None,
+                                     {"Content-Type": "application/json", **({"Host": host} if host else {})})
+        try:
+            with urllib.request.urlopen(ask) as reply:
+                return reply.status, reply.read().decode()
+        except urllib.error.HTTPError as err:
+            return err.code, err.read().decode()
+    try:
+        assert call("/") == (200, "<p>page</p>") and call("/step") == (200, '{"text": ""}')
+        assert call("/", host="somewhere.example")[0] == 404 and call("/secret")[0] == 404
+        assert call("/ask", {"db": "unknown", "question": "How many?"})[0] == 400
+        status, text = call("/ask", {"db": "city_hotels", "question": "How many hotels are there?"})
+        found = json.loads(text)
+        assert status == 200 and len(found["answers"]) == 2 and sum(a["votes"] for a in found["answers"]) == 5 and "gold" not in found
+        assert found["old"]["sql"] == "SELECT COUNT(*) * 1 FROM hotels" and json.loads(call("/step")[1]) == {"text": "judge 5 of 5"}
+    finally:
+        server.shutdown()
+        server.server_close()
 
 
 def test_what_counts_as_the_same_answer():

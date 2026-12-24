@@ -24,6 +24,7 @@ import evaluate  # noqa: E402
 import run  # noqa: E402
 
 MAX_BODY = 10_000
+EXAMPLES = {"problem": "Two meanings", "good": "A mistake that is fixed", "bad": "A mistake that stays", "steps": "Step by step"}
 
 
 def full_contexts(split="test"):
@@ -76,22 +77,29 @@ def stored(split, cfg):
 def page(split, cfg, live=False, start=None):
     order = ("Five AI judges voted, each alone. The answer of the model we trained comes first, unless four of them agree on another one."
              if cfg.get("first") else "Five AI judges voted, each alone. The answer with the most votes comes first.")
-    data = {"items": stored(split, cfg), "contexts": full_contexts(split), "judges": len(cfg["judges"]), "live": live,
-            "start": start, "about": f"Real stored results on {len(core.load_items(split))} test questions about databases "
+    items, picked = stored(split, cfg), core.RESULTS / "examples.json"      # the examples of the slides get a button each
+    known = {x["id"] for x in items}
+    examples = [{"id": e["id"], "name": e.get("name") or EXAMPLES[e["use"]]} for e in (common.read_json(picked) if picked.exists() else [])
+                if e["id"] in known]
+    data = {"items": items, "contexts": full_contexts(split), "judges": len(cfg["judges"]), "live": live,
+            "examples": examples, "start": start or (examples[0]["id"] if examples else None), "about": f"Real stored results on {len(items)} test questions about databases "
             f"the models never saw. {order}"}
     text = (HERE / "demo_page.html").read_text(encoding="utf-8")
     return text.replace("__DATA__", core.dump(data).replace("</", "<\\/"))
 
 
-def ask(db_id, question, cfg, models):
-    """Run the whole system on a new question."""
+def ask(db_id, question, cfg, models, tell=lambda text: None):
+    """Run the whole system on a new question. `tell` hears which step it has reached."""
     item = {"id": f"live:{db_id}:{question}", "db_id": db_id, "kind": "live", "question": question,
             "context": full_contexts()[db_id], "gold": [], "drop_columns": []}
     dbs = core.Databases()
     with tempfile.TemporaryDirectory() as tmp:
-        folder = Path(tmp)
+        folder, votes = Path(tmp), {}
+        tell("writing queries and running them")
         answers = run.make_answers(models, [item], folder, cfg, dbs)
-        votes = {j: run.make_votes(models, [item], answers, folder, j) for j in cfg["judges"]}
+        for k, j in enumerate(cfg["judges"], 1):
+            tell(f"judge {k} of {len(cfg['judges'])}")
+            votes[j] = run.make_votes(models, [item], answers, folder, j)
         doubts = run.make_doubts(models, [item], folder, "live", cfg)
         old = evaluate.shown_by_model(folder, cfg["existing"]["model"], "one_answer", 1)[item["id"]][0]
     return view(item, answers[item["id"]], run.decide([item], answers, votes, cfg, doubts)[0], old, dbs)
@@ -109,6 +117,7 @@ def as_text(x):
 
 def make_handler(html, cfg, port):
     hosts, lock, databases = {f"127.0.0.1:{port}", f"localhost:{port}"}, threading.Lock(), set(full_contexts())
+    step = {"text": ""}
 
     class Handler(BaseHTTPRequestHandler):
         def reply(self, status, body, kind="application/json"):
@@ -120,9 +129,9 @@ def make_handler(html, cfg, port):
             self.wfile.write(raw)
 
         def do_GET(self):
-            if self.headers.get("Host") not in hosts or self.path != "/":
+            if self.headers.get("Host") not in hosts or self.path not in ("/", "/step"):
                 return self.reply(404, "{}")
-            self.reply(200, html, "text/html")
+            self.reply(200, *((html, "text/html") if self.path == "/" else (json.dumps(step),)))
 
         def do_POST(self):
             size = int(self.headers.get("Content-Length") or 0)
@@ -134,7 +143,8 @@ def make_handler(html, cfg, port):
                 if r["db"] not in databases or not str(r["question"]).strip():
                     raise ValueError("choose a database and write a question")
                 with lock:
-                    self.reply(200, core.dump(ask(r["db"], str(r["question"]).strip()[:400], cfg, run.Models())))
+                    self.reply(200, core.dump(ask(r["db"], str(r["question"]).strip()[:400], cfg, run.Models(),
+                                                  lambda text: step.update(text=text))))
             except (ValueError, KeyError, TypeError) as err:
                 self.reply(400, json.dumps({"error": str(err)}))
 

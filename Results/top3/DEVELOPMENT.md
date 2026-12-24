@@ -120,7 +120,8 @@ better than it is. We corrected everything it found:
 2. **The prompts with repeated notes** did not say what the notes are for, while our writers were told. Now they say it, and they
    were measured again.
 3. **A row that is listed twice** made an answer wrong (the same names, one of them two times). It is no mistake any more; the
-   check that belongs to the BIRD questions does not count repeated rows either. The existing model gained one question by it (60
+   [check that belongs to the BIRD questions](https://raw.githubusercontent.com/AlibabaResearch/DAMO-ConvAI/main/bird/llm/src/evaluation.py)
+   does not count repeated rows either. The existing model gained one question by it (60
    right first answers instead of 59, and one more with its other prompts too), and so did our small model. The big trained model
    stays at 75.
 4. **Rounding.** SQLite rounds 0.625 to 0.63, our check rounded it to 0.62. Now both round in the same way.
@@ -129,7 +130,7 @@ better than it is. We corrected everything it found:
 6. **"None of the answers is right"** is a clear vote. It was counted as unreadable; now it is counted by itself.
 7. **Kappa.** The usual formula (Fleiss) takes "answer 2" of one question and "answer 2" of the next for the same category, so its
    value depended on the order in which we store the answers. We report the kappa whose chance level is a blind choice among the
-   answers of each question, and the usual one beside it.
+   answers of each question ([Randolph, 2005](https://files.eric.ed.gov/fulltext/ED490661.pdf)), and the usual one beside it.
 8. **Long replies.** 2 of 77 votes of one judge were cut before the last line. The judges may now write 512 tokens instead of 320.
 9. **A restart could mix old and new files.** Now every stored step remembers what it was made from, and the run stops when that has
    changed.

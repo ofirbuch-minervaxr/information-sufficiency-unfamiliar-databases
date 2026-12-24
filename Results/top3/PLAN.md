@@ -46,7 +46,7 @@ the note gives the second meaning, so that one is the right answer (see `DEVELOP
 3. **Fixed and broken.** How many first answers became right, and how many right ones were lost, over all questions.
 4. **The mark.** How many questions with two meanings get it, and how many others get it by mistake.
 5. **Agreement.** Between the judges, for "which answer is best": the share of pairs that agree, and a kappa whose chance level is a
-   blind choice among the answers of the question; Fleiss' kappa and Krippendorff's alpha beside it. Between the system and a
+   blind choice among the answers of the question ([Randolph, 2005](https://files.eric.ed.gov/fulltext/ED490661.pdf)); Fleiss' kappa and Krippendorff's alpha beside it. Between the system and a
    person, for "more than one meaning or not": Cohen's kappa.
 6. **Every database by itself.** In how many of the 9 test databases the new system has more right first answers.
 7. **Reading or habit.** The first answers on `test_second`, beside those on the same questions with the usual note.
