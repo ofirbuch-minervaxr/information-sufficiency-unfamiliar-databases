@@ -442,7 +442,7 @@ def backup_habit(n):
 def backup_related(n):
     s = kit.Slide("Backup: earlier work that we build on")
     rows = [["Work", "What it does", "What we use"],
-            ["AmbiQT (EMNLP 2023)", "3,000 questions with two meanings each. Are both queries among a model’s top answers?",
+            ["AmbiQT (EMNLP 2023)", "Over 3,000 questions with two meanings each. Are both queries among a model’s top answers?",
              "The measure “both meanings are shown”"],
             ["AIR (EMNLP 2026)", "Two AI agents look for different meanings. Running the queries proves that they differ",
              "Queries with the same result are one answer"],

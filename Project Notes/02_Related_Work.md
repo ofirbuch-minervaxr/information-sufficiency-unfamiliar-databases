@@ -27,6 +27,20 @@ one-line descriptions on the slide are accurate. Each of you should still open t
 
 Full abstracts and counts: `sources/literature_metadata_2026-11-26.txt`. PDFs: `sources/papers/` (rows 1, 2, 9, 10, 11).
 
+## Papers behind the closest-answer system (added 24 December 2026)
+
+Read by Claude, abstract and main idea only. Each of you should open them before presenting them.
+
+| Paper | What it does | What we take from it | Link |
+|---|---|---|---|
+| **AmbiQT** (Bhaskar et al.; EMNLP 2023) | more than 3,000 questions that can each be read as two different queries; checks whether both are among a model's top answers | our measure "both meanings are shown" | https://aclanthology.org/2023.emnlp-main.436/ |
+| **AIR** (row 10) | two agents look for different meanings; running the queries proves that they differ | queries with the same result are one answer | https://aclanthology.org/2026.emnlp-main.2446/ |
+| **CHASE-SQL** (Pourreza et al.; ICLR 2025) | writes many queries for one question, and a trained model picks the best by comparing them | write several queries first, choose later | https://arxiv.org/abs/2410.01943 |
+| **Replacing Judges with Juries** (Verga et al.; 2024) | a panel of three smaller judges from different model families does better than one large judge | five judges, each from another maker | https://arxiv.org/abs/2404.18796 |
+
+What is ours: the user sees up to three answers that were run and voted on, with a mark for questions that can mean more than one
+thing, on databases that no model was trained on; and the existing model is measured with several answers too.
+
 ## Suggested rows for interim slide 2
 The course wants 3 or more papers, recent and well cited. Candidates: KWIDK (79), PRACTIQ (45), AMBROSIA (77), RTS (47), plus ABISS, AIR and FALCON as the 2026 papers.
 The guide also asks: which methods we reuse, which baselines, which datasets and metrics are standard, and which limitation we address (see `03_Interim_Plan.md`).
