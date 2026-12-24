@@ -63,6 +63,13 @@ def parts_block(m):
 - Where the gain comes from: the same existing model after our training, alone, is right first in {s[TRAINED]['overall']['first_right']:.1f}% and shows what the user meant in {s[TRAINED]['overall']['found']:.1f}%. The whole system: {s[NEW]['overall']['first_right']:.1f}% ({first['fixed']} fixed, {first['broken']} broken, {lo:+.1f} to {hi:+.1f} points) and {s[NEW]['overall']['found']:.1f}% ({low:+.1f} to {high:+.1f} points)."""
 
 
+def missing_block(m):
+    """What still goes wrong, and why."""
+    first, two = m["still_missing"]["first answer wrong"], m["still_missing"]["two meanings, not both shown"]
+    return f"""
+- What still goes wrong: {first['questions']} first answers. In {first['nobody wrote a right answer']} of them no model wrote the right query, in {first['a right answer is shown lower']} a right answer is shown second or third. In {two['questions']} questions with two meanings the user does not see both; in {two['nobody wrote both']} of these no model wrote the second one."""
+
+
 def real_block(m):
     s, several = m["simple"], m["several_answers"]
     return f"""
@@ -92,7 +99,7 @@ def text():
     example = next((e for e in read("examples.json") or [] if e["use"] == "problem"), None)
     views = {v["id"]: v for v in demo.stored("test", common.read_json(HERE / "config.json"))} if example else {}
     return ((example_block(example, views[example["id"]]) if example else "")
-            + test_block(test) + (parts_block(test) if TRAINED in test["strict"] else "")
+            + test_block(test) + (parts_block(test) if TRAINED in test["strict"] else "") + missing_block(test)
             + (second_block(test, second) if second else "") + (real_block(real) if real else "")
             + people_block(read("test/agreement.json")))
 
