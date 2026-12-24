@@ -411,13 +411,16 @@ def backup_table(n):
 
 def backup_strict(n):
     s = kit.Slide("Backup: when is an answer right?")
-    a, b = (n.m[r][OLD]["overall"]["first_right"] for r in ("simple", "strict"))
-    c, d = (n.m[r][NEW]["overall"]["first_right"] for r in ("simple", "strict"))
-    stack(s, ["The query must return the same rows as the correct query. Extra columns are allowed",
-              "Our databases are small, so a wrong query can hit the right number by luck",
-              "So we also run it on ten larger copies with other values. It must be right on at least 8 of 10",
-              f"Without this check the first answer would look better: existing model {a:.0f}% instead of {b:.0f}%, "
-              f"new system {c:.0f}% instead of {d:.0f}%"], y=1.55, h=1.1, gap=0.17, size=21)
+    stack(s, ["The query must return the same rows as the correct query. Extra columns and repeated rows are no mistake",
+              "Our databases are small, so a wrong query can be right by luck. So it must also be right on at least 8 of 10 "
+              "larger copies with other values"], y=1.45, h=0.95, gap=0.15, size=20)
+    trained = "big model, trained by us"
+    rows = [["First answer right", "Existing model", "After our training, alone", "New system"]]
+    rows += [[label] + [n.pct(name, "overall", "first_right", rule) if name in n.m[rule] else "-" for name in (OLD, trained, NEW)]
+             for rule, label in (("simple", "On the real database only"), ("strict", "Also on the copies (our rule)"),
+                                 ("soft", "Our rule, but one right column is enough"))]
+    s.table(0.9, 3.75, 11.55, rows, [4.8, 2.1, 2.75, 1.9], 19, highlight=[2], row_h=0.62)
+    source(s, f"{n.total} test questions. One right column is enough: the room without its hotel counts too")
     return s
 
 

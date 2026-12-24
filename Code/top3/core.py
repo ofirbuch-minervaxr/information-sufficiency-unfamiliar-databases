@@ -532,9 +532,10 @@ class Copies:
             self.gold[key] = good if 2 * len(good) >= self.copies else (good + weak)[:self.copies]
         return self.gold[key]
 
-    def share(self, item, sql, gold_sql):
+    def share(self, item, sql, gold_sql, column=None):
+        """On which share of the copies does `sql` give the right rows (with `column`: that one column of them)?"""
         found = self.usable(item, gold_sql)
-        same = sum(is_right(spec_lib.run_select(con, sql)[0], rows) for con, rows in found)
+        same = sum(is_right(spec_lib.run_select(con, sql)[0], rows if column is None else [(r[column],) for r in rows]) for con, rows in found)
         return same / len(found) if found else 1.0
 
     def agree(self, item, sql, gold_sql):

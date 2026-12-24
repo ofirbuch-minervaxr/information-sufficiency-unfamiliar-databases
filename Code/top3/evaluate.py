@@ -47,15 +47,13 @@ class Checker:
 
     def soft_hits(self, item, sql):
         """The strict rule, but one column of the right query is enough."""
-        found = set(self.hits(item, sql)[0])
+        found, rows = set(self.hits(item, sql)[0]), self.dbs.run(item, sql)[0] if sql else None
         for k, g in enumerate(item["gold"]):
-            width = len(self.dbs.run(item, g["sql"])[0][0]) if sql and k not in found else 0
-            names = ", ".join(f"c{c}" for c in range(width))
-            for c in range(width) if width > 1 else ():
-                one = f"WITH g({names}) AS ({g['sql'].strip().rstrip(';')}) SELECT c{c} FROM g"
-                if self.hits({**item, "id": f"{item['id']}#{k}.{c}", "gold": [{"sql": one}]}, sql)[0]:
-                    found.add(k)
-                    break
+            gold = self.dbs.run(item, g["sql"])[0]
+            if rows is not None and k not in found and len(gold[0]) > 1 and any(
+                    core.is_right(rows, [(r[c],) for r in gold])
+                    and (item.get("db_file") or self.copies.share(item, sql, g["sql"], c) >= ENOUGH_COPIES) for c in range(len(gold[0]))):
+                found.add(k)
         return found
 
 
