@@ -143,9 +143,9 @@ def main():
         doubts, five = doubts_of(split), judges[:5]
         print(f"\n== {split}, {len(items)} questions\n{'':62s}first right: clear settled two   all   meaning shown")
         first = {i["id"]: [a["sql"] for a in answers[i["id"]][:3]] for i in items}
-        existing = evaluate.shown_by_model(core.RESULTS / split, "qwen25coder7", "one_answer", 1)
+        before = evaluate.shown_by_model(core.RESULTS / split, "qwen25coder7", "one_answer", 1)
         rows = {name: brief(evaluate.summary(items, evaluate.score(items, shown, checker))) for name, shown in (
-            ("existing model, one answer", existing), ("no judges: the answer that most drafts lead to", first))}
+            ("existing model, one answer", before), ("no judges: the answer that most drafts lead to", first))}
         for size in (1, 3, 5):
             for p in itertools.combinations(judges, size):
                 rows["+".join(p)] = measure(items, answers, votes, p, checker)
