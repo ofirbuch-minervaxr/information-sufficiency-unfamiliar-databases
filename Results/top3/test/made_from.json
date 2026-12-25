@@ -15,5 +15,8 @@
   "votes.olmo3_7.jsonl": "200d964b80abfa5e",
   "votes.phi4mini.jsonl": "5fd5ff04cd0da9f9",
   "doubts.interim.jsonl": "4eeafb1e60e86ca8",
-  "doubts.w7.jsonl": "fc4ec8888d851cba"
+  "doubts.w7.jsonl": "fc4ec8888d851cba",
+  "drafts.qwen25coder7.one_answer_notes.jsonl": "207d5e325aa2f088",
+  "drafts.qwen25coder7.one_answer_x8.jsonl": "2a313406a3a3eadc",
+  "drafts.qwen25coder7.three_answers_notes.jsonl": "0328213ccc264c71"
 }

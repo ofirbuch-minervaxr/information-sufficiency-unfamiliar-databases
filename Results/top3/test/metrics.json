@@ -166,6 +166,60 @@
         "found": 74.90118577075098
       }
     },
+    "existing: one answer, notes repeated": {
+      "n": {
+        "clear": 109,
+        "settled": 72,
+        "two_meanings": 72
+      },
+      "answers_shown": 1.0,
+      "clear": {
+        "first_right": 82.56880733944953,
+        "found": 82.56880733944953,
+        "all_found": 82.56880733944953
+      },
+      "settled": {
+        "first_right": 68.05555555555556,
+        "found": 68.05555555555556,
+        "all_found": 68.05555555555556
+      },
+      "two_meanings": {
+        "first_right": 66.66666666666667,
+        "found": 33.333333333333336,
+        "all_found": 0.0
+      },
+      "overall": {
+        "first_right": 73.91304347826087,
+        "found": 64.42687747035573
+      }
+    },
+    "existing: three answers, notes repeated": {
+      "n": {
+        "clear": 109,
+        "settled": 72,
+        "two_meanings": 72
+      },
+      "answers_shown": 3.0,
+      "clear": {
+        "first_right": 83.4862385321101,
+        "found": 85.3211009174312,
+        "all_found": 85.3211009174312
+      },
+      "settled": {
+        "first_right": 69.44444444444444,
+        "found": 73.61111111111111,
+        "all_found": 73.61111111111111
+      },
+      "two_meanings": {
+        "first_right": 69.44444444444444,
+        "found": 41.666666666666664,
+        "all_found": 9.722222222222221
+      },
+      "overall": {
+        "first_right": 75.49407114624506,
+        "found": 69.56521739130434
+      }
+    },
     "existing: up to three meanings": {
       "n": {
         "clear": 109,
@@ -191,6 +245,33 @@
       "overall": {
         "first_right": 76.28458498023716,
         "found": 71.54150197628458
+      }
+    },
+    "existing: asked 8 times, the most frequent answers": {
+      "n": {
+        "clear": 109,
+        "settled": 72,
+        "two_meanings": 72
+      },
+      "answers_shown": 1.4,
+      "clear": {
+        "first_right": 85.3211009174312,
+        "found": 90.8256880733945,
+        "all_found": 90.8256880733945
+      },
+      "settled": {
+        "first_right": 65.27777777777777,
+        "found": 75.0,
+        "all_found": 75.0
+      },
+      "two_meanings": {
+        "first_right": 72.22222222222223,
+        "found": 45.138888888888886,
+        "all_found": 8.333333333333334
+      },
+      "overall": {
+        "first_right": 75.88932806324111,
+        "found": 73.3201581027668
       }
     },
     "new system": {
@@ -497,6 +578,36 @@
             13.3
           ]
         },
+        "existing: one answer, notes repeated": {
+          "first answer": {
+            "fixed": 44,
+            "broken": 7,
+            "questions": 253,
+            "interval_95": [
+              8.8,
+              20.6
+            ]
+          },
+          "meaning shown": [
+            15.6,
+            25.8
+          ]
+        },
+        "existing: three answers, notes repeated": {
+          "first answer": {
+            "fixed": 41,
+            "broken": 8,
+            "questions": 253,
+            "interval_95": [
+              7.3,
+              19.1
+            ]
+          },
+          "meaning shown": [
+            10.4,
+            20.7
+          ]
+        },
         "existing: up to three meanings": {
           "first answer": {
             "fixed": 35,
@@ -510,6 +621,21 @@
           "meaning shown": [
             9.2,
             18.3
+          ]
+        },
+        "existing: asked 8 times, the most frequent answers": {
+          "first answer": {
+            "fixed": 39,
+            "broken": 7,
+            "questions": 253,
+            "interval_95": [
+              7.1,
+              18.8
+            ]
+          },
+          "meaning shown": [
+            7.0,
+            16.2
           ]
         },
         "no judges, writers: w7/trained_writer_notes + w7/trained_writer_notes_two": {
@@ -722,6 +848,60 @@
         "found": 78.26086956521739
       }
     },
+    "existing: one answer, notes repeated": {
+      "n": {
+        "clear": 109,
+        "settled": 72,
+        "two_meanings": 72
+      },
+      "answers_shown": 1.0,
+      "clear": {
+        "first_right": 88.9908256880734,
+        "found": 88.9908256880734,
+        "all_found": 88.9908256880734
+      },
+      "settled": {
+        "first_right": 73.61111111111111,
+        "found": 73.61111111111111,
+        "all_found": 73.61111111111111
+      },
+      "two_meanings": {
+        "first_right": 80.55555555555556,
+        "found": 40.97222222222222,
+        "all_found": 1.3888888888888888
+      },
+      "overall": {
+        "first_right": 82.21343873517786,
+        "found": 70.94861660079052
+      }
+    },
+    "existing: three answers, notes repeated": {
+      "n": {
+        "clear": 109,
+        "settled": 72,
+        "two_meanings": 72
+      },
+      "answers_shown": 3.0,
+      "clear": {
+        "first_right": 88.9908256880734,
+        "found": 89.90825688073394,
+        "all_found": 89.90825688073394
+      },
+      "settled": {
+        "first_right": 75.0,
+        "found": 77.77777777777777,
+        "all_found": 77.77777777777777
+      },
+      "two_meanings": {
+        "first_right": 77.77777777777777,
+        "found": 52.083333333333336,
+        "all_found": 20.833333333333332
+      },
+      "overall": {
+        "first_right": 81.81818181818181,
+        "found": 75.69169960474308
+      }
+    },
     "existing: up to three meanings": {
       "n": {
         "clear": 109,
@@ -747,6 +927,33 @@
       "overall": {
         "first_right": 83.79446640316206,
         "found": 79.64426877470356
+      }
+    },
+    "existing: asked 8 times, the most frequent answers": {
+      "n": {
+        "clear": 109,
+        "settled": 72,
+        "two_meanings": 72
+      },
+      "answers_shown": 1.4,
+      "clear": {
+        "first_right": 88.9908256880734,
+        "found": 97.24770642201835,
+        "all_found": 97.24770642201835
+      },
+      "settled": {
+        "first_right": 72.22222222222223,
+        "found": 81.94444444444444,
+        "all_found": 81.94444444444444
+      },
+      "two_meanings": {
+        "first_right": 83.33333333333333,
+        "found": 52.77777777777778,
+        "all_found": 15.277777777777779
+      },
+      "overall": {
+        "first_right": 82.6086956521739,
+        "found": 80.23715415019763
       }
     },
     "new system": {
@@ -1142,6 +1349,60 @@
         "found": 75.29644268774703
       }
     },
+    "existing: one answer, notes repeated": {
+      "n": {
+        "clear": 109,
+        "settled": 72,
+        "two_meanings": 72
+      },
+      "answers_shown": 1.0,
+      "clear": {
+        "first_right": 82.56880733944953,
+        "found": 82.56880733944953,
+        "all_found": 82.56880733944953
+      },
+      "settled": {
+        "first_right": 68.05555555555556,
+        "found": 68.05555555555556,
+        "all_found": 68.05555555555556
+      },
+      "two_meanings": {
+        "first_right": 68.05555555555556,
+        "found": 34.02777777777778,
+        "all_found": 0.0
+      },
+      "overall": {
+        "first_right": 74.30830039525692,
+        "found": 64.62450592885375
+      }
+    },
+    "existing: three answers, notes repeated": {
+      "n": {
+        "clear": 109,
+        "settled": 72,
+        "two_meanings": 72
+      },
+      "answers_shown": 3.0,
+      "clear": {
+        "first_right": 83.4862385321101,
+        "found": 85.3211009174312,
+        "all_found": 85.3211009174312
+      },
+      "settled": {
+        "first_right": 69.44444444444444,
+        "found": 73.61111111111111,
+        "all_found": 73.61111111111111
+      },
+      "two_meanings": {
+        "first_right": 70.83333333333333,
+        "found": 42.361111111111114,
+        "all_found": 9.722222222222221
+      },
+      "overall": {
+        "first_right": 75.88932806324111,
+        "found": 69.76284584980237
+      }
+    },
     "existing: up to three meanings": {
       "n": {
         "clear": 109,
@@ -1167,6 +1428,33 @@
       "overall": {
         "first_right": 77.07509881422925,
         "found": 72.33201581027669
+      }
+    },
+    "existing: asked 8 times, the most frequent answers": {
+      "n": {
+        "clear": 109,
+        "settled": 72,
+        "two_meanings": 72
+      },
+      "answers_shown": 1.4,
+      "clear": {
+        "first_right": 85.3211009174312,
+        "found": 90.8256880733945,
+        "all_found": 90.8256880733945
+      },
+      "settled": {
+        "first_right": 65.27777777777777,
+        "found": 75.0,
+        "all_found": 75.0
+      },
+      "two_meanings": {
+        "first_right": 73.61111111111111,
+        "found": 45.833333333333336,
+        "all_found": 8.333333333333334
+      },
+      "overall": {
+        "first_right": 76.28458498023716,
+        "found": 73.51778656126483
       }
     },
     "new system": {
@@ -1406,7 +1694,10 @@
     "small model, untrained": 36,
     "small model, trained by us": 12,
     "big model, trained by us": 2,
+    "existing: one answer, notes repeated": 9,
+    "existing: three answers, notes repeated": 11,
     "existing: up to three meanings": 5,
+    "existing: asked 8 times, the most frequent answers": 4,
     "new system": 0,
     "no judges, writers: w7/trained_writer_notes + w7/trained_writer_notes_two": 0,
     "no judges, writers: w7/trained_writer_notes + w7/trained_writer_notes_two + qwen25coder7/one_answer": 0

@@ -21,7 +21,7 @@ python Code/top3/evaluate.py --set test          # the comparison table, from th
 python Code/top3/recount.py --set test           # the main numbers once more, with a separately written count
 ```
 
-A new question, live (loads the models one after the other, a few minutes):
+A new question, live (loads the models one after the other; three trials took two, three and a half, and five minutes):
 
 ```bash
 python Code/top3/demo.py ask parcel_courier "How many stops did Rina Levi complete?"

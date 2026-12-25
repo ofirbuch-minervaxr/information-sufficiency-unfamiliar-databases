@@ -391,7 +391,7 @@ def limits(n):
                                            "no model wrote the right query",
                                            "Most databases are small and written by us" + ("" if alone >= before else
                                            f". On real questions our training alone made the model weaker: {before:.0f}% before, {alone:.0f}% after"),
-                                           "A new question takes a few minutes on one card",
+                                           "A new question takes two to five minutes on one card",
                                            f"Only two people judged the answers, on {two['questions']} questions" if two else
                                            "Two people have not judged the answers yet"]),
                           (6.85, "Next", ["More people judge more questions" if two else "Two of us judge 50 questions, each alone",

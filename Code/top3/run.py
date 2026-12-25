@@ -168,7 +168,7 @@ def make_differences(models, items, answers, folder, cfg):
     texts = [question_text("differences", i, core.queries(answers[i["id"]]["answers"])) for i in asked]
 
     def make():
-        replies = models.get(cfg["describer"]).generate(texts, max_new=MAX_NEW["differences"], log=log)
+        replies = models.get(cfg["describer"]).generate(texts, max_new=MAX_NEW["differences"], log=log) if texts else []
         return [{"id": i["id"], "says": core.read_differences(r, len(answers[i["id"]]["answers"])), "reply": r} for i, r in zip(asked, replies)]
     made_from = digest(print_of(cfg["describer"]), texts, MAX_NEW["differences"])
     return {r["id"]: r["says"] for r in cached(folder / "differences.jsonl", make, made_from)}
@@ -183,8 +183,8 @@ def make_votes(models, items, answers, folder, judge):
     texts = [question_text("judge", i, core.ballot(answers[i["id"]]["answers"], orders[i["id"]])) for i in asked]
 
     def make():
-        out = []
-        for i, reply in zip(asked, models.get(judge.split("@")[0]).generate(texts, max_new=MAX_NEW["judge"], log=log)):
+        out = []      # nothing to vote on (a new, clear question in the demo): the judge is not even loaded
+        for i, reply in zip(asked, models.get(judge.split("@")[0]).generate(texts, max_new=MAX_NEW["judge"], log=log) if texts else []):
             best, also = core.read_vote(reply, orders[i["id"]])
             out.append({"id": i["id"], "best": best, "also": also, "none_is_right": core.says_none(reply), "order": orders[i["id"]], "reply": reply})
         return out

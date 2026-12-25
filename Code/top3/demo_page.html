@@ -95,11 +95,13 @@ if (D.live) { $('own').hidden = false;
   $('ask').onclick = async () => {
     if (!$('text').value.trim()) return;
     $('ask').disabled = true; const t0 = Date.now();
+    $('question').textContent = $('text').value; $('note').hidden = true; $('right').replaceChildren(); $('truth').disabled = true;      // the answers of the question before must not look like the new ones
+    ['old', 'new'].forEach(k => $(k).replaceChildren(el('div', 'soft', 'The answer comes in a few minutes')));
     const clock = setInterval(async () => { const step = await fetch('/step').then(r => r.json()).catch(() => ({}));
       if ($('ask').disabled) $('wait').textContent = (step.text || 'working') + ', ' + Math.round((Date.now() - t0) / 1000) + ' seconds'; }, 1000);
     try { const r = await fetch('/ask', {method: 'POST', headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({db: $('db').value, question: $('text').value})});
       const x = await r.json(); if (!r.ok) throw new Error(x.error); now = x; open = false; show(); $('wait').textContent = '';
-    } catch (e) { $('wait').textContent = 'Failed: ' + e.message; } finally { clearInterval(clock); $('ask').disabled = false; } }; }
+    } catch (e) { show(); $('wait').textContent = 'Failed: ' + e.message; } finally { clearInterval(clock); $('ask').disabled = false; } }; }
 if (D.start) go(D.items.find(y => y.id === D.start)); else list();
 </script></main></body></html>

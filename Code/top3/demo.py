@@ -101,6 +101,7 @@ def ask(db_id, question, cfg, models, tell=lambda text: None):
         for k, j in enumerate(cfg["judges"], 1):
             tell(f"judge {k} of {len(cfg['judges'])}")
             votes[j] = run.make_votes(models, [item], answers, folder, j)
+        tell("our two trained models look for a second meaning")
         doubts = run.make_doubts(models, [item], folder, "live", cfg)
         old = evaluate.shown_by_model(folder, cfg["existing"]["model"], "one_answer", 1)[item["id"]][0]
     return view(item, answers[item["id"]], run.decide([item], answers, votes, cfg, doubts)[0], old, dbs, differ=differ.get(item["id"]))

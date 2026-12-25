@@ -338,7 +338,7 @@ def test_a_new_question_in_the_browser(monkeypatch):
         found = json.loads(text)
         assert status == 200 and len(found["answers"]) == 2 and sum(a["votes"] for a in found["answers"]) == 5 and "gold" not in found
         assert sorted(a["how"] for a in found["answers"]) == ["all hotels", "every room of the hotels"]
-        assert found["old"]["sql"] == "SELECT COUNT(*) * 1 FROM hotels" and json.loads(call("/step")[1]) == {"text": "judge 5 of 5"}
+        assert found["old"]["sql"] == "SELECT COUNT(*) * 1 FROM hotels" and json.loads(call("/step")[1]) == {"text": "our two trained models look for a second meaning"}
     finally:
         server.shutdown()
         server.server_close()
@@ -554,3 +554,13 @@ def test_round_four_only_reuses_what_the_new_writer_cannot_change(tmp_path):
     before = common.read_json(round4.HERE / "config.json")
     assert {k: v for k, v in cfg.items() if k not in ("compare", "drafts", "doubting_writer", "mark")} == {
         k: v for k, v in before.items() if k not in ("compare", "drafts", "doubting_writer", "mark")}      # judges and prompts stay
+
+
+def test_a_judge_is_not_loaded_when_there_is_nothing_to_vote_on(tmp_path):
+    class Models:
+        def get(self, name):
+            raise AssertionError(f"{name} was loaded")
+    item = {"id": "live:x", "db_id": "x", "question": "How many?", "context": "Table t: things"}
+    answers = {"live:x": {"answers": [{"sql": "SELECT 1", "sources": ["a"]}]}}
+    assert run.make_votes(Models(), [item], answers, tmp_path, "qwen3_8") == {}
+    assert run.make_differences(Models(), [item], answers, tmp_path, {"describer": "qwen25coder7"}) == {}
