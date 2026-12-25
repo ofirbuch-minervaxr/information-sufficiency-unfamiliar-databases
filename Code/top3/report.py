@@ -12,6 +12,7 @@ sys.path.insert(0, str(HERE))
 import core  # noqa: E402
 import common  # noqa: E402
 import demo  # noqa: E402
+import evaluate  # noqa: E402
 
 OLD, NEW, TRAINED = "existing: one answer", "new system", "big model, trained by us"
 HOW = {"existing: three answers": "asked for its three best answers",      # the best of these on the development questions: config.json, "several_answers"
@@ -73,15 +74,33 @@ def missing_block(m):
 
 def real_block(m):
     s, several = m["simple"], m["several_answers"]
-    low, high = s["differences"]["first answer, new minus existing"]["interval_95"]
-    return f"""
-- On {m['questions']} questions that people wrote about a real database (BIRD `student_club`) the first answer is right in {s[OLD]['overall']['first_right']:.1f}% with the existing model and {s[NEW]['overall']['first_right']:.1f}% with the new system (95% interval of the difference {low:+.1f} to {high:+.1f} points); the right answer is among the answers shown in {s[several]['overall']['found']:.1f}% and {s[NEW]['overall']['found']:.1f}%."""
+    d, span = s["differences"], lambda x: f"{x[0]:+.1f} to {x[1]:+.1f}"
+    first, one, more = d["first answer, new minus existing"]["interval_95"], d["meaning shown, new minus existing one answer"], d["meaning shown, new minus existing several answers"]
+    out = f"""
+- On {m['questions']} questions that people wrote about a real database (BIRD `student_club`) the first answer is right in {s[OLD]['overall']['first_right']:.1f}% with the existing model and {s[NEW]['overall']['first_right']:.1f}% with the new system (95% interval of the difference {span(first)} points{": no clear difference" if first[0] <= 0 <= first[1] else ""}). The right answer is among the answers shown in {s[OLD]['overall']['found']:.1f}% with one answer, {s[several]['overall']['found']:.1f}% with up to three, and {s[NEW]['overall']['found']:.1f}% with the new system (new minus one answer: {span(one)} points; new minus up to three: {span(more)})."""
+    alone = s[TRAINED]["overall"]["first_right"] if TRAINED in s else None
+    if alone is not None and alone < s[OLD]["overall"]["first_right"]:
+        out += f"""
+- On these questions the model that we trained is weaker than before the training when it works alone: {alone:.1f}%. It learned only from questions and small databases that we made."""
+    return out
+
+
+def judges_block(sets):
+    """What the judges add, on every set that was measured."""
+    say = lambda g: f"{g['before']:.1f}% to {g['after']:.1f}% ({g['fixed']} fixed, {g['broken']} broken, 95% interval {g['interval_95'][0]:+.1f} to {g['interval_95'][1]:+.1f} points)"  # noqa: E731
+    return "\n- What the five judges add to the first answer: " + "; ".join(f"{name} {say(evaluate.judges_gain(m))}" for name, m in sets) + "."
 
 
 def second_block(usual, other):
     pair = lambda name: f"{other['strict'][name]['settled']['first_right']:.1f}% (usual note: {usual['strict'][name]['settled']['first_right']:.1f}%)"  # noqa: E731
     return f"""
 - Reading or habit? In our data the note that settles a question points to the first of its two meanings. With a note for the other meaning ({other['questions']} questions) the first answer is right in {pair(OLD)} with the existing model and in {pair(NEW)} with the new system."""
+
+
+def mark_block(a):
+    low, high = a["interval_95"]
+    return (f"\n- The mark against one person, on {a['questions']} older questions: the same decision on {100 * a['agree']:.0f}%, kappa {a['kappa']:.2f} "
+            f"(95% interval {low:+.2f} to {high:+.2f})" + (". That is too few questions to say how well they agree." if low <= 0 else "."))
 
 
 def people_block(agreement):
@@ -103,7 +122,8 @@ def text():
     return ((example_block(example, views[example["id"]]) if example else "")
             + test_block(test) + (parts_block(test) if TRAINED in test["strict"] else "") + missing_block(test)
             + (second_block(test, second) if second else "") + (real_block(real) if real else "")
-            + people_block(read("test/agreement.json")))
+            + (judges_block([("on our test questions", test), ("on the questions that people wrote", real), ("with a note for the other meaning", second)]) if real and second else "")
+            + (mark_block(read("audit/agreement.json")) if read("audit/agreement.json") else "") + people_block(read("test/agreement.json")))
 
 
 def main():

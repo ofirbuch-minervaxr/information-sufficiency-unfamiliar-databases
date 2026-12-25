@@ -1,0 +1,153 @@
+{"id": "student_club:1312", "reply": "One meaning.\n```sql\nSELECT m.major_name FROM member m JOIN major l ON l.major_id = m.link_to_major WHERE m.first_name = 'Angela' AND m.last_name = 'Sanders'\n```"}
+{"id": "student_club:1313", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM member m JOIN major m2 ON m2.major_id = m.link_to_major WHERE m2.department = 'Engineering'\n```"}
+{"id": "student_club:1314", "reply": "One meaning.\n```sql\nSELECT first_name, last_name FROM member WHERE major_id = 'rec06DF6vZ1CyPKpc' ORDER BY first_name\n```"}
+{"id": "student_club:1315", "reply": "One meaning.\n```sql\nSELECT COUNT(DISTINCT a.link_to_member) FROM attendance a JOIN event e ON e.event_id = a.link_to_event WHERE e.event_name = 'Women\\'s Soccer'\n```"}
+{"id": "student_club:1316", "reply": "One meaning.\n```sql\nSELECT m.phone FROM member m JOIN attendance a ON a.link_to_member = m.member_id JOIN event e ON e.event_id = a.link_to_event WHERE e.event_name = 'Women\\'s Soccer'\n```"}
+{"id": "student_club:1317", "reply": "One meaning.\n```sql\nSELECT COUNT(DISTINCT m.full_name) FROM attendance a JOIN member m ON m.member_id = a.link_to_member JOIN event e ON e.event_id = a.link_to_event WHERE e.event_name = 'Women's Soccer' AND m.t_shirt_size = 'Medium'\n```"}
+{"id": "student_club:1319", "reply": "One meaning.\n```sql\nSELECT m.college FROM member m JOIN major m ON m.major_id = m.link_to_major WHERE m.position = 'Vice President'\n```"}
+{"id": "student_club:1320", "reply": "One meaning.\n```sql\nSELECT DISTINCT e.event_name FROM attendance a JOIN event e ON a.link_to_event = e.event_id JOIN member m ON m.member_id = a.link_to_member WHERE m.first_name = 'Maya' AND m.last_name = 'Mclean'\n```"}
+{"id": "student_club:1321", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM attendance a JOIN member m ON m.member_id = a.link_to_member WHERE m.first_name = 'Sacha' AND m.last_name = 'Harrison' AND YEAR(a.event_date) = 2019\n```"}
+{"id": "student_club:1322", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM attendance a JOIN event e ON e.event_id = a.link_to_event WHERE e.type = 'Meeting'\n```"}
+{"id": "student_club:1323", "reply": "One meaning.\n```sql\nSELECT event.event_name FROM event JOIN attendance ON attendance.link_to_event = event.event_id GROUP BY event.event_id HAVING COUNT(*) > 20 AND event.type <> 'Fundraiser'\n```"}
+{"id": "student_club:1324", "reply": "One meaning.\n```sql\nSELECT AVG( COUNT(*) ) FROM attendance a JOIN event e ON e.event_id = a.link_to_event WHERE e.type = 'Meeting' AND YEAR(e.event_date) = 2020\n```"}
+{"id": "student_club:1325", "reply": "One meaning.\n```sql\nSELECT MAX(cost) FROM expense\n```"}
+{"id": "student_club:1326", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM member m JOIN major ON m.link_to_major = major.major_id WHERE major.major_name = 'Environmental Engineering'\n```"}
+{"id": "student_club:1327", "reply": "One meaning.\n```sql\nSELECT m.full_name FROM member m JOIN attendance a ON a.link_to_member = m.member_id JOIN event e ON e.event_id = a.link_to_event WHERE e.event_name = 'Laugh Out Loud'\n```"}
+{"id": "student_club:1328", "reply": "One meaning.\n```sql\nSELECT DISTINCT last_name FROM member WHERE major_name = 'Law and Constitutional Studies'\n```"}
+{"id": "student_club:1329", "reply": "One meaning.\n```sql\nSELECT county FROM zip_code WHERE city = 'Sherri Ramsey' ORDER BY county LIMIT 1\n```"}
+{"id": "student_club:1330", "reply": "One meaning.\n```sql\nSELECT m.college FROM member m JOIN major l ON l.major_id = m.link_to_major WHERE m.first_name = 'Tyler' AND m.last_name = 'Hewitt'\n```"}
+{"id": "student_club:1331", "reply": "One meaning.\n```sql\nSELECT amount FROM income WHERE source = 'Dues' AND position = 'Vice President'\n```"}
+{"id": "student_club:1332", "reply": "One meaning.\n```sql\nSELECT SUM(e.cost) FROM expense e JOIN budget b ON b.link_to_budget = e.link_to_budget WHERE b.category = 'Food' AND b.event_name = 'September Meeting'\n```"}
+{"id": "student_club:1333", "reply": "One meaning.\n```sql\nSELECT city, state FROM zip_code WHERE member_id = (SELECT member_id FROM member WHERE position = 'President')\n```"}
+{"id": "student_club:1334", "reply": "One meaning.\n```sql\nSELECT first_name, last_name FROM member WHERE zip IN (SELECT zip FROM zip_code WHERE state = 'Illinois')\n```"}
+{"id": "student_club:1335", "reply": "One meaning.\n```sql\nSELECT SUM(e.cost) FROM expense e JOIN budget b ON b.link_to_budget = e.link_to_budget WHERE b.category = 'Advertisement' AND b.event_name = 'September Meeting'\n```"}
+{"id": "student_club:1336", "reply": "One meaning.\n```sql\nSELECT m.department FROM member m JOIN major x ON x.major_id = m.link_to_major WHERE m.first_name = 'Pierce' OR m.first_name = 'Guidi'\n```"}
+{"id": "student_club:1337", "reply": "One meaning.\n```sql\nSELECT SUM(amount) FROM budget WHERE event_name = 'October Speaker'\n```"}
+{"id": "student_club:1338", "reply": "One meaning.\n```sql\nSELECT expense_description FROM expense WHERE expense_date = '2019-10-08' AND approved = 'true'\n```"}
+{"id": "student_club:1339", "reply": "One meaning.\n```sql\nSELECT AVG(e.cost) FROM expense e JOIN member m ON m.member_id = e.link_to_member WHERE m.first_name = 'Elijah' AND month(e.expense_date) IN (9, 10)\n```"}
+{"id": "student_club:1340", "reply": "One meaning.\n```sql\nSELECT (SELECT SUM(spent) FROM budget WHERE YEAR(event_date) = 2019) - (SELECT SUM(spent) FROM budget WHERE YEAR(event_date) = 2020)\n```"}
+{"id": "student_club:1341", "reply": "One meaning.\n```sql\nSELECT location FROM event WHERE event_name = 'Spring Budget Review'\n```"}
+{"id": "student_club:1342", "reply": "One meaning.\n```sql\nSELECT cost FROM expense WHERE expense_description = 'Posters' AND expense_date = '2019-09-04'\n```"}
+{"id": "student_club:1343", "reply": "One meaning.\n```sql\nSELECT remaining FROM budget WHERE category = 'Food' ORDER BY amount DESC LIMIT 1\n```"}
+{"id": "student_club:1344", "reply": "One meaning.\n```sql\nSELECT notes FROM income WHERE date_received = '2019-09-14'\n```"}
+{"id": "student_club:1345", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM major WHERE department = 'College of Humanities and Social Sciences'\n```"}
+{"id": "student_club:1346", "reply": "One meaning.\n```sql\nSELECT phone FROM member WHERE first_name = 'Carlo' AND last_name = 'Jacobs'\n```"}
+{"id": "student_club:1347", "reply": "One meaning.\n```sql\nSELECT z.county FROM member m JOIN zip_code z ON z.zip = m.zip WHERE m.email = 'adela.ogallagher@lpu.edu'\n```"}
+{"id": "student_club:1348", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM budget WHERE event_status = 'Open' AND category = 'Food' AND remaining < 0 AND event_id = 'rec0Si5cQ4rJRVzd6'\n```"}
+{"id": "student_club:1349", "reply": "One meaning.\n```sql\nSELECT SUM(b.amount) FROM budget b JOIN event e ON e.event_id = b.link_to_event WHERE e.event_name = 'September Speaker'\n```"}
+{"id": "student_club:1350", "reply": "One meaning.\n```sql\nSELECT event_status FROM event WHERE event_name = 'March Meeting' AND expense_date = '2019-08-20'\n```"}
+{"id": "student_club:1351", "reply": "One meaning.\n```sql\nSELECT m.major_name FROM member m JOIN major l ON l.major_id = m.link_to_major WHERE m.first_name = 'Brent' AND m.last_name = 'Thomason'\n```"}
+{"id": "student_club:1352", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM member WHERE major_id = 'rec06DF6vZ1CyPKpc' AND t_shirt_size = 'Medium'\n```"}
+{"id": "student_club:1353", "reply": "One meaning.\n```sql\nSELECT type FROM zip_code WHERE city = 'Holtsville' AND state = 'New York' AND full_name = 'Christof Nielson'\n```"}
+{"id": "student_club:1354", "reply": "One meaning.\n```sql\nSELECT m.major_name FROM member m JOIN major v ON v.major_id = m.link_to_major WHERE m.position = 'Vice President'\n```"}
+{"id": "student_club:1355", "reply": "One meaning.\n```sql\nSELECT DISTINCT z.state FROM zip_code z JOIN member m ON m.zip = z.zip_code WHERE m.first_name = 'Sacha' AND m.last_name = 'Harrison'\n```"}
+{"id": "student_club:1356", "reply": "One meaning.\n```sql\nSELECT m.department FROM member m JOIN major p ON p.major_id = m.link_to_major WHERE m.position = 'President'\n```"}
+{"id": "student_club:1357", "reply": "One meaning.\n```sql\nSELECT date_received FROM income WHERE source = 'Dues' AND first_name = 'Connor' AND last_name = 'Hilton'\n```"}
+{"id": "student_club:1358", "reply": "One meaning.\n```sql\nSELECT first_name, last_name FROM member ORDER BY first_dues ASC LIMIT 1\n```"}
+{"id": "student_club:1359", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM budget WHERE category = 'Advertisement' AND event_name = 'Yearly Kickoff' > 'October Meeting'\n```"}
+{"id": "student_club:1360", "reply": "One meaning.\n```sql\nSELECT ROUND(SUM(b.remaining) * 100 / (SELECT SUM(e.amount) FROM expense e JOIN budget b ON b.link_to_budget = e.link_to_budget WHERE b.category = 'Parking' AND e.event_name = 'November Speaker'), 2) AS parking_percentage FROM budget b JOIN event e ON e.event_id = b.link_to_event\n```"}
+{"id": "student_club:1361", "reply": "One meaning.\n```sql\nSELECT SUM(cost) FROM expense WHERE expense_description = 'Pizza'\n```"}
+{"id": "student_club:1362", "reply": "One meaning.\n```sql\nSELECT COUNT(DISTINCT city) FROM zip_code WHERE county = 'Orange County', state = 'Virginia'\n```"}
+{"id": "student_club:1363", "reply": "One meaning.\n```sql\nSELECT department FROM major WHERE college = 'College of Humanities and Social Sciences'\n```"}
+{"id": "student_club:1364", "reply": "One meaning.\n```sql\nSELECT city FROM zip_code WHERE state = 'New York' AND county = 'Westchester County' AND short_state = 'NY' AND email = 'amy.firth@lpu.edu'\n```"}
+{"id": "student_club:1366", "reply": "One meaning.\n```sql\nSELECT m.first_name, m.last_name FROM member m JOIN attendance a ON a.link_to_member = m.member_id JOIN event e ON e.event_id = a.link_to_event WHERE e.event_name = 'October Meeting'\n```"}
+{"id": "student_club:1367", "reply": "One meaning.\n```sql\nSELECT m.college FROM member m JOIN major m1 ON m1.major_id = m.link_to_major GROUP BY m.college ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "student_club:1368", "reply": "One meaning.\n```sql\nSELECT m.major_name FROM member m JOIN major l ON l.major_id = m.link_to_major WHERE m.phone = '809-555-3360'\n```"}
+{"id": "student_club:1369", "reply": "One meaning.\n```sql\nSELECT event_name FROM event ORDER BY amount DESC LIMIT 1\n```"}
+{"id": "student_club:1370", "reply": "One meaning.\n```sql\nSELECT expense_description FROM expense WHERE link_to_member = 'recD078PnS3x2doBe'\n```"}
+{"id": "student_club:1371", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM attendance a JOIN event e ON e.event_id = a.link_to_event WHERE e.event_name = 'Women\\'s Soccer'\n```"}
+{"id": "student_club:1372", "reply": "One meaning.\n```sql\nSELECT i.date_received FROM income i JOIN member m ON m.member_id = i.link_to_member WHERE m.first_name = 'Casey' AND m.last_name = 'Mason'\n```"}
+{"id": "student_club:1373", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM zip_code WHERE state = 'Maryland'\n```"}
+{"id": "student_club:1374", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM attendance a JOIN member m ON m.member_id = a.link_to_member WHERE m.phone = '954-555-6240'\n```"}
+{"id": "student_club:1375", "reply": "One meaning.\n```sql\nSELECT first_name, last_name FROM member WHERE link_to_major = 'recxK3MHQFbR9J5uO' ORDER BY first_name, last_name\n```"}
+{"id": "student_club:1376", "reply": "One meaning.\n```sql\nSELECT event_name FROM event WHERE status = 'Closed' ORDER BY DIVIDE(spent, amount) DESC LIMIT 1\n```"}
+{"id": "student_club:1377", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM member WHERE position = 'President'\n```"}
+{"id": "student_club:1378", "reply": "One meaning.\n```sql\nSELECT MAX(budget.spent) FROM budget\n```"}
+{"id": "student_club:1379", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM event WHERE YEAR(event_date) = 2020 AND type = 'Meeting'\n```"}
+{"id": "student_club:1380", "reply": "One meaning.\n```sql\nSELECT SUM(spent) FROM budget WHERE category = 'Food'\n```"}
+{"id": "student_club:1381", "reply": "One meaning.\n```sql\nSELECT DISTINCT m.full_name FROM member m JOIN attendance a ON a.link_to_member = m.member_id GROUP BY m.member_id HAVING COUNT(a.link_to_event) > 7 ORDER BY m.full_name\n```"}
+{"id": "student_club:1382", "reply": "One meaning.\n```sql\nSELECT m.first_name, m.last_name FROM member m JOIN attendance a ON a.link_to_member = m.member_id JOIN event e ON e.event_id = a.link_to_event WHERE m.major_name = 'Interior Design' AND e.event_name = 'Community Theater'\n```"}
+{"id": "student_club:1383", "reply": "One meaning.\n```sql\nSELECT first_name || ' ' || last_name FROM member WHERE zip = (SELECT zip FROM zip_code WHERE city = 'Georgetown')\n```"}
+{"id": "student_club:1384", "reply": "One meaning.\n```sql\nSELECT SUM(i.amount) FROM income i JOIN member m ON m.member_id = i.link_to_member WHERE m.first_name = 'Grant' AND m.last_name = 'Gilmour'\n```"}
+{"id": "student_club:1385", "reply": "One meaning.\n```sql\nSELECT first_name, last_name FROM member WHERE income.amount > 40\n```"}
+{"id": "student_club:1386", "reply": "One meaning.\n```sql\nSELECT SUM(cost) FROM expense WHERE expense_description = 'Yearly Kickoff'\n```"}
+{"id": "student_club:1387", "reply": "One meaning.\n```sql\nSELECT m.first_name || ' ' || m.last_name FROM member m JOIN budget b ON b.link_to_event = 'recI43CzsZ0Q625ma' ORDER BY m.first_name LIMIT 1\n```"}
+{"id": "student_club:1390", "reply": "One meaning.\n```sql\nSELECT ROUND(100.0 * (SELECT SUM(e.cost) FROM expense e JOIN event e ON e.event_id = e.link_to_event WHERE e.event_name = 'Yearly Kickoff'), 1) AS kickoff_percentage FROM event\n```"}
+{"id": "student_club:1392", "reply": "One meaning.\n```sql\nSELECT source FROM income WHERE date_received BETWEEN '2019-09-01' AND '2019-09-30' ORDER BY amount DESC LIMIT 1\n```"}
+{"id": "student_club:1393", "reply": "One meaning.\n```sql\nSELECT first_name, last_name, email FROM member WHERE position = 'Secretary'\n```"}
+{"id": "student_club:1394", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM member m JOIN major ON m.link_to_major = major.major_id WHERE major.major_name = 'Physics Teaching'\n```"}
+{"id": "student_club:1395", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM attendance a JOIN event e ON e.event_id = a.link_to_event WHERE e.event_name = 'Community Theater' AND YEAR(e.event_date) = 2019\n```"}
+{"id": "student_club:1396", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM attendance a JOIN member m ON m.member_id = a.link_to_member WHERE m.first_name = 'Luisa' AND m.last_name = 'Guidi'\n```"}
+{"id": "student_club:1397", "reply": "One meaning.\n```sql\nSELECT AVG(e.cost) FROM expense e JOIN budget b ON b.link_to_budget = e.link_to_budget WHERE b.category = 'Food' AND e.link_to_event IN (SELECT event_id FROM event WHERE status = 'Closed')\n```"}
+{"id": "student_club:1398", "reply": "One meaning.\n```sql\nSELECT event_name FROM event WHERE category = 'Advertisement' ORDER BY spent DESC LIMIT 1\n```"}
+{"id": "student_club:1399", "reply": "One meaning.\n```sql\nSELECT m.full_name FROM attendance a JOIN member m ON m.member_id = a.link_to_member JOIN event e ON e.event_id = a.link_to_event WHERE m.first_name = 'Maya' AND m.last_name = 'Mclean' AND e.event_name = 'Women\\'s Soccer'\n```"}
+{"id": "student_club:1400", "reply": "One meaning.\n```sql\nSELECT ROUND(SUM(CASE WHEN t_shirt_size = 'Community Service' THEN 1 ELSE 0 END) * 100 / COUNT(*) , 1) FROM event WHERE event_date LIKE '2019%'\n```"}
+{"id": "student_club:1401", "reply": "One meaning.\n```sql\nSELECT cost FROM expense WHERE expense_description = 'Posters' AND event_name = 'September Speaker'\n```"}
+{"id": "student_club:1402", "reply": "One meaning.\n```sql\nSELECT MAX(COUNT(t_shirt_size)) FROM member\n```"}
+{"id": "student_club:1403", "reply": "One meaning.\n```sql\nSELECT event_name FROM event WHERE status = 'Closed' ORDER BY remaining LIMIT 1\n```"}
+{"id": "student_club:1404", "reply": "One meaning.\n```sql\nSELECT expense_description, SUM(cost) FROM expense WHERE approved = 'true' AND expense_date LIKE '2020-10%'\n```"}
+{"id": "student_club:1405", "reply": "One meaning.\n```sql\nSELECT category, amount FROM budget WHERE event_status = 'Open' AND event_name = 'April Speaker' ORDER BY amount ASC\n```"}
+{"id": "student_club:1406", "reply": "One meaning.\n```sql\nSELECT budget_id FROM budget WHERE category = 'Food' ORDER BY amount DESC LIMIT 1\n```"}
+{"id": "student_club:1407", "reply": "One meaning.\n```sql\nSELECT category, amount FROM budget WHERE category = 'Advertisement' ORDER BY amount DESC LIMIT 3\n```"}
+{"id": "student_club:1408", "reply": "One meaning.\n```sql\nSELECT SUM(cost) FROM expense WHERE expense_description = 'Parking'\n```"}
+{"id": "student_club:1409", "reply": "One meaning.\n```sql\nSELECT SUM(cost) FROM expense WHERE expense_date = '2019-08-20'\n```"}
+{"id": "student_club:1410", "reply": "One meaning.\n```sql\nSELECT m.full_name, SUM(e.cost) FROM expense e JOIN member m ON m.member_id = e.link_to_member WHERE m.member_id = 'rec4BLdZHS2Blfp4v'\n```"}
+{"id": "student_club:1411", "reply": "One meaning.\n```sql\nSELECT DISTINCT e.expense_description FROM expense e JOIN member m ON m.member_id = e.link_to_member WHERE m.first_name = 'Sacha' ORDER BY e.expense_description\n```"}
+{"id": "student_club:1412", "reply": "One meaning.\n```sql\nSELECT DISTINCT e.expense_description FROM expense e JOIN member m ON m.member_id = e.link_to_member WHERE m.t_shirt_size = 'X-Large'\n```"}
+{"id": "student_club:1413", "reply": "One meaning.\n```sql\nSELECT DISTINCT m.zip FROM member m JOIN attendance a ON a.link_to_member = m.member_id WHERE m.cost < 50 ORDER BY m.zip\n```"}
+{"id": "student_club:1414", "reply": "One meaning.\n```sql\nSELECT m.major_name FROM member m JOIN major l ON l.major_id = m.link_to_major WHERE m.first_name = 'Phillip' AND m.last_name = 'Cullen'\n```"}
+{"id": "student_club:1415", "reply": "One meaning.\n```sql\nSELECT DISTINCT m.position FROM member m JOIN major j ON j.major_id = m.link_to_major WHERE j.major_name = 'Business'\n```"}
+{"id": "student_club:1416", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM member WHERE major_name = 'Business' AND t_shirt_size = 'Medium'\n```"}
+{"id": "student_club:1417", "reply": "One meaning.\n```sql\nSELECT DISTINCT type FROM event WHERE remaining > 30 ORDER BY type\n```"}
+{"id": "student_club:1418", "reply": "One meaning.\n```sql\nSELECT category FROM event WHERE location = 'MU 215'\n```"}
+{"id": "student_club:1419", "reply": "One meaning.\n```sql\nSELECT DISTINCT category FROM budget WHERE event_status = 'Open' AND event_date = '2020-03-24T12:00:00'\n```"}
+{"id": "student_club:1420", "reply": "One meaning.\n```sql\nSELECT m.major_name FROM member m JOIN major v ON v.major_id = m.link_to_major WHERE m.position = 'Vice President'\n```"}
+{"id": "student_club:1421", "reply": "One meaning.\n```sql\nSELECT ROUND(SUM(CASE WHEN m.major_name = 'Business' THEN 1 ELSE 0 END) * 100 / COUNT(*) , 1) FROM member m\n```"}
+{"id": "student_club:1422", "reply": "One meaning.\n```sql\nSELECT category FROM event WHERE location = 'MU 215'\n```"}
+{"id": "student_club:1423", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM income WHERE amount = 50\n```"}
+{"id": "student_club:1424", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM member WHERE t_shirt_size = 'X-Large'\n```"}
+{"id": "student_club:1425", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM major WHERE department = 'School of Applied Sciences, Technology and Education' AND college = 'College of Agriculture and Applied Sciences'\n```"}
+{"id": "student_club:1426", "reply": "One meaning.\n```sql\nSELECT DISTINCT l.last_name, m.major_name, m.department, m.college FROM member m JOIN major l ON l.major_id = m.link_to_major WHERE l.major_name = 'Environmental Engineering'\n```"}
+{"id": "student_club:1427", "reply": "One meaning.\n```sql\nSELECT budget.category FROM budget WHERE event.location = 'MU 215' AND budget.spent = 0 AND event.type = 'Guest Speaker'\n```"}
+{"id": "student_club:1428", "reply": "One meaning.\n```sql\nSELECT DISTINCT z.city, z.state FROM member m JOIN major j ON j.major_id = m.link_to_major JOIN zip_code z ON z.zip = m.zip WHERE j.department = 'Electrical and Computer Engineering Department'\n```"}
+{"id": "student_club:1429", "reply": "One meaning.\n```sql\nSELECT e.event_name FROM event e JOIN attendance a ON a.link_to_event = e.event_id JOIN member m ON m.member_id = a.link_to_member WHERE m.position = 'Vice President' AND e.location = '900 E. Washington St.'\n```"}
+{"id": "student_club:1430", "reply": "One meaning.\n```sql\nSELECT m.last_name, m.position FROM member m JOIN attendance a ON a.link_to_member = m.member_id JOIN expense e ON e.link_to_member = m.member_id WHERE e.expense_description = 'Pizza' AND e.expense_date = '2019-09-10'\n```"}
+{"id": "student_club:1431", "reply": "One meaning.\n```sql\nSELECT DISTINCT m.last_name FROM member m JOIN attendance a ON a.link_to_member = m.member_id JOIN event e ON e.event_id = a.link_to_event WHERE e.event_name = 'Women\\'s Soccer'\n```"}
+{"id": "student_club:1432", "reply": "One meaning.\n```sql\nSELECT ROUND(COUNT(e.cost) * 100 / COUNT(DISTINCT m.member_id), 1) FROM expense e JOIN member m ON m.member_id = e.link_to_member WHERE m.t_shirt_size = 'Medium' AND e.cost = 50\n```"}
+{"id": "student_club:1433", "reply": "One meaning.\n```sql\nSELECT county FROM zip_code WHERE type = 'PO Box'\n```"}
+{"id": "student_club:1434", "reply": "One meaning.\n```sql\nSELECT zip_code FROM zip_code WHERE type = 'PO Box' AND state = 'Puerto Rico' AND city = 'San Juan Municipio'\n```"}
+{"id": "student_club:1435", "reply": "One meaning.\n```sql\nSELECT event_name FROM event WHERE type = 'Game' AND status = 'Closed' AND event_date BETWEEN '2019-03-15' AND '2020-03-20' ORDER BY event_name\n```"}
+{"id": "student_club:1436", "reply": "One meaning.\n```sql\nSELECT e.event_id FROM attendance a JOIN event e ON a.link_to_event = e.event_id JOIN member m ON m.member_id = a.link_to_member WHERE m.cost > 50 GROUP BY e.event_id ORDER BY e.event_name\n```"}
+{"id": "student_club:1437", "reply": "One meaning.\n```sql\nSELECT m.first_name, m.last_name FROM member m JOIN attendance a ON a.link_to_member = m.member_id WHERE m.email IN (SELECT l.link_to_member FROM income l WHERE l.date_received BETWEEN '2019-01-10' AND '2019-11-19' AND l.approved = 'true') GROUP BY m.member_id ORDER BY m.first_name\n```"}
+{"id": "student_club:1438", "reply": "One meaning.\n```sql\nSELECT m.college FROM member m JOIN major x ON x.major_id = m.link_to_major WHERE m.first_name = 'Katy' AND x.link_to_major = 'rec1N0upiVLy5esTO'\n```"}
+{"id": "student_club:1439", "reply": "One meaning.\n```sql\nSELECT DISTINCT m.phone FROM member m JOIN major m2 ON m2.major_id = m.link_to_major WHERE m2.department = 'Business'\n```"}
+{"id": "student_club:1440", "reply": "One meaning.\n```sql\nSELECT m.email FROM member m JOIN expense e ON e.link_to_member = m.member_id WHERE e.cost > 20 AND e.expense_date BETWEEN '2019-09-10' AND '2019-11-19' ORDER BY m.email\n```"}
+{"id": "student_club:1441", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM member m JOIN major l ON l.major_id = m.link_to_major WHERE l.college = 'College of Education & Human Services'\n```"}
+{"id": "student_club:1442", "reply": "One meaning.\n```sql\nSELECT ROUND(COUNT(DISTINCT event_id WITH remaining < 0) / COUNT(DISTINCT event.event_id) * 100, 1) FROM budget\n```"}
+{"id": "student_club:1443", "reply": "One meaning.\n```sql\nSELECT event_id, location, status FROM event WHERE event_date BETWEEN '2019-11-01' AND '2020-03-31'\n```"}
+{"id": "student_club:1444", "reply": "One meaning.\n```sql\nSELECT expense_description FROM expense WHERE cost > 50 GROUP BY expense_id ORDER BY expense_description\n```"}
+{"id": "student_club:1445", "reply": "One meaning.\n```sql\nSELECT first_name, last_name FROM member WHERE t_shirt_size = 'X-Large'\n```"}
+{"id": "student_club:1446", "reply": "One meaning.\n```sql\nSELECT ROUND((SELECT COUNT(*) FROM zip_code WHERE type = 'PO Box') * 100 / COUNT(*) , 1) AS PO_percentage FROM zip_code\n```"}
+{"id": "student_club:1447", "reply": "One meaning.\n```sql\nSELECT event.event_name, event.location FROM event JOIN budget ON budget.link_to_event = event.event_id WHERE budget.remaining > 0 ORDER BY event.event_name\n```"}
+{"id": "student_club:1448", "reply": "One meaning.\n```sql\nSELECT event_name, event_date FROM event WHERE expense_description = 'Pizza' AND cost > 50 AND cost < 100 ORDER BY event_date\n```"}
+{"id": "student_club:1449", "reply": "One meaning.\n```sql\nSELECT m.first_name, m.last_name, m.major_name FROM member m JOIN expense e ON e.link_to_member = m.member_id WHERE e.cost > 100 ORDER BY m.first_name\n```"}
+{"id": "student_club:1450", "reply": "One meaning.\n```sql\nSELECT DISTINCT e.location FROM event e JOIN budget b ON b.link_to_event = e.event_id WHERE b.amount > 40 ORDER BY e.location\n```"}
+{"id": "student_club:1451", "reply": "One meaning.\n```sql\nSELECT m.first_name, m.last_name, SUM(e.cost) FROM member m JOIN expense e ON e.link_to_member = m.member_id GROUP BY m.member_id HAVING COUNT(*) > 1 ORDER BY SUM(e.cost) DESC LIMIT 1\n```"}
+{"id": "student_club:1452", "reply": "One meaning.\n```sql\nSELECT AVG(e.cost) FROM expense e JOIN member m ON m.member_id = e.link_to_member WHERE m.position <> 'Member'\n```"}
+{"id": "student_club:1453", "reply": "One meaning.\n```sql\nSELECT event_name FROM event WHERE cost < DIVIDE(SUM(cost), COUNT(event_id)) AND category = 'Parking' ORDER BY event_name\n```"}
+{"id": "student_club:1454", "reply": "One meaning.\n```sql\nSELECT ROUND(SUM(cost) / COUNT(*) * 100, 1) FROM expense WHERE event_type = 'Meeting'\n```"}
+{"id": "student_club:1455", "reply": "One meaning.\n```sql\nSELECT b.category FROM budget b JOIN expense e ON e.link_to_budget = b.budget_id WHERE e.expense_description = 'Water, chips, cookies' GROUP BY b.category ORDER BY SUM(e.cost) DESC LIMIT 1\n```"}
+{"id": "student_club:1456", "reply": "One meaning.\n```sql\nSELECT first_name, last_name FROM member ORDER BY SUM(e.cost) DESC LIMIT 5\n```"}
+{"id": "student_club:1457", "reply": "One meaning.\n```sql\nSELECT first_name, last_name, phone FROM member WHERE phone IS NOT NULL ORDER BY AVG(cost) DESC\n```"}
+{"id": "student_club:1458", "reply": "One meaning.\n```sql\nSELECT (SUBTRACT(DIVIDE(SUM(state = 'New Jersey'), COUNT(position = 'Member')), DIVIDE(SUM(state = 'Vermont'), COUNT(position = 'Member')))) * 100 FROM member\n```"}
+{"id": "student_club:1459", "reply": "One meaning.\n```sql\nSELECT m.major_name FROM member m JOIN major l ON l.major_id = m.link_to_major WHERE m.first_name = 'Garrett' AND m.last_name = 'Gerke'\n```"}
+{"id": "student_club:1460", "reply": "One meaning.\n```sql\nSELECT m.full_name, e.cost FROM expense e JOIN member m ON m.member_id = e.link_to_member WHERE e.expense_description = 'Water, Veggie tray, supplies'\n```"}
+{"id": "student_club:1461", "reply": "One meaning.\n```sql\nSELECT last_name, phone FROM member WHERE major_name = 'Elementary Education'\n```"}
+{"id": "student_club:1462", "reply": "One meaning.\n```sql\nSELECT category, amount FROM budget WHERE event_name = 'January Speaker'\n```"}
+{"id": "student_club:1463", "reply": "One meaning.\n```sql\nSELECT DISTINCT event_name FROM event WHERE category = 'Food' ORDER BY event_name\n```"}
+{"id": "student_club:1464", "reply": "One meaning.\n```sql\nSELECT first_name, last_name, amount FROM income WHERE date_received = '2019-09-09'\n```"}
+{"id": "student_club:1465", "reply": "One meaning.\n```sql\nSELECT budget.category FROM expense WHERE expense_description = 'Posters' JOIN budget ON budget.link_to_budget = expense.link_to_budget\n```"}
+{"id": "student_club:1466", "reply": "One meaning.\n```sql\nSELECT first_name, last_name, major.college FROM member JOIN major ON major.major_id = member.link_to_major WHERE position = 'Secretary'\n```"}
+{"id": "student_club:1467", "reply": "One meaning.\n```sql\nSELECT e.event_name FROM expense x JOIN budget b ON b.link_to_budget = x.link_to_budget JOIN event e ON e.event_id = b.link_to_event WHERE b.category = 'Speaker Gifts' GROUP BY e.event_id ORDER BY e.event_name\n```"}
+{"id": "student_club:1468", "reply": "One meaning.\n```sql\nSELECT zip.city FROM member m JOIN zip_code z ON z.zip = m.zip WHERE m.first_name = 'Garrett' AND m.last_name = 'Gerke'\n```"}
+{"id": "student_club:1469", "reply": "One meaning.\n```sql\nSELECT first_name, last_name, position FROM member WHERE city = 'Lincolnton' AND state = 'North Carolina' AND zip = 28092\n```"}

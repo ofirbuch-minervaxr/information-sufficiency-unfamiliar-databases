@@ -1,0 +1,12 @@
+{
+  "decision": "does the question have more than one meaning",
+  "rater": "gilad",
+  "questions": 39,
+  "left_out_because_the_person_found_them_not_answerable": 3,
+  "agree": 0.6666666666666666,
+  "kappa": 0.030592734225621355,
+  "interval_95": [
+    -0.25,
+    0.36
+  ]
+}

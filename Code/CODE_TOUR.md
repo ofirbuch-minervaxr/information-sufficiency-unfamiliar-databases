@@ -43,6 +43,14 @@ Its own page, with all commands: [top3/README.md](top3/README.md).
 - **Out:** `Results/top3/development*.json`; the story is in `Results/top3/DEVELOPMENT.md`.
 - **Asked:** *Why five judges and not one?* Five were decided before. On the development questions the best single judge was as good.
 
+### `real_sets.py` and `round4.py`
+- **What:** the next round. The same writer learns from 1,025 questions that people wrote, too. `real_sets.py` makes the question sets, `round4.py` applies the rule.
+- **Why:** on real questions our trained writer alone was weaker than before the training.
+- **In:** the public BIRD questions and databases; `config_round4.json`, `train_qwen25coder7_real.json`.
+- **Out:** `Data/real/bird_questions.jsonl`, and later `Results/top3/rounds/4/`.
+- **Asked:** *Did you choose the new writer because the test liked it?* No. The rule is in `Results/top3/PLAN.md`, written before the training, and
+  uses other questions than the test.
+
 ### `evaluate.py` and `failures.py`
 - **What:** the comparison table from the stored files, and the reasons why the existing model fails.
 - **Why:** every number on the slides comes from here and can be recalculated without a model.

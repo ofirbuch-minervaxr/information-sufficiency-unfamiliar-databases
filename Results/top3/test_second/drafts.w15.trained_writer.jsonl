@@ -1,0 +1,72 @@
+{"id": "brokerage:a01:resolved_second", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM orders WHERE status = 3\n```"}
+{"id": "brokerage:a02:resolved_second", "reply": "One meaning.\n```sql\nSELECT AVG(unit_price * quantity) / 100.0 FROM orders\n```"}
+{"id": "brokerage:a03:resolved_second", "reply": "One meaning.\n```sql\nSELECT instrument_id, quantity * unit_price / 100.0 FROM orders GROUP BY instrument_id ORDER BY quantity * unit_price DESC LIMIT 1\n```"}
+{"id": "brokerage:a04:resolved_second", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM clients WHERE city = 'Haifa'\n```"}
+{"id": "brokerage:a05:resolved_second", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM orders WHERE placed_on LIKE '2026-03%'\n```"}
+{"id": "brokerage:a06:resolved_second", "reply": "One meaning.\n```sql\nSELECT DISTINCT c.name FROM clients c JOIN accounts a ON a.client_id = c.client_id WHERE a.kind = 2 ORDER BY c.name\n```"}
+{"id": "brokerage:a07:resolved_second", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM accounts WHERE kind = 3\n```"}
+{"id": "brokerage:a08:resolved_second", "reply": "One meaning.\n```sql\nSELECT c.name FROM accounts a JOIN clients c ON c.client_id = a.client_id ORDER BY a.cash_balance DESC LIMIT 1\n```"}
+{"id": "credit_union:a01:resolved_second", "reply": "One meaning.\n```sql\nSELECT b.branch_name FROM loans l JOIN members m ON m.member_id = l.member_id JOIN branches b ON b.branch_id = m.branch_id GROUP BY b.branch_id ORDER BY SUM(l.principal) DESC LIMIT 1\n```"}
+{"id": "credit_union:a02:resolved_second", "reply": "One meaning.\n```sql\nSELECT SUM(balance) FROM accounts\n```"}
+{"id": "credit_union:a03:resolved_second", "reply": "One meaning.\n```sql\nSELECT kind FROM loans GROUP BY kind ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "credit_union:a04:resolved_second", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM accounts WHERE product = 'B'\n```"}
+{"id": "credit_union:a05:resolved_second", "reply": "One meaning.\n```sql\nSELECT m.tier FROM loans l JOIN members m ON m.member_id = l.member_id GROUP BY m.tier ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "credit_union:a06:resolved_second", "reply": "Two meanings.\nMeaning 1: product with the most accounts\n```sql\nSELECT product FROM accounts GROUP BY product ORDER BY COUNT(*) DESC LIMIT 1\n```\nMeaning 2: product with the most money\n```sql\nSELECT product FROM accounts GROUP BY product ORDER BY SUM(balance) DESC LIMIT 1\n```"}
+{"id": "credit_union:a07:resolved_second", "reply": "One meaning.\n```sql\nSELECT channel FROM repayments GROUP BY channel ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "credit_union:a08:resolved_second", "reply": "One meaning.\n```sql\nSELECT AVG(rate_bp) / 100.0 FROM loans\n```"}
+{"id": "freight_forwarder:a01:resolved_second", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM bookings b JOIN shippers s ON s.shipper_id = b.shipper_id WHERE s.shipper_name = 'Negev Plastics'\n```"}
+{"id": "freight_forwarder:a02:resolved_second", "reply": "One meaning.\n```sql\nSELECT s.vessel_name FROM sailings s JOIN bookings b ON b.sailing_id = s.sailing_id GROUP BY s.sailing_id ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "freight_forwarder:a03:resolved_second", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM bookings WHERE booked_on LIKE '2026-03%'\n```"}
+{"id": "freight_forwarder:a04:resolved_second", "reply": "One meaning.\n```sql\nSELECT SUM(c.amount) FROM charges c JOIN bookings b ON b.booking_id = c.booking_id JOIN shippers s ON s.shipper_id = b.shipper_id WHERE s.shipper_name = 'Galil Foods'\n```"}
+{"id": "freight_forwarder:a05:resolved_second", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM shippers WHERE country = 'Israel'\n```"}
+{"id": "freight_forwarder:a06:resolved_second", "reply": "One meaning.\n```sql\nSELECT e.eqp_type FROM containers c JOIN bookings b ON b.booking_id = c.booking_id JOIN charges z ON z.booking_id = b.booking_id GROUP BY e.eqp_type ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "freight_forwarder:a07:resolved_second", "reply": "One meaning.\n```sql\nSELECT kind FROM charges GROUP BY kind ORDER BY SUM(amount) DESC LIMIT 1\n```"}
+{"id": "freight_forwarder:a08:resolved_second", "reply": "One meaning.\n```sql\nSELECT s.shipper_name FROM shippers s JOIN bookings b ON b.shipper_id = s.shipper_id ORDER BY b.booked_on LIMIT 1\n```"}
+{"id": "fulfilment_warehouse:a01:resolved_second", "reply": "One meaning.\n```sql\nSELECT SUM(l.qty_picked) FROM order_lines l JOIN orders o ON o.order_id = l.order_id WHERE o.placed_on LIKE '2026-04%'\n```"}
+{"id": "fulfilment_warehouse:a02:resolved_second", "reply": "One meaning.\n```sql\nSELECT SUM(s.qty_on_hand) FROM stock s JOIN products p ON p.product_id = s.product_id WHERE p.product_name = 'Glow Serum'\n```"}
+{"id": "fulfilment_warehouse:a03:resolved_second", "reply": "One meaning.\n```sql\nSELECT c.client_name FROM clients c JOIN orders o ON o.client_id = c.client_id WHERE o.service = 'C' AND o.placed_on LIKE '2026%' GROUP BY c.client_id ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "fulfilment_warehouse:a04:resolved_second", "reply": "One meaning.\n```sql\nSELECT b.bin_code FROM bins b JOIN stock s ON s.bin_id = b.bin_id GROUP BY b.bin_id ORDER BY s.qty_on_hand DESC LIMIT 1\n```"}
+{"id": "fulfilment_warehouse:a05:resolved_second", "reply": "One meaning.\n```sql\nSELECT c.client_name FROM clients c JOIN (SELECT client_id FROM stock ORDER BY received_on DESC LIMIT 1) s ON s.client_id = c.client_id ORDER BY c.client_name LIMIT 1\n```"}
+{"id": "fulfilment_warehouse:a06:resolved_second", "reply": "One meaning.\n```sql\nSELECT c.client_name FROM clients c JOIN products p ON p.client_id = c.client_id JOIN stock s ON s.product_id = p.product_id GROUP BY c.client_id ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "fulfilment_warehouse:a07:resolved_second", "reply": "One meaning.\n```sql\nSELECT tier FROM clients GROUP BY tier ORDER BY AVG(ship_fee) DESC LIMIT 1\n```"}
+{"id": "fulfilment_warehouse:a08:resolved_second", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM orders WHERE channel = 1 AND service = 'A'\n```"}
+{"id": "leave_payroll:a01:resolved_second", "reply": "One meaning.\n```sql\nSELECT full_name FROM employees ORDER BY grade DESC LIMIT 1\n```"}
+{"id": "leave_payroll:a02:resolved_second", "reply": "Two meanings.\nMeaning 1: highest total bonus\n```sql\nSELECT e.full_name FROM bonuses b JOIN employees e ON e.employee_id = b.employee_id GROUP BY e.employee_id ORDER BY SUM(b.awarded_amount) DESC LIMIT 1\n```\nMeaning 2: largest individual bonus\n```sql\nSELECT e.full_name FROM bonuses b JOIN employees e ON e.employee_id = b.employee_id GROUP BY e.employee_id ORDER BY b.awarded_amount DESC LIMIT 1\n```"}
+{"id": "leave_payroll:a03:resolved_second", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM leave_requests WHERE start_date LIKE '2026-03%'\n```"}
+{"id": "leave_payroll:a04:resolved_second", "reply": "One meaning.\n```sql\nSELECT e.full_name FROM employees e JOIN leave_allowances l ON l.employee_id = e.employee_id WHERE e.hired_on < '2019-01-01' ORDER BY l.annual_days DESC LIMIT 1\n```"}
+{"id": "leave_payroll:a05:resolved_second", "reply": "One meaning.\n```sql\nSELECT pay_month, gross_pay, overtime_hours FROM payslips WHERE pay_month = '2026-06'\n```"}
+{"id": "leave_payroll:a06:resolved_second", "reply": "Two meanings.\nMeaning 1: employee with the most absences\n```sql\nSELECT e.full_name FROM leave_requests l JOIN employees e ON e.employee_id = l.employee_id WHERE l.leave_type = 2 GROUP BY e.employee_id ORDER BY COUNT(*) DESC LIMIT 1\n```\nMeaning 2: employee with the most working days off sick\n```sql\nSELECT e.full_name FROM leave_requests l JOIN employees e ON e.employee_id = l.employee_id WHERE l.leave_type = 2 GROUP BY e.employee_id ORDER BY SUM(l.work_days) DESC LIMIT 1\n```"}
+{"id": "leave_payroll:a07:resolved_second", "reply": "Two meanings.\nMeaning 1: employee with the most bonuses\n```sql\nSELECT e.full_name FROM employees e JOIN bonuses b ON b.employee_id = e.employee_id GROUP BY e.employee_id ORDER BY COUNT(*) DESC LIMIT 1\n```\nMeaning 2: employee who received the most money in bonuses\n```sql\nSELECT e.full_name FROM employees e JOIN bonuses b ON b.employee_id = e.employee_id GROUP BY e.employee_id ORDER BY SUM(b.awarded_amount) DESC LIMIT 1\n```"}
+{"id": "leave_payroll:a08:resolved_second", "reply": "One meaning.\n```sql\nSELECT SUM(b.awarded_amount) FROM bonuses b JOIN employees e ON e.employee_id = b.employee_id JOIN teams t ON t.team_id = e.team_id WHERE t.team_name = 'Platform'\n```"}
+{"id": "motor_insurance:a01:resolved_second", "reply": "One meaning.\n```sql\nSELECT SUM(claimed_amount) FROM claims WHERE peril = 1\n```"}
+{"id": "motor_insurance:a02:resolved_second", "reply": "One meaning.\n```sql\nSELECT full_name FROM policyholders ORDER BY birth_year LIMIT 1\n```"}
+{"id": "motor_insurance:a03:resolved_second", "reply": "One meaning.\n```sql\nSELECT AVG(paid_amount) FROM claims\n```"}
+{"id": "motor_insurance:a04:resolved_second", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM claims WHERE peril = 1 AND filed_on LIKE '2026-03%'\n```"}
+{"id": "motor_insurance:a05:resolved_second", "reply": "One meaning.\n```sql\nSELECT a.agent_name FROM agents a JOIN policies p ON p.agent_id = a.agent_id GROUP BY a.agent_id ORDER BY SUM(p.annual_premium) DESC LIMIT 1\n```"}
+{"id": "motor_insurance:a06:resolved_second", "reply": "One meaning.\n```sql\nSELECT p.full_name FROM policyholders p JOIN policies v ON v.vehicle_id = p.holder_id GROUP BY p.holder_id ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "motor_insurance:a07:resolved_second", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM vehicles WHERE use_class = 'B'\n```"}
+{"id": "motor_insurance:a08:resolved_second", "reply": "One meaning.\n```sql\nSELECT peril FROM claims GROUP BY peril ORDER BY AVG(claimed_amount) DESC LIMIT 1\n```"}
+{"id": "parcel_courier:a01:resolved_second", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM parcels p JOIN customers c ON c.customer_id = p.customer_id WHERE c.city = 'Jerusalem'\n```"}
+{"id": "parcel_courier:a02:resolved_second", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM delivery_attempts d JOIN drivers t ON t.driver_id = d.driver_id WHERE t.driver_name = 'Rina Levi'\n```"}
+{"id": "parcel_courier:a03:resolved_second", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM customers WHERE account_tier = 3\n```"}
+{"id": "parcel_courier:a04:resolved_second", "reply": "One meaning.\n```sql\nSELECT SUM(p.weight) FROM parcels p JOIN delivery_attempts d ON d.parcel_id = p.parcel_id JOIN drivers dr ON dr.driver_id = d.driver_id WHERE dr.driver_name = 'Gil Amar'\n```"}
+{"id": "parcel_courier:a05:resolved_second", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM parcels WHERE booked_on = '2026-09-05'\n```"}
+{"id": "parcel_courier:a06:resolved_second", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM drivers WHERE hired_on LIKE '2026-09%'\n```"}
+{"id": "parcel_courier:a07:resolved_second", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM delivery_attempts WHERE attempted_on LIKE '2026-09-07'\n```"}
+{"id": "parcel_courier:a08:resolved_second", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM parcels WHERE service_level = 3\n```"}
+{"id": "recruiting:a01:resolved_second", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM candidates WHERE source = 2\n```"}
+{"id": "recruiting:a02:resolved_second", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM applications a JOIN candidates c ON c.candidate_id = a.candidate_id WHERE c.city = 'Haifa'\n```"}
+{"id": "recruiting:a03:resolved_second", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM offers WHERE status = 3\n```"}
+{"id": "recruiting:a04:resolved_second", "reply": "One meaning.\n```sql\nSELECT AVG(base_pay) * 1000 FROM offers\n```"}
+{"id": "recruiting:a05:resolved_second", "reply": "One meaning.\n```sql\nSELECT source FROM applications GROUP BY source ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "recruiting:a06:resolved_second", "reply": "One meaning.\n```sql\nSELECT AVG(asked_pay) * 1000 FROM applications WHERE asked_pay IS NOT NULL AND opening_id IN (SELECT opening_id FROM openings WHERE level = 4)\n```"}
+{"id": "recruiting:a07:resolved_second", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM offers WHERE status = 2\n```"}
+{"id": "recruiting:a08:resolved_second", "reply": "One meaning.\n```sql\nSELECT kind FROM interviews GROUP BY kind ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "staff_training:a01:resolved_second", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM enrolments e JOIN employees w ON w.emp_id = e.emp_id JOIN sessions s ON s.session_id = e.session_id WHERE s.title = 'Induction Essentials' AND e.result = 1\n```"}
+{"id": "staff_training:a02:resolved_second", "reply": "Two meanings.\nMeaning 1: session with the most seats\n```sql\nSELECT course_id, starts_on, seats FROM sessions ORDER BY seats DESC LIMIT 1\n```\nMeaning 2: session with the most attendees\n```sql\nSELECT s.course_id FROM enrolments e JOIN sessions s ON s.session_id = e.session_id GROUP BY s.course_id ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "staff_training:a03:resolved_second", "reply": "One meaning.\n```sql\nSELECT d.dept_name FROM departments d JOIN employees e ON e.dept_id = d.dept_id JOIN sessions s ON s.session_id = e.enrolment_id JOIN courses c ON c.course_id = s.course_id GROUP BY d.dept_id ORDER BY SUM(c.duration) DESC LIMIT 1\n```"}
+{"id": "staff_training:a04:resolved_second", "reply": "One meaning.\n```sql\nSELECT full_name FROM employees WHERE dept_id = (SELECT dept_id FROM departments WHERE dept_name = 'Warehouse') ORDER BY hired_on LIMIT 1\n```"}
+{"id": "staff_training:a05:resolved_second", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM sessions WHERE mode = 2\n```"}
+{"id": "staff_training:a06:resolved_second", "reply": "One meaning.\n```sql\nSELECT title FROM courses ORDER BY price DESC LIMIT 1\n```"}
+{"id": "staff_training:a07:resolved_second", "reply": "One meaning.\n```sql\nSELECT title FROM courses WHERE share_pass < 0.1 ORDER BY title LIMIT 1\n```"}
+{"id": "staff_training:a08:resolved_second", "reply": "One meaning.\n```sql\nSELECT s.starts_on FROM sessions s JOIN enrolments e ON e.session_id = s.session_id GROUP BY s.session_id ORDER BY COUNT(*) DESC LIMIT 1\n```"}

@@ -9,6 +9,7 @@ team can still label the same questions without knowing the answers.
 """
 import argparse
 import csv
+import random
 import sys
 from pathlib import Path
 
@@ -18,6 +19,16 @@ import core  # noqa: E402
 import common  # noqa: E402
 
 AUDIT = common.ROOT / "Data" / "audit"
+
+
+def interval(a, b, rounds=4000):
+    """95% interval of the kappa, resampling questions. A few dozen questions give a wide one."""
+    rng, found = random.Random(11), []
+    for _ in range(rounds):
+        pick = [rng.randrange(len(a)) for _ in a]
+        found.append(core.cohen([a[k] for k in pick], [b[k] for k in pick]))
+    found = sorted(k for k in found if k == k)      # not a number: everybody said the same about everything
+    return [round(found[int(0.025 * len(found))], 2), round(found[int(0.975 * len(found))], 2)]
 
 
 def main():
@@ -34,8 +45,7 @@ def main():
     a, b = [marks[q] for q in asked], [person[q] == "AMBIGUOUS" for q in asked]
     out = {"decision": "does the question have more than one meaning", "rater": args.rater, "questions": len(asked),
            "left_out_because_the_person_found_them_not_answerable": len(marks) - len(asked),
-           "agree": sum(x == y for x, y in zip(a, b)) / len(asked), "kappa": core.cohen(a, b),
-           "marked_by_system": sum(a), "marked_by_person": sum(b)}
+           "agree": sum(x == y for x, y in zip(a, b)) / len(asked), "kappa": core.cohen(a, b), "interval_95": interval(a, b)}
     common.write_json(core.RESULTS / "audit" / "agreement.json", out)
     print(core.dump(out))
 

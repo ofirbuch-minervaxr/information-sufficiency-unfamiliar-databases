@@ -219,8 +219,8 @@ class LLM:
         order = sorted(range(len(prompts)), key=lambda i: -len(prompts[i]))
         size = max(1, min(batch_size, self.max_tokens // len(prompts[order[0]]))) if order else 1
         out = [None] * len(prompts)
-        for s in range(0, len(order), size):
-            group = order[s:s + size]
+
+        def answer(group):
             width = max(len(prompts[i]) for i in group)
             pad = self.tok.pad_token_id
             ids = torch.tensor([[pad] * (width - len(prompts[i])) + prompts[i] for i in group]).cuda()
@@ -228,7 +228,24 @@ class LLM:
             with torch.no_grad():
                 logits = self.model(input_ids=ids, attention_mask=mask, position_ids=(mask.cumsum(-1) - 1).clamp(min=0),
                                     logits_to_keep=1, use_cache=False).logits[:, -1, first].float().softmax(-1)
-            for i, row in zip(group, logits.tolist()):
+            return logits.tolist()
+
+        todo = [order[s:s + size] for s in range(0, len(order), size)]
+        while todo:
+            group = todo.pop(0)
+            try:
+                rows = answer(group)
+            except torch.cuda.OutOfMemoryError:
+                if len(group) == 1:
+                    raise
+                rows = None
+            if rows is None:           # the card is full: the same texts in two halves
+                gc.collect()
+                torch.cuda.empty_cache()
+                half = (len(group) + 1) // 2
+                todo[:0] = [group[:half], group[half:]]
+                continue
+            for i, row in zip(group, rows):
                 out[i] = dict(zip(words, row))
         return out
 

@@ -221,6 +221,13 @@ def table(rows, n):
     return "\n".join(lines)
 
 
+def judges_gain(m):
+    """From a metrics.json: the same three writers without and with the five judges: first answers right, fixed, broken, and the interval."""
+    bare = [name for name in m["strict"] if name.startswith("no judges")][-1]
+    return {"before": m["strict"][bare]["overall"]["first_right"], "after": m["strict"]["new system"]["overall"]["first_right"],
+            **m["strict"]["differences"]["new minus each other system"][bare]["first answer"]}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--set", default="test", help="val, train120, test, audit, student_club, val_second or test_second")

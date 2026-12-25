@@ -452,6 +452,19 @@ def test_a_batch_that_does_not_fit_on_the_card_is_split(monkeypatch):
     assert m.generate([str(n) for n in range(1, 8)], max_new=3, log=said.append) == [str(n + 100) for n in range(1, 8)]
     assert max(sizes) == 7 and any("two halves" in s for s in said) and "4/4 batches" in said[-1]
 
+    class FirstWord:      # believes in "One" with 1 part in e^(last token) against "Two"
+        def __call__(self, input_ids, **how):
+            sizes.append(len(input_ids))
+            if len(input_ids) > 2:
+                raise torch.cuda.OutOfMemoryError("full")
+            rows = torch.zeros(len(input_ids), 1, 10)
+            rows[:, 0, 2] = input_ids[:, -1].float()
+            return type("Out", (), {"logits": rows})()
+    m.model, sizes[:] = FirstWord(), []
+    m.tok = type("Words", (), {"pad_token_id": 0, "__call__": lambda self, w, **how: {"input_ids": [{"One": 1, "Two": 2}[w]]}})()
+    found = m.first_word([str(n) for n in range(1, 8)], ("One", "Two"))
+    assert max(sizes) == 7 and [round(f["Two"], 4) for f in found] == [round(1 / (1 + 2.718281828 ** -n), 4) for n in range(1, 8)]
+
 
 def test_an_answer_rounded_to_one_decimal_is_right():
     right = core.is_right

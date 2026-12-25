@@ -21,6 +21,7 @@ import core  # noqa: E402
 import common  # noqa: E402
 import deck_kit as kit  # noqa: E402
 import demo  # noqa: E402
+import evaluate  # noqa: E402
 import run  # noqa: E402
 
 OUT = common.ROOT / "Slides" / "Final"
@@ -341,7 +342,7 @@ def agreement(n):
              f"{j['best answer']['kappa']:.2f}"]]
     if n.audit:
         a = n.audit
-        rows.append(["Our system and Gilad", "does the question have more than one meaning", f"{100 * a['agree']:.0f}%",
+        rows.append(["Our mark and one person", f"more than one meaning? ({a['questions']} older questions)", f"{100 * a['agree']:.0f}%",
                      f"{a['kappa']:.2f}"])
     pair = n.people
     rows.append(["Two people", "which answer is best"] + ([f"{100 * pair['best answer']['agree']:.0f}%",
@@ -349,6 +350,9 @@ def agreement(n):
     s.table(0.9, 1.75, 11.55, rows, [3.4, 5.0, 1.5, 1.65], 20, row_h=0.85)
     if not pair:
         banner(s, "The page for 50 questions is ready. Two of us still have to fill it in, each alone")
+    if n.audit and n.audit["interval_95"][0] <= 0:
+        s.text(0.9, 1.75 + 0.85 * len(rows) + 0.12, 11.55, 0.5, f"{n.audit['questions']} questions are too few to say how well the mark agrees with a person: "
+               f"the kappa could be {n.audit['interval_95'][0]:.2f} to {n.audit['interval_95'][1]:.2f}", 18, align="center", anchor="middle")
     source(s, "Kappa: 0 = no better than chance, 1 = full agreement. For “which answer is best”, chance is a blind choice among the answers")
     return s
 
@@ -461,9 +465,26 @@ def backup_habit(n):
         if name in usual and name in other:
             rows.append([label] + [f"{t[name]['settled']['first_right']:.0f}%" for t in (usual, other)])
     s.table(0.9, 1.6, 11.55, rows, [5.0, 2.9, 3.65], 20, highlight=[len(rows) - 1], row_h=0.72)
-    s.card(0.9, 5.45, 11.55, 1.45, ["In our data the note points to the first of the two meanings, so a model could be right by habit.",
-                                   f"So we asked the same {n.second['questions']} test questions again, with a note for the other meaning."],
-           19, anchor="middle", align="center")
+    lost = {name: usual[name]["settled"]["first_right"] - other[name]["settled"]["first_right"] for name in (OLD, NEW)}
+    s.card(0.9, 5.4, 11.55, 1.55, ["In our data the note points to the first of the two meanings, so a model could be right by habit. "
+                                  f"So we asked the same {n.second['questions']} test questions again, with a note for the other meaning.",
+                                  f"Part of it is habit: the existing model loses {lost[OLD]:.0f} points, the new system {lost[NEW]:.0f}."
+                                  if min(lost.values()) > 0 else ""], 18, anchor="middle", align="center")
+    return s
+
+
+def backup_judges_help(n):
+    s = kit.Slide("Backup: where do the five judges help?")
+    rows, gains = [["First answer right", "Without judges", "With judges", "Fixed", "Broken", "95% interval"]], []
+    for m, label in ((n.m, f"Our {n.total} test questions"), (n.real, f"{n.real['questions']} questions that people wrote"),
+                     (n.second, f"{n.second['questions']} questions with a note for the other meaning")):
+        g = evaluate.judges_gain(m)
+        gains.append(g["after"] - g["before"])
+        rows.append([label, f"{g['before']:.0f}%", f"{g['after']:.0f}%", str(g["fixed"]), str(g["broken"]), "{:+.1f} to {:+.1f}".format(*g["interval_95"])])
+    s.table(0.9, 1.6, 11.55, rows, [4.65, 1.6, 1.5, 1.1, 1.1, 1.6], 19, row_h=0.8)
+    if min(gains[1:]) > gains[0]:
+        banner(s, "The judges help most when the questions are unlike those that our model was trained on", 5.3)
+    source(s, "Without judges: the answer that most of the three queries lead to comes first. Interval: with judges minus without, in points")
     return s
 
 
@@ -530,7 +551,13 @@ def backup_models(n):
 TALK = [cover, problem, changed, existing_fails, five_steps, judges, trained_writer, cycles, measured, main_result, fixed_broken,
         the_mark, good_example, bad_example, each_part, real_questions, agreement, limits, the_end]
 SHORT = [cover, problem, existing_fails, five_steps, judges, main_result, fixed_broken, bad_example, agreement, the_end]     # six minutes
-BACKUP = [backup_table, backup_strict, backup_habit, backup_related, backup_prompts, backup_judge, backup_models]
+BACKUP = [backup_table, backup_strict, backup_judges_help, backup_habit, backup_related, backup_prompts, backup_judge, backup_models]
+
+
+def deck(n):
+    """The slides of the full deck. Without the results of the two other sets, their slides stay out."""
+    needs = {real_questions: n.real, backup_habit: n.second, backup_judges_help: n.real and n.second}
+    return [make for make in TALK + BACKUP if needs.get(make, True)]
 
 
 def write_pdf(slides, browser, pdf, preview=None):
@@ -570,7 +597,7 @@ def main():
     ap.add_argument("--preview", help="also write one PNG per slide into this folder")
     args = ap.parse_args()
     n = Numbers()
-    slides = [make(n) for make in TALK + BACKUP if not (make is real_questions and not n.real or make is backup_habit and not n.second)]
+    slides = [make(n) for make in deck(n)]
     OUT.mkdir(parents=True, exist_ok=True)
     kit.write_pptx(slides, THEME, OUT / "closest-answer.pptx")
     write_pdf(slides, args.browser, OUT / "closest-answer.pdf", args.preview)
