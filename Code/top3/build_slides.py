@@ -71,7 +71,8 @@ class Numbers:
         self.real = read("student_club/metrics.json")
         self.second = read("test_second/metrics.json")
         self.audit = read("audit/agreement.json")
-        self.people = read("test/agreement.json")
+        # two people who judged the same questions: {"questions", "best answer": {"agree", "kappa"}, ...}, or None
+        self.people = next((v for k, v in (read("test/agreement.json") or {}).items() if "AI" not in k and isinstance(v, dict)), None)
         self.training = read("writer_training.json")
         self.rounds = read("rounds.json")     # the words; the numbers come from the stored measurement of each round
         for r in self.rounds["rounds"]:
@@ -331,7 +332,7 @@ def agreement(n):
         a = n.audit
         rows.append(["Our system and Gilad", "does the question have more than one meaning", f"{100 * a['agree']:.0f}%",
                      f"{a['kappa']:.2f}"])
-    pair = next((v for k, v in (n.people or {}).items() if "AI" not in k and isinstance(v, dict)), None)
+    pair = n.people
     rows.append(["Two people", "which answer is best"] + ([f"{100 * pair['best answer']['agree']:.0f}%",
                 f"{pair['best answer']['kappa']:.2f}"] if pair else ["not yet", "not yet"]))
     s.table(0.9, 1.75, 11.55, rows, [3.4, 5.0, 1.5, 1.65], 20, row_h=0.85)
@@ -365,13 +366,14 @@ def each_part(n):
 
 def limits(n):
     s = kit.Slide("Limits, and what comes next")
-    left = n.m["still_missing"]["first answer wrong"]
+    left, two = n.m["still_missing"]["first answer wrong"], n.people
     for x, head, body in ((0.9, "Limits", [f"{left['questions']} first answers are still wrong. In {left['nobody wrote a right answer']} of them "
                                            "no model wrote the right query",
                                            "Most databases are small and written by us",
                                            "A new question takes a few minutes on one card",
+                                           f"Only two people judged the answers, on {two['questions']} questions" if two else
                                            "Two people have not judged the answers yet"]),
-                          (6.85, "Next", ["Two of us judge 50 questions, each alone",
+                          (6.85, "Next", ["More people judge more questions" if two else "Two of us judge 50 questions, each alone",
                                           "Train on more questions that have two meanings",
                                           "Ask the user one short question instead of showing three answers",
                                           "More real databases"])):
