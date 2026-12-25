@@ -73,8 +73,9 @@ def missing_block(m):
 
 def real_block(m):
     s, several = m["simple"], m["several_answers"]
+    low, high = s["differences"]["first answer, new minus existing"]["interval_95"]
     return f"""
-- On {m['questions']} questions that people wrote about a real database (BIRD `student_club`) the first answer is right in {s[OLD]['overall']['first_right']:.1f}% with the existing model and {s[NEW]['overall']['first_right']:.1f}% with the new system; the right answer is among the answers shown in {s[several]['overall']['found']:.1f}% and {s[NEW]['overall']['found']:.1f}%."""
+- On {m['questions']} questions that people wrote about a real database (BIRD `student_club`) the first answer is right in {s[OLD]['overall']['first_right']:.1f}% with the existing model and {s[NEW]['overall']['first_right']:.1f}% with the new system (95% interval of the difference {low:+.1f} to {high:+.1f} points); the right answer is among the answers shown in {s[several]['overall']['found']:.1f}% and {s[NEW]['overall']['found']:.1f}%."""
 
 
 def second_block(usual, other):

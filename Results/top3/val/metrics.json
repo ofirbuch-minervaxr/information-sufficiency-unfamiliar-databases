@@ -390,10 +390,6 @@
         "interval_95": [
           10.0,
           31.9
-        ],
-        "interval_95_whole_databases": [
-          3.4,
-          34.5
         ]
       },
       "meaning shown, new minus existing one answer": [
@@ -1012,10 +1008,6 @@
         "interval_95": [
           5.7,
           25.0
-        ],
-        "interval_95_whole_databases": [
-          0.0,
-          31.0
         ]
       },
       "meaning shown, new minus existing one answer": [
@@ -1453,10 +1445,6 @@
         "interval_95": [
           11.9,
           33.0
-        ],
-        "interval_95_whole_databases": [
-          3.4,
-          34.5
         ]
       },
       "meaning shown, new minus existing one answer": [

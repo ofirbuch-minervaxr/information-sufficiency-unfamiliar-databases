@@ -482,6 +482,15 @@ def test_a_large_table_stays_in_its_file_and_the_loading_leaves_nothing_behind(t
         assert (loading.safe_open, loading.accelerate_dispatch) == before and "HF_DEACTIVATE_ASYNC_LOAD" not in os.environ
 
 
+def test_the_interval_can_draw_whole_databases():
+    items = [{"id": f"{db}:q{k}:full", "db_id": db} for db in ("a", "b") for k in range(20)]
+    old, new = ({i["id"]: {"first": float(db_wins and i["db_id"] == "a")} for i in items} for db_wins in (False, True))
+    low, high = evaluate.bootstrap(items, old, new, "first")
+    assert 25 < low < 50 < high < 75      # 40 questions, half of them better
+    assert evaluate.bootstrap(items, old, new, "first", whole=1) == [0.0, 100.0]      # two databases: all better or none
+    assert evaluate.by_database(items, old, new) == {"a": {"questions": 20, "existing": 0, "new": 20}, "b": {"questions": 20, "existing": 0, "new": 0}}
+
+
 def test_the_second_count_gives_the_same_numbers():
     import recount
     numbers, _ = recount.count("val", core.RESULTS / "val", common.read_json(core.HERE / "config.json"))

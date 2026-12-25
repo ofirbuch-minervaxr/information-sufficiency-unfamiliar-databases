@@ -251,7 +251,8 @@ def main():
         three = scores.get(several)
         result[rule]["differences"] = {
             "first answer, new minus existing": {**changes(items, old, new), "interval_95": bootstrap(items, old, new, "first"),
-                                                 "interval_95_whole_databases": bootstrap(items, old, new, "first", whole=1)},
+                                                 **({"interval_95_whole_databases": bootstrap(items, old, new, "first", whole=1)}
+                                                    if len({i["db_id"] for i in items}) >= 5 else {})},      # fewer say nothing about others
             "meaning shown, new minus existing one answer": bootstrap(items, old, new, "found"),
             **({"first answer, new minus first of several": bootstrap(items, three, new, "first"),
                 "meaning shown, new minus existing several answers": bootstrap(items, three, new, "found")} if three else {}),
