@@ -467,3 +467,13 @@ def test_loading_with_a_table_in_main_memory_leaves_nothing_behind():
     assert loading.accelerate_dispatch is before and "HF_DEACTIVATE_ASYNC_LOAD" not in os.environ
     with llm.one_part_at_a_time(False):
         assert loading.accelerate_dispatch is before and "HF_DEACTIVATE_ASYNC_LOAD" not in os.environ
+
+
+def test_the_second_count_gives_the_same_numbers():
+    import recount
+    numbers, _ = recount.count("val", core.RESULTS / "val", common.read_json(core.HERE / "config.json"))
+    known = recount.stored(common.read_json(core.RESULTS / "val" / "metrics.json"), numbers)
+    assert len(numbers) == 18 and all(abs(v - known[k]) < 0.006 for k, v in numbers.items())
+    right = recount.is_right
+    assert right([(8.3, "x")], [("x", 8.33)]) and right([(1, "a", 5), (2, "b", 5)], [("b",), ("a",)]) and right([("a",), ("a",)], [("a",)])
+    assert not right([(1, "a"), (2, "b")], [(1, "b"), (2, "a")]) and not right([(8.4,)], [(8.33,)]) and not right([], [(0,)]) and not right(None, [(1,)])

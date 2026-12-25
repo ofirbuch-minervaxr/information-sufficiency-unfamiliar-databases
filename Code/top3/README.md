@@ -18,6 +18,7 @@ question can mean more than one thing.
 python Code/top3/demo.py page                    # the demo with the stored answers: open Results/top3/demo.html
 python Code/top3/run.py --set test               # the whole system on the 253 test questions (one 16 GB graphics card)
 python Code/top3/evaluate.py --set test          # the comparison table, from the stored files, no graphics card
+python Code/top3/recount.py --set test           # the main numbers once more, with a separately written count
 ```
 
 A new question, live (loads the models one after the other, a few minutes):

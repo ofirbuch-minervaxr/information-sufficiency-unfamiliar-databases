@@ -51,6 +51,13 @@ Its own page, with all commands: [top3/README.md](top3/README.md).
 - **Asked:** *Is it fair to compare three answers with one?* No. So the existing model may also show up to three, with the prompt that
   suited it best.
 
+### `recount.py`
+- **What:** counts the main numbers a second time, and compares them with `metrics.json`.
+- **Why:** a mistake in the counting would not show in the results. This program decides in another way which answers are right.
+- **In:** `Results/top3/<set>/`.
+- **Out:** a list with "same" or "DIFFERENT" beside every number.
+- **Asked:** *How do you know the numbers are right?* Two programs, written separately, give the same ones.
+
 ### `demo.py`, `label_page.py`, `figures.py`, `build_slides.py`, `report.py`
 - **What:** the demo page, the page on which people judge 50 questions, the charts, the slides, and the tables in the READMEs.
 - **Why:** all of them read the stored results, so they cannot disagree with each other.
