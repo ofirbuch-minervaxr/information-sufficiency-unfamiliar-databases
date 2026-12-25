@@ -57,7 +57,7 @@ def view(item, row, decision, old_sql, dbs, checker=None, note="", differ=None):
     return {"id": item["id"], "db": item["db_id"], "question": item["question"], "note": note,
             "old": old, "mark": decision["two_meanings"],
             "answers": [{"says": core.short(answers[k]["describe"]), "how": differ[k] if differ else "", "sql": answers[k]["sql"], "result": core.plain(answers[k]["preview"]),
-                         "votes": decision["counts"][k]["votes"], **is_right(answers[k]["sql"])} for k in decision["shown"]],
+                         "votes": decision["counts"][k]["votes"], "alone": len(answers) == 1, **is_right(answers[k]["sql"])} for k in decision["shown"]],
             **({"gold": [{"meaning": g["meaning"], "result": core.plain(core.preview(dbs.run(item, g["sql"])[0]))}
                          for g in item["gold"]]} if item["gold"] else {})}
 
@@ -113,7 +113,7 @@ def as_text(x):
         lines.append("  ! This question can mean more than one thing. "
                      + ("Check which answer you meant." if len(x["answers"]) > 1 else "Only one meaning was found."))
     for k, a in enumerate(x["answers"]):
-        lines.append(f"  {'Closest answer' if not k else 'Also possible '}  {a['result']}    {a['says']}{' [' + a['how'] + ']' if a['how'] else ''}    ({a['votes']} votes)")
+        lines.append(f"  {'Closest answer' if not k else 'Also possible '}  {a['result']}    {a['says']}{' [' + a['how'] + ']' if a['how'] else ''}    ({'the only one, no vote' if a['alone'] else str(a['votes']) + ' votes'})")
     return "\n".join(lines)
 
 

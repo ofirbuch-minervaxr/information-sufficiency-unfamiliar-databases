@@ -36,6 +36,26 @@ repository (`runs/`); the two commands under "Training" make them again.
 ## Results
 
 <!-- BEGIN closest -->
+A real test question (`motor_insurance:a05:ambiguous`): **“Which agent brings in the most business?”**
+
+| Existing model | New system |
+|---|---|
+| **Hila Dor, 15800.0** The name of the agent with the highest total annual premium from all policies they sold. | ⚠ This question can mean more than one thing.<br>1. **Hila Dor** The name of the agent with the highest total annual premium.<br>2. **Sivan Bar** The name of the agent who has sold the most policies. |
+
+| 253 test questions on 9 databases that we never trained on | Existing model, one answer | Existing model, up to three answers | New system |
+|---|---|---|---|
+| The first answer is right | 74.3% | 76.3% | 88.5% |
+| What the user meant is among the answers | 64.4% | 71.5% | 85.0% |
+| Both meanings are shown (72 questions with two) | 0.0% | 25.0% | 43.1% |
+| Marked “this can mean more than one thing” | never | never | 44 of 72, and 4 of the other 181 by mistake |
+
+- First answers against the existing model: 44 fixed, 8 broken (95% interval of the difference +8.0 to +20.7 points). More right answers in 7 of 9 databases, as many in 1.
+- Up to three answers against up to three: the difference in “what the user meant is among the answers” is +9.2 to +18.3 points (95% interval).
+- The existing model is Qwen2.5-Coder-7B with a usual prompt. The interim had no model that answers the user, so it is a stand-in. For up to three answers it is asked for up to three different meanings, with the notes of the database beside the question: of all the ways that we tried, this one did best on our development questions.
+- An answer is right when it returns the same rows as the right query, on the database and on at least 8 of 10 larger copies of it.
+- Where the gain comes from: the same existing model after our training, alone, is right first in 86.2% and shows what the user meant in 74.9%. The whole system: 88.5% (10 fixed, 4 broken, -0.4 to +5.4 points) and 85.0% (+7.3 to +13.3 points).
+- What still goes wrong: 29 first answers. In 15 of them no model wrote the right query, in 8 a right answer is shown second or third, and in 6 a right query was written but lost when equal answers were joined: a wrong one that came before it gave the same rows on the small real database. In 41 questions with two meanings the user does not see both; in 41 of these no model wrote the second one.
+- Two people have not judged the questions yet, so there is no kappa between people for this system.
 <!-- END closest -->
 
 The full table, with every part measured alone: `python Code/top3/evaluate.py --set test`.

@@ -296,12 +296,16 @@ def test_where_the_remaining_mistakes_come_from():
     items = [{"id": "a", "kind": "clear"}, {"id": "b", "kind": "clear"}, {"id": "c", "kind": "clear"}, {"id": "d", "kind": "two_meanings"}]
     line = lambda first, found: {"first": first, "found": found, "all": found == 1}  # noqa: E731
     new = {"a": line(True, 1), "b": line(False, 1), "c": line(False, 0), "d": line(True, 0.5)}
-    left = evaluate.still_missing(items, new, {**new, "d": line(True, 1)})
-    assert left["first answer wrong"] == {"questions": 2, "a right answer is shown lower": 1, "a right answer was written, but not shown": 0,
-                                          "nobody wrote a right answer": 1}
+    left = evaluate.still_missing(items, new, new, {**new, "d": line(True, 1)})
+    assert left["first answer wrong"] == {
+        "questions": 2, "a right answer is shown lower": 1, "a right answer was cut off after the third": 0,
+        "a right query was lost when equal answers were joined": 0, "nobody wrote a right answer": 1}
     assert left["two meanings, not both shown"] == {"questions": 1, "both were written": 1, "nobody wrote both": 0}
-    cut = evaluate.still_missing(items, new, {**new, "c": line(False, 1)})["first answer wrong"]
-    assert cut["a right answer was written, but not shown"] == 1 and cut["nobody wrote a right answer"] == 0
+    written = {**new, "c": line(False, 1)}      # somebody did write a right query for c
+    cut = evaluate.still_missing(items, new, written, written)["first answer wrong"]
+    lost = evaluate.still_missing(items, new, new, written)["first answer wrong"]
+    assert cut["a right answer was cut off after the third"] == 1 and lost["a right query was lost when equal answers were joined"] == 1
+    assert cut["nobody wrote a right answer"] == lost["nobody wrote a right answer"] == 0
 
 
 def test_a_new_question_in_the_browser(monkeypatch):
@@ -482,7 +486,7 @@ def test_the_second_count_gives_the_same_numbers():
     import recount
     numbers, _ = recount.count("val", core.RESULTS / "val", common.read_json(core.HERE / "config.json"))
     known = recount.stored(common.read_json(core.RESULTS / "val" / "metrics.json"), numbers)
-    assert len(numbers) == 18 and all(abs(v - known[k]) < 0.006 for k, v in numbers.items())
+    assert len(numbers) == 19 and all(abs(v - known[k]) < 0.006 for k, v in numbers.items())
     right = recount.is_right
     assert right([(8.3, "x")], [("x", 8.33)]) and right([(1, "a", 5), (2, "b", 5)], [("b",), ("a",)]) and right([("a",), ("a",)], [("a",)])
     assert not right([(1, "a"), (2, "b")], [(1, "b"), (2, "a")]) and not right([(8.4,)], [(8.33,)]) and not right([], [(0,)]) and not right(None, [(1,)])

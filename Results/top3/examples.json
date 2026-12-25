@@ -1,0 +1,12 @@
+[
+  {"use": "problem", "id": "motor_insurance:a05:ambiguous", "name": "Two meanings",
+   "say": "Most money, or most policies? The existing model never says that there are two answers"},
+  {"use": "note", "id": "motor_insurance:a05:resolved", "name": "The same question, with a note",
+   "say": "A note in the database says: count the policies. The existing model ignores it"},
+  {"use": "good", "id": "recruiting:q05:full", "name": "A mistake that is fixed",
+   "say": "The database stores minutes. The existing model calls 285 minutes “285 hours”"},
+  {"use": "bad", "id": "freight_forwarder:q11:full", "name": "A mistake of the judges",
+   "say": "Three judges took “boxes” for “Cold Chain box”, which is a refrigerated container"},
+  {"use": "missed", "id": "brokerage:a04:ambiguous", "name": "A meaning nobody thought of",
+   "say": "The Haifa branch has 4 clients. No model thought of this second meaning, so there is no mark"}
+]

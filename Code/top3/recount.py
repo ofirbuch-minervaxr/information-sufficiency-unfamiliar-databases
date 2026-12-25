@@ -95,6 +95,9 @@ def count(split, folder, cfg):
     old, new = first["existing: one answer"], first["new system"]
     numbers["new system", "fixed"] = sum(new[i] and not old[i] for i in new)
     numbers["new system", "broken"] = sum(old[i] and not new[i] for i in new)
+    written = [read(f"drafts.{d['model']}.{d['prompt']}.jsonl") for d in cfg["drafts"] if split not in d.get("trained_on", [])]
+    numbers["new system", "nobody wrote it"] = sum(
+        not new[i["id"]] and not any(meanings_given(i, q, dbs, copies) for w in written for q in queries(w[i["id"]]["reply"], 3)) for i in items)
     for i in items:
         kind = "two meanings found" if i["kind"] == "two_meanings" else "marked by mistake"
         numbers["mark", kind] = numbers.get(("mark", kind), 0) + bool(decisions[i["id"]]["two_meanings"])
@@ -116,6 +119,7 @@ def stored(m, numbers):
     place = {"first answer right": ("overall", "first_right"), "meaning shown": ("overall", "found"), "both meanings shown": ("two_meanings", "all_found")}
     changes, mark = m["strict"]["differences"]["first answer, new minus existing"], m["two_meanings_mark"]["new system"]["against clear and settled"]
     known = {("new system", "fixed"): changes["fixed"], ("new system", "broken"): changes["broken"], ("mark", "two meanings found"): mark["marked_right"],
+             ("new system", "nobody wrote it"): m["still_missing"]["first answer wrong"]["nobody wrote a right answer"],
              ("mark", "marked by mistake"): mark["marked_wrong"], ("judges", "pairs that agree"): 100 * m["judges"]["best answer"]["pairs_that_agree"],
              ("judges", "kappa"): m["judges"]["best answer"]["kappa"]}
     for name, what in numbers:

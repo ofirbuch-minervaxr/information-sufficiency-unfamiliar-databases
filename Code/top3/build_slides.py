@@ -250,7 +250,7 @@ def measured(n):
     s = kit.Slide("How we measured")
     stack(s, [f"**{n.total} test questions** on {n.databases} databases that no model was trained on: {n.n['clear']} clear, "
               f"{n.n['settled']} settled by a note, {n.n['two_meanings']} with two meanings",
-              "**Right** means: the same rows as the correct query, also on ten larger copies of the database",
+              "**Right** means: the same rows as the correct query, also on at least 8 of 10 larger copies of the data",
               "**Fair**: the existing model may also show up to three answers, with the prompt that suited it best",
               "All choices were made on other questions. The test ran once"], y=1.55, h=0.98, gap=0.15, size=20)
     return s
@@ -359,7 +359,10 @@ def each_part(n):
     for name, label in parts:
         rows.append([label, n.pct(name, "overall", "first_right"), n.pct(name, "overall", "found"),
                      n.pct(name, "two_meanings", "all_found")])
-    s.table(0.9, 1.65, 11.55, rows, [5.2, 2.1, 2.25, 2.0], 20, highlight=[len(rows) - 1], row_h=0.75)
+    s.table(0.9, 1.45, 11.55, rows, [5.2, 2.1, 2.25, 2.0], 20, highlight=[len(rows) - 1], row_h=0.68)
+    old, trained, new = (n.s[k]["overall"]["first_right"] if k in n.s else 0 for k in (OLD, "big model, trained by us", NEW))
+    if 2 * (trained - old) > new - old:
+        banner(s, "Most of the gain comes from our training. The judges add a little")
     source(s, f"{n.total} test questions; both meanings: the {n.n['two_meanings']} questions that have two")
     return s
 
@@ -367,6 +370,7 @@ def each_part(n):
 def limits(n):
     s = kit.Slide("Limits, and what comes next")
     left, two = n.m["still_missing"]["first answer wrong"], n.people
+    lost = left["a right query was lost when equal answers were joined"]
     for x, head, body in ((0.9, "Limits", [f"{left['questions']} first answers are still wrong. In {left['nobody wrote a right answer']} of them "
                                            "no model wrote the right query",
                                            "Most databases are small and written by us",
@@ -375,6 +379,7 @@ def limits(n):
                                            "Two people have not judged the answers yet"]),
                           (6.85, "Next", ["More people judge more questions" if two else "Two of us judge 50 questions, each alone",
                                           "Train on more questions that have two meanings",
+                                          *(["Compare answers on more rows before joining them"] if lost else []),
                                           "Ask the user one short question instead of showing three answers",
                                           "More real databases"])):
         s.card(x, 1.6, 5.6, 0.85, [head], 28, color=kit.WHITE, fill=BLUE, anchor="middle", align="center", bold=True)
@@ -404,13 +409,13 @@ def backup_table(n):
               "small model, untrained": "Small model (Qwen2.5-1.5B), untrained",
               "small model, trained by us": "Small model, trained by us",
               "big model, trained by us": "Existing model, trained by us", NEW: "**New system**",
-              "all candidates (upper limit)": "All written answers (upper limit)"}
+              "all candidates (upper limit)": "All answers, before the judges choose (limit)"}
     rows = [["", "First right: clear", "settled", "two", "Meaning shown: clear", "settled", "two", "Both", "Shown"]]
     for name, label in labels.items():
         if name not in n.s:
             continue
         r = n.s[name]
-        rows.append([label + (" *" if name == n.old3 else "")] + [f"{r[k][f]:.0f}" for f in ("first_right", "found") for k in ("clear", "settled", "two_meanings")]
+        rows.append([label + (" *" if name == n.old3 else "")] + ["-" if f == "first_right" and name.startswith("all") else f"{r[k][f]:.0f}" for f in ("first_right", "found") for k in ("clear", "settled", "two_meanings")]
                     + [f"{r['two_meanings']['all_found']:.0f}", f"{r['answers_shown']:.1f}"])
     s.table(0.6, 1.4, 12.15, rows, [4.3, 1.15, 0.9, 0.75, 1.35, 0.9, 0.75, 0.75, 0.8], 13, highlight=[len(rows) - 2], row_h=0.37)
     s.text(0.6, 6.45, 12.15, 0.95, f"Percent of {n.n['clear']} clear, {n.n['settled']} settled and {n.n['two_meanings']} "
@@ -421,7 +426,7 @@ def backup_table(n):
 
 def backup_strict(n):
     s = kit.Slide("Backup: when is an answer right?")
-    stack(s, ["The query must return the same rows as the correct query. Extra columns and repeated rows are no mistake",
+    stack(s, ["It returns the same rows as the correct query. Extra columns and repeated rows are no mistake",
               "Our databases are small, so a wrong query can be right by luck. So it must also be right on at least 8 of 10 "
               "larger copies with other values"], y=1.45, h=0.95, gap=0.15, size=20)
     trained = "big model, trained by us"

@@ -67,7 +67,7 @@ def missing_block(m):
     """What still goes wrong, and why."""
     first, two = m["still_missing"]["first answer wrong"], m["still_missing"]["two meanings, not both shown"]
     return f"""
-- What still goes wrong: {first['questions']} first answers. In {first['nobody wrote a right answer']} of them no model wrote the right query, in {first['a right answer is shown lower']} a right answer is shown second or third. In {two['questions']} questions with two meanings the user does not see both; in {two['nobody wrote both']} of these no model wrote the second one."""
+- What still goes wrong: {first['questions']} first answers. In {first['nobody wrote a right answer']} of them no model wrote the right query, in {first['a right answer is shown lower']} a right answer is shown second or third, and in {first['a right query was lost when equal answers were joined']} a right query was written but lost when equal answers were joined: a wrong one that came before it gave the same rows on the small real database. In {two['questions']} questions with two meanings the user does not see both; in {two['nobody wrote both']} of these no model wrote the second one."""
 
 
 def real_block(m):

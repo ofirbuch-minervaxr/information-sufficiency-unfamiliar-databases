@@ -60,7 +60,9 @@ function answer(a, tag, first, alone) {
   if (a.how && a.says) c.append(el('div', 'more', a.says));
   if (a.votes !== undefined) {
     const v = el('div', 'votes'), d = el('span', 'dot', '●'.repeat(a.votes) + '○'.repeat(D.judges - a.votes));
-    d.setAttribute('aria-hidden', 'true'); v.append(d, ' ' + a.votes + ' of ' + D.judges + ' judges chose it'); c.append(v); }
+    if (a.alone) v.append('The only answer that was found, so there was no vote');      // the judges are not asked then
+    else { d.setAttribute('aria-hidden', 'true'); v.append(d, ' ' + a.votes + ' of ' + D.judges + ' judges chose it'); }
+    c.append(v); }
   if (open && a.right !== undefined) c.append(el('div', a.right ? 'ok' : 'no', a.right ? (alone ? '✓ right, but only one of the two meanings' : '✓ right') : '✗ not what was asked'));
   const s = el('details'); s.append(el('summary', '', 'SQL'), el('pre', '', a.sql || a.error)); c.append(s);
   return c;

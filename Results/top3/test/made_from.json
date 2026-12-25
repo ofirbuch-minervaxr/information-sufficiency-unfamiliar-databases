@@ -1,0 +1,19 @@
+{
+  "drafts.phi4mini.one_answer.jsonl": "8cfe114de961c4fe",
+  "drafts.qwen15.one_answer.jsonl": "9cf6b07e99b195f1",
+  "drafts.qwen25coder7.meanings.jsonl": "f1fdcc976537a889",
+  "drafts.qwen25coder7.one_answer.jsonl": "dfa5fa929be598a7",
+  "drafts.qwen25coder7.three_answers.jsonl": "7e0b2e218ff591ab",
+  "drafts.w15.trained_writer.jsonl": "276aa1cad74a1301",
+  "drafts.w7.trained_writer_notes.jsonl": "5b937ccc49737515",
+  "drafts.w7.trained_writer_notes_two.jsonl": "54118aba8b4fa2ef",
+  "answers.jsonl": "96bcac1b8c6bd438",
+  "differences.jsonl": "1367f339a5c9d4a6",
+  "votes.qwen3_8.jsonl": "58820d4dbeb395d1",
+  "votes.ministral3_8.jsonl": "1a893ec37aa02bb9",
+  "votes.gemma4_e4b.jsonl": "4cb0423a7c4d7439",
+  "votes.olmo3_7.jsonl": "200d964b80abfa5e",
+  "votes.phi4mini.jsonl": "5fd5ff04cd0da9f9",
+  "doubts.interim.jsonl": "4eeafb1e60e86ca8",
+  "doubts.w7.jsonl": "fc4ec8888d851cba"
+}

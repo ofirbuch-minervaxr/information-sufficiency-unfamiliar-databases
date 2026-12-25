@@ -594,8 +594,9 @@
     "first answer wrong": {
       "questions": 9,
       "a right answer is shown lower": 1,
-      "a right answer was written, but not shown": 0,
-      "nobody wrote a right answer": 8
+      "a right answer was cut off after the third": 0,
+      "a right query was lost when equal answers were joined": 1,
+      "nobody wrote a right answer": 7
     },
     "two meanings, not both shown": {
       "questions": 9,

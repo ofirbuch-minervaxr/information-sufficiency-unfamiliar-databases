@@ -128,12 +128,15 @@ def changes(items, a, b):
             "broken": sum(a[i]["first"] and not b[i]["first"] for i in ids), "questions": len(ids)}
 
 
-def still_missing(items, new, written):
-    """Where the mistakes that are left come from. `new`: the scores of the new system, `written`: of everything the writers wrote."""
+def still_missing(items, new, joined, written):
+    """Where the mistakes that are left come from, from the scores of the new system, of all its answers after equal ones were
+    joined, and of every query as it was written. A right query is lost in the joining when a wrong one that came before it gives
+    the same rows on the small real database."""
     wrong = [i["id"] for i in items if not new[i["id"]]["first"]]
     halves = [i["id"] for i in items if i["kind"] == "two_meanings" and not new[i["id"]]["all"]]
     return {"first answer wrong": {"questions": len(wrong), "a right answer is shown lower": sum(new[q]["found"] > 0 for q in wrong),
-                                   "a right answer was written, but not shown": sum(written[q]["found"] > new[q]["found"] == 0 for q in wrong),
+                                   "a right answer was cut off after the third": sum(joined[q]["found"] > new[q]["found"] == 0 for q in wrong),
+                                   "a right query was lost when equal answers were joined": sum(written[q]["found"] > joined[q]["found"] == 0 for q in wrong),
                                    "nobody wrote a right answer": sum(not written[q]["found"] for q in wrong)},
             "two meanings, not both shown": {"questions": len(halves), "both were written": sum(written[q]["all"] for q in halves),
                                              "nobody wrote both": sum(not written[q]["all"] for q in halves)}}
@@ -153,14 +156,21 @@ def shown_by_system(folder):
             for r in common.load_jsonl(folder / "decisions.jsonl")}
 
 
+def drafts_of(folder, items, writers):
+    """Every query of these writers, before equal answers are joined."""
+    out = {i["id"]: [] for i in items}
+    for d in writers:
+        replies = {r["id"]: r["reply"] for r in common.load_jsonl(folder / f"drafts.{d['model']}.{d['prompt']}.jsonl")}
+        for i in out:
+            out[i] += run.read_drafts(replies[i], d["prompt"], d["model"])
+    return out
+
+
 def shown_without_judges(folder, items, dbs, writers):
     """What the user would see with these writers and no judges: the answer that most drafts lead to comes first."""
-    replies = [(d, {r["id"]: r["reply"] for r in common.load_jsonl(folder / f"drafts.{d['model']}.{d['prompt']}.jsonl")})
-               for d in writers]
-    out = {}
+    drafts, out = drafts_of(folder, items, writers), {}
     for i in items:
-        drafts = [x for d, r in replies for x in run.read_drafts(r[i["id"]], d["prompt"], d["model"])]
-        found = core.merge(i, drafts, dbs)[0]
+        found = core.merge(i, drafts[i["id"]], dbs)[0]
         out[i["id"]] = [a["sql"] for a in sorted(found, key=lambda a: -len(a["sources"]))][:3]
     return out
 
@@ -235,8 +245,8 @@ def main():
         scores = {name: score(items, s, checker, rule) for name, s in shown.items()}
         result[rule] = {name: summary(items, s) for name, s in scores.items()}
         pool = {i: [a["sql"] for a in answers[i]["answers"]] for i in answers}
-        written = score(items, pool, checker, rule)
-        result[rule]["all candidates (upper limit)"] = summary(items, written)
+        joined = score(items, pool, checker, rule)
+        result[rule]["all candidates (upper limit)"] = summary(items, joined)
         old, new = scores["existing: one answer"], scores["new system"]
         three = scores.get(several)
         result[rule]["differences"] = {
@@ -250,7 +260,8 @@ def main():
                 name: {"first answer": {**changes(items, s, new), "interval_95": bootstrap(items, s, new, "first")},
                        "meaning shown": bootstrap(items, s, new, "found")}
                 for name, s in scores.items() if name not in ("new system", "existing: one answer")}
-            result["still_missing"] = still_missing(items, new, written)
+            drafts = {i: [d["sql"] for d in found] for i, found in drafts_of(folder, items, writers).items()}
+            result["still_missing"] = still_missing(items, new, joined, score(items, drafts, checker))
             common.write_jsonl(folder / "per_question.jsonl", [
                 {"id": i["id"], "kind": i["kind"], "question": i["question"],
                  **{name: s[i["id"]] for name, s in scores.items()}} for i in items])

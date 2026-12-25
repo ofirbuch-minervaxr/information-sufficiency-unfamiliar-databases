@@ -1,0 +1,253 @@
+{"id": "brokerage:q01:full", "reply": "```sql\nSELECT COUNT(*) FROM clients WHERE risk_grade = 3;\n```"}
+{"id": "brokerage:q02:full", "reply": "```sql\nSELECT SUM(cash_balance) AS total_cash\nFROM accounts\nWHERE kind = 3;\n```"}
+{"id": "brokerage:q03:full", "reply": "```sql\nSELECT COUNT(*)\nFROM orders\nWHERE side = 2 AND status = 3;\n```"}
+{"id": "brokerage:q04:full", "reply": "```sql\nSELECT symbol FROM instruments WHERE asset_class = 3;\n```"}
+{"id": "brokerage:q05:full", "reply": "```sql\nSELECT city\nFROM clients\nGROUP BY city\nORDER BY COUNT(client_id) DESC\nLIMIT 1;\n```"}
+{"id": "brokerage:q06:full", "reply": "```sql\nSELECT COUNT(client_id) AS gold_ladder_clients\nFROM clients\nWHERE risk_grade = 1 AND joined_on < '2023-01-01';\n```"}
+{"id": "brokerage:q07:full", "reply": "```sql\nSELECT SUM(cash_balance) AS total_cash\nFROM accounts\nWHERE kind = 2 AND opened_on < '2024-01-01';\n```"}
+{"id": "brokerage:q08:full", "reply": "```sql\nSELECT COUNT(*)\nFROM orders\nWHERE placed_on LIKE '2026%' AND quantity >= 200;\n```"}
+{"id": "brokerage:q09:full", "reply": "```sql\nSELECT SUM(orders.quantity * orders.unit_price / 100) AS total_value\nFROM orders\nWHERE orders.side = 1 AND orders.status = 2;\n```"}
+{"id": "brokerage:q10:full", "reply": "```sql\nSELECT exchange\nFROM instruments\nGROUP BY exchange\nORDER BY COUNT(*) DESC\nLIMIT 1;\n```"}
+{"id": "brokerage:q11:full", "reply": "```sql\nSELECT COUNT(*) \nFROM orders \nJOIN accounts ON orders.account_id = accounts.account_id \nJOIN clients ON accounts.client_id = clients.client_id \nWHERE clients.risk_grade = 2;\n```"}
+{"id": "brokerage:q12:full", "reply": "```sql\nSELECT COUNT(*) \nFROM accounts \nWHERE kind = 1 AND opened_on >= '2021-01-01';\n```"}
+{"id": "brokerage:a01:ambiguous", "reply": "```sql\nSELECT COUNT(order_id) AS cancelled_orders\nFROM orders\nWHERE status = 3;\n```"}
+{"id": "brokerage:a01:resolved", "reply": "```sql\nSELECT COUNT(order_id) AS cancelled_orders\nFROM orders\nWHERE status = 3;\n```"}
+{"id": "brokerage:a02:ambiguous", "reply": "```sql\nSELECT AVG(unit_price * quantity) AS average_order_worth\nFROM orders;\n```"}
+{"id": "brokerage:a02:resolved", "reply": "```sql\nSELECT AVG(quantity * unit_price) AS average_order_worth\nFROM orders;\n```"}
+{"id": "brokerage:a03:ambiguous", "reply": "```sql\nSELECT MAX(quantity) AS biggest_order_quantity\nFROM orders;\n```"}
+{"id": "brokerage:a03:resolved", "reply": "```sql\nSELECT instrument_id, side, quantity, unit_price, status, placed_on\nFROM orders\nORDER BY quantity DESC\nLIMIT 1;\n```"}
+{"id": "brokerage:a04:ambiguous", "reply": "```sql\nSELECT COUNT(client_id) FROM clients WHERE city = 'Haifa';\n```"}
+{"id": "brokerage:a04:resolved", "reply": "```sql\nSELECT COUNT(client_id) FROM clients WHERE city = 'Haifa';\n```"}
+{"id": "brokerage:a05:ambiguous", "reply": "```sql\nSELECT COUNT(order_id) AS order_count\nFROM orders\nWHERE placed_on BETWEEN '2026-03-01' AND '2026-03-31';\n```"}
+{"id": "brokerage:a05:resolved", "reply": "```sql\nSELECT COUNT(order_id) AS order_count\nFROM orders\nWHERE placed_on BETWEEN '2026-03-01' AND '2026-03-31';\n```"}
+{"id": "brokerage:a06:ambiguous", "reply": "```sql\nSELECT DISTINCT c.client_id, c.name\nFROM clients c\nJOIN accounts a ON c.client_id = a.client_id\nWHERE a.kind = 2 AND a.opened_on < '2024-01-01';\n```"}
+{"id": "brokerage:a06:resolved", "reply": "```sql\nSELECT DISTINCT c.name\nFROM clients c\nJOIN accounts a ON c.client_id = a.client_id\nWHERE a.kind = 2 AND a.opened_on < '2024-01-01';\n```"}
+{"id": "brokerage:a07:ambiguous", "reply": "```sql\nSELECT COUNT(*) \nFROM clients \nJOIN accounts ON clients.client_id = accounts.client_id \nWHERE accounts.kind = 3;\n```"}
+{"id": "brokerage:a07:resolved", "reply": "```sql\nSELECT COUNT(*) FROM accounts WHERE kind = 3;\n```"}
+{"id": "brokerage:a08:ambiguous", "reply": "```sql\nSELECT name, cash_balance\nFROM clients\nJOIN accounts ON clients.client_id = accounts.client_id\nWHERE accounts.kind = 1\nORDER BY cash_balance DESC\nLIMIT 1;\n```"}
+{"id": "brokerage:a08:resolved", "reply": "```sql\nSELECT name, cash_balance\nFROM clients\nJOIN accounts ON clients.client_id = accounts.client_id\nORDER BY cash_balance DESC\nLIMIT 1;\n```"}
+{"id": "credit_union:q01:full", "reply": "```sql\nSELECT COUNT(*) FROM members WHERE tier = 2;\n```"}
+{"id": "credit_union:q02:full", "reply": "```sql\nSELECT SUM(balance) AS combined_balance\nFROM accounts\nWHERE product = 'B' AND status = 1;\n```"}
+{"id": "credit_union:q03:full", "reply": "```sql\nSELECT \n    loans.loan_id, \n    loans.principal, \n    loans.rate_bp, \n    members.full_name\nFROM \n    loans\nJOIN \n    members ON loans.member_id = members.member_id\nWHERE \n    loans.kind = 2\nORDER BY \n    loans.rate_bp DESC\nLIMIT 1;\n```"}
+{"id": "credit_union:q04:full", "reply": "```sql\nSELECT COUNT(*) FROM loans WHERE stage = 2;\n```"}
+{"id": "credit_union:q05:full", "reply": "```sql\nSELECT SUM(amount) AS total_repaid\nFROM repayments\nWHERE channel = 3 AND paid_on = '2026-02-01';\n```"}
+{"id": "credit_union:q06:full", "reply": "```sql\nSELECT SUM(principal * 1000) AS total_principal\nFROM loans\nWHERE kind = 1;\n```"}
+{"id": "credit_union:q07:full", "reply": "```sql\nSELECT full_name\nFROM members\nJOIN branches ON members.branch_id = branches.branch_id\nWHERE branches.branch_name = 'Riverside' AND members.joined_on > '2010-01-01';\n```"}
+{"id": "credit_union:q08:full", "reply": "```sql\nSELECT full_name\nFROM members\nWHERE joined_on < '2010-01-01' AND tier = 3;\n```"}
+{"id": "credit_union:q09:full", "reply": "```sql\nSELECT SUM(a.balance) AS total_balance\nFROM accounts a\nJOIN members m ON a.member_id = m.member_id\nJOIN branches b ON m.branch_id = b.branch_id\nWHERE b.opened_year < 2000;\n```"}
+{"id": "credit_union:q10:full", "reply": "```sql\nSELECT AVG(rate_bp / 100.0) AS average_interest_rate\nFROM loans\nWHERE term_months > 120;\n```"}
+{"id": "credit_union:q11:full", "reply": "```sql\nSELECT branches.city, COUNT(members.member_id) AS member_count\nFROM branches\nJOIN members ON branches.branch_id = members.branch_id\nGROUP BY branches.city;\n```"}
+{"id": "credit_union:q12:full", "reply": "```sql\nSELECT COUNT(*) AS dormant_account_count, SUM(balance) AS total_balance\nFROM accounts\nWHERE status = 2;\n```"}
+{"id": "credit_union:a01:ambiguous", "reply": "```sql\nSELECT b.branch_name\nFROM branches b\nJOIN members m ON b.branch_id = m.branch_id\nJOIN loans l ON m.member_id = l.member_id\nGROUP BY b.branch_id\nORDER BY COUNT(l.loan_id) DESC\nLIMIT 1;\n```"}
+{"id": "credit_union:a01:resolved", "reply": "```sql\nSELECT b.branch_name\nFROM branches b\nJOIN members m ON b.branch_id = m.branch_id\nJOIN loans l ON m.member_id = l.member_id\nWHERE l.stage = 1\nGROUP BY b.branch_id\nORDER BY COUNT(l.loan_id) DESC\nLIMIT 1;\n```"}
+{"id": "credit_union:a02:ambiguous", "reply": "```sql\nSELECT SUM(balance) AS total_deposit\nFROM accounts\nWHERE status = 1;\n```"}
+{"id": "credit_union:a02:resolved", "reply": "```sql\nSELECT SUM(balance) AS total_deposit\nFROM accounts\nWHERE status = 1;\n```"}
+{"id": "credit_union:a03:ambiguous", "reply": "```sql\nSELECT kind\nFROM loans\nGROUP BY kind\nORDER BY COUNT(*) DESC\nLIMIT 1;\n```"}
+{"id": "credit_union:a03:resolved", "reply": "```sql\nSELECT kind\nFROM loans\nGROUP BY kind\nORDER BY COUNT(*) DESC\nLIMIT 1;\n```"}
+{"id": "credit_union:a04:ambiguous", "reply": "```sql\nSELECT COUNT(DISTINCT member_id) AS term_deposit_members\nFROM accounts\nWHERE product = 'B';\n```"}
+{"id": "credit_union:a04:resolved", "reply": "```sql\nSELECT COUNT(DISTINCT member_id) AS term_deposit_members\nFROM accounts\nWHERE product = 'B';\n```"}
+{"id": "credit_union:a05:ambiguous", "reply": "```sql\nSELECT tier\nFROM members\nJOIN loans ON members.member_id = loans.member_id\nGROUP BY tier\nORDER BY SUM(principal) DESC\nLIMIT 1;\n```"}
+{"id": "credit_union:a05:resolved", "reply": "```sql\nSELECT tier\nFROM members\nJOIN loans ON members.member_id = loans.member_id\nGROUP BY tier\nORDER BY SUM(principal) DESC\nLIMIT 1;\n```"}
+{"id": "credit_union:a06:ambiguous", "reply": "```sql\nSELECT product\nFROM accounts\nWHERE product = 'A' OR product = 'B' OR product = 'C'\nGROUP BY product\nORDER BY SUM(balance) DESC\nLIMIT 1;\n```"}
+{"id": "credit_union:a06:resolved", "reply": "```sql\nSELECT product\nFROM accounts\nWHERE product IN ('A', 'B', 'C')\nGROUP BY product\nORDER BY SUM(balance) DESC\nLIMIT 1;\n```"}
+{"id": "credit_union:a07:ambiguous", "reply": "```sql\nSELECT channel\nFROM repayments\nGROUP BY channel\nORDER BY SUM(amount) DESC\nLIMIT 1;\n```"}
+{"id": "credit_union:a07:resolved", "reply": "```sql\nSELECT channel\nFROM repayments\nGROUP BY channel\nORDER BY COUNT(*) DESC\nLIMIT 1;\n```"}
+{"id": "credit_union:a08:ambiguous", "reply": "```sql\nSELECT AVG(rate_bp) AS average_lending_rate\nFROM loans;\n```"}
+{"id": "credit_union:a08:resolved", "reply": "```sql\nSELECT AVG(rate_bp) AS average_lending_rate\nFROM loans;\n```"}
+{"id": "freight_forwarder:q01:full", "reply": "```sql\nSELECT s.shipper_name\nFROM shippers s\nJOIN bookings b ON s.shipper_id = b.shipper_id\nWHERE b.status = 3;\n```"}
+{"id": "freight_forwarder:q02:full", "reply": "```sql\nSELECT SUM(gross_wt) AS total_tonnage\nFROM containers\nWHERE equip_type = 3;\n```"}
+{"id": "freight_forwarder:q03:full", "reply": "```sql\nSELECT transit FROM sailings WHERE vessel_name = 'Blue Heron';\n```"}
+{"id": "freight_forwarder:q04:full", "reply": "```sql\nSELECT COUNT(*) FROM shippers WHERE country = 'Turkey';\n```"}
+{"id": "freight_forwarder:q05:full", "reply": "```sql\nSELECT SUM(amount) AS total_terminal_handling\nFROM charges\nWHERE kind = 2;\n```"}
+{"id": "freight_forwarder:q06:full", "reply": "```sql\nSELECT DISTINCT s.shipper_id, s.shipper_name\nFROM shippers s\nJOIN bookings b ON s.shipper_id = b.shipper_id\nJOIN charges c ON b.booking_id = c.booking_id\nWHERE c.paid_on IS NULL;\n```"}
+{"id": "freight_forwarder:q07:full", "reply": "```sql\nSELECT COUNT(*) \nFROM bookings \nJOIN shippers ON bookings.shipper_id = shippers.shipper_id \nWHERE shippers.tier = 1;\n```"}
+{"id": "freight_forwarder:q08:full", "reply": "```sql\nSELECT COUNT(*) \nFROM sailings \nJOIN bookings ON sailings.sailing_id = bookings.sailing_id \nJOIN containers ON bookings.booking_id = containers.booking_id \nWHERE sailings.origin_port = 'Haifa' AND sailings.dest_port = 'Piraeus';\n```"}
+{"id": "freight_forwarder:q09:full", "reply": "```sql\nSELECT COUNT(*) \nFROM containers \nJOIN bookings ON containers.booking_id = bookings.booking_id \nJOIN sailings ON bookings.sailing_id = sailings.sailing_id \nWHERE equip_type = 2 AND dest_port = 'Rotterdam';\n```"}
+{"id": "freight_forwarder:q10:full", "reply": "```sql\nSELECT shipper_name\nFROM shippers\nWHERE opened_on < '2020-01-01';\n```"}
+{"id": "freight_forwarder:q11:full", "reply": "```sql\nSELECT AVG(gross_wt) AS average_gross_weight\nFROM containers\nJOIN bookings ON containers.booking_id = bookings.booking_id\nJOIN sailings ON bookings.sailing_id = sailings.sailing_id\nWHERE sailings.vessel_name = 'Ionian Spirit';\n```"}
+{"id": "freight_forwarder:q12:full", "reply": "```sql\nSELECT SUM(amount) AS total_cancellation_fees\nFROM charges\nWHERE kind = 4;\n```"}
+{"id": "freight_forwarder:q13:full", "reply": "```sql\nSELECT vessel_name\nFROM sailings\nWHERE origin_port = 'Ashdod' AND departs_on BETWEEN '2026-04-01' AND '2026-04-30';\n```"}
+{"id": "freight_forwarder:a01:ambiguous", "reply": "```sql\nSELECT COUNT(*) \nFROM bookings \nJOIN shippers ON bookings.shipper_id = shippers.shipper_id \nWHERE shippers.shipper_name = 'Negev Plastics';\n```"}
+{"id": "freight_forwarder:a01:resolved", "reply": "```sql\nSELECT COUNT(*) \nFROM bookings \nJOIN shippers ON bookings.shipper_id = shippers.shipper_id \nWHERE shippers.shipper_name = 'Negev Plastics';\n```"}
+{"id": "freight_forwarder:a02:ambiguous", "reply": "```sql\nSELECT s.sailing_id, s.vessel_name, s.origin_port, s.dest_port, s.departs_on, s.transit\nFROM sailings s\nJOIN bookings b ON s.sailing_id = b.sailing_id\nJOIN containers c ON b.booking_id = c.booking_id\nGROUP BY s.sailing_id\nORDER BY COUNT(c.container_id) DESC\nLIMIT 1;\n```"}
+{"id": "freight_forwarder:a02:resolved", "reply": "```sql\nSELECT s.sailing_id, s.vessel_name, s.origin_port, s.dest_port, s.departs_on, s.transit\nFROM sailings s\nJOIN bookings b ON s.sailing_id = b.sailing_id\nJOIN containers c ON b.booking_id = c.booking_id\nGROUP BY s.sailing_id\nORDER BY SUM(c.gross_wt) DESC\nLIMIT 1;\n```"}
+{"id": "freight_forwarder:a03:ambiguous", "reply": "```sql\nSELECT COUNT(*) FROM bookings WHERE STRFTIME('%Y-%m', booked_on) = '2026-03';\n```"}
+{"id": "freight_forwarder:a03:resolved", "reply": "```sql\nSELECT COUNT(*) FROM bookings WHERE STRFTIME('%Y-%m', booked_on) = '2026-03';\n```"}
+{"id": "freight_forwarder:a04:ambiguous", "reply": "```sql\nSELECT SUM(c.amount) AS revenue\nFROM shippers s\nJOIN bookings b ON s.shipper_id = b.shipper_id\nJOIN charges c ON b.booking_id = c.booking_id\nWHERE s.shipper_name = 'Galil Foods';\n```"}
+{"id": "freight_forwarder:a04:resolved", "reply": "```sql\nSELECT SUM(c.amount) AS revenue\nFROM shippers s\nJOIN bookings b ON s.shipper_id = b.shipper_id\nJOIN charges c ON b.booking_id = c.booking_id\nWHERE s.shipper_name = 'Galil Foods';\n```"}
+{"id": "freight_forwarder:a05:ambiguous", "reply": "```sql\nSELECT COUNT(*) FROM shippers WHERE country = 'Israel';\n```"}
+{"id": "freight_forwarder:a05:resolved", "reply": "```sql\nSELECT COUNT(*) FROM shippers WHERE country = 'Israel';\n```"}
+{"id": "freight_forwarder:a06:ambiguous", "reply": "```sql\nSELECT equip_type\nFROM containers\nGROUP BY equip_type\nORDER BY COUNT(*) DESC\nLIMIT 1;\n```"}
+{"id": "freight_forwarder:a06:resolved", "reply": "```sql\nSELECT equip_type FROM containers GROUP BY equip_type ORDER BY COUNT(*) DESC LIMIT 1;\n```"}
+{"id": "freight_forwarder:a07:ambiguous", "reply": "```sql\nSELECT kind\nFROM charges\nGROUP BY kind\nORDER BY COUNT(*) DESC\nLIMIT 1;\n```"}
+{"id": "freight_forwarder:a07:resolved", "reply": "```sql\nSELECT kind FROM charges GROUP BY kind ORDER BY COUNT(*) DESC LIMIT 1;\n```"}
+{"id": "freight_forwarder:a08:ambiguous", "reply": "```sql\nSELECT shipper_name\nFROM shippers\nORDER BY opened_on ASC\nLIMIT 1;\n```"}
+{"id": "freight_forwarder:a08:resolved", "reply": "```sql\nSELECT shipper_name\nFROM shippers\nORDER BY opened_on ASC\nLIMIT 1;\n```"}
+{"id": "fulfilment_warehouse:q01:full", "reply": "```sql\nSELECT COUNT(client_id) AS keystone_accounts\nFROM clients\nWHERE tier = 'S' AND city = 'Rotterdam';\n```"}
+{"id": "fulfilment_warehouse:q02:full", "reply": "```sql\nSELECT p.product_name\nFROM products p\nJOIN stock s ON p.product_id = s.product_id\nJOIN bins b ON s.bin_id = b.bin_id\nWHERE p.temp_class = 3 AND b.zone = 2 AND b.max_units > 400\nORDER BY s.qty_on_hand DESC\nLIMIT 1;\n```"}
+{"id": "fulfilment_warehouse:q03:full", "reply": "```sql\nSELECT SUM(qty_on_hand) AS total_units_in_overflow_racks\nFROM stock\nJOIN bins ON stock.bin_id = bins.bin_id\nWHERE bins.zone = 2 AND bins.max_units > 400;\n```"}
+{"id": "fulfilment_warehouse:q04:full", "reply": "```sql\nSELECT SUM(ship_fee) AS total_ship_fee\nFROM orders\nWHERE service = 'C' AND placed_on BETWEEN '2026-04-01' AND '2026-04-30';\n```"}
+{"id": "fulfilment_warehouse:q05:full", "reply": "```sql\nSELECT SUM(qty_on_hand) AS total_chilled_stock\nFROM stock\nJOIN products ON stock.product_id = products.product_id\nWHERE temp_class = 2;\n```"}
+{"id": "fulfilment_warehouse:q06:full", "reply": "```sql\nSELECT COUNT(order_id) AS marketplace_order_count\nFROM orders\nWHERE channel = 2 AND placed_on LIKE '2026-%';\n```"}
+{"id": "fulfilment_warehouse:q07:full", "reply": "```sql\nSELECT SUM(products.unit_weight * stock.qty_on_hand) AS total_weight_kg\nFROM clients\nJOIN products ON clients.client_id = products.client_id\nJOIN stock ON products.product_id = stock.product_id\nWHERE clients.client_name = 'Frostbay Foods';\n```"}
+{"id": "fulfilment_warehouse:q08:full", "reply": "```sql\nSELECT product_name\nFROM products\nJOIN order_lines ON products.product_id = order_lines.product_id\nORDER BY qty_picked ASC\nLIMIT 1;\n```"}
+{"id": "fulfilment_warehouse:q09:full", "reply": "```sql\nSELECT bin_id, bin_code, max_units - SUM(qty_on_hand) AS unused_capacity\nFROM bins\nJOIN stock ON bins.bin_id = stock.bin_id\nGROUP BY bin_id, bin_code, max_units\nORDER BY unused_capacity DESC\nLIMIT 1;\n```"}
+{"id": "fulfilment_warehouse:q10:full", "reply": "```sql\nSELECT MIN(received_on) AS earliest_received_on\nFROM stock\nJOIN products ON stock.product_id = products.product_id\nWHERE product_name = 'Glow Serum';\n```"}
+{"id": "fulfilment_warehouse:q11:full", "reply": "```sql\nSELECT COUNT(client_id) FROM clients WHERE tier = 'T';\n```"}
+{"id": "fulfilment_warehouse:q12:full", "reply": "```sql\nSELECT p.product_name\nFROM products p\nJOIN order_lines ol ON p.product_id = ol.product_id\nJOIN orders o ON ol.order_id = o.order_id\nWHERE o.channel = 3\nORDER BY ol.qty_ordered DESC\nLIMIT 1;\n```"}
+{"id": "fulfilment_warehouse:a01:ambiguous", "reply": "```sql\nSELECT SUM(order_lines.qty_picked) AS total_units_picked\nFROM order_lines\nJOIN orders ON order_lines.order_id = orders.order_id\nJOIN products ON order_lines.product_id = products.product_id\nWHERE products.product_name = 'Linen Tote'\n  AND orders.placed_on BETWEEN '2026-04-01' AND '2026-04-30';\n```"}
+{"id": "fulfilment_warehouse:a01:resolved", "reply": "```sql\nSELECT SUM(order_lines.qty_ordered) AS total_units_ordered\nFROM order_lines\nJOIN orders ON order_lines.order_id = orders.order_id\nJOIN products ON order_lines.product_id = products.product_id\nWHERE products.product_name = 'Linen Tote'\n  AND orders.placed_on BETWEEN '2026-04-01' AND '2026-04-30';\n```"}
+{"id": "fulfilment_warehouse:a02:ambiguous", "reply": "```sql\nSELECT SUM(qty_on_hand) AS units_on_hand\nFROM stock\nJOIN products ON stock.product_id = products.product_id\nWHERE product_name = 'Glow Serum';\n```"}
+{"id": "fulfilment_warehouse:a02:resolved", "reply": "```sql\nSELECT SUM(qty_on_hand) AS units_on_hand\nFROM stock\nJOIN products ON stock.product_id = products.product_id\nWHERE product_name = 'Glow Serum';\n```"}
+{"id": "fulfilment_warehouse:a03:ambiguous", "reply": "```sql\nSELECT client_id, COUNT(order_id) AS order_count\nFROM orders\nWHERE placed_on LIKE '2026-%'\nGROUP BY client_id\nORDER BY order_count DESC\nLIMIT 1;\n```"}
+{"id": "fulfilment_warehouse:a03:resolved", "reply": "```sql\nSELECT client_id, COUNT(order_id) AS order_count\nFROM orders\nWHERE placed_on LIKE '2026-%'\nGROUP BY client_id\nORDER BY order_count DESC\nLIMIT 1;\n```"}
+{"id": "fulfilment_warehouse:a04:ambiguous", "reply": "```sql\nSELECT bin_id, bin_code, qty_on_hand\nFROM stock\nJOIN bins ON stock.bin_id = bins.bin_id\nORDER BY qty_on_hand DESC\nLIMIT 1;\n```"}
+{"id": "fulfilment_warehouse:a04:resolved", "reply": "```sql\nSELECT bin_id, bin_code, qty_on_hand\nFROM stock\nJOIN bins ON stock.bin_id = bins.bin_id\nORDER BY qty_on_hand DESC\nLIMIT 1;\n```"}
+{"id": "fulfilment_warehouse:a05:ambiguous", "reply": "```sql\nSELECT client_name\nFROM clients\nORDER BY placed_on DESC\nLIMIT 1;\n```"}
+{"id": "fulfilment_warehouse:a05:resolved", "reply": "```sql\nSELECT client_name\nFROM clients\nORDER BY placed_on DESC\nLIMIT 1;\n```"}
+{"id": "fulfilment_warehouse:a06:ambiguous", "reply": "```sql\nSELECT c.client_name\nFROM clients c\nJOIN products p ON c.client_id = p.client_id\nJOIN stock s ON p.product_id = s.product_id\nGROUP BY c.client_id\nORDER BY SUM(s.qty_on_hand) DESC\nLIMIT 1;\n```"}
+{"id": "fulfilment_warehouse:a06:resolved", "reply": "```sql\nSELECT c.client_name\nFROM clients c\nJOIN products p ON c.client_id = p.client_id\nJOIN stock s ON p.product_id = s.product_id\nGROUP BY c.client_id\nORDER BY SUM(s.qty_on_hand) DESC\nLIMIT 1;\n```"}
+{"id": "fulfilment_warehouse:a07:ambiguous", "reply": "```sql\nSELECT clients.tier, SUM(orders.ship_fee) AS total_ship_fee\nFROM clients\nJOIN orders ON clients.client_id = orders.client_id\nGROUP BY clients.tier\nORDER BY total_ship_fee DESC\nLIMIT 1;\n```"}
+{"id": "fulfilment_warehouse:a07:resolved", "reply": "```sql\nSELECT tier, SUM(ship_fee) AS total_shipping_fee\nFROM clients\nJOIN orders ON clients.client_id = orders.client_id\nGROUP BY tier\nORDER BY total_shipping_fee DESC\nLIMIT 1;\n```"}
+{"id": "fulfilment_warehouse:a08:ambiguous", "reply": "```sql\nSELECT COUNT(order_id) \nFROM orders \nWHERE channel = 1 AND service = 'B';\n```"}
+{"id": "fulfilment_warehouse:a08:resolved", "reply": "```sql\nSELECT COUNT(order_id) \nFROM orders \nWHERE channel = 1 AND service IN ('B', 'C');\n```"}
+{"id": "leave_payroll:q01:full", "reply": "```sql\nSELECT SUM(work_days) AS approved_annual_leave_days\nFROM leave_requests\nWHERE leave_type = 1 AND status = 2;\n```"}
+{"id": "leave_payroll:q02:full", "reply": "```sql\nSELECT COUNT(*) \nFROM employees \nJOIN teams ON employees.team_id = teams.team_id \nWHERE teams.city = 'Haifa' AND employees.contract_kind = 2;\n```"}
+{"id": "leave_payroll:q03:full", "reply": "```sql\nSELECT SUM(gross_pay) AS total_gross_earnings\nFROM payslips\nWHERE pay_month = '2026-05';\n```"}
+{"id": "leave_payroll:q04:full", "reply": "```sql\nSELECT COUNT(*)\nFROM employees\nJOIN teams ON employees.team_id = teams.team_id\nWHERE employees.hired_on < '2019-01-01' AND teams.city = 'Tel Aviv';\n```"}
+{"id": "leave_payroll:q05:full", "reply": "```sql\nSELECT DISTINCT e.employee_id, e.full_name\nFROM employees e\nJOIN payslips p ON e.employee_id = p.employee_id\nWHERE p.overtime_hours > 20;\n```"}
+{"id": "leave_payroll:q06:full", "reply": "```sql\nSELECT SUM(work_days) AS total_long_haul_leave_days\nFROM leave_requests\nWHERE status = 2 AND work_days >= 10;\n```"}
+{"id": "leave_payroll:q07:full", "reply": "```sql\nSELECT SUM(gross_pay) AS total_gross_pay\nFROM payslips\nJOIN employees ON payslips.employee_id = employees.employee_id\nWHERE grade = 3 AND pay_month = '2026-06';\n```"}
+{"id": "leave_payroll:q08:full", "reply": "```sql\nSELECT e.employee_id, e.full_name, la.carried_days\nFROM employees e\nJOIN leave_allowances la ON e.employee_id = la.employee_id\nORDER BY la.carried_days DESC\nLIMIT 1;\n```"}
+{"id": "leave_payroll:q09:full", "reply": "```sql\nSELECT SUM(work_days) AS total_vacation_days\nFROM leave_requests\nWHERE employee_id = (SELECT employee_id FROM employees WHERE full_name = 'Noa Levi') AND leave_type = 1;\n```"}
+{"id": "leave_payroll:q10:full", "reply": "```sql\nSELECT full_name\nFROM employees\nWHERE contract_kind = 3 AND hired_on >= '2020-01-01';\n```"}
+{"id": "leave_payroll:q11:full", "reply": "```sql\nSELECT COUNT(*) AS pending_leave_requests\nFROM leave_requests\nWHERE status = 1;\n```"}
+{"id": "leave_payroll:q12:full", "reply": "```sql\nSELECT SUM(annual_days + carried_days) AS combined_leave_entitlement\nFROM leave_allowances\nJOIN employees ON leave_allowances.employee_id = employees.employee_id\nJOIN teams ON employees.team_id = teams.team_id\nWHERE teams.team_name = 'Platform';\n```"}
+{"id": "leave_payroll:a01:ambiguous", "reply": "```sql\nSELECT full_name\nFROM employees\nWHERE grade = 4\nORDER BY hired_on ASC\nLIMIT 1;\n```"}
+{"id": "leave_payroll:a01:resolved", "reply": "```sql\nSELECT full_name\nFROM employees\nORDER BY grade DESC, hired_on ASC\nLIMIT 1;\n```"}
+{"id": "leave_payroll:a02:ambiguous", "reply": "```sql\nSELECT full_name, awarded_amount\nFROM employees\nJOIN bonuses ON employees.employee_id = bonuses.employee_id\nORDER BY awarded_amount DESC\nLIMIT 1;\n```"}
+{"id": "leave_payroll:a02:resolved", "reply": "```sql\nSELECT full_name\nFROM employees\nWHERE employee_id = (SELECT employee_id FROM bonuses ORDER BY awarded_amount DESC LIMIT 1);\n```"}
+{"id": "leave_payroll:a03:ambiguous", "reply": "```sql\nSELECT COUNT(*) \nFROM leave_requests \nWHERE pay_month = '2026-03';\n```"}
+{"id": "leave_payroll:a03:resolved", "reply": "```sql\nSELECT COUNT(*) \nFROM leave_requests \nWHERE pay_month = '2026-03';\n```"}
+{"id": "leave_payroll:a04:ambiguous", "reply": "```sql\nSELECT e.full_name, la.annual_days + la.carried_days AS total_leave_allowance\nFROM employees e\nJOIN leave_allowances la ON e.employee_id = la.employee_id\nORDER BY total_leave_allowance DESC\nLIMIT 1;\n```"}
+{"id": "leave_payroll:a04:resolved", "reply": "```sql\nSELECT e.full_name, la.annual_days + la.carried_days AS total_leave_allowance\nFROM employees e\nJOIN leave_allowances la ON e.employee_id = la.employee_id\nORDER BY total_leave_allowance DESC\nLIMIT 1;\n```"}
+{"id": "leave_payroll:a05:ambiguous", "reply": "```sql\nSELECT SUM(gross_pay) AS total_payroll\nFROM payslips\nWHERE pay_month = '2026-06';\n```"}
+{"id": "leave_payroll:a05:resolved", "reply": "```sql\nSELECT SUM(gross_pay) AS total_payroll\nFROM payslips\nWHERE pay_month = '2026-06';\n```"}
+{"id": "leave_payroll:a06:ambiguous", "reply": "```sql\nSELECT e.full_name, COUNT(lr.request_id) AS sick_days\nFROM employees e\nJOIN leave_requests lr ON e.employee_id = lr.employee_id\nWHERE lr.leave_type = 2\nGROUP BY e.employee_id\nORDER BY sick_days DESC\nLIMIT 1;\n```"}
+{"id": "leave_payroll:a06:resolved", "reply": "```sql\nSELECT e.full_name, SUM(lr.work_days) AS total_sick_days\nFROM employees e\nJOIN leave_requests lr ON e.employee_id = lr.employee_id\nWHERE lr.leave_type = 2\nGROUP BY e.employee_id\nORDER BY total_sick_days DESC\nLIMIT 1;\n```"}
+{"id": "leave_payroll:a07:ambiguous", "reply": "```sql\nSELECT e.full_name, SUM(b.awarded_amount) AS total_bonus\nFROM employees e\nJOIN bonuses b ON e.employee_id = b.employee_id\nGROUP BY e.employee_id\nORDER BY total_bonus DESC\nLIMIT 1;\n```"}
+{"id": "leave_payroll:a07:resolved", "reply": "```sql\nSELECT e.full_name\nFROM employees e\nJOIN bonuses b ON e.employee_id = b.employee_id\nGROUP BY e.employee_id\nORDER BY COUNT(b.bonus_id) DESC\nLIMIT 1;\n```"}
+{"id": "leave_payroll:a08:ambiguous", "reply": "```sql\nSELECT SUM(b.awarded_amount) AS bonus_total\nFROM employees e\nJOIN bonuses b ON e.employee_id = b.employee_id\nJOIN teams t ON e.team_id = t.team_id\nWHERE t.team_name = 'Platform';\n```"}
+{"id": "leave_payroll:a08:resolved", "reply": "```sql\nSELECT SUM(b.awarded_amount) AS bonus_total\nFROM teams t\nJOIN employees e ON t.team_id = e.team_id\nJOIN bonuses b ON e.employee_id = b.employee_id\nWHERE t.team_name = 'Platform';\n```"}
+{"id": "motor_insurance:q01:full", "reply": "```sql\nSELECT COUNT(*) FROM policies WHERE cover_type = 1;\n```"}
+{"id": "motor_insurance:q02:full", "reply": "```sql\nSELECT SUM(annual_premium) AS total_annual_premium\nFROM policies\nJOIN vehicles ON policies.vehicle_id = vehicles.vehicle_id\nWHERE use_class = 'H';\n```"}
+{"id": "motor_insurance:q03:full", "reply": "```sql\nSELECT COUNT(*) \nFROM claims \nWHERE peril = 2 AND status = 3;\n```"}
+{"id": "motor_insurance:q04:full", "reply": "```sql\nSELECT full_name\nFROM policyholders\nWHERE city = 'Tel Aviv' AND risk_band = 1;\n```"}
+{"id": "motor_insurance:q05:full", "reply": "```sql\nSELECT COUNT(*) \nFROM claims \nWHERE filed_on BETWEEN '2026-01-01' AND '2026-12-31' \n  AND claimed_amount < 3000;\n```"}
+{"id": "motor_insurance:q06:full", "reply": "```sql\nSELECT DISTINCT a.agent_name\nFROM agents a\nJOIN policies p ON a.agent_id = p.agent_id\nJOIN vehicles v ON p.vehicle_id = v.vehicle_id\nWHERE v.model_year < 2012;\n```"}
+{"id": "motor_insurance:q07:full", "reply": "```sql\nSELECT AVG(excess) AS average_excess\nFROM policies\nWHERE cover_type = 2;\n```"}
+{"id": "motor_insurance:q08:full", "reply": "```sql\nSELECT SUM(paid_amount) AS total_paid\nFROM claims\nWHERE peril = 3;\n```"}
+{"id": "motor_insurance:q09:full", "reply": "```sql\nSELECT ph.full_name, ph.birth_year, p.annual_premium\nFROM policyholders ph\nJOIN policies p ON ph.holder_id = p.vehicle_id\nWHERE ph.birth_year < 1975\nORDER BY p.annual_premium DESC\nLIMIT 1;\n```"}
+{"id": "motor_insurance:q10:full", "reply": "```sql\nSELECT COUNT(holder_id) FROM policyholders WHERE city = 'Haifa' AND risk_band = 3;\n```"}
+{"id": "motor_insurance:q11:full", "reply": "```sql\nSELECT COUNT(*) \nFROM vehicles \nWHERE use_class = 'B' AND model_year >= 2020;\n```"}
+{"id": "motor_insurance:q12:full", "reply": "```sql\nSELECT a.agent_name\nFROM agents a\nJOIN policies p ON a.agent_id = p.agent_id\nJOIN claims c ON p.policy_id = c.policy_id\nWHERE a.region = 'North'\nGROUP BY a.agent_name\nORDER BY COUNT(c.claim_id) DESC\nLIMIT 1;\n```"}
+{"id": "motor_insurance:q13:full", "reply": "```sql\nSELECT COUNT(*) FROM claims WHERE status = 1;\n```"}
+{"id": "motor_insurance:a01:ambiguous", "reply": "```sql\nSELECT SUM(claimed_amount) AS total_collision_claims\nFROM claims\nWHERE peril = 1;\n```"}
+{"id": "motor_insurance:a01:resolved", "reply": "```sql\nSELECT SUM(paid_amount) AS total_collision_claims\nFROM claims\nWHERE peril = 1 AND paid_amount > 0;\n```"}
+{"id": "motor_insurance:a02:ambiguous", "reply": "```sql\nSELECT full_name\nFROM policyholders\nORDER BY birth_year ASC\nLIMIT 1;\n```"}
+{"id": "motor_insurance:a02:resolved", "reply": "```sql\nSELECT full_name\nFROM policyholders\nORDER BY birth_year ASC\nLIMIT 1;\n```"}
+{"id": "motor_insurance:a03:ambiguous", "reply": "```sql\nSELECT AVG(paid_amount) AS average_payout\nFROM claims\nWHERE paid_amount > 0;\n```"}
+{"id": "motor_insurance:a03:resolved", "reply": "```sql\nSELECT AVG(paid_amount) AS average_payout\nFROM claims\nWHERE paid_amount > 0;\n```"}
+{"id": "motor_insurance:a04:ambiguous", "reply": "```sql\nSELECT COUNT(*) \nFROM claims \nWHERE occurred_on LIKE '2026-03-01%' AND peril = 1;\n```"}
+{"id": "motor_insurance:a04:resolved", "reply": "```sql\nSELECT COUNT(*) \nFROM claims \nWHERE occurred_on BETWEEN '2026-03-01' AND '2026-03-31' \n  AND peril = 1;\n```"}
+{"id": "motor_insurance:a05:ambiguous", "reply": "```sql\nSELECT a.agent_name, SUM(p.annual_premium) AS total_premium\nFROM agents a\nJOIN policies p ON a.agent_id = p.agent_id\nGROUP BY a.agent_id\nORDER BY total_premium DESC\nLIMIT 1;\n```"}
+{"id": "motor_insurance:a05:resolved", "reply": "```sql\nSELECT a.agent_name, SUM(p.annual_premium) AS total_premium\nFROM agents a\nJOIN policies p ON a.agent_id = p.agent_id\nGROUP BY a.agent_id\nORDER BY total_premium DESC\nLIMIT 1;\n```"}
+{"id": "motor_insurance:a06:ambiguous", "reply": "```sql\nSELECT full_name\nFROM policyholders\nWHERE holder_id = (\n    SELECT holder_id\n    FROM policies\n    GROUP BY holder_id\n    ORDER BY SUM(annual_premium) DESC\n    LIMIT 1\n);\n```"}
+{"id": "motor_insurance:a06:resolved", "reply": "```sql\nSELECT ph.full_name, COUNT(v.vehicle_id) AS vehicle_count\nFROM policyholders ph\nJOIN vehicles v ON ph.holder_id = v.holder_id\nGROUP BY ph.holder_id\nORDER BY vehicle_count DESC\nLIMIT 1;\n```"}
+{"id": "motor_insurance:a07:ambiguous", "reply": "```sql\nSELECT COUNT(*) \nFROM vehicles \nWHERE use_class = 'B';\n```"}
+{"id": "motor_insurance:a07:resolved", "reply": "```sql\nSELECT COUNT(*) FROM vehicles WHERE use_class = 'B';\n```"}
+{"id": "motor_insurance:a08:ambiguous", "reply": "```sql\nSELECT T1.peril, SUM(T1.claimed_amount) AS total_claimed_amount\nFROM claims AS T1\nGROUP BY T1.peril\nORDER BY total_claimed_amount DESC\nLIMIT 1;\n```"}
+{"id": "motor_insurance:a08:resolved", "reply": "```sql\nSELECT peril\nFROM claims\nWHERE paid_amount > 0\nORDER BY paid_amount DESC\nLIMIT 1;\n```"}
+{"id": "parcel_courier:q01:full", "reply": "```sql\nSELECT SUM(sort_capacity) AS combined_sort_capacity\nFROM depots\nWHERE city IN ('Haifa', 'Tel Aviv');\n```"}
+{"id": "parcel_courier:q02:full", "reply": "```sql\nSELECT COUNT(*) AS total_delivered_attempts\nFROM delivery_attempts\nWHERE outcome = 1;\n```"}
+{"id": "parcel_courier:q03:full", "reply": "```sql\nSELECT driver_name\nFROM drivers\nWHERE vehicle_type = 1;\n```"}
+{"id": "parcel_courier:q04:full", "reply": "```sql\nSELECT SUM(declared_value) AS total_declared_value\nFROM parcels\nWHERE service_level = 3;\n```"}
+{"id": "parcel_courier:q05:full", "reply": "```sql\nSELECT COUNT(*) FROM parcels WHERE weight > 10;\n```"}
+{"id": "parcel_courier:q06:full", "reply": "```sql\nSELECT COUNT(*) \nFROM parcels \nJOIN customers ON parcels.customer_id = customers.customer_id \nWHERE customers.account_tier = 3;\n```"}
+{"id": "parcel_courier:q07:full", "reply": "```sql\nSELECT COUNT(*) FROM parcels WHERE depot_id = (SELECT depot_id FROM depots WHERE depot_name = 'Harbor Hub');\n```"}
+{"id": "parcel_courier:q08:full", "reply": "```sql\nSELECT DISTINCT d.driver_name\nFROM drivers d\nJOIN delivery_attempts da ON d.driver_id = da.driver_id\nWHERE d.hired_on < '2021-01-01';\n```"}
+{"id": "parcel_courier:q09:full", "reply": "```sql\nSELECT COUNT(*) AS delivered_red_card_parcel_count\nFROM parcels\nJOIN delivery_attempts ON parcels.parcel_id = delivery_attempts.parcel_id\nWHERE declared_value > 300 AND outcome = 1;\n```"}
+{"id": "parcel_courier:q10:full", "reply": "```sql\nSELECT c.customer_name\nFROM customers c\nJOIN parcels p ON c.customer_id = p.customer_id\nWHERE p.weight = (SELECT MAX(weight) FROM parcels);\n```"}
+{"id": "parcel_courier:q11:full", "reply": "```sql\nSELECT DISTINCT c.customer_name\nFROM customers c\nJOIN parcels p ON c.customer_id = p.customer_id\nWHERE p.booked_on BETWEEN '2026-09-08' AND '2026-09-14';\n```"}
+{"id": "parcel_courier:q12:full", "reply": "```sql\nSELECT DISTINCT d.driver_name\nFROM drivers d\nJOIN delivery_attempts da ON d.driver_id = da.driver_id\nWHERE da.outcome = 3;\n```"}
+{"id": "parcel_courier:a01:ambiguous", "reply": "```sql\nSELECT COUNT(*) FROM parcels WHERE customer_id IN (SELECT customer_id FROM customers WHERE city = 'Jerusalem');\n```"}
+{"id": "parcel_courier:a01:resolved", "reply": "```sql\nSELECT COUNT(*) FROM parcels WHERE customer_id IN (SELECT customer_id FROM customers WHERE city = 'Jerusalem');\n```"}
+{"id": "parcel_courier:a02:ambiguous", "reply": "```sql\nSELECT COUNT(*) AS stops_completed\nFROM delivery_attempts\nJOIN drivers ON delivery_attempts.driver_id = drivers.driver_id\nWHERE drivers.driver_name = 'Rina Levi' AND delivery_attempts.outcome = 1;\n```"}
+{"id": "parcel_courier:a02:resolved", "reply": "```sql\nSELECT COUNT(*) AS stop_count\nFROM delivery_attempts\nJOIN drivers ON delivery_attempts.driver_id = drivers.driver_id\nWHERE drivers.driver_name = 'Rina Levi';\n```"}
+{"id": "parcel_courier:a03:ambiguous", "reply": "```sql\nSELECT COUNT(*) \nFROM customers \nWHERE account_tier = 2;\n```"}
+{"id": "parcel_courier:a03:resolved", "reply": "```sql\nSELECT COUNT(*) FROM customers WHERE account_tier = 2;\n```"}
+{"id": "parcel_courier:a04:ambiguous", "reply": "```sql\nSELECT SUM(p.weight) AS total_weight\nFROM drivers d\nJOIN delivery_attempts da ON d.driver_id = da.driver_id\nJOIN parcels p ON da.parcel_id = p.parcel_id\nWHERE d.driver_name = 'Gil Amar';\n```"}
+{"id": "parcel_courier:a04:resolved", "reply": "```sql\nSELECT SUM(p.weight) AS total_hauled_weight\nFROM delivery_attempts da\nJOIN parcels p ON da.parcel_id = p.parcel_id\nJOIN drivers d ON da.driver_id = d.driver_id\nWHERE d.driver_name = 'Gil Amar';\n```"}
+{"id": "parcel_courier:a05:ambiguous", "reply": "```sql\nSELECT COUNT(*) FROM parcels WHERE booked_on = '2026-09-05';\n```"}
+{"id": "parcel_courier:a05:resolved", "reply": "```sql\nSELECT COUNT(*) FROM parcels WHERE booked_on = '2026-09-05';\n```"}
+{"id": "parcel_courier:a06:ambiguous", "reply": "```sql\nSELECT COUNT(*) AS driver_count\nFROM drivers\nWHERE hired_on BETWEEN '2026-09-01' AND '2026-09-30';\n```"}
+{"id": "parcel_courier:a06:resolved", "reply": "```sql\nSELECT COUNT(driver_id) AS driver_count\nFROM drivers\nWHERE STRFTIME('%Y-%m', hired_on) = '2026-09';\n```"}
+{"id": "parcel_courier:a07:ambiguous", "reply": "```sql\nSELECT COUNT(*) \nFROM delivery_attempts \nWHERE attempted_on BETWEEN '2026-09-04' AND '2026-09-10';\n```"}
+{"id": "parcel_courier:a07:resolved", "reply": "```sql\nSELECT COUNT(*) FROM delivery_attempts WHERE attempted_on BETWEEN '2026-09-04' AND '2026-09-10';\n```"}
+{"id": "parcel_courier:a08:ambiguous", "reply": "```sql\nSELECT COUNT(*) \nFROM parcels \nWHERE service_level = 3;\n```"}
+{"id": "parcel_courier:a08:resolved", "reply": "```sql\nSELECT COUNT(*) FROM parcels WHERE service_level = 3;\n```"}
+{"id": "recruiting:q01:full", "reply": "```sql\nSELECT full_name\nFROM candidates\nWHERE city = 'Haifa' AND years_exp > 5;\n```"}
+{"id": "recruiting:q02:full", "reply": "```sql\nSELECT COUNT(*) FROM offers WHERE status = 2;\n```"}
+{"id": "recruiting:q03:full", "reply": "```sql\nSELECT AVG(base_pay * 1000) AS avg_base_pay\nFROM offers\nWHERE status = 3;\n```"}
+{"id": "recruiting:q04:full", "reply": "```sql\nSELECT COUNT(candidate_id) \nFROM candidates \nWHERE source = 3;\n```"}
+{"id": "recruiting:q05:full", "reply": "```sql\nSELECT SUM(duration) AS total_hours\nFROM interviews\nWHERE kind = 2;\n```"}
+{"id": "recruiting:q06:full", "reply": "```sql\nSELECT title, dept_name\nFROM openings\nJOIN departments ON openings.dept_id = departments.dept_id\nWHERE level = 3;\n```"}
+{"id": "recruiting:q07:full", "reply": "```sql\nSELECT COUNT(application_id) AS application_count\nFROM applications\nWHERE applied_on BETWEEN '2026-02-01' AND '2026-02-29';\n```"}
+{"id": "recruiting:q08:full", "reply": "```sql\nSELECT d.dept_name, COUNT(a.application_id) AS application_count\nFROM departments d\nJOIN openings o ON d.dept_id = o.dept_id\nJOIN applications a ON o.opening_id = a.opening_id\nGROUP BY d.dept_id\nORDER BY application_count DESC;\n```"}
+{"id": "recruiting:q09:full", "reply": "```sql\nSELECT COUNT(*) AS num_applications\nFROM applications\nJOIN openings ON applications.opening_id = openings.opening_id\nWHERE openings.level = 4;\n```"}
+{"id": "recruiting:q10:full", "reply": "```sql\nSELECT COUNT(o.application_id) AS yes_offers\nFROM candidates c\nJOIN applications a ON c.candidate_id = a.candidate_id\nJOIN offers o ON a.application_id = o.application_id\nWHERE c.source = 1 AND o.status = 2;\n```"}
+{"id": "recruiting:q11:full", "reply": "```sql\nSELECT COUNT(interview_id) AS bar_raiser_rounds\nFROM interviews\nWHERE kind = 3 AND score = 1;\n```"}
+{"id": "recruiting:q12:full", "reply": "```sql\nSELECT c.full_name\nFROM candidates c\nJOIN applications a ON c.candidate_id = a.candidate_id\nWHERE a.asked_pay > 120;\n```"}
+{"id": "recruiting:a01:ambiguous", "reply": "```sql\nSELECT COUNT(candidate_id) AS job_site_referrals\nFROM candidates\nWHERE source = 4;\n```"}
+{"id": "recruiting:a01:resolved", "reply": "```sql\nSELECT COUNT(candidate_id) AS job_site_candidates\nFROM candidates\nWHERE source = 2;\n```"}
+{"id": "recruiting:a02:ambiguous", "reply": "```sql\nSELECT COUNT(*) \nFROM applications \nJOIN candidates ON applications.candidate_id = candidates.candidate_id \nWHERE candidates.city = 'Haifa';\n```"}
+{"id": "recruiting:a02:resolved", "reply": "```sql\nSELECT COUNT(application_id) AS haifa_applications\nFROM applications\nJOIN candidates ON applications.candidate_id = candidates.candidate_id\nWHERE candidates.city = 'Haifa';\n```"}
+{"id": "recruiting:a03:ambiguous", "reply": "```sql\nSELECT COUNT(*) FROM offers WHERE status = 3;\n```"}
+{"id": "recruiting:a03:resolved", "reply": "```sql\nSELECT COUNT(*) FROM offers WHERE status = 3;\n```"}
+{"id": "recruiting:a04:ambiguous", "reply": "```sql\nSELECT AVG(base_pay) AS average_offer\nFROM offers;\n```"}
+{"id": "recruiting:a04:resolved", "reply": "```sql\nSELECT AVG(base_pay) AS average_offer\nFROM offers;\n```"}
+{"id": "recruiting:a05:ambiguous", "reply": "```sql\nSELECT source, COUNT(candidate_id) AS candidate_count\nFROM candidates\nJOIN applications ON candidates.candidate_id = applications.candidate_id\nGROUP BY source\nORDER BY candidate_count DESC\nLIMIT 1;\n```"}
+{"id": "recruiting:a05:resolved", "reply": "```sql\nSELECT source, COUNT(candidate_id) AS candidate_count\nFROM candidates\nGROUP BY source\nORDER BY candidate_count DESC\nLIMIT 1;\n```"}
+{"id": "recruiting:a06:ambiguous", "reply": "```sql\nSELECT AVG(base_pay) AS typical_salary\nFROM offers\nJOIN applications ON offers.application_id = applications.application_id\nJOIN openings ON applications.opening_id = openings.opening_id\nWHERE openings.level = 4;\n```"}
+{"id": "recruiting:a06:resolved", "reply": "```sql\nSELECT AVG(base_pay) AS typical_salary\nFROM offers\nJOIN applications ON offers.application_id = applications.application_id\nJOIN openings ON applications.opening_id = openings.opening_id\nWHERE openings.level = 4;\n```"}
+{"id": "recruiting:a07:ambiguous", "reply": "```sql\nSELECT \n    SUM(CASE WHEN status = 2 THEN 1 ELSE 0 END) * 100.0 / COUNT(*) AS acceptance_rate\nFROM \n    offers;\n```"}
+{"id": "recruiting:a07:resolved", "reply": "```sql\nSELECT \n    SUM(CASE WHEN status = 2 THEN 1 ELSE 0 END) * 100.0 / COUNT(offer_id) AS acceptance_rate\nFROM \n    offers;\n```"}
+{"id": "recruiting:a08:ambiguous", "reply": "```sql\nSELECT kind FROM interviews GROUP BY kind ORDER BY COUNT(*) DESC LIMIT 1;\n```"}
+{"id": "recruiting:a08:resolved", "reply": "```sql\nSELECT kind\nFROM interviews\nGROUP BY kind\nORDER BY COUNT(*) DESC\nLIMIT 1;\n```"}
+{"id": "staff_training:q01:full", "reply": "```sql\nSELECT COUNT(*) FROM courses WHERE category = 1;\n```"}
+{"id": "staff_training:q02:full", "reply": "```sql\nSELECT e.full_name\nFROM employees e\nJOIN departments d ON e.dept_id = d.dept_id\nJOIN certificates c ON e.emp_id = c.emp_id\nWHERE e.grade = 3 AND (d.site = 'Haifa' OR d.site = 'Ashdod') AND c.kind = 2;\n```"}
+{"id": "staff_training:q03:full", "reply": "```sql\nSELECT COUNT(emp_id) AS bronze_key_holders\nFROM certificates\nWHERE kind = 2 AND expires_on >= CURRENT_DATE;\n```"}
+{"id": "staff_training:q04:full", "reply": "```sql\nSELECT SUM(duration) / 60 AS total_duration_hours\nFROM courses\nWHERE category = 2;\n```"}
+{"id": "staff_training:q05:full", "reply": "```sql\nSELECT title\nFROM courses\nJOIN sessions ON courses.course_id = sessions.course_id\nWHERE mode = 1 AND starts_on BETWEEN '2026-03-01' AND '2026-03-31';\n```"}
+{"id": "staff_training:q06:full", "reply": "```sql\nSELECT CAST(SUM(CASE WHEN T1.result = 2 THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(*) AS fail_percentage\nFROM enrolments AS T1\nJOIN sessions AS T2 ON T1.session_id = T2.session_id\nJOIN courses AS T3 ON T2.course_id = T3.course_id\nWHERE T3.title = 'Fire Warden Duties';\n```"}
+{"id": "staff_training:q07:full", "reply": "```sql\nSELECT AVG(enrolments.rating) AS average_rating\nFROM employees\nJOIN enrolments ON employees.emp_id = enrolments.emp_id\nJOIN departments ON employees.dept_id = departments.dept_id\nWHERE departments.dept_name = 'Warehouse';\n```"}
+{"id": "staff_training:q08:full", "reply": "```sql\nSELECT COUNT(cert_id) \nFROM certificates \nWHERE kind = 1 AND expires_on < '2027-01-01';\n```"}
+{"id": "staff_training:q09:full", "reply": "```sql\nSELECT full_name\nFROM employees\nWHERE grade = 1 AND hired_on < '2020-01-01' AND emp_id NOT IN (SELECT emp_id FROM enrolments);\n```"}
+{"id": "staff_training:q10:full", "reply": "```sql\nSELECT SUM(c.price) AS total_cost\nFROM departments d\nJOIN employees e ON d.dept_id = e.dept_id\nJOIN enrolments en ON e.emp_id = en.emp_id\nJOIN sessions s ON en.session_id = s.session_id\nJOIN courses c ON s.course_id = c.course_id\nWHERE d.dept_name = 'Finance';\n```"}
+{"id": "staff_training:q11:full", "reply": "```sql\nSELECT (SELECT SUM(seats) FROM sessions WHERE course_id = (SELECT course_id FROM courses WHERE title = 'Fire Warden Duties')) - (SELECT SUM(seats) FROM enrolments WHERE session_id IN (SELECT session_id FROM sessions WHERE course_id = (SELECT course_id FROM courses WHERE title = 'Fire Warden Duties')))\n```"}
+{"id": "staff_training:a01:ambiguous", "reply": "```sql\nSELECT COUNT(*) \nFROM enrolments \nJOIN sessions ON enrolments.session_id = sessions.session_id \nJOIN courses ON sessions.course_id = courses.course_id \nWHERE courses.title = 'Induction Essentials' AND enrolments.result = 1;\n```"}
+{"id": "staff_training:a01:resolved", "reply": "```sql\nSELECT COUNT(*) \nFROM enrolments \nJOIN sessions ON enrolments.session_id = sessions.session_id \nJOIN courses ON sessions.course_id = courses.course_id \nWHERE courses.title = 'Induction Essentials' AND enrolments.result = 1;\n```"}
+{"id": "staff_training:a02:ambiguous", "reply": "```sql\nSELECT sessions.session_id, courses.title, sessions.starts_on, sessions.mode, sessions.seats\nFROM sessions\nJOIN courses ON sessions.course_id = courses.course_id\nORDER BY sessions.seats DESC\nLIMIT 1;\n```"}
+{"id": "staff_training:a02:resolved", "reply": "```sql\nSELECT MAX(seats) AS max_seats\nFROM sessions;\n```"}
+{"id": "staff_training:a03:ambiguous", "reply": "```sql\nSELECT d.dept_name, SUM(c.price) AS total_training_cost\nFROM departments d\nJOIN employees e ON d.dept_id = e.dept_id\nJOIN enrolments eol ON e.emp_id = eol.emp_id\nJOIN sessions s ON eol.session_id = s.session_id\nJOIN courses c ON s.course_id = c.course_id\nWHERE c.category = 1\nGROUP BY d.dept_id\nORDER BY total_training_cost DESC\nLIMIT 1;\n```"}
+{"id": "staff_training:a03:resolved", "reply": "```sql\nSELECT d.dept_name, SUM(c.price) AS total_training_cost\nFROM departments d\nJOIN employees e ON d.dept_id = e.dept_id\nJOIN sessions s ON e.emp_id = s.emp_id\nJOIN courses c ON s.course_id = c.course_id\nGROUP BY d.dept_id\nORDER BY total_training_cost DESC\nLIMIT 1;\n```"}
+{"id": "staff_training:a04:ambiguous", "reply": "```sql\nSELECT full_name\nFROM employees\nWHERE dept_id = (SELECT dept_id FROM departments WHERE dept_name = 'Warehouse')\nORDER BY grade DESC, hired_on ASC\nLIMIT 1;\n```"}
+{"id": "staff_training:a04:resolved", "reply": "```sql\nSELECT full_name\nFROM employees\nWHERE dept_id = (SELECT dept_id FROM departments WHERE dept_name = 'Warehouse')\nORDER BY grade DESC\nLIMIT 1;\n```"}
+{"id": "staff_training:a05:ambiguous", "reply": "```sql\nSELECT COUNT(*) FROM sessions WHERE mode = 2;\n```"}
+{"id": "staff_training:a05:resolved", "reply": "```sql\nSELECT COUNT(*) FROM sessions WHERE mode = 2;\n```"}
+{"id": "staff_training:a06:ambiguous", "reply": "```sql\nSELECT title, price\nFROM courses\nORDER BY price DESC\nLIMIT 1;\n```"}
+{"id": "staff_training:a06:resolved", "reply": "```sql\nSELECT title, price\nFROM courses\nORDER BY price DESC\nLIMIT 1;\n```"}
+{"id": "staff_training:a07:ambiguous", "reply": "```sql\nSELECT title\nFROM courses\nWHERE category = 1\nORDER BY duration DESC\nLIMIT 1;\n```"}
+{"id": "staff_training:a07:resolved", "reply": "```sql\nSELECT title\nFROM courses\nORDER BY duration DESC\nLIMIT 1;\n```"}
+{"id": "staff_training:a08:ambiguous", "reply": "```sql\nSELECT session_id, COUNT(emp_id) AS num_enrolments\nFROM enrolments\nGROUP BY session_id\nORDER BY num_enrolments DESC\nLIMIT 1;\n```"}
+{"id": "staff_training:a08:resolved", "reply": "```sql\nSELECT s.session_id, s.course_id, s.starts_on, s.mode, s.seats\nFROM sessions s\nJOIN enrolments e ON s.session_id = e.session_id\nWHERE s.seats = (SELECT MAX(seats) FROM sessions);\n```"}
