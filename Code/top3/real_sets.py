@@ -11,6 +11,7 @@ A question is taken when its stored query runs quickly and has one clear answer:
 """
 import argparse
 import random
+import re
 import sqlite3
 import sys
 from collections import Counter
@@ -33,6 +34,15 @@ MAX_TOKENS = {"bird_train": 3000, "real_val": 8000, "real_test": 8000}      # of
 MAX_ROWS = 60                                                                # of the right answer
 
 
+EMAIL = re.compile(r"[\w.+-]+@(?=[\w-]+\.[\w.]+)")
+PHONE = re.compile(r"(?<![\d.])((?:\+?\d{1,2}[ .-])?(?:\(\d{3}\) ?|\d{3}[-. ]))\d{3}([-. ])\d{4}(?!\d)")
+
+
+def no_contacts(text):
+    """The sample rows keep their format, but not the e-mail address or the telephone number of a person."""
+    return PHONE.sub(r"\g<1>555\g<2>0100", EMAIL.sub("name@", text))
+
+
 def describe(folder):
     """The description of a database in the format of our own data: tables, columns, keys and three sample rows of each table."""
     name = Path(folder).name
@@ -51,7 +61,7 @@ def describe(folder):
             if goal and (f[4] or primary[goal]):
                 keys.append([f"{t}.{f[3]}", f"{goal}.{f[4] or primary[goal][0]}"])
     con.close()
-    return spec_lib.render_context({"db_id": name, "domain": name.replace("_", " "), "tables": tables, "foreign_keys": sorted(keys)})
+    return no_contacts(spec_lib.render_context({"db_id": name, "domain": name.replace("_", " "), "tables": tables, "foreign_keys": sorted(keys)}))
 
 
 def why_not(con, sql):

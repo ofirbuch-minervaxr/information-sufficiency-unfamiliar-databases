@@ -564,3 +564,12 @@ def test_a_judge_is_not_loaded_when_there_is_nothing_to_vote_on(tmp_path):
     answers = {"live:x": {"answers": [{"sql": "SELECT 1", "sources": ["a"]}]}}
     assert run.make_votes(Models(), [item], answers, tmp_path, "qwen3_8") == {}
     assert run.make_differences(Models(), [item], answers, tmp_path, {"describer": "qwen25coder7"}) == {}
+
+
+def test_sample_rows_hold_no_address_or_telephone_number_of_a_person():
+    import real_sets
+    text = "(1, 'a.b@gmail.com', '(916) 186-9423', '2013-02-21', 94258), (2, 'x@school.org', '+1 650 219 4782', 312.745, '10-2008-0012')"
+    assert real_sets.no_contacts(text) == ("(1, 'name@gmail.com', '(916) 555-0100', '2013-02-21', 94258), "
+                                           "(2, 'name@school.org', '+1 650 555 0100', 312.745, '10-2008-0012')")
+    stored = common.read_json(core.BIRD_DESCRIPTIONS)
+    assert all(real_sets.no_contacts(v) == v for v in stored.values())

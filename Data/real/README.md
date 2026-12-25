@@ -38,6 +38,7 @@ question gets the full description of the database, and only its own BIRD hint a
   training databases `https://bird-bench.oss-cn-beijing.aliyuncs.com/train.zip` (8.9 GB; only databases up to 150 MB are used); dev databases Hugging Face `target-benchmark/bird-corpus-validation`.
 - A question is taken when its stored query runs quickly and has one clear answer: not empty, zero or NULL, no tie at a `LIMIT`, at most 60 rows. For training, the description of the database has at most 3,000 tokens.
 - The databases themselves are not in this repository.
+- In the sample rows, the first part of every e-mail address and the last digits of every telephone number are replaced (`name@...`, `555-0100`), before any model saw them.
 
 ## Limits (state these on the slide)
 - A model may have seen BIRD in pre-training.
