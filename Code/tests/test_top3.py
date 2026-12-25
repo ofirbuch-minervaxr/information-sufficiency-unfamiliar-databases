@@ -491,6 +491,12 @@ def test_the_interval_can_draw_whole_databases():
     assert evaluate.by_database(items, old, new) == {"a": {"questions": 20, "existing": 0, "new": 20}, "b": {"questions": 20, "existing": 0, "new": 0}}
 
 
+def test_queries_that_do_not_run_are_counted():
+    items = [{"id": k} for k in "abcd"]
+    shown = {"a": ["SELECT 1", "SELECT broken"], "b": ["SELECT broken", "SELECT 1"], "c": [], "d": [None]}
+    assert evaluate.does_not_run(items, shown, FakeDatabases({"SELECT 1": [(1,)]})) == 3
+
+
 def test_the_second_count_gives_the_same_numbers():
     import recount
     numbers, _ = recount.count("val", core.RESULTS / "val", common.read_json(core.HERE / "config.json"))

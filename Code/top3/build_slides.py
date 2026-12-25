@@ -306,19 +306,30 @@ def bad_example(n):
     return example_slide(n, "bad", "An example where the new system fails")
 
 
+def real_sentence(d):
+    """What the real questions show, in one sentence that follows the intervals and not our hopes."""
+    (lo, hi), one, several = d["first answer, new minus existing"]["interval_95"], *(d[f"meaning shown, new minus existing {k}"] for k in ("one answer", "several answers"))
+    if lo > 0:
+        return "The first answer is right more often here too"
+    first = "The first answer is right less often here" if hi < 0 else "First answer: no clear difference here"
+    return first + (". The right answer is shown more often" if several[0] > 0 else
+                    ". The right answer is shown more often than with one answer" if one[0] > 0 else "")
+
+
 def real_questions(n):
     s = kit.Slide("Questions that real people wrote")
     r, k = n.real["simple"], n.real["questions"]
     rows = [["", "First answer right", "Right answer shown", "Answers shown"]]
-    for name, label in ((OLD, "Existing model, one answer"), (n.old3, "Existing model, up to three answers"), (NEW, "New system")):
+    for name, label in ((OLD, "Existing model, one answer"), (n.old3, "Existing model, up to three answers"),
+                        ("big model, trained by us", "The same model after our training, alone"), (NEW, "New system")):
         rows.append([label, f"{r[name]['overall']['first_right']:.0f}%", f"{r[name]['overall']['found']:.0f}%",
                      f"{r[name]['answers_shown']:.1f}"])
-    s.table(0.9, 1.75, 11.55, rows, [4.6, 2.4, 2.5, 2.05], 20, highlight=[3], row_h=0.8)
+    s.table(0.9, 1.6, 11.55, rows, [5.0, 2.3, 2.4, 1.85], 20, highlight=[4], row_h=0.76)
     lo, hi = r["differences"]["first answer, new minus existing"]["interval_95"]
-    banner(s, "The first answer is right more often here too" if lo > 0 else "The first answer is right less often here" if hi < 0
-           else "For the first answer the difference here is too small to be sure")
+    text = real_sentence(r["differences"])
+    banner(s, text, size=22 if len(text) < 78 else 20)
     source(s, f"{k} questions of BIRD, database student_club (CC BY-SA 4.0); right = the same rows on the real database; "
-              f"95% interval of the difference {lo:+.1f} to {hi:+.1f} points")
+              f"first answers, new minus existing: 95% interval {lo:+.1f} to {hi:+.1f} points")
     return s
 
 
@@ -371,9 +382,11 @@ def limits(n):
     s = kit.Slide("Limits, and what comes next")
     left, two = n.m["still_missing"]["first answer wrong"], n.people
     lost = left["a right query was lost when equal answers were joined"]
+    alone, before = (n.real["simple"][k]["overall"]["first_right"] if n.real else 0 for k in ("big model, trained by us", OLD))
     for x, head, body in ((0.9, "Limits", [f"{left['questions']} first answers are still wrong. In {left['nobody wrote a right answer']} of them "
                                            "no model wrote the right query",
-                                           "Most databases are small and written by us",
+                                           "Most databases are small and written by us" + ("" if alone >= before else
+                                           f". On real questions our training alone made the model weaker: {before:.0f}% before, {alone:.0f}% after"),
                                            "A new question takes a few minutes on one card",
                                            f"Only two people judged the answers, on {two['questions']} questions" if two else
                                            "Two people have not judged the answers yet"]),
@@ -381,9 +394,9 @@ def limits(n):
                                           "Train on more questions that have two meanings",
                                           *(["Compare answers on more rows before joining them"] if lost else []),
                                           "Ask the user one short question instead of showing three answers",
-                                          "More real databases"])):
+                                          "Train on questions that real people wrote, too" if alone < before else "More real databases"])):
         s.card(x, 1.6, 5.6, 0.85, [head], 28, color=kit.WHITE, fill=BLUE, anchor="middle", align="center", bold=True)
-        s.card(x, 2.6, 5.6, 3.9, ["• " + b for b in body], 21, anchor="middle")
+        s.card(x, 2.6, 5.6, 3.9, ["• " + b for b in body], 21 if sum(map(len, body)) < 240 else 20, anchor="middle")
     return s
 
 

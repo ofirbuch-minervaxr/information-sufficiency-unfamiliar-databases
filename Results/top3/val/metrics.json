@@ -1495,6 +1495,21 @@
       }
     }
   },
+  "first_query_does_not_run": {
+    "existing: one answer": 2,
+    "existing: three answers": 2,
+    "interim writer: one answer": 14,
+    "small model, untrained": 8,
+    "small model, trained by us": 9,
+    "big model, trained by us": 2,
+    "existing: one answer, notes repeated": 3,
+    "existing: three answers, notes repeated": 4,
+    "existing: up to three meanings": 0,
+    "existing: asked 8 times, the most frequent answers": 0,
+    "new system": 0,
+    "no judges, writers: w7/trained_writer_notes + w7/trained_writer_notes_two": 1,
+    "no judges, writers: w7/trained_writer_notes + w7/trained_writer_notes_two + qwen25coder7/one_answer": 0
+  },
   "two_meanings_mark": {
     "new system": {
       "against clear questions": {

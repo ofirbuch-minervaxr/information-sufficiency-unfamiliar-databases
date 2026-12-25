@@ -196,6 +196,12 @@ def fewer_judges(items, answers, votes, checker):
     return {"alone": {j: right([j]) for j in votes}, "three": sum(threes) / len(threes) if threes else None, "all": right(list(votes))}
 
 
+def does_not_run(items, shown, dbs):
+    """In how many questions there is no first query, or it fails on the real database (an unknown column, for example)."""
+    first = {i["id"]: next(iter(shown[i["id"]]), None) for i in items}
+    return sum(not first[i["id"]] or dbs.run(i, first[i["id"]])[0] is None for i in items)
+
+
 def flags_of_interim(split, items):
     """What the interim judge (T1, seed 1) said about the same questions; read from its stored predictions."""
     path = common.ROOT / f"Results/predictions/t1-seed1.{split}.jsonl"
@@ -272,6 +278,8 @@ def main():
         print(core.dump(result[rule]["differences"]))
 
     print("\nstill missing", core.dump(result["still_missing"]))
+    result["first_query_does_not_run"] = {name: does_not_run(items, s, checker.dbs) for name, s in shown.items()}
+    print("\nthe first query does not run", core.dump(result["first_query_does_not_run"]))
     flags = {"new system": {i: d["two_meanings"] for i, d in decisions.items()},
              "judges split 3-2 or wider": {i: core.split_vote(d["counts"]) for i, d in decisions.items()}}
     interim = flags_of_interim(args.set, items)
