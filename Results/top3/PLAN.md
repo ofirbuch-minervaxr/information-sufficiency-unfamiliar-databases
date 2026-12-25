@@ -92,7 +92,7 @@ and without the note that settles it, are drawn together). No improvement is a r
 
 # Round 4: questions that people wrote
 
-Written on 25 December 2026, 03:35, before the new writer was trained and before any model saw `real_val` or `real_test`. Everything above stays as it
+Written on 25 December 2026, 03:30, before the new writer was trained and before any model saw `real_val` or `real_test`. Everything above stays as it
 was, and so do its results.
 
 **Why.** On the 253 test questions the first answer of the new system is right much more often. On the 153 questions that people wrote (`student_club`)

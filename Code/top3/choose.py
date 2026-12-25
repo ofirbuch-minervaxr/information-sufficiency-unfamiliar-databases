@@ -77,11 +77,11 @@ def load(split, judges, root=core.RESULTS):
     return core.load_items(split), answers, votes
 
 
-def doubts_of(split):
+def doubts_of(split, root=core.RESULTS):
     """What our two trained models say; they learned from the databases of train120, so there they have no say.
-    The files are the same in every round."""
-    out = {}
-    for path in sorted((core.RESULTS / split).glob("doubts.*.jsonl")) if split != "train120" else ():
+    The files are the same in every round but the fourth, which has another writer and so its own files."""
+    out, own = {}, sorted((Path(root) / split).glob("doubts.*.jsonl"))
+    for path in own or sorted((core.RESULTS / split).glob("doubts.*.jsonl")) if split != "train120" else ():
         who = "interim" if path.name == "doubts.interim.jsonl" else "writer"
         for r in common.load_jsonl(path):
             out.setdefault(r["id"], {})[who] = r["doubt"]
@@ -140,7 +140,7 @@ def main():
     checker, result = evaluate.Checker(core.Databases()), {}
     for split in args.sets.split(","):
         items, answers, votes = load(split, judges, args.root)
-        doubts, five = doubts_of(split), judges[:5]
+        doubts, five = doubts_of(split, args.root), judges[:5]
         print(f"\n== {split}, {len(items)} questions\n{'':62s}first right: clear settled two   all   meaning shown")
         first = {i["id"]: [a["sql"] for a in answers[i["id"]][:3]] for i in items}
         before = evaluate.shown_by_model(core.RESULTS / split, "qwen25coder7", "one_answer", 1)

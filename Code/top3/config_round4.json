@@ -1,0 +1,73 @@
+{
+  "existing": {
+    "model": "qwen25coder7",
+    "prompt": "one_answer"
+  },
+  "compare": [
+    {
+      "name": "big model, trained by us",
+      "model": "w7",
+      "prompt": "trained_writer_notes",
+      "trained_on": [
+        "train120"
+      ]
+    },
+    {
+      "name": "existing: up to three meanings",
+      "model": "qwen25coder7",
+      "prompt": "meanings"
+    },
+    {
+      "name": "big model, trained again with real questions",
+      "model": "w7r",
+      "prompt": "trained_writer_notes",
+      "trained_on": [
+        "train120",
+        "bird_train"
+      ]
+    }
+  ],
+  "drafts": [
+    {
+      "model": "w7r",
+      "prompt": "trained_writer_notes",
+      "trained_on": [
+        "train120",
+        "bird_train"
+      ]
+    },
+    {
+      "model": "w7r",
+      "prompt": "trained_writer_notes_two",
+      "trained_on": [
+        "train120",
+        "bird_train"
+      ]
+    },
+    {
+      "model": "qwen25coder7",
+      "prompt": "one_answer"
+    }
+  ],
+  "describer": "qwen25coder7",
+  "judges": [
+    "qwen3_8",
+    "ministral3_8",
+    "gemma4_e4b",
+    "olmo3_7",
+    "phi4mini"
+  ],
+  "mark": {
+    "average_of_both_at_least": 0.3
+  },
+  "doubting_writer": {
+    "model": "w7r",
+    "prompt": "trained_writer_notes",
+    "trained_on": [
+      "train120",
+      "bird_train"
+    ]
+  },
+  "several_answers": "existing: up to three meanings",
+  "say_how_answers_differ": true
+}

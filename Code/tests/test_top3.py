@@ -16,6 +16,7 @@ import demo  # noqa: E402
 import evaluate  # noqa: E402
 import failures  # noqa: E402
 import report  # noqa: E402
+import round4  # noqa: E402
 import run  # noqa: E402
 import spec_lib  # noqa: E402
 
@@ -517,3 +518,26 @@ def test_the_second_count_gives_the_same_numbers():
     right = recount.is_right
     assert right([(8.3, "x")], [("x", 8.33)]) and right([(1, "a", 5), (2, "b", 5)], [("b",), ("a",)]) and right([("a",), ("a",)], [("a",)])
     assert not right([(1, "a"), (2, "b")], [(1, "b"), (2, "a")]) and not right([(8.4,)], [(8.33,)]) and not right([], [(0,)]) and not right(None, [(1,)])
+
+
+def test_the_rule_of_round_four():
+    old = {"val": 78, "real_val": 80}
+    assert round4.take_it(old, {"val": 76, "real_val": 81})
+    assert not round4.take_it(old, {"val": 75, "real_val": 95})      # too much is lost on our own questions
+    assert not round4.take_it(old, {"val": 87, "real_val": 80})      # nothing is won on the real ones
+
+
+def test_round_four_only_reuses_what_the_new_writer_cannot_change(tmp_path):
+    old, new = tmp_path / "old", tmp_path / "new"
+    files = [*round4.SAME, "drafts.w7.trained_writer_notes_two.jsonl", "answers.jsonl", "votes.qwen3_8.jsonl"]
+    for f in files:
+        common.write_jsonl(old / "val" / f, [{"id": 1}])
+    common.write_json(old / "val" / "made_from.json", {f: "print of " + f for f in files})
+    assert round4.reuse("val", old, new) == sorted(round4.SAME)
+    assert {f.name for f in (new / "val").iterdir()} == {*round4.SAME, "made_from.json"}
+    assert common.read_json(new / "val" / "made_from.json")["doubts.interim.jsonl"] == "print of doubts.interim.jsonl"
+    cfg = common.read_json(round4.CONFIG)
+    assert not any(cfg["existing"]["model"] not in d["model"] and d["model"] != "w7r" for d in cfg["drafts"])
+    before = common.read_json(round4.HERE / "config.json")
+    assert {k: v for k, v in cfg.items() if k not in ("compare", "drafts", "doubting_writer", "mark")} == {
+        k: v for k, v in before.items() if k not in ("compare", "drafts", "doubting_writer", "mark")}      # judges and prompts stay
