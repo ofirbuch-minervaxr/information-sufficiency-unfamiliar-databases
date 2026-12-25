@@ -41,7 +41,8 @@ def test_block(m):
     pct = lambda kind, field: " | ".join(f"{s[x][kind][field]:.1f}%" for x in (OLD, several, NEW))  # noqa: E731
     better, same = (sum(f(r["new"], r["existing"]) for r in databases.values()) for f in (int.__gt__, int.__eq__))
     low3, high3 = d["meaning shown, new minus existing several answers"]
-    n = s[NEW]["n"]
+    n, whole = s[NEW]["n"], first["interval_95_whole_databases"]
+    wider = sum(r["new"] > r["existing"] for r in d["meaning shown by database"].values())
     return f"""| {m['questions']} test questions on {len(databases)} databases that we never trained on | Existing model, one answer | Existing model, up to three answers | New system |
 |---|---|---|---|
 | The first answer is right | {pct('overall', 'first_right')} |
@@ -49,8 +50,8 @@ def test_block(m):
 | Both meanings are shown ({n['two_meanings']} questions with two) | {pct('two_meanings', 'all_found')} |
 | Marked “this can mean more than one thing” | never | never | {mark['marked_right']} of {mark['of']}, and {mark['marked_wrong']} of the other {mark['clear_questions']} by mistake |
 
-- First answers against the existing model: {first['fixed']} fixed, {first['broken']} broken (95% interval of the difference {first['interval_95'][0]:+.1f} to {first['interval_95'][1]:+.1f} points). More right answers in {better} of {len(databases)} databases, as many in {same}.
-- Up to three answers against up to three: the difference in “what the user meant is among the answers” is {low3:+.1f} to {high3:+.1f} points (95% interval).
+- First answers against the existing model: {first['fixed']} fixed, {first['broken']} broken (95% interval of the difference {first['interval_95'][0]:+.1f} to {first['interval_95'][1]:+.1f} points; {whole[0]:+.1f} to {whole[1]:+.1f} when whole databases are drawn instead of questions). More right answers in {better} of {len(databases)} databases, as many in {same}.
+- Up to three answers against up to three: the difference in “what the user meant is among the answers” is {low3:+.1f} to {high3:+.1f} points (95% interval). The new system is ahead in {wider} of {len(databases)} databases.
 - The existing model is Qwen2.5-Coder-7B with a usual prompt. The interim had no model that answers the user, so it is a stand-in. For up to three answers it is {HOW[several]}: of all the ways that we tried, this one did best on our development questions.
 - An answer is right when it returns the same rows as the right query, on the database and on at least 8 of 10 larger copies of it."""
 

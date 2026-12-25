@@ -96,12 +96,12 @@ def flag_scores(items, flags, against=("clear", "settled")):
             "recall": 100 * r, "f1": 100 * (2 * p * r / (p + r) if p + r else 0.0)}
 
 
-def bootstrap(items, a, b, field, rounds=2000):
+def bootstrap(items, a, b, field, rounds=2000, whole=2):
     """95% interval of the difference b - a in points, resampling questions. The two versions of one question (with and
-    without the note that settles it) are drawn together, because they are not independent."""
+    without the note that settles it) are drawn together, because they are not independent. whole=1: whole databases are drawn."""
     groups = {}
     for i in items:
-        groups.setdefault(":".join(i["id"].split(":")[:2]), []).append(float(b[i["id"]][field]) - float(a[i["id"]][field]))
+        groups.setdefault(":".join(i["id"].split(":")[:whole]), []).append(float(b[i["id"]][field]) - float(a[i["id"]][field]))
     groups, rng, diffs = list(groups.values()), random.Random(11), []
     for _ in range(rounds):
         pick = [d for _ in groups for d in rng.choice(groups)]
@@ -110,14 +110,14 @@ def bootstrap(items, a, b, field, rounds=2000):
     return [round(diffs[int(0.025 * rounds)], 1), round(diffs[int(0.975 * rounds)], 1)]
 
 
-def by_database(items, a, b):
-    """First answers right in each database, before and after."""
+def by_database(items, a, b, field="first"):
+    """First answers right in each database (or how much of what the user may have meant is shown), before and after."""
     out = {}
     for i in items:
         d = out.setdefault(i["db_id"], {"questions": 0, "existing": 0, "new": 0})
         d["questions"] += 1
-        d["existing"] += a[i["id"]]["first"]
-        d["new"] += b[i["id"]]["first"]
+        d["existing"] += a[i["id"]][field]
+        d["new"] += b[i["id"]][field]
     return out
 
 
@@ -250,11 +250,13 @@ def main():
         old, new = scores["existing: one answer"], scores["new system"]
         three = scores.get(several)
         result[rule]["differences"] = {
-            "first answer, new minus existing": {**changes(items, old, new), "interval_95": bootstrap(items, old, new, "first")},
+            "first answer, new minus existing": {**changes(items, old, new), "interval_95": bootstrap(items, old, new, "first"),
+                                                 "interval_95_whole_databases": bootstrap(items, old, new, "first", whole=1)},
             "meaning shown, new minus existing one answer": bootstrap(items, old, new, "found"),
             **({"first answer, new minus first of several": bootstrap(items, three, new, "first"),
                 "meaning shown, new minus existing several answers": bootstrap(items, three, new, "found")} if three else {}),
-            "first answers right by database": by_database(items, old, new)}
+            "first answers right by database": by_database(items, old, new),
+            **({"meaning shown by database": by_database(items, three, new, "found")} if three else {})}
         if rule == "strict":      # is it the training, the asking again, or the whole system? the new system against each other one
             result[rule]["differences"]["new minus each other system"] = {
                 name: {"first answer": {**changes(items, s, new), "interval_95": bootstrap(items, s, new, "first")},

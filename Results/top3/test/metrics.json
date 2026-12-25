@@ -309,6 +309,10 @@
         "interval_95": [
           8.0,
           20.7
+        ],
+        "interval_95_whole_databases": [
+          6.7,
+          22.4
         ]
       },
       "meaning shown, new minus existing one answer": [
@@ -368,6 +372,53 @@
           "questions": 27,
           "existing": 15,
           "new": 21
+        }
+      },
+      "meaning shown by database": {
+        "brokerage": {
+          "questions": 28,
+          "existing": 18.5,
+          "new": 23.0
+        },
+        "credit_union": {
+          "questions": 28,
+          "existing": 23.5,
+          "new": 26.0
+        },
+        "freight_forwarder": {
+          "questions": 29,
+          "existing": 25.0,
+          "new": 27.0
+        },
+        "fulfilment_warehouse": {
+          "questions": 28,
+          "existing": 17.5,
+          "new": 25.0
+        },
+        "leave_payroll": {
+          "questions": 28,
+          "existing": 21.0,
+          "new": 24.5
+        },
+        "motor_insurance": {
+          "questions": 29,
+          "existing": 20.0,
+          "new": 27.0
+        },
+        "parcel_courier": {
+          "questions": 28,
+          "existing": 19.5,
+          "new": 21.0
+        },
+        "recruiting": {
+          "questions": 28,
+          "existing": 20.5,
+          "new": 22.5
+        },
+        "staff_training": {
+          "questions": 27,
+          "existing": 15.5,
+          "new": 19.0
         }
       },
       "new minus each other system": {
@@ -814,6 +865,10 @@
         "interval_95": [
           6.0,
           17.9
+        ],
+        "interval_95_whole_databases": [
+          4.7,
+          20.2
         ]
       },
       "meaning shown, new minus existing one answer": [
@@ -873,6 +928,53 @@
           "questions": 27,
           "existing": 16,
           "new": 22
+        }
+      },
+      "meaning shown by database": {
+        "brokerage": {
+          "questions": 28,
+          "existing": 20.5,
+          "new": 24.0
+        },
+        "credit_union": {
+          "questions": 28,
+          "existing": 24.5,
+          "new": 26.0
+        },
+        "freight_forwarder": {
+          "questions": 29,
+          "existing": 26.5,
+          "new": 28.5
+        },
+        "fulfilment_warehouse": {
+          "questions": 28,
+          "existing": 18.5,
+          "new": 26.5
+        },
+        "leave_payroll": {
+          "questions": 28,
+          "existing": 24.5,
+          "new": 26.0
+        },
+        "motor_insurance": {
+          "questions": 29,
+          "existing": 22.5,
+          "new": 28.0
+        },
+        "parcel_courier": {
+          "questions": 28,
+          "existing": 24.5,
+          "new": 25.0
+        },
+        "recruiting": {
+          "questions": 28,
+          "existing": 23.0,
+          "new": 24.5
+        },
+        "staff_training": {
+          "questions": 27,
+          "existing": 17.0,
+          "new": 20.0
         }
       }
     }
@@ -1183,6 +1285,10 @@
         "interval_95": [
           8.6,
           20.9
+        ],
+        "interval_95_whole_databases": [
+          7.1,
+          22.4
         ]
       },
       "meaning shown, new minus existing one answer": [
@@ -1242,6 +1348,53 @@
           "questions": 27,
           "existing": 15,
           "new": 21
+        }
+      },
+      "meaning shown by database": {
+        "brokerage": {
+          "questions": 28,
+          "existing": 18.5,
+          "new": 23.0
+        },
+        "credit_union": {
+          "questions": 28,
+          "existing": 24.5,
+          "new": 27.0
+        },
+        "freight_forwarder": {
+          "questions": 29,
+          "existing": 25.0,
+          "new": 27.0
+        },
+        "fulfilment_warehouse": {
+          "questions": 28,
+          "existing": 17.5,
+          "new": 25.0
+        },
+        "leave_payroll": {
+          "questions": 28,
+          "existing": 21.0,
+          "new": 24.5
+        },
+        "motor_insurance": {
+          "questions": 29,
+          "existing": 20.0,
+          "new": 27.0
+        },
+        "parcel_courier": {
+          "questions": 28,
+          "existing": 19.5,
+          "new": 21.0
+        },
+        "recruiting": {
+          "questions": 28,
+          "existing": 20.5,
+          "new": 22.5
+        },
+        "staff_training": {
+          "questions": 27,
+          "existing": 16.5,
+          "new": 19.0
         }
       }
     }

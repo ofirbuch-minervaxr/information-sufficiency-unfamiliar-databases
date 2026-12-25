@@ -390,6 +390,10 @@
         "interval_95": [
           10.0,
           31.9
+        ],
+        "interval_95_whole_databases": [
+          3.4,
+          34.5
         ]
       },
       "meaning shown, new minus existing one answer": [
@@ -419,6 +423,23 @@
           "questions": 29,
           "existing": 20,
           "new": 27
+        }
+      },
+      "meaning shown by database": {
+        "city_hotels": {
+          "questions": 29,
+          "existing": 19.5,
+          "new": 24.0
+        },
+        "event_venues": {
+          "questions": 29,
+          "existing": 22.0,
+          "new": 25.5
+        },
+        "property_management": {
+          "questions": 29,
+          "existing": 22.5,
+          "new": 25.5
         }
       },
       "new minus each other system": {
@@ -991,6 +1012,10 @@
         "interval_95": [
           5.7,
           25.0
+        ],
+        "interval_95_whole_databases": [
+          0.0,
+          31.0
         ]
       },
       "meaning shown, new minus existing one answer": [
@@ -1020,6 +1045,23 @@
           "questions": 29,
           "existing": 23,
           "new": 27
+        }
+      },
+      "meaning shown by database": {
+        "city_hotels": {
+          "questions": 29,
+          "existing": 22.0,
+          "new": 24.0
+        },
+        "event_venues": {
+          "questions": 29,
+          "existing": 24.0,
+          "new": 27.0
+        },
+        "property_management": {
+          "questions": 29,
+          "existing": 24.0,
+          "new": 26.5
         }
       }
     }
@@ -1411,6 +1453,10 @@
         "interval_95": [
           11.9,
           33.0
+        ],
+        "interval_95_whole_databases": [
+          3.4,
+          34.5
         ]
       },
       "meaning shown, new minus existing one answer": [
@@ -1440,6 +1486,23 @@
           "questions": 29,
           "existing": 21,
           "new": 29
+        }
+      },
+      "meaning shown by database": {
+        "city_hotels": {
+          "questions": 29,
+          "existing": 19.5,
+          "new": 25.5
+        },
+        "event_venues": {
+          "questions": 29,
+          "existing": 22.0,
+          "new": 25.5
+        },
+        "property_management": {
+          "questions": 29,
+          "existing": 24.5,
+          "new": 27.5
         }
       }
     }
