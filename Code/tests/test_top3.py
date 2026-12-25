@@ -407,6 +407,18 @@ def test_every_real_question_has_one_right_answer():
         assert not core.tie_at_the_limit(dbs.get(i), gold, rows), i["id"]
 
 
+def test_real_questions_to_learn_from_never_meet_the_test():
+    sets = {name: core.load_items(name) for name in ("bird_train", "real_val", "real_test", "student_club")}
+    dbs = {name: {i["db_id"] for i in items} for name, items in sets.items()}
+    dbs["ours"] = {r["db_id"] for r in common.load_jsonl(common.DATA) if r["split"] != "train"}      # both train sets have a "university": two different databases
+    names = list(dbs)
+    assert not any(dbs[a] & dbs[b] for n, a in enumerate(names) for b in names[n + 1:])
+    asked = {name: {" ".join(i["question"].lower().split()) for i in items} for name, items in sets.items()}
+    assert not asked["bird_train"] & (asked["real_val"] | asked["real_test"] | asked["student_club"])
+    assert {name: len(items) for name, items in sets.items()} == {"bird_train": 1025, "real_val": 120, "real_test": 196, "student_club": 153}
+    assert all(core.clean_sql(i["gold"][0]["sql"]) for items in sets.values() for i in items)
+
+
 def test_the_labelled_questions_are_asked_once():
     """14 of the 42 questions that a person has labelled are test questions: their answers come from the test run."""
     test, audit = ({i["id"] for i in core.load_items(name)} for name in ("test", "audit"))

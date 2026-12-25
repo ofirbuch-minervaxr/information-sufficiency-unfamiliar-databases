@@ -90,3 +90,29 @@ between them.
 The differences are reported with a 95% interval (2,000 resamplings of the questions; the two versions of one question, with
 and without the note that settles it, are drawn together). No improvement is a result too.
 
+# Round 4: questions that people wrote
+
+Written on 25 December 2026, 03:35, before the new writer was trained and before any model saw `real_val` or `real_test`. Everything above stays as it
+was, and so do its results.
+
+**Why.** On the 253 test questions the first answer of the new system is right much more often. On the 153 questions that people wrote (`student_club`)
+the model that we trained is weaker than before its training when it works alone: 66.7% against 74.5%, 3 fixed and 15 broken. 11 of the 15 lost queries
+do not even run: it looks for a column in the wrong table, or uses a function that SQLite does not have. It learned only from questions and small databases that we made.
+
+**What changes.** Only the writer that we train. It gets the same training as before, with the same settings, and with 1,025 more questions that people
+wrote about 43 other real databases (`bird_train`, from the training part of BIRD). The prompts, the judges, the order and all rules stay. The limit of the mark is
+chosen once more on `val`, in the same way as before, because it uses a probability of this writer.
+
+**What it is chosen on.** `val` (our 87 questions) and `real_val` (120 real questions, 3 databases). The new writer is taken when, for the first answer of the
+whole system, `real_val` gets better and `val` loses at most 2 questions. Otherwise the system stays as it is, and we report that the round failed.
+
+**What it is tested on, once.**
+
+| Set | Questions | Databases | Seen before? |
+|---|---|---|---|
+| **real_test** | 196 questions that people wrote (BIRD) | 4 | no, by no model of ours |
+| student_club | 153 questions that people wrote (BIRD) | 1 | second time: it showed the weakness |
+| test | 253 of ours | 9 | second time, to see that nothing is lost |
+
+The comparison is the same as above: the existing model with one answer and with up to three meanings, the trained model alone, and the whole system. `real_test` is the
+number that counts for this round, because nothing was decided on it.

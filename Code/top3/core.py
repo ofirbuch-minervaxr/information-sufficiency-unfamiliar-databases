@@ -29,6 +29,9 @@ RESULTS = common.ROOT / "Results" / "top3"
 SECOND_NOTES = common.ROOT / "Data" / "top3" / "second_meaning_notes.json"
 REAL_QUESTIONS = common.ROOT / "Data" / "real" / "student_club_questions.jsonl"
 REAL_DB = "D:/suff_downloads/student_club/validation_database/student_club"   # or set SUFF_REAL_DB
+BIRD_QUESTIONS = common.ROOT / "Data" / "real" / "bird_questions.jsonl"             # written by real_sets.py
+BIRD_DESCRIPTIONS = common.ROOT / "Data" / "real" / "bird_descriptions.json"
+BIRD_DEV = "D:/suff_downloads/bird_dev_databases/validation_database"        # or set SUFF_BIRD_DEV
 NOTE_GIVES_THE_SECOND = {"fulfilment_warehouse:a04", "motor_insurance:a07"}   # everywhere else the note gives the first meaning
 KINDS = {"full": "clear", "ambiguous": "two_meanings", "resolved": "settled", "amb_drop_r2": "one_left"}
 LETTERS = "ABCDEFGHIJ"
@@ -87,12 +90,19 @@ def second_meaning(split):
 def load_items(split, kinds=("clear", "two_meanings", "settled")):
     """The questions of a split. "train120" is a fixed sample from the training databases (more questions to develop on),
     "student_club" the real questions of real_questions.py, "audit" the questions that a person has already labelled,
-    "val_second" and "test_second" the settled questions with a note for the other meaning."""
+    "val_second" and "test_second" the settled questions with a note for the other meaning, "real_val" and "real_test"
+    the real questions of real_sets.py ("bird_train" are those to learn from)."""
     if split.endswith("_second"):
         return second_meaning(split.removesuffix("_second"))
     if split == "student_club":     # real questions of BIRD; the database file stays where it was downloaded
         folder = Path(os.environ.get("SUFF_REAL_DB", REAL_DB))
         return [{**r, "db_file": str(folder / "student_club.sqlite")} for r in common.load_jsonl(REAL_QUESTIONS)]
+    if split in ("bird_train", "real_val", "real_test"):     # more real questions, for round 4; only the last two are ever run
+        texts, folder = common.read_json(BIRD_DESCRIPTIONS), Path(os.environ.get("SUFF_BIRD_DEV", BIRD_DEV))
+        return [{"id": r["id"], "db_id": r["db_id"], "kind": "clear", "question": r["question"], "drop_columns": [],
+                 "context": texts[r["db_id"]] + (f"\nBusiness terms:\n  - {r['hint']}" if r["hint"] else ""),
+                 "gold": [{"meaning": "", "sql": r["sql"]}], "db_file": str(folder / r["db_id"] / f"{r['db_id']}.sqlite")}
+                for r in common.load_jsonl(BIRD_QUESTIONS) if r["set"] == split]
     if split == "audit":            # of the 60 questions that a person has already labelled: the answerable ones outside the test set
         ids = set(common.read_json(common.ROOT / "Data" / "audit" / "audit60_map.json").values())
         rows = [r for r in common.load_jsonl(common.DATA, "test")
