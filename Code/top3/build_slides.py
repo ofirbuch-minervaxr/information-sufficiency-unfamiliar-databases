@@ -1,4 +1,5 @@
-"""The slides about the three-answer system: Slides/Final/closest-answer.pptx and .pdf, in the design of our earlier decks.
+"""The slides about the closest-answer system, in the design of our earlier decks: Slides/Final/closest-answer.pptx and .pdf, and
+closest-answer-short.pptx and .pdf, ten of the same slides for six minutes.
 
 Usage (from the repository root):
   python Code/top3/build_slides.py [--browser <path of Edge or Chrome>] [--preview <folder for one picture per slide>]
@@ -508,6 +509,7 @@ def backup_models(n):
 
 TALK = [cover, problem, changed, existing_fails, five_steps, judges, trained_writer, cycles, measured, main_result, fixed_broken,
         the_mark, good_example, bad_example, each_part, real_questions, agreement, limits, the_end]
+SHORT = [cover, problem, existing_fails, five_steps, judges, main_result, fixed_broken, bad_example, agreement, the_end]     # six minutes
 BACKUP = [backup_table, backup_strict, backup_habit, backup_related, backup_prompts, backup_judge, backup_models]
 
 
@@ -552,7 +554,10 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     kit.write_pptx(slides, THEME, OUT / "closest-answer.pptx")
     write_pdf(slides, args.browser, OUT / "closest-answer.pdf", args.preview)
-    print(f"{len(slides)} slides -> {common.rel(OUT)}")
+    short = [make(n) for make in SHORT]
+    kit.write_pptx(short, THEME, OUT / "closest-answer-short.pptx")
+    write_pdf(short, args.browser, OUT / "closest-answer-short.pdf")
+    print(f"{len(slides)} slides, and a short version with {len(short)} -> {common.rel(OUT)}")
 
 
 if __name__ == "__main__":
