@@ -1,8 +1,11 @@
 """Open models on one 16 GB graphics card: every model is loaded in the same 4-bit format, one at a time."""
 import contextlib
 import gc
+import json
+import mmap
 import os
 import sys
+import warnings
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -28,25 +31,72 @@ def cache_bytes(config):
     return total
 
 
+class OnDisk:
+    """A large table of a model that stays in its file: Windows reads a row from the disk when it is looked up. The library asks
+    two things of a part it has not read yet: its number format, and its content."""
+
+    def __init__(self, path, name):
+        import torch
+        with open(path, "rb") as f:
+            header = int.from_bytes(f.read(8), "little")
+            about = json.loads(f.read(header))[name]
+            content = mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ)
+        self.format, (start, end) = about["dtype"], about["data_offsets"]
+        kind = {"BF16": torch.bfloat16, "F16": torch.float16, "F32": torch.float32}[self.format]
+        with warnings.catch_warnings():      # "the buffer is not writable": that is what we want
+            warnings.simplefilter("ignore")
+            self.table = torch.frombuffer(content, dtype=kind, offset=8 + header + start,
+                                          count=(end - start) // kind.itemsize).view(about["shape"])
+
+    def get_dtype(self):
+        return self.format
+
+    def get_shape(self):
+        return list(self.table.shape)
+
+    def __getitem__(self, _):
+        return self.table
+
+
 @contextlib.contextmanager
-def one_part_at_a_time(wanted=True):
-    """For a model whose large table stays in main memory. Its parts are loaded one after the other (four at once took 20 GB of
-    main memory), and the library's last step is left out: it puts every part on the card for a moment, the table too."""
-    if not wanted:
+def table_on_disk(table):
+    """For a model with a large look-up table. The table stays in its file (reading it took 18 GB of main memory for a moment),
+    the other parts are loaded one after the other, and the library's last step is left out: it puts every part on the card for
+    a moment, the table too."""
+    if not table:
         yield
         return
     import transformers.modeling_utils as loading
-    last_step, loading.accelerate_dispatch = loading.accelerate_dispatch, lambda *args, **kwargs: None
+    open_file, last_step = loading.safe_open, loading.accelerate_dispatch
+
+    class ModelFile:
+        def __init__(self, path, **how):
+            self.path, self.file = path, open_file(path, **how)
+
+        def __getattr__(self, name):
+            return getattr(self.file, name)
+
+        def __enter__(self):
+            self.file.__enter__()
+            return self
+
+        def __exit__(self, *error):
+            return self.file.__exit__(*error)
+
+        def get_slice(self, name):
+            return OnDisk(self.path, name) if name == f"{table}.weight" else self.file.get_slice(name)
+
+    loading.safe_open, loading.accelerate_dispatch = ModelFile, lambda *args, **kwargs: None
     os.environ["HF_DEACTIVATE_ASYNC_LOAD"] = "1"
     try:
         yield
     finally:
-        loading.accelerate_dispatch = last_step
+        loading.safe_open, loading.accelerate_dispatch = open_file, last_step
         os.environ.pop("HF_DEACTIVATE_ASYNC_LOAD")
 
 
-def look_up_in_main_memory(module):
-    """Read a table where it is, in main memory, and send only the rows that were found to the card."""
+def look_up_outside_the_card(module):
+    """Read a table where it is, and send only the rows that were found to the card."""
     look_up = module.forward
     module.forward = lambda ids: look_up(ids.cpu()).to("cuda")
 
@@ -74,18 +124,18 @@ class LLM:
             how["quantization_config"] = BitsAndBytesConfig(
                 load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.bfloat16,
                 bnb_4bit_use_double_quant=True)
-        table = known.get(name, {}).get("keep_in_main_memory")       # a large look-up table that need not fill the card
+        table = known.get(name, {}).get("keep_in_main_memory")       # a large look-up table that must not fill the card
         if table:
             how["config"] = AutoConfig.from_pretrained(self.model_id, revision=self.revision)
             how["config"].quantization_config["llm_int8_enable_fp32_cpu_offload"] = True
             how["device_map"] = {"": 0, table: "cpu"}
-        with one_part_at_a_time(bool(table)):
+        with table_on_disk(table):
             try:
                 self.model = AutoModelForCausalLM.from_pretrained(source, **how)
             except ValueError:   # models that can also read pictures have another class
                 self.model = AutoModelForImageTextToText.from_pretrained(source, **how)
         if table:
-            look_up_in_main_memory(self.model.get_submodule(table))
+            look_up_outside_the_card(self.model.get_submodule(table))
             gc.collect()
             torch.cuda.empty_cache()
         if "quantization_config" in how:   # the next start reads the small copy instead of the full files

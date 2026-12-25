@@ -454,19 +454,28 @@ def test_people_do_not_judge_the_examples_of_the_slides():
     assert not any(q.startswith(twin.rsplit(":", 1)[0] + ":") for q in after)
 
 
-def test_loading_with_a_table_in_main_memory_leaves_nothing_behind():
+def test_a_large_table_stays_in_its_file_and_the_loading_leaves_nothing_behind(tmp_path):
     pytest.importorskip("transformers")
+    torch = pytest.importorskip("torch")
     import os
 
     import llm
     import transformers.modeling_utils as loading
-    before = loading.accelerate_dispatch
-    with pytest.raises(KeyError), llm.one_part_at_a_time():
-        assert loading.accelerate_dispatch is not before and os.environ["HF_DEACTIVATE_ASYNC_LOAD"] == "1"
+    from safetensors.torch import save_file
+    table, path = torch.arange(24, dtype=torch.bfloat16).view(6, 4), str(tmp_path / "model.safetensors")
+    save_file({"a.other": torch.ones(3), "a.table.weight": table}, path)
+    before = loading.safe_open, loading.accelerate_dispatch
+    with pytest.raises(KeyError), llm.table_on_disk("a.table"):
+        with loading.safe_open(path, framework="pt", device="cpu") as f:
+            part = f.get_slice("a.table.weight")
+            assert sorted(f.keys()) == ["a.other", "a.table.weight"] and torch.equal(f.get_slice("a.other")[...], torch.ones(3))
+        assert isinstance(part, llm.OnDisk) and part.get_dtype() == "BF16" and part.get_shape() == [6, 4]
+        assert torch.equal(part[...], table) and part[...].to(device="cpu", dtype=torch.bfloat16).data_ptr() == part[...].data_ptr()
+        assert loading.accelerate_dispatch is not before[1] and os.environ["HF_DEACTIVATE_ASYNC_LOAD"] == "1"
         raise KeyError("the loading failed")
-    assert loading.accelerate_dispatch is before and "HF_DEACTIVATE_ASYNC_LOAD" not in os.environ
-    with llm.one_part_at_a_time(False):
-        assert loading.accelerate_dispatch is before and "HF_DEACTIVATE_ASYNC_LOAD" not in os.environ
+    assert (loading.safe_open, loading.accelerate_dispatch) == before and "HF_DEACTIVATE_ASYNC_LOAD" not in os.environ
+    with llm.table_on_disk(None):
+        assert (loading.safe_open, loading.accelerate_dispatch) == before and "HF_DEACTIVATE_ASYNC_LOAD" not in os.environ
 
 
 def test_the_second_count_gives_the_same_numbers():
