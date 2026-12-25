@@ -1,4 +1,5 @@
 """Open models on one 16 GB graphics card: every model is loaded in the same 4-bit format, one at a time."""
+import contextlib
 import gc
 import os
 import sys
@@ -27,11 +28,25 @@ def cache_bytes(config):
     return total
 
 
+@contextlib.contextmanager
+def one_part_at_a_time(wanted=True):
+    """For a model whose large table stays in main memory. Its parts are loaded one after the other (four at once took 20 GB of
+    main memory), and the library's last step is left out: it puts every part on the card for a moment, the table too."""
+    if not wanted:
+        yield
+        return
+    import transformers.modeling_utils as loading
+    last_step, loading.accelerate_dispatch = loading.accelerate_dispatch, lambda *args, **kwargs: None
+    os.environ["HF_DEACTIVATE_ASYNC_LOAD"] = "1"
+    try:
+        yield
+    finally:
+        loading.accelerate_dispatch = last_step
+        os.environ.pop("HF_DEACTIVATE_ASYNC_LOAD")
+
+
 def look_up_in_main_memory(module):
-    """Read a table where it is and send only the rows that were found to the card."""
-    from accelerate.hooks import remove_hook_from_module
-    remove_hook_from_module(module)
-    module.to("cpu")
+    """Read a table where it is, in main memory, and send only the rows that were found to the card."""
     look_up = module.forward
     module.forward = lambda ids: look_up(ids.cpu()).to("cuda")
 
@@ -64,14 +79,15 @@ class LLM:
             how["config"] = AutoConfig.from_pretrained(self.model_id, revision=self.revision)
             how["config"].quantization_config["llm_int8_enable_fp32_cpu_offload"] = True
             how["device_map"] = {"": 0, table: "cpu"}
-            os.environ["HF_DEACTIVATE_ASYNC_LOAD"] = "1"             # one part after the other; four at once took 20 GB of main memory
-        try:
-            self.model = AutoModelForCausalLM.from_pretrained(source, **how)
-        except ValueError:   # models that can also read pictures have another class
-            self.model = AutoModelForImageTextToText.from_pretrained(source, **how)
+        with one_part_at_a_time(bool(table)):
+            try:
+                self.model = AutoModelForCausalLM.from_pretrained(source, **how)
+            except ValueError:   # models that can also read pictures have another class
+                self.model = AutoModelForImageTextToText.from_pretrained(source, **how)
         if table:
-            os.environ.pop("HF_DEACTIVATE_ASYNC_LOAD")
             look_up_in_main_memory(self.model.get_submodule(table))
+            gc.collect()
+            torch.cuda.empty_cache()
         if "quantization_config" in how:   # the next start reads the small copy instead of the full files
             self.model.save_pretrained(copy)
         self.max_tokens = min(MAX_TOKENS, int(MEMORY_GB * 1e9 / cache_bytes(self.model.config.get_text_config())))

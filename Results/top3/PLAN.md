@@ -36,6 +36,39 @@ the note gives the second meaning, so that one is the right answer (see `DEVELOP
 - **The trained model alone:** how much comes from our training, and how much from the other writers and the judges?
 - **New system:** see `Code/top3/README.md` and `Code/top3/config.json`.
 
+## What is tested
+
+Fixed on 24 December 2026, 16:18, before the run. The same thing for the computer: `Code/top3/config.json`, `Code/top3/prompts/` and
+`Code/configs/models.json` (exact versions). How each choice was made: `DEVELOPMENT.md`.
+
+- **Writers.** The big model that we trained (Qwen2.5-Coder-7B with our LoRA, seed 1, two passes) writes its one answer and, asked a
+  second time, two meanings. The existing model writes its usual one answer. When two queries give the same rows, the query of the
+  trained model stands for that answer.
+- **Judges.** Qwen3-8B, Ministral 3 8B, Gemma 4 E4B, OLMo 3 7B and Phi-4-mini, one vote each.
+- **Who comes first.** The answer with the most votes. On a tie, the one that more judges also call possible, then the one that more queries lead to,
+  then the one that the trained model wrote first.
+- **The mark.** Our interim model and our trained writer each give a probability that the question has two meanings. When the average of the
+  two is at least 0.3, the question gets the mark. The votes of the judges play no part in it.
+- **The main comparison with several answers.** The existing model asked for up to three meanings, with the notes of the database
+  repeated beside the question.
+- **For the reader only.** One more step writes a few words on how each answer understands the question ("by the number of seats").
+  The judges do not see them, and they change no answer, no order and no mark.
+
+What these settings give on the 87 development questions:
+
+| | First answer right | User's meaning shown | Both meanings shown | Answers |
+|---|---|---|---|---|
+| Existing model, one answer | 69.0% | 59.8% | 0.0% | 1.00 |
+| Existing model, up to three meanings | 73.6% | 73.6% | 33.3% | 3.00 |
+| Trained model alone | 87.4% | 75.3% | 8.3% | 1.03 |
+| **New system** | 89.7% | 86.2% | 62.5% | 1.86 |
+
+On the same questions the mark is on 18 of the 24 questions with two meanings, and by mistake on 1 of the other 63 (F1 84).
+
+These numbers helped to choose, so the test will probably come out lower. We report what comes out, also if the new system is not
+better. The three parts of the run (`core`, `side`, `rest`) exist only because the graphics card is shared; nothing is changed
+between them.
+
 ## What we measure
 
 1. **First answer right.** The first query returns the same rows as the right query, on the real database and on at least 8 of 10

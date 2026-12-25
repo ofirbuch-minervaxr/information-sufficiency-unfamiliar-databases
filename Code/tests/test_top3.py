@@ -452,3 +452,18 @@ def test_people_do_not_judge_the_examples_of_the_slides():
     after = label_page.pick(items, answers, [twin])
     assert len(before) == len(after) == len(set(after)) == sum(label_page.SAMPLE.values())
     assert not any(q.startswith(twin.rsplit(":", 1)[0] + ":") for q in after)
+
+
+def test_loading_with_a_table_in_main_memory_leaves_nothing_behind():
+    pytest.importorskip("transformers")
+    import os
+
+    import llm
+    import transformers.modeling_utils as loading
+    before = loading.accelerate_dispatch
+    with pytest.raises(KeyError), llm.one_part_at_a_time():
+        assert loading.accelerate_dispatch is not before and os.environ["HF_DEACTIVATE_ASYNC_LOAD"] == "1"
+        raise KeyError("the loading failed")
+    assert loading.accelerate_dispatch is before and "HF_DEACTIVATE_ASYNC_LOAD" not in os.environ
+    with llm.one_part_at_a_time(False):
+        assert loading.accelerate_dispatch is before and "HF_DEACTIVATE_ASYNC_LOAD" not in os.environ
