@@ -123,11 +123,11 @@ def example_slide(n, key, title):
                                  ("✓ one of the two meanings" if two else "✓ right") if old["right"] else "✗ wrong"], 17, anchor="top")
     s.card(4.85, 2.55, 7.6, 0.6, ["New system" + ("   ⚠ can mean more than one thing" if v["mark"] else "")], 20,
            color=kit.WHITE, fill=BLUE, anchor="middle", align="center", bold=True)
-    says = e.get("new", [a["says"] for a in v["answers"]])
+    says = e.get("new", [a["how"] or a["says"] for a in v["answers"]])      # the few words that say how the answers differ
     rows = [["", "Answer", "What it means", "Votes", ""]] + [
         [str(k + 1), f"**{a['result']}**", say, str(a["votes"]), "✓" if a["right"] else "✗"]
         for k, (a, say) in enumerate(zip(v["answers"], says))]
-    s.table(4.85, 3.2, 7.6, rows, [0.35, 1.9, 4.0, 0.7, 0.45], 15, row_h=0.62)
+    s.table(4.85, 3.2, 7.6, rows, [0.35, 1.9, 4.0, 0.7, 0.45], 17 if max(map(len, says)) <= 62 else 15, row_h=0.62)
     banner(s, e["say"])
     votes = [a["votes"] for a in v["answers"]]
     source(s, f"Stored test question {e['id']}" + (" · our trained model’s answer stays first unless four of the five judges agree "

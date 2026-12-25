@@ -32,7 +32,6 @@ PAGE = """<!doctype html>
  h1{font-size:19px;margin:6px 0}.muted{color:#5a5a5a}.q{font-size:23px;font-weight:650;margin:16px 0}
  .card{border:1px solid #c9c9c9;border-radius:10px;padding:10px 14px;margin:8px 0}
  .card.best{border:2px solid #1f4fd8;background:#f1f5ff}.card.also{border:2px solid #15803d;background:#f0faf3}
- .how{color:#1f4fd8}
  .res{font:14px ui-monospace,Consolas,monospace;margin:4px 0;overflow-wrap:anywhere}
  button{font:inherit;padding:7px 12px;margin:4px 6px 4px 0;border:1px solid #888;border-radius:8px;background:#fff;cursor:pointer;color:#1b1b1b}
  button.on{background:#1f4fd8;border-color:#1f4fd8;color:#fff}button.on2{background:#15803d;border-color:#15803d;color:#fff}
@@ -67,7 +66,7 @@ function show() {
   $('notes').replaceChildren(...item.notes.map(t => el('li', t)));
   $('cards').replaceChildren(...item.answers.map(x => {
     const card = el('div', '', 'card' + (a.best === x.letter ? ' best' : a.also.includes(x.letter) ? ' also' : ''));
-    card.append(el('b', x.letter + '.  ' + x.describe), ...(x.how ? [el('div', '→ ' + x.how, 'how')] : []), el('div', 'Result: ' + x.result, 'res'));
+    card.append(el('b', x.letter + '.  ' + (x.how || x.describe)), ...(x.how ? [el('div', x.describe, 'muted')] : []), el('div', 'Result: ' + x.result, 'res'));
     const best = el('button', 'Fits best', a.best === x.letter ? 'on' : '');
     best.onclick = () => { a.best = x.letter; a.also = a.also.filter(y => y !== x.letter); keep(); show(); };
     const also = el('button', 'Also reasonable', a.also.includes(x.letter) ? 'on2' : '');
