@@ -65,5 +65,12 @@
     "license": "Apache-2.0",
     "adapter": "runs/top3/w7-seed1/final",
     "made_by": "us, on Qwen2.5-Coder-7B-Instruct"
+  },
+  "w7r": {
+    "id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+    "license": "Apache-2.0",
+    "adapter": "runs/top3/w7r-seed1/final",
+    "made_by": "us, on Qwen2.5-Coder-7B-Instruct, with questions that people wrote (round 4)"
   }
 }
