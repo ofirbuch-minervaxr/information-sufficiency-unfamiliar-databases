@@ -2,6 +2,7 @@
 
 Usage (from the repository root, no graphics card):
   python Code/top3/recount.py --set test
+  python Code/top3/recount.py --set real_val --out Results/top3/rounds/4 --config Code/top3/config_round4.json      (round 4)
 It runs the stored queries again, decides in its own way which of them are right, counts, and puts every number beside the one
 in metrics.json. Its own way: every column of the right query must be found among the columns of the answer, with the same rows
 (evaluate.py compares row by row). Shared with evaluate.py: loading the questions, running a query, and the reshuffled copies.
@@ -134,8 +135,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--set", default="test")
     ap.add_argument("--out", default=str(core.RESULTS))
+    ap.add_argument("--config", default=str(HERE / "config.json"))
     args = ap.parse_args()
-    folder, cfg = Path(args.out) / args.set, common.read_json(HERE / "config.json")
+    folder, cfg = Path(args.out) / args.set, common.read_json(args.config)
     numbers, first = count(args.set, folder, cfg)
     known, wrong = stored(common.read_json(folder / "metrics.json"), numbers), 0
     for key, value in numbers.items():

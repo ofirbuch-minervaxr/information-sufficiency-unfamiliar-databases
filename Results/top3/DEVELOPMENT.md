@@ -192,3 +192,34 @@ question; its votes were not repeated).
 The correction gives one more right first answer on `val` to our trained model and to the system, and one more on `train120` to the existing model
 (79.2% to 80.0%) and to round 1 (74.2% to 75.0%). The existing model stays at 69.0% on `val`. All choices were made again with
 the corrected check: the same writers, the same prompt for the existing model, the same mark, the same order.
+
+## Round 4: a writer that also learned from questions that people wrote (25 December). It failed
+
+**Why.** In the test our trained model alone was weaker than the existing model on 153 questions that people wrote (66.7% against 74.5%). It had learned only
+from questions and databases that we made. So we trained it once more, with 1,025 more questions that people wrote about 43 other real databases (2,370
+questions together, 102 minutes, the same settings). The rule was written before (`PLAN.md`): the new writer is taken when the whole system gets
+better on `real_val` (120 real questions, 3 databases) and loses at most 2 questions on `val`.
+
+Right first answers:
+
+| | `val` (87), before | with the new writer | `real_val` (120), before | with the new writer |
+|---|---|---|---|---|
+| Existing model, one answer | 60 | 61 | 83 | 83 |
+| Our trained model alone | 76 | 74 | 77 | 76 |
+| Three writers, no judges | 75 | 76 | 80 | 86 |
+| **The whole system** | **78** | **80** | **90** | **87** |
+| A query of the trained model that does not run | 2 | 5 | 12 | 5 |
+
+- **Not taken.** On `real_val` the system got worse on 10 questions and better on 7 (95% interval -9.2 to +4.2 points). That can be chance, but the rule asks for more
+  right answers, not for as many. The system of the test stays.
+- **What the new training did.** The queries for real databases run more often: 5 of 120 do not run, before 12. But they are not right more often (76, before 77). A query that runs is
+  not yet the right one.
+- **What is missing.** 25 of the 120 questions get no right query from any writer, before and after. No judge can repair that.
+- **The judges help more than the training here.** Without them the old writers are right on 80, with them on 90.
+- The existing model wrote its answers on `val` once more for this round. One of the 87 came out with another result (61 right, not 60): the same model does not
+  always write the same words when the questions run in other groups.
+- The limit of the mark was chosen again on `val`: with the new writer its own probability is enough (at least 0.3; 19 of 24 found, 1 mistake in 63).
+- **The system as it is, on the same 120 questions** (it had been fixed before): first answer right 75.0% against 69.2% (11 fixed, 4 broken, 0.0 to +11.7 points), the right answer is shown in 78.3% against
+  69.2% (+4.2 to +15.0). These questions had a say in the choice above, so they are not a test. The test on unseen real databases is `real_test` (`PLAN.md`).
+
+All numbers: `rounds/4/decision.json`, `rounds/4/development.json`, `rounds/4/*/metrics.json`, `real_val/metrics.json`.

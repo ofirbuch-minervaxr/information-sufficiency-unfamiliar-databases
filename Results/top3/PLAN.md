@@ -116,3 +116,14 @@ whole system, `real_val` gets better and `val` loses at most 2 questions. Otherw
 
 The comparison is the same as above: the existing model with one answer and with up to three meanings, the trained model alone, and the whole system. `real_test` is the
 number that counts for this round, because nothing was decided on it.
+
+**How it ended, and what `real_test` is used for now.** Written on 25 December 2026, 21:50, before any model saw `real_test`.
+
+- The round failed. With the new writer the whole system is right first on 87 of the 120 questions of `real_val`; before on 90. (`val`: 80 of 87,
+  before 78.) So the system stays as it is, and nothing is run a second time on `student_club` and `test`. Details: `DEVELOPMENT.md`, round 4.
+- `real_test` is still unseen, and nothing was decided on it. It is used once now, for the system as it is: does it help on real databases,
+  not only on one? The comparison is the same as above: the existing model with one answer and with up to three meanings, the trained model alone, the new system.
+- The main number for questions that people wrote is then the one over `student_club` and `real_test` together: 349 questions, 5 databases, with an
+  interval over the questions and one over whole databases. Each of the two is reported by itself, too.
+- `real_val` does not count here, because it had a say in the choice between two systems.
+- Nothing is changed after this run. We report what comes out, also when the new system is not better.

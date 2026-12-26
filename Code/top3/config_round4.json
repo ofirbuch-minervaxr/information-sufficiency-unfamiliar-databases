@@ -58,7 +58,7 @@
     "phi4mini"
   ],
   "mark": {
-    "average_of_both_at_least": 0.3
+    "trained_writer_at_least": 0.3
   },
   "doubting_writer": {
     "model": "w7r",

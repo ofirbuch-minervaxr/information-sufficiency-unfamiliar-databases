@@ -1,0 +1,87 @@
+{"id": "city_hotels:q01:full", "reply": "One meaning.\n```sql\nSELECT AVG(h.guest_score) FROM hotels h WHERE h.city IN ('Lisbon', 'Porto')\n```"}
+{"id": "city_hotels:q02:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM reservations WHERE status = 2 AND nights >= 5\n```"}
+{"id": "city_hotels:q03:full", "reply": "One meaning.\n```sql\nSELECT full_name FROM guests WHERE tier = 3 AND country = 'ES'\n```"}
+{"id": "city_hotels:q04:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM reservations WHERE check_in LIKE '2026-04%' AND status = 1\n```"}
+{"id": "city_hotels:q05:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM rooms WHERE state = 'B'\n```"}
+{"id": "city_hotels:q06:full", "reply": "One meaning.\n```sql\nSELECT h.hotel_name, r.room_no FROM rooms r JOIN hotels h ON h.hotel_id = r.hotel_id WHERE r.kind = 3 AND r.sleeps >= 4\n```"}
+{"id": "city_hotels:q07:full", "reply": "One meaning.\n```sql\nSELECT SUM(amount) / 100.0 FROM charges WHERE kind = 2 AND status = 0\n```"}
+{"id": "city_hotels:q08:full", "reply": "One meaning.\n```sql\nSELECT SUM(r.night_rate * r.nights) FROM reservations r JOIN hotels h ON h.hotel_id = r.hotel_id WHERE h.hotel_name = 'Palacio Verde' AND r.status = 2\n```"}
+{"id": "city_hotels:q09:full", "reply": "One meaning.\n```sql\nSELECT g.full_name FROM guests g JOIN reservations r ON r.guest_id = g.guest_id ORDER BY julianday(r.check_in) - julianday(r.booked_on) DESC LIMIT 1\n```"}
+{"id": "city_hotels:q10:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM charges WHERE kind = 3\n```"}
+{"id": "city_hotels:q11:full", "reply": "One meaning.\n```sql\nSELECT ROUND(100.0 * SUM(status = 3) / COUNT(*) , 1) FROM reservations\n```"}
+{"id": "city_hotels:q12:full", "reply": "One meaning.\n```sql\nSELECT hotel_name, city FROM hotels WHERE stars >= 4\n```"}
+{"id": "city_hotels:q13:full", "reply": "One meaning.\n```sql\nSELECT MIN(list_rate) FROM rooms WHERE kind = 1\n```"}
+{"id": "city_hotels:a01:ambiguous", "reply": "One meaning.\n```sql\nSELECT room_no FROM rooms WHERE kind = 3 ORDER BY list_rate DESC LIMIT 1\n```"}
+{"id": "city_hotels:a01:resolved", "reply": "One meaning.\n```sql\nSELECT room_no FROM rooms WHERE kind = 3 ORDER BY list_rate DESC LIMIT 1\n```"}
+{"id": "city_hotels:a02:ambiguous", "reply": "One meaning.\n```sql\nSELECT g.full_name FROM guests g JOIN reservations r ON r.guest_id = g.guest_id WHERE r.status = 2 GROUP BY g.guest_id ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "city_hotels:a02:resolved", "reply": "One meaning.\n```sql\nSELECT g.full_name FROM guests g JOIN reservations r ON r.guest_id = g.guest_id WHERE r.status = 2 GROUP BY g.guest_id ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "city_hotels:a03:ambiguous", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM reservations r JOIN rooms rm ON rm.room_id = r.room_id WHERE rm.kind = 3 AND r.check_in LIKE '2026-03%'\n```"}
+{"id": "city_hotels:a03:resolved", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM reservations r JOIN rooms rm ON rm.room_id = r.room_id WHERE rm.kind = 3 AND r.check_in LIKE '2026-03%'\n```"}
+{"id": "city_hotels:a04:ambiguous", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM rooms r JOIN hotels h ON h.hotel_id = r.hotel_id WHERE h.city = 'Lisbon'\n```"}
+{"id": "city_hotels:a04:resolved", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM rooms r JOIN hotels h ON h.hotel_id = r.hotel_id WHERE h.city = 'Lisbon'\n```"}
+{"id": "city_hotels:a05:ambiguous", "reply": "One meaning.\n```sql\nSELECT SUM(amount) / 100.0 FROM charges WHERE kind = 1\n```"}
+{"id": "city_hotels:a05:resolved", "reply": "One meaning.\n```sql\nSELECT SUM(amount) / 100.0 FROM charges WHERE kind = 1\n```"}
+{"id": "city_hotels:a06:ambiguous", "reply": "One meaning.\n```sql\nSELECT kind FROM charges GROUP BY kind ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "city_hotels:a06:resolved", "reply": "One meaning.\n```sql\nSELECT kind FROM charges GROUP BY kind ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "city_hotels:a07:ambiguous", "reply": "One meaning.\n```sql\nSELECT hotel_name FROM hotels ORDER BY room_count DESC LIMIT 1\n```"}
+{"id": "city_hotels:a07:resolved", "reply": "One meaning.\n```sql\nSELECT h.hotel_name FROM hotels h JOIN rooms r ON r.hotel_id = h.hotel_id GROUP BY h.hotel_id ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "city_hotels:a08:ambiguous", "reply": "One meaning.\n```sql\nSELECT hotel_name FROM hotels WHERE city = 'Porto' ORDER BY guest_score DESC LIMIT 1\n```"}
+{"id": "city_hotels:a08:resolved", "reply": "One meaning.\n```sql\nSELECT hotel_name FROM hotels WHERE city = 'Porto' ORDER BY stars DESC LIMIT 1\n```"}
+{"id": "event_venues:q01:full", "reply": "One meaning.\n```sql\nSELECT SUM(guests) FROM bookings WHERE event_kind = 2\n```"}
+{"id": "event_venues:q02:full", "reply": "One meaning.\n```sql\nSELECT client_name FROM clients WHERE client_type = 3\n```"}
+{"id": "event_venues:q03:full", "reply": "One meaning.\n```sql\nSELECT SUM(amount * 1.18) FROM invoices WHERE state = 1\n```"}
+{"id": "event_venues:q04:full", "reply": "One meaning.\n```sql\nSELECT service_name, unit_price FROM services WHERE sourcing = 1\n```"}
+{"id": "event_venues:q05:full", "reply": "One meaning.\n```sql\nSELECT SUM(floor_area) FROM venues WHERE city = 'Jerusalem'\n```"}
+{"id": "event_venues:q06:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM bookings b JOIN venues v ON v.venue_id = b.venue_id WHERE v.max_guests >= 400\n```"}
+{"id": "event_venues:q07:full", "reply": "One meaning.\n```sql\nSELECT event_date FROM bookings WHERE julianday(event_date) - julianday(booked_on) >= 180\n```"}
+{"id": "event_venues:q08:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM invoices WHERE amount >= 60000\n```"}
+{"id": "event_venues:q09:full", "reply": "One meaning.\n```sql\nSELECT venue_name FROM venues WHERE weekend_rate > 18000\n```"}
+{"id": "event_venues:q10:full", "reply": "One meaning.\n```sql\nSELECT SUM(amount * 1.18) FROM invoices WHERE issued_on >= '2026-01-01' AND issued_on < '2026-07-01'\n```"}
+{"id": "event_venues:q11:full", "reply": "One meaning.\n```sql\nSELECT DISTINCT c.client_name FROM clients c JOIN bookings b ON b.client_id = c.client_id WHERE c.client_type = 3 AND b.event_kind = 1 ORDER BY c.client_name\n```"}
+{"id": "event_venues:q12:full", "reply": "One meaning.\n```sql\nSELECT SUM(s.unit_price * l.quantity) FROM booking_services l JOIN services s ON s.service_id = l.service_id WHERE l.booking_id = 5\n```"}
+{"id": "event_venues:q13:full", "reply": "One meaning.\n```sql\nSELECT c.client_name FROM invoices i JOIN bookings b ON b.booking_id = i.booking_id JOIN clients c ON c.client_id = b.client_id WHERE i.state = 1 ORDER BY c.client_name\n```"}
+{"id": "event_venues:a01:ambiguous", "reply": "One meaning.\n```sql\nSELECT venue_name FROM venues WHERE city = 'Haifa' ORDER BY floor_area DESC LIMIT 1\n```"}
+{"id": "event_venues:a01:resolved", "reply": "One meaning.\n```sql\nSELECT venue_name FROM venues WHERE city = 'Haifa' ORDER BY floor_area DESC LIMIT 1\n```"}
+{"id": "event_venues:a02:ambiguous", "reply": "One meaning.\n```sql\nSELECT venue_name FROM venues WHERE max_guests >= 300 ORDER BY weekday_rate DESC LIMIT 1\n```"}
+{"id": "event_venues:a02:resolved", "reply": "One meaning.\n```sql\nSELECT venue_name FROM venues WHERE max_guests >= 300 ORDER BY weekday_rate DESC LIMIT 1\n```"}
+{"id": "event_venues:a03:ambiguous", "reply": "Two meanings.\nMeaning 1: hall with the most events in 2026\n```sql\nSELECT v.venue_name FROM venues v JOIN bookings b ON b.venue_id = v.venue_id WHERE b.event_date LIKE '2026%' GROUP BY v.venue_id ORDER BY COUNT(*) DESC LIMIT 1\n```\nMeaning 2: hall that hosted the most guests in 2026\n```sql\nSELECT v.venue_name FROM venues v JOIN bookings b ON b.venue_id = v.venue_id WHERE b.event_date LIKE '2026%' GROUP BY v.venue_id ORDER BY SUM(b.guests) DESC LIMIT 1\n```"}
+{"id": "event_venues:a03:resolved", "reply": "One meaning.\n```sql\nSELECT v.venue_name FROM venues v JOIN bookings b ON b.venue_id = v.venue_id WHERE b.event_date LIKE '2026%' GROUP BY v.venue_id ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "event_venues:a04:ambiguous", "reply": "Two meanings.\nMeaning 1: company with the most event bookings\n```sql\nSELECT c.client_name FROM clients c JOIN bookings b ON b.client_id = c.client_id WHERE c.client_type = 3 GROUP BY c.client_id ORDER BY COUNT(*) DESC LIMIT 1\n```\nMeaning 2: company with the largest total event value\n```sql\nSELECT c.client_name FROM clients c JOIN bookings b ON b.client_id = c.client_id JOIN invoices i ON i.booking_id = b.booking_id WHERE c.client_type = 3 GROUP BY c.client_id ORDER BY SUM(b.guests * (strftime('%J', b.event_date) - strftime('%J', b.booked_on))) DESC LIMIT 1\n```"}
+{"id": "event_venues:a04:resolved", "reply": "One meaning.\n```sql\nSELECT c.client_name FROM clients c JOIN bookings b ON b.client_id = c.client_id WHERE c.client_type = 3 GROUP BY c.client_id ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "event_venues:a05:ambiguous", "reply": "One meaning.\n```sql\nSELECT c.client_name FROM clients c JOIN bookings b ON b.client_id = c.client_id WHERE b.event_kind = 2 ORDER BY b.guests DESC LIMIT 1\n```"}
+{"id": "event_venues:a05:resolved", "reply": "One meaning.\n```sql\nSELECT c.client_name FROM clients c JOIN bookings b ON b.client_id = c.client_id WHERE b.event_kind = 2 ORDER BY b.guests DESC LIMIT 1\n```"}
+{"id": "event_venues:a06:ambiguous", "reply": "Two meanings.\nMeaning 1: service with the most extra units ordered\n```sql\nSELECT s.service_name FROM services s JOIN booking_services bs ON bs.service_id = s.service_id GROUP BY s.service_id ORDER BY SUM(bs.quantity) DESC LIMIT 1\n```\nMeaning 2: service with the highest total billed\n```sql\nSELECT s.service_name FROM services s JOIN booking_services bs ON bs.service_id = s.service_id JOIN invoices i ON i.booking_id = bs.booking_id GROUP BY s.service_id ORDER BY SUM(bs.quantity * s.unit_price * i.amount / 100.0) DESC LIMIT 1\n```"}
+{"id": "event_venues:a06:resolved", "reply": "One meaning.\n```sql\nSELECT s.service_name FROM services s JOIN booking_services bs ON bs.service_id = s.service_id GROUP BY s.service_id ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "event_venues:a07:ambiguous", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM bookings WHERE event_date LIKE '2026-03%'\n```"}
+{"id": "event_venues:a07:resolved", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM bookings WHERE event_date LIKE '2026-03%'\n```"}
+{"id": "event_venues:a08:ambiguous", "reply": "One meaning.\n```sql\nSELECT SUM(amount) FROM invoices\n```"}
+{"id": "event_venues:a08:resolved", "reply": "One meaning.\n```sql\nSELECT SUM(amount) FROM invoices\n```"}
+{"id": "property_management:q01:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM tenants WHERE contact_mode = 3\n```"}
+{"id": "property_management:q02:full", "reply": "One meaning.\n```sql\nSELECT u.flat_no FROM repair_requests r JOIN units u ON u.unit_id = r.unit_id WHERE r.stage = 3 ORDER BY u.flat_no\n```"}
+{"id": "property_management:q03:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM repair_requests WHERE urgency = 3 AND reported_on LIKE '2026-03%'\n```"}
+{"id": "property_management:q04:full", "reply": "One meaning.\n```sql\nSELECT SUM(job_price) FROM repair_requests WHERE category = 2\n```"}
+{"id": "property_management:q05:full", "reply": "One meaning.\n```sql\nSELECT t.tenant_name FROM tenants t JOIN leases l ON l.tenant_id = t.tenant_id WHERE l.status = 3 ORDER BY t.tenant_name\n```"}
+{"id": "property_management:q06:full", "reply": "One meaning.\n```sql\nSELECT SUM(rent) * 12 FROM leases WHERE status = 2\n```"}
+{"id": "property_management:q07:full", "reply": "One meaning.\n```sql\nSELECT contractor_name FROM contractors WHERE callout_fee < 50\n```"}
+{"id": "property_management:q08:full", "reply": "One meaning.\n```sql\nSELECT flat_no FROM units WHERE unit_id NOT IN (SELECT unit_id FROM leases WHERE status = 2)\n```"}
+{"id": "property_management:q09:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM units u JOIN buildings b ON b.building_id = u.building_id WHERE u.bedrooms >= 3 AND b.district = 'Harbourside'\n```"}
+{"id": "property_management:q10:full", "reply": "One meaning.\n```sql\nSELECT t.tenant_name FROM tenants t JOIN leases l ON l.tenant_id = t.tenant_id WHERE l.status = 2 AND l.signed_on < '2023-01-01'\n```"}
+{"id": "property_management:q11:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM repair_requests r JOIN units u ON u.unit_id = r.unit_id JOIN buildings b ON b.building_id = u.building_id WHERE b.district IN ('Docklands', 'Harbourside') AND r.category = 3\n```"}
+{"id": "property_management:q12:full", "reply": "One meaning.\n```sql\nSELECT AVG(floor_area) FROM units WHERE bedrooms = 1\n```"}
+{"id": "property_management:q13:full", "reply": "One meaning.\n```sql\nSELECT b.district FROM units u JOIN buildings b ON b.building_id = u.building_id GROUP BY b.district ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "property_management:a01:ambiguous", "reply": "One meaning.\n```sql\nSELECT MAX(asking_rent) FROM units WHERE bedrooms = 2\n```"}
+{"id": "property_management:a01:resolved", "reply": "One meaning.\n```sql\nSELECT MAX(lease.rent) FROM leases JOIN units ON units.unit_id = leases.unit_id WHERE units.bedrooms = 2\n```"}
+{"id": "property_management:a02:ambiguous", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM leases l JOIN units u ON u.unit_id = l.unit_id JOIN buildings b ON b.building_id = u.building_id WHERE b.building_name = 'Cedar Court' AND l.starts_on LIKE '2026-08%'\n```"}
+{"id": "property_management:a02:resolved", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM leases l JOIN units u ON u.unit_id = l.unit_id JOIN buildings b ON b.building_id = u.building_id WHERE b.building_name = 'Cedar Court' AND l.signed_on LIKE '2026-08%'\n```"}
+{"id": "property_management:a03:ambiguous", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM repair_requests r JOIN units u ON u.unit_id = r.unit_id JOIN buildings b ON b.building_id = u.building_id WHERE b.building_name = 'Linden House'\n```"}
+{"id": "property_management:a03:resolved", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM repair_requests r JOIN units u ON u.unit_id = r.unit_id JOIN buildings b ON b.building_id = u.building_id WHERE b.building_name = 'Linden House'\n```"}
+{"id": "property_management:a04:ambiguous", "reply": "One meaning.\n```sql\nSELECT c.contractor_name FROM contractors c JOIN repair_requests r ON r.contractor_id = c.contractor_id WHERE r.urgency = 3 GROUP BY c.contractor_id ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "property_management:a04:resolved", "reply": "One meaning.\n```sql\nSELECT c.contractor_name FROM contractors c JOIN repair_requests r ON r.contractor_id = c.contractor_id WHERE r.urgency = 3 GROUP BY c.contractor_id ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "property_management:a05:ambiguous", "reply": "One meaning.\n```sql\nSELECT SUM(floor_area) FROM units u JOIN buildings b ON b.building_id = u.building_id WHERE b.building_name = 'Cedar Court'\n```"}
+{"id": "property_management:a05:resolved", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM units u JOIN buildings b ON b.building_id = u.building_id WHERE b.building_name = 'Cedar Court'\n```"}
+{"id": "property_management:a06:ambiguous", "reply": "One meaning.\n```sql\nSELECT c.contractor_name FROM contractors c JOIN repair_requests r ON r.contractor_id = c.contractor_id GROUP BY c.contractor_id ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "property_management:a06:resolved", "reply": "One meaning.\n```sql\nSELECT contractor_name FROM contractors ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "property_management:a07:ambiguous", "reply": "One meaning.\n```sql\nSELECT category FROM repair_requests GROUP BY category ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "property_management:a07:resolved", "reply": "One meaning.\n```sql\nSELECT category FROM repair_requests GROUP BY category ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "property_management:a08:ambiguous", "reply": "One meaning.\n```sql\nSELECT contractor_name FROM contractors ORDER BY callout_fee DESC LIMIT 1\n```"}
+{"id": "property_management:a08:resolved", "reply": "One meaning.\n```sql\nSELECT contractor_name FROM contractors ORDER BY AVG(job_price) DESC LIMIT 1\n```"}

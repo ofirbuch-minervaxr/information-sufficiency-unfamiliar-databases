@@ -1,0 +1,16 @@
+{
+  "rule": "taken when real_val gets better and val loses at most 2 questions (PLAN.md, round 4)",
+  "taken": false,
+  "first answers right": {
+    "val": {
+      "before": 78,
+      "with the new writer": 80,
+      "questions": 87
+    },
+    "real_val": {
+      "before": 90,
+      "with the new writer": 87,
+      "questions": 120
+    }
+  }
+}
