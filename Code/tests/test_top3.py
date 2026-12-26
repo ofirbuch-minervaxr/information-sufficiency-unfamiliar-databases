@@ -517,6 +517,22 @@ def test_the_interval_can_draw_whole_databases():
     assert evaluate.by_database(items, old, new) == {"a": {"questions": 20, "existing": 0, "new": 20}, "b": {"questions": 20, "existing": 0, "new": 0}}
 
 
+def test_two_sets_can_be_counted_as_one():
+    one, stored = evaluate.together(["student_club"]), common.read_json(core.RESULTS / "student_club" / "metrics.json")
+    for name in ("existing: one answer", "existing: up to three meanings", "big model, trained by us", "new system"):
+        assert one["strict"][name] == stored["strict"][name] and one["first_query_does_not_run"][name] == stored["first_query_does_not_run"][name]
+    assert one["strict"]["differences"] == stored["strict"]["differences"] and one["questions"] == stored["questions"] and one["databases"] == 1
+    assert evaluate.judges_gain(one) == evaluate.judges_gain(stored)
+    both, other = evaluate.together(["student_club", "real_val"]), common.read_json(core.RESULTS / "real_val" / "metrics.json")
+    assert both["questions"] == stored["questions"] + other["questions"] and both["databases"] == 4
+    right = lambda m, name: round(m["strict"][name]["overall"]["first_right"] * m["questions"] / 100)  # noqa: E731
+    for name in ("existing: one answer", "new system"):
+        assert right(both, name) == right(stored, name) + right(other, name)
+    assert "small model, trained by us" not in both["strict"]      # it answered only one of the two sets
+    with pytest.raises(SystemExit):
+        evaluate.together(["student_club", "student_club"])
+
+
 def test_queries_that_do_not_run_are_counted():
     items = [{"id": k} for k in "abcd"]
     shown = {"a": ["SELECT 1", "SELECT broken"], "b": ["SELECT broken", "SELECT 1"], "c": [], "d": [None]}

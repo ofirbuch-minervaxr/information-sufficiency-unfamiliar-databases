@@ -2,7 +2,8 @@
 
 Usage (from the repository root):
   python Code/top3/evaluate.py --set test
-Writes Results/top3/<set>/metrics.json and per_question.jsonl, and prints the table.
+  python Code/top3/evaluate.py --together student_club,real_test      (two measured sets as one)
+Writes Results/top3/<set>/metrics.json and per_question.jsonl (or real_questions.json), and prints the table.
 
 When is a query right? It must return the same rows as the right query, on the real database and on larger reshuffled
 copies of it (at least 8 of 10), so that a lucky hit does not count. A copy says nothing when the right query has a tie
@@ -84,6 +85,45 @@ def summary(items, s):
     every = [i["id"] for i in items]
     out["overall"] = {"first_right": mean(s[i]["first"] for i in every), "found": mean(s[i]["found"] for i in every)}
     return out
+
+
+def differences(items, old, new, three=None):
+    """The new system against the existing model with one answer, and with up to three."""
+    return {"first answer, new minus existing": {**changes(items, old, new), "interval_95": bootstrap(items, old, new, "first"),
+                                                 **({"interval_95_whole_databases": bootstrap(items, old, new, "first", whole=1)}
+                                                    if len({i["db_id"] for i in items}) >= 5 else {})},      # fewer say nothing about others
+            "meaning shown, new minus existing one answer": bootstrap(items, old, new, "found"),
+            **({"first answer, new minus first of several": bootstrap(items, three, new, "first"),
+                "meaning shown, new minus existing several answers": bootstrap(items, three, new, "found")} if three else {}),
+            "first answers right by database": by_database(items, old, new),
+            **({"meaning shown by database": by_database(items, three, new, "found")} if three else {})}
+
+
+def against_each(items, scores):
+    new = scores["new system"]
+    return {name: {"first answer": {**changes(items, s, new), "interval_95": bootstrap(items, s, new, "first")},
+                   "meaning shown": bootstrap(items, s, new, "found")}
+            for name, s in scores.items() if name not in ("new system", "existing: one answer")}
+
+
+def together(names, root=core.RESULTS):
+    """Several sets of real questions as one: every question counts once. From what is stored for each set, so nothing is measured
+    again. A system counts when it answered the questions of every set."""
+    stored = [(common.read_json(Path(root) / n / "metrics.json"), common.load_jsonl(Path(root) / n / "per_question.jsonl")) for n in names]
+    rows = [r for _, found in stored for r in found]
+    items = [{"id": r["id"], "kind": r["kind"], "db_id": r["id"].split(":")[0]} for r in rows]
+    everywhere = [k for k, v in rows[0].items() if isinstance(v, dict) and all(k in r for r in rows)]
+    scores, several = {name: {r["id"]: r[name] for r in rows} for name in everywhere}, stored[0][0]["several_answers"]
+    if len(scores["new system"]) != len(rows):
+        raise SystemExit("the same question is in two sets")
+    numbers = {name: summary(items, s) for name, s in scores.items()}
+    numbers["differences"] = {**differences(items, scores["existing: one answer"], scores["new system"], scores[several]),
+                              "new minus each other system": against_each(items, scores)}
+    runs = [m["first_query_does_not_run"] for m, _ in stored]
+    return {"sets": {n: m["questions"] for n, (m, _) in zip(names, stored)}, "questions": len(items), "databases": len({i["db_id"] for i in items}),
+            "right_means": "The same rows as the right query, on the real database (it has no reshuffled copies). Extra columns are allowed, and a "
+                           "row that is listed twice is no mistake.", "several_answers": several, "strict": numbers,
+            "first_query_does_not_run": {name: sum(r[name] for r in runs) for name in everywhere}}
 
 
 def flag_scores(items, flags, against=("clear", "settled")):
@@ -233,7 +273,13 @@ def main():
     ap.add_argument("--set", default="test", help="val, train120, test, audit, student_club, val_second or test_second")
     ap.add_argument("--config", default=str(HERE / "config.json"))
     ap.add_argument("--out", default=str(core.RESULTS))
+    ap.add_argument("--together", help="several measured sets as one, with commas; writes real_questions.json")
     args = ap.parse_args()
+    if args.together:
+        result = together(args.together.split(","), args.out)
+        common.write_json(Path(args.out) / "real_questions.json", result)
+        print(table({k: v for k, v in result["strict"].items() if k != "differences"}, result["questions"]))
+        return print(core.dump(result["strict"]["differences"]), core.dump(result["first_query_does_not_run"]))
     cfg = common.read_json(args.config)
     folder = Path(args.out) / args.set
     items = core.load_items(args.set)
@@ -262,20 +308,9 @@ def main():
         result[rule]["all candidates (upper limit)"] = summary(items, joined)
         old, new = scores["existing: one answer"], scores["new system"]
         three = scores.get(several)
-        result[rule]["differences"] = {
-            "first answer, new minus existing": {**changes(items, old, new), "interval_95": bootstrap(items, old, new, "first"),
-                                                 **({"interval_95_whole_databases": bootstrap(items, old, new, "first", whole=1)}
-                                                    if len({i["db_id"] for i in items}) >= 5 else {})},      # fewer say nothing about others
-            "meaning shown, new minus existing one answer": bootstrap(items, old, new, "found"),
-            **({"first answer, new minus first of several": bootstrap(items, three, new, "first"),
-                "meaning shown, new minus existing several answers": bootstrap(items, three, new, "found")} if three else {}),
-            "first answers right by database": by_database(items, old, new),
-            **({"meaning shown by database": by_database(items, three, new, "found")} if three else {})}
+        result[rule]["differences"] = differences(items, old, new, three)
         if rule == "strict":      # is it the training, the asking again, or the whole system? the new system against each other one
-            result[rule]["differences"]["new minus each other system"] = {
-                name: {"first answer": {**changes(items, s, new), "interval_95": bootstrap(items, s, new, "first")},
-                       "meaning shown": bootstrap(items, s, new, "found")}
-                for name, s in scores.items() if name not in ("new system", "existing: one answer")}
+            result[rule]["differences"]["new minus each other system"] = against_each(items, scores)
             drafts = {i: [d["sql"] for d in found] for i, found in drafts_of(folder, items, writers).items()}
             result["still_missing"] = still_missing(items, new, joined, score(items, drafts, checker))
             common.write_jsonl(folder / "per_question.jsonl", [
