@@ -336,7 +336,8 @@ def real_questions(n):
                      f"{r[name]['answers_shown']:.1f}"])
     s.table(0.9, 1.6, 11.55, rows, [5.0, 2.3, 2.4, 1.85], 20, highlight=[4], row_h=0.76)
     lo, hi = r["differences"]["first answer, new minus existing"]["interval_95"]
-    text = real_sentence(r["differences"])
+    wrong = 100 - r[NEW]["overall"]["first_right"]
+    text = real_sentence(r["differences"]) + (f", but {wrong:.0f}% are still wrong" if wrong > 40 else "")
     banner(s, text, size=22 if len(text) < 78 else 20)
     source(s, f"{k} questions of BIRD, " + (f"{sets} real databases" if sets > 1 else "database student_club") + " (CC BY-SA 4.0); right = the same rows on the real database; "
               f"first answers, new minus existing: 95% interval {lo:+.1f} to {hi:+.1f} points")
@@ -492,8 +493,8 @@ def backup_judges_help(n):
         gains.append(g["after"] - g["before"])
         rows.append([label, f"{g['before']:.0f}%", f"{g['after']:.0f}%", str(g["fixed"]), str(g["broken"]), "{:+.1f} to {:+.1f}".format(*g["interval_95"])])
     s.table(0.9, 1.6, 11.55, rows, [4.65, 1.6, 1.5, 1.1, 1.1, 1.6], 19, row_h=0.8)
-    if min(gains[1:]) > gains[0]:
-        banner(s, "The judges help most when the questions are unlike those that our model was trained on", 5.3)
+    if gains[-1] == max(gains) and evaluate.judges_gain(n.second)["interval_95"][0] > 0:
+        banner(s, "The judges help clearly only where the note points to the less usual meaning", 5.3)
     source(s, "Without judges: the answer that most of the three queries lead to comes first. Interval: with judges minus without, in points")
     return s
 

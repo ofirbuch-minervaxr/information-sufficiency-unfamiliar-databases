@@ -600,3 +600,17 @@ def test_the_round_that_failed_is_told_with_its_numbers():
     assert all(r["name"] != n.left_out["name"] for r in n.rounds["rounds"])      # it is no step on the way to the system
     text = report.round4_block(d, n.training["round_4"])
     assert "it failed" in text and "1,025" in text and "120 real questions" in text
+
+
+def test_a_cut_reply_is_recognised_and_more_room_changed_nothing():
+    import longer_replies
+    assert longer_replies.is_cut("```sql\nSELECT a, b") and not longer_replies.is_cut("```sql\nSELECT a\n```")
+    stored = common.read_json(core.RESULTS / "real_test" / "longer_replies.json")
+    assert stored["existing: one answer"]["cut_replies"] == 14 and stored["existing: one answer"]["first_right"]["with_more_room"] == 0
+
+
+def test_stored_real_answers_hold_no_contacts():
+    import real_sets
+    for path in (core.RESULTS / "real_test").glob("*.json*"):
+        text = path.read_text(encoding="utf-8")
+        assert real_sets.no_contacts(text) == text, path.name

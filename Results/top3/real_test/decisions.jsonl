@@ -1,0 +1,196 @@
+{"id": "california_schools:0", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.1053, "writer": 0.0022}, "two_meanings": false}
+{"id": "california_schools:2", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.0276, "writer": 0.018}, "two_meanings": false}
+{"id": "california_schools:3", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.1689, "writer": 0.023}, "two_meanings": false}
+{"id": "california_schools:5", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.0051, "writer": 0.0003}, "two_meanings": false}
+{"id": "california_schools:7", "order": [0, 1], "counts": [{"votes": 5, "fits": 5, "drafts": 3}, {"votes": 0, "fits": 1, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.0159, "writer": 0.148}, "two_meanings": false}
+{"id": "california_schools:8", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.0601, "writer": 0.0025}, "two_meanings": false}
+{"id": "california_schools:10", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.0141, "writer": 0.0025}, "two_meanings": false}
+{"id": "california_schools:12", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.1503, "writer": 0.0025}, "two_meanings": false}
+{"id": "california_schools:13", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 3}], "shown": [0], "doubt": {"interim": 0.0372, "writer": 0.0003}, "two_meanings": false}
+{"id": "california_schools:15", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 2}], "shown": [0], "doubt": {"interim": 0.121, "writer": 0.1192}, "two_meanings": false}
+{"id": "california_schools:17", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 1}], "shown": [0], "doubt": {"interim": 0.0052, "writer": 0.0022}, "two_meanings": false}
+{"id": "california_schools:18", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.003, "writer": 0.0004}, "two_meanings": false}
+{"id": "california_schools:19", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 2}], "shown": [0], "doubt": {"interim": 0.0052, "writer": 0.0028}, "two_meanings": false}
+{"id": "california_schools:21", "order": [0, 2, 1], "counts": [{"votes": 2, "fits": 2, "drafts": 1}, {"votes": 0, "fits": 0, "drafts": 1}, {"votes": 1, "fits": 1, "drafts": 1}], "shown": [0, 2, 1], "doubt": {"interim": 0.042, "writer": 0.0052}, "two_meanings": false}
+{"id": "california_schools:22", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 4}], "shown": [0], "doubt": {"interim": 0.0293, "writer": 0.148}, "two_meanings": false}
+{"id": "california_schools:26", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.0067, "writer": 0.0017}, "two_meanings": false}
+{"id": "california_schools:28", "order": [2, 0, 1], "counts": [{"votes": 0, "fits": 0, "drafts": 1}, {"votes": 0, "fits": 0, "drafts": 1}, {"votes": 5, "fits": 5, "drafts": 1}], "shown": [2, 0, 1], "doubt": {"interim": 0.0006, "writer": 0.0002}, "two_meanings": false}
+{"id": "california_schools:32", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.1067, "writer": 0.0036}, "two_meanings": false}
+{"id": "california_schools:33", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.0099, "writer": 0.0953}, "two_meanings": false}
+{"id": "california_schools:34", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 3}], "shown": [0], "doubt": {"interim": 0.0025, "writer": 0.0002}, "two_meanings": false}
+{"id": "california_schools:35", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.018, "writer": 0.0006}, "two_meanings": false}
+{"id": "california_schools:36", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 4}], "shown": [0], "doubt": {"interim": 0.0843, "writer": 0.001}, "two_meanings": false}
+{"id": "california_schools:38", "order": [0, 1], "counts": [{"votes": 3, "fits": 3, "drafts": 3}, {"votes": 0, "fits": 0, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.0159, "writer": 0.1645}, "two_meanings": false}
+{"id": "california_schools:40", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 4}], "shown": [0], "doubt": {"interim": 0.0293, "writer": 0.0086}, "two_meanings": false}
+{"id": "california_schools:42", "order": [1, 0], "counts": [{"votes": 1, "fits": 1, "drafts": 2}, {"votes": 3, "fits": 3, "drafts": 1}], "shown": [1, 0], "doubt": {"interim": 0.1192, "writer": 0.133}, "two_meanings": false}
+{"id": "california_schools:46", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.0046, "writer": 0.0009}, "two_meanings": false}
+{"id": "california_schools:47", "order": [0, 2, 1], "counts": [{"votes": 3, "fits": 3, "drafts": 2}, {"votes": 0, "fits": 0, "drafts": 1}, {"votes": 1, "fits": 2, "drafts": 1}], "shown": [0, 2, 1], "doubt": {"interim": 0.0004, "writer": 0.0002}, "two_meanings": false}
+{"id": "california_schools:48", "order": [0, 2, 1], "counts": [{"votes": 4, "fits": 4, "drafts": 2}, {"votes": 0, "fits": 1, "drafts": 1}, {"votes": 1, "fits": 2, "drafts": 1}], "shown": [0, 2, 1], "doubt": {"interim": 0.0007, "writer": 0.0001}, "two_meanings": false}
+{"id": "california_schools:50", "order": [0, 1], "counts": [{"votes": 1, "fits": 1, "drafts": 3}, {"votes": 0, "fits": 0, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.0367, "writer": 0.0004}, "two_meanings": false}
+{"id": "california_schools:51", "order": [0, 1], "counts": [{"votes": 2, "fits": 2, "drafts": 3}, {"votes": 0, "fits": 0, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.1326, "writer": 0.133}, "two_meanings": false}
+{"id": "california_schools:52", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 4}], "shown": [0], "doubt": {"interim": 0.0046, "writer": 0.0025}, "two_meanings": false}
+{"id": "california_schools:53", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 1}], "shown": [0], "doubt": {"interim": 0.0097, "writer": 0.133}, "two_meanings": false}
+{"id": "california_schools:54", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 2}], "shown": [0], "doubt": {"interim": 0.0067, "writer": 0.0675}, "two_meanings": false}
+{"id": "california_schools:55", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.0153, "writer": 0.0}, "two_meanings": false}
+{"id": "california_schools:56", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 4}], "shown": [0], "doubt": {"interim": 0.0041, "writer": 0.0675}, "two_meanings": false}
+{"id": "california_schools:59", "order": [0, 1], "counts": [{"votes": 4, "fits": 4, "drafts": 3}, {"votes": 0, "fits": 0, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.0229, "writer": 0.2689}, "two_meanings": false}
+{"id": "california_schools:60", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.0141, "writer": 0.0041}, "two_meanings": false}
+{"id": "california_schools:61", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.023, "writer": 0.0097}, "two_meanings": false}
+{"id": "california_schools:63", "order": [0, 1, 2], "counts": [{"votes": 3, "fits": 4, "drafts": 2}, {"votes": 1, "fits": 2, "drafts": 1}, {"votes": 1, "fits": 1, "drafts": 1}], "shown": [0, 1, 2], "doubt": {"interim": 0.0159, "writer": 0.0025}, "two_meanings": false}
+{"id": "california_schools:66", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.0102, "writer": 0.0028}, "two_meanings": false}
+{"id": "california_schools:67", "order": [1, 0], "counts": [{"votes": 0, "fits": 0, "drafts": 3}, {"votes": 3, "fits": 3, "drafts": 1}], "shown": [1, 0], "doubt": {"interim": 0.0, "writer": 0.2227}, "two_meanings": false}
+{"id": "california_schools:68", "order": [0, 1], "counts": [{"votes": 2, "fits": 2, "drafts": 3}, {"votes": 1, "fits": 1, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.0086, "writer": 0.0006}, "two_meanings": false}
+{"id": "california_schools:70", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 4}], "shown": [0], "doubt": {"interim": 0.0343, "writer": 0.0675}, "two_meanings": false}
+{"id": "california_schools:71", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 1}], "shown": [0], "doubt": {"interim": 0.0024, "writer": 0.0002}, "two_meanings": false}
+{"id": "california_schools:72", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.029, "writer": 0.0006}, "two_meanings": false}
+{"id": "california_schools:73", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.0309, "writer": 0.0953}, "two_meanings": false}
+{"id": "california_schools:83", "order": [0, 1], "counts": [{"votes": 2, "fits": 2, "drafts": 2}, {"votes": 1, "fits": 1, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.0022, "writer": 0.0017}, "two_meanings": false}
+{"id": "california_schools:86", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 1}], "shown": [0], "doubt": {"interim": 0.0112, "writer": 0.0759}, "two_meanings": false}
+{"id": "california_schools:87", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 2}], "shown": [0], "doubt": {"interim": 0.0036, "writer": 0.0025}, "two_meanings": false}
+{"id": "california_schools:88", "order": [0, 1], "counts": [{"votes": 4, "fits": 4, "drafts": 3}, {"votes": 0, "fits": 1, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.0421, "writer": 0.1824}, "two_meanings": false}
+{"id": "financial:89", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 1}], "shown": [0], "doubt": {"interim": 0.0124, "writer": 0.0005}, "two_meanings": false}
+{"id": "financial:90", "order": [0, 2, 1], "counts": [{"votes": 3, "fits": 3, "drafts": 2}, {"votes": 0, "fits": 0, "drafts": 1}, {"votes": 1, "fits": 2, "drafts": 1}], "shown": [0, 2, 1], "doubt": {"interim": 0.0775, "writer": 0.0028}, "two_meanings": false}
+{"id": "financial:91", "order": [0, 1], "counts": [{"votes": 4, "fits": 4, "drafts": 3}, {"votes": 1, "fits": 2, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.038, "writer": 0.0052}, "two_meanings": false}
+{"id": "financial:92", "order": [1, 0], "counts": [{"votes": 0, "fits": 0, "drafts": 1}, {"votes": 2, "fits": 2, "drafts": 1}], "shown": [1, 0], "doubt": {"interim": 0.0203, "writer": 0.0097}, "two_meanings": false}
+{"id": "financial:93", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 4}], "shown": [0], "doubt": {"interim": 0.0086, "writer": 0.0006}, "two_meanings": false}
+{"id": "financial:95", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 1}], "shown": [0], "doubt": {"interim": 0.0423, "writer": 0.0059}, "two_meanings": false}
+{"id": "financial:98", "order": [0, 1], "counts": [{"votes": 1, "fits": 1, "drafts": 3}, {"votes": 0, "fits": 0, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.0032, "writer": 0.0086}, "two_meanings": false}
+{"id": "financial:99", "order": [0, 2, 1], "counts": [{"votes": 3, "fits": 3, "drafts": 2}, {"votes": 0, "fits": 0, "drafts": 1}, {"votes": 1, "fits": 1, "drafts": 1}], "shown": [0, 2, 1], "doubt": {"interim": 0.0002, "writer": 0.0008}, "two_meanings": false}
+{"id": "financial:100", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.0681, "writer": 0.0052}, "two_meanings": false}
+{"id": "financial:103", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 1}], "shown": [0], "doubt": {"interim": 0.1078, "writer": 0.0293}, "two_meanings": false}
+{"id": "financial:107", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 1}], "shown": [0], "doubt": {"interim": 0.132, "writer": 0.0097}, "two_meanings": false}
+{"id": "financial:109", "order": [0, 1], "counts": [{"votes": 5, "fits": 5, "drafts": 2}, {"votes": 0, "fits": 1, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.0055, "writer": 0.0052}, "two_meanings": false}
+{"id": "financial:114", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 3}], "shown": [0], "doubt": {"interim": 0.0052, "writer": 0.0373}, "two_meanings": false}
+{"id": "financial:115", "order": [0, 3, 1, 2], "counts": [{"votes": 2, "fits": 2, "drafts": 1}, {"votes": 0, "fits": 0, "drafts": 1}, {"votes": 0, "fits": 0, "drafts": 1}, {"votes": 2, "fits": 2, "drafts": 1}], "shown": [0, 3, 1], "doubt": {"interim": 0.0456, "writer": 0.0046}, "two_meanings": false}
+{"id": "financial:117", "order": [0, 1], "counts": [{"votes": 1, "fits": 1, "drafts": 1}, {"votes": 1, "fits": 1, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.0759, "writer": 0.0022}, "two_meanings": false}
+{"id": "financial:118", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 1}], "shown": [0], "doubt": {"interim": 0.0141, "writer": 0.0046}, "two_meanings": false}
+{"id": "financial:125", "order": [3, 1, 0, 2], "counts": [{"votes": 0, "fits": 0, "drafts": 1}, {"votes": 2, "fits": 2, "drafts": 1}, {"votes": 0, "fits": 0, "drafts": 1}, {"votes": 3, "fits": 3, "drafts": 1}], "shown": [3, 1, 0], "doubt": {"interim": 0.0003, "writer": 0.0006}, "two_meanings": false}
+{"id": "financial:128", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 2}], "shown": [0], "doubt": {"interim": 0.018, "writer": 0.0012}, "two_meanings": false}
+{"id": "financial:130", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 4}], "shown": [0], "doubt": {"interim": 0.0271, "writer": 0.0022}, "two_meanings": false}
+{"id": "financial:131", "order": [1, 0], "counts": [{"votes": 2, "fits": 2, "drafts": 1}, {"votes": 2, "fits": 3, "drafts": 1}], "shown": [1, 0], "doubt": {"interim": 0.0141, "writer": 0.0046}, "two_meanings": false}
+{"id": "financial:132", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 4}], "shown": [0], "doubt": {"interim": 0.0851, "writer": 0.0004}, "two_meanings": false}
+{"id": "financial:133", "order": [0, 1], "counts": [{"votes": 4, "fits": 4, "drafts": 3}, {"votes": 0, "fits": 0, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.0032, "writer": 0.0004}, "two_meanings": false}
+{"id": "financial:134", "order": [2, 0, 1], "counts": [{"votes": 0, "fits": 0, "drafts": 2}, {"votes": 0, "fits": 0, "drafts": 1}, {"votes": 5, "fits": 5, "drafts": 1}], "shown": [2, 0, 1], "doubt": {"interim": 0.1077, "writer": 0.0013}, "two_meanings": false}
+{"id": "financial:136", "order": [0, 1], "counts": [{"votes": 4, "fits": 4, "drafts": 2}, {"votes": 1, "fits": 1, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.002, "writer": 0.0097}, "two_meanings": false}
+{"id": "financial:138", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.0962, "writer": 0.0097}, "two_meanings": false}
+{"id": "financial:149", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 3}], "shown": [0], "doubt": {"interim": 0.0015, "writer": 0.011}, "two_meanings": false}
+{"id": "financial:152", "order": [0, 1], "counts": [{"votes": 4, "fits": 4, "drafts": 2}, {"votes": 1, "fits": 1, "drafts": 2}], "shown": [0, 1], "doubt": {"interim": 0.0159, "writer": 0.0046}, "two_meanings": false}
+{"id": "financial:155", "order": [1, 0], "counts": [{"votes": 0, "fits": 0, "drafts": 2}, {"votes": 3, "fits": 3, "drafts": 1}], "shown": [1, 0], "doubt": {"interim": 0.0097, "writer": 0.0019}, "two_meanings": false}
+{"id": "financial:160", "order": [0, 1], "counts": [{"votes": 5, "fits": 5, "drafts": 3}, {"votes": 0, "fits": 1, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.0004, "writer": 0.0052}, "two_meanings": false}
+{"id": "financial:163", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 4}], "shown": [0], "doubt": {"interim": 0.0041, "writer": 0.0022}, "two_meanings": false}
+{"id": "financial:168", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 3}], "shown": [0], "doubt": {"interim": 0.0418, "writer": 0.0052}, "two_meanings": false}
+{"id": "financial:169", "order": [1, 0], "counts": [{"votes": 0, "fits": 1, "drafts": 3}, {"votes": 4, "fits": 4, "drafts": 1}], "shown": [1, 0], "doubt": {"interim": 0.0015, "writer": 0.0001}, "two_meanings": false}
+{"id": "financial:171", "order": [0, 1], "counts": [{"votes": 1, "fits": 2, "drafts": 3}, {"votes": 1, "fits": 1, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.0002, "writer": 0.0002}, "two_meanings": false}
+{"id": "financial:172", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 4}], "shown": [0], "doubt": {"interim": 0.1198, "writer": 0.148}, "two_meanings": false}
+{"id": "financial:173", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.0435, "writer": 0.2451}, "two_meanings": false}
+{"id": "financial:174", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 4}], "shown": [0], "doubt": {"interim": 0.026, "writer": 0.2689}, "two_meanings": false}
+{"id": "financial:176", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 1}], "shown": [0], "doubt": {"interim": 0.2388, "writer": 0.2942}, "two_meanings": false}
+{"id": "financial:177", "order": [1, 0], "counts": [{"votes": 0, "fits": 0, "drafts": 2}, {"votes": 1, "fits": 1, "drafts": 1}], "shown": [1, 0], "doubt": {"interim": 0.1517, "writer": 0.2689}, "two_meanings": false}
+{"id": "financial:178", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 4}], "shown": [0], "doubt": {"interim": 0.0765, "writer": 0.0022}, "two_meanings": false}
+{"id": "financial:180", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 1}], "shown": [0], "doubt": {"interim": 0.0009, "writer": 0.0851}, "two_meanings": false}
+{"id": "financial:184", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 4}], "shown": [0], "doubt": {"interim": 0.0229, "writer": 0.0015}, "two_meanings": false}
+{"id": "financial:185", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 4}], "shown": [0], "doubt": {"interim": 0.0032, "writer": 0.0002}, "two_meanings": false}
+{"id": "financial:186", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 1}], "shown": [0], "doubt": {"interim": 0.0059, "writer": 0.0002}, "two_meanings": false}
+{"id": "financial:189", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 1}], "shown": [0], "doubt": {"interim": 0.018, "writer": 0.0036}, "two_meanings": false}
+{"id": "financial:191", "order": [0, 1], "counts": [{"votes": 3, "fits": 3, "drafts": 1}, {"votes": 0, "fits": 1, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.1205, "writer": 0.0373}, "two_meanings": false}
+{"id": "financial:192", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.0159, "writer": 0.0124}, "two_meanings": false}
+{"id": "formula_1:846", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 1}], "shown": [0], "doubt": {"interim": 0.0038, "writer": 0.0005}, "two_meanings": false}
+{"id": "formula_1:849", "order": [1, 0], "counts": [{"votes": 0, "fits": 1, "drafts": 2}, {"votes": 5, "fits": 5, "drafts": 2}], "shown": [1, 0], "doubt": {"interim": 0.0003, "writer": 0.0001}, "two_meanings": false}
+{"id": "formula_1:856", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 4}], "shown": [0], "doubt": {"interim": 0.0086, "writer": 0.0851}, "two_meanings": false}
+{"id": "formula_1:857", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 3}], "shown": [0], "doubt": {"interim": 0.0, "writer": 0.0001}, "two_meanings": false}
+{"id": "formula_1:859", "order": [0, 1], "counts": [{"votes": 5, "fits": 5, "drafts": 3}, {"votes": 0, "fits": 2, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.0059, "writer": 0.023}, "two_meanings": false}
+{"id": "formula_1:861", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 4}], "shown": [0], "doubt": {"interim": 0.0012, "writer": 0.0086}, "two_meanings": false}
+{"id": "formula_1:865", "order": [1, 0, 2], "counts": [{"votes": 1, "fits": 3, "drafts": 2}, {"votes": 3, "fits": 3, "drafts": 1}, {"votes": 1, "fits": 2, "drafts": 1}], "shown": [1, 0, 2], "doubt": {"interim": 0.0095, "writer": 0.011}, "two_meanings": false}
+{"id": "formula_1:866", "order": [0, 1], "counts": [{"votes": 2, "fits": 2, "drafts": 3}, {"votes": 0, "fits": 0, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.0052, "writer": 0.0067}, "two_meanings": false}
+{"id": "formula_1:869", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 4}], "shown": [0], "doubt": {"interim": 0.0, "writer": 0.0017}, "two_meanings": false}
+{"id": "formula_1:871", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 3}], "shown": [0], "doubt": {"interim": 0.0141, "writer": 0.0159}, "two_meanings": false}
+{"id": "formula_1:875", "order": [0, 1], "counts": [{"votes": 5, "fits": 5, "drafts": 3}, {"votes": 0, "fits": 1, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.0015, "writer": 0.0002}, "two_meanings": false}
+{"id": "formula_1:878", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 4}], "shown": [0], "doubt": {"interim": 0.0058, "writer": 0.0004}, "two_meanings": false}
+{"id": "formula_1:886", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 3}], "shown": [0], "doubt": {"interim": 0.0125, "writer": 0.0}, "two_meanings": false}
+{"id": "formula_1:888", "order": [3, 0, 1, 2], "counts": [{"votes": 0, "fits": 0, "drafts": 1}, {"votes": 0, "fits": 0, "drafts": 1}, {"votes": 0, "fits": 0, "drafts": 1}, {"votes": 3, "fits": 3, "drafts": 1}], "shown": [3, 0, 1], "doubt": {"interim": 0.0047, "writer": 0.0032}, "two_meanings": false}
+{"id": "formula_1:899", "order": [0, 1], "counts": [{"votes": 4, "fits": 4, "drafts": 3}, {"votes": 0, "fits": 1, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.0005, "writer": 0.0032}, "two_meanings": false}
+{"id": "formula_1:900", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 4}], "shown": [0], "doubt": {"interim": 0.0007, "writer": 0.0331}, "two_meanings": false}
+{"id": "formula_1:901", "order": [0, 1], "counts": [{"votes": 5, "fits": 5, "drafts": 3}, {"votes": 0, "fits": 1, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.0011, "writer": 0.0421}, "two_meanings": false}
+{"id": "formula_1:902", "order": [0, 1], "counts": [{"votes": 4, "fits": 5, "drafts": 3}, {"votes": 1, "fits": 2, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.0067, "writer": 0.0008}, "two_meanings": false}
+{"id": "formula_1:911", "order": [0, 1], "counts": [{"votes": 4, "fits": 4, "drafts": 3}, {"votes": 0, "fits": 1, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.0097, "writer": 0.0003}, "two_meanings": false}
+{"id": "formula_1:914", "order": [0, 1], "counts": [{"votes": 5, "fits": 5, "drafts": 3}, {"votes": 0, "fits": 1, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.0, "writer": 0.0}, "two_meanings": false}
+{"id": "formula_1:917", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 3}], "shown": [0], "doubt": {"interim": 0.109, "writer": 0.0006}, "two_meanings": false}
+{"id": "formula_1:921", "order": [1, 0], "counts": [{"votes": 0, "fits": 1, "drafts": 3}, {"votes": 5, "fits": 5, "drafts": 1}], "shown": [1, 0], "doubt": {"interim": 0.0147, "writer": 0.0001}, "two_meanings": false}
+{"id": "formula_1:923", "order": [0, 1], "counts": [{"votes": 5, "fits": 5, "drafts": 3}, {"votes": 0, "fits": 0, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.1253, "writer": 0.0851}, "two_meanings": false}
+{"id": "formula_1:926", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 3}], "shown": [0], "doubt": {"interim": 0.0002, "writer": 0.0}, "two_meanings": false}
+{"id": "formula_1:931", "order": [0, 1], "counts": [{"votes": 3, "fits": 3, "drafts": 3}, {"votes": 2, "fits": 3, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.0, "writer": 0.0001}, "two_meanings": false}
+{"id": "formula_1:932", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 2}], "shown": [0], "doubt": {"interim": 0.0601, "writer": 0.0851}, "two_meanings": false}
+{"id": "formula_1:943", "order": [0, 1], "counts": [{"votes": 2, "fits": 3, "drafts": 3}, {"votes": 2, "fits": 3, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.0, "writer": 0.0001}, "two_meanings": false}
+{"id": "formula_1:945", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 4}], "shown": [0], "doubt": {"interim": 0.1145, "writer": 0.0012}, "two_meanings": false}
+{"id": "formula_1:946", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 4}], "shown": [0], "doubt": {"interim": 0.0002, "writer": 0.0}, "two_meanings": false}
+{"id": "formula_1:947", "order": [0, 1], "counts": [{"votes": 4, "fits": 4, "drafts": 3}, {"votes": 0, "fits": 0, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.005, "writer": 0.0159}, "two_meanings": false}
+{"id": "formula_1:949", "order": [0, 1], "counts": [{"votes": 4, "fits": 4, "drafts": 2}, {"votes": 1, "fits": 2, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.0003, "writer": 0.0001}, "two_meanings": false}
+{"id": "formula_1:953", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.0052, "writer": 0.0009}, "two_meanings": false}
+{"id": "formula_1:958", "order": [0, 1], "counts": [{"votes": 3, "fits": 3, "drafts": 1}, {"votes": 1, "fits": 1, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.0019, "writer": 0.148}, "two_meanings": false}
+{"id": "formula_1:966", "order": [1, 0], "counts": [{"votes": 2, "fits": 3, "drafts": 3}, {"votes": 3, "fits": 4, "drafts": 1}], "shown": [1, 0], "doubt": {"interim": 0.0487, "writer": 0.1645}, "two_meanings": false}
+{"id": "formula_1:967", "order": [2, 0, 1], "counts": [{"votes": 1, "fits": 1, "drafts": 2}, {"votes": 0, "fits": 0, "drafts": 1}, {"votes": 2, "fits": 2, "drafts": 1}], "shown": [2, 0, 1], "doubt": {"interim": 0.0017, "writer": 0.0003}, "two_meanings": false}
+{"id": "formula_1:972", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 1}], "shown": [0], "doubt": {"interim": 0.0003, "writer": 0.0006}, "two_meanings": false}
+{"id": "formula_1:973", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 1}], "shown": [0], "doubt": {"interim": 0.0068, "writer": 0.0003}, "two_meanings": false}
+{"id": "formula_1:981", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.0041, "writer": 0.0006}, "two_meanings": false}
+{"id": "formula_1:988", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 4}], "shown": [0], "doubt": {"interim": 0.0028, "writer": 0.0041}, "two_meanings": false}
+{"id": "formula_1:991", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 1}], "shown": [0], "doubt": {"interim": 0.0003, "writer": 0.0003}, "two_meanings": false}
+{"id": "formula_1:992", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 4}], "shown": [0], "doubt": {"interim": 0.0022, "writer": 0.0006}, "two_meanings": false}
+{"id": "formula_1:1000", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 4}], "shown": [0], "doubt": {"interim": 0.0097, "writer": 0.0001}, "two_meanings": false}
+{"id": "formula_1:1001", "order": [0, 1, 2], "counts": [{"votes": 2, "fits": 2, "drafts": 2}, {"votes": 1, "fits": 1, "drafts": 1}, {"votes": 0, "fits": 0, "drafts": 1}], "shown": [0, 1, 2], "doubt": {"interim": 0.0008, "writer": 0.0012}, "two_meanings": false}
+{"id": "formula_1:1005", "order": [0, 1], "counts": [{"votes": 4, "fits": 4, "drafts": 3}, {"votes": 1, "fits": 2, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.0002, "writer": 0.0}, "two_meanings": false}
+{"id": "formula_1:1007", "order": [0, 1], "counts": [{"votes": 4, "fits": 5, "drafts": 3}, {"votes": 1, "fits": 2, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.0159, "writer": 0.0004}, "two_meanings": false}
+{"id": "formula_1:1008", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 3}], "shown": [0], "doubt": {"interim": 0.0041, "writer": 0.0953}, "two_meanings": false}
+{"id": "formula_1:1009", "order": [0, 1, 2], "counts": [{"votes": 3, "fits": 3, "drafts": 2}, {"votes": 2, "fits": 3, "drafts": 1}, {"votes": 0, "fits": 0, "drafts": 1}], "shown": [0, 1, 2], "doubt": {"interim": 0.0003, "writer": 0.0002}, "two_meanings": false}
+{"id": "formula_1:1013", "order": [0, 1], "counts": [{"votes": 1, "fits": 2, "drafts": 1}, {"votes": 1, "fits": 1, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.0206, "writer": 0.0001}, "two_meanings": false}
+{"id": "formula_1:1017", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.0001, "writer": 0.0007}, "two_meanings": false}
+{"id": "formula_1:1018", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 4}], "shown": [0], "doubt": {"interim": 0.0001, "writer": 0.0002}, "two_meanings": false}
+{"id": "thrombosis_prediction:1150", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.0003, "writer": 0.0001}, "two_meanings": false}
+{"id": "thrombosis_prediction:1152", "order": [0, 1], "counts": [{"votes": 5, "fits": 5, "drafts": 3}, {"votes": 0, "fits": 1, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.0482, "writer": 0.0004}, "two_meanings": false}
+{"id": "thrombosis_prediction:1154", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.0032, "writer": 0.0159}, "two_meanings": false}
+{"id": "thrombosis_prediction:1168", "order": [0, 1], "counts": [{"votes": 4, "fits": 4, "drafts": 2}, {"votes": 0, "fits": 0, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.0838, "writer": 0.0036}, "two_meanings": false}
+{"id": "thrombosis_prediction:1171", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 3}], "shown": [0], "doubt": {"interim": 0.0009, "writer": 0.0001}, "two_meanings": false}
+{"id": "thrombosis_prediction:1172", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.0001, "writer": 0.0001}, "two_meanings": false}
+{"id": "thrombosis_prediction:1174", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 1}], "shown": [0], "doubt": {"interim": 0.001, "writer": 0.0003}, "two_meanings": false}
+{"id": "thrombosis_prediction:1178", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.0041, "writer": 0.0003}, "two_meanings": false}
+{"id": "thrombosis_prediction:1181", "order": [1, 0], "counts": [{"votes": 0, "fits": 1, "drafts": 1}, {"votes": 5, "fits": 5, "drafts": 1}], "shown": [1, 0], "doubt": {"interim": 0.0003, "writer": 0.0001}, "two_meanings": false}
+{"id": "thrombosis_prediction:1185", "order": [0, 1, 2], "counts": [{"votes": 2, "fits": 2, "drafts": 2}, {"votes": 2, "fits": 2, "drafts": 1}, {"votes": 1, "fits": 1, "drafts": 1}], "shown": [0, 1, 2], "doubt": {"interim": 0.0064, "writer": 0.0005}, "two_meanings": false}
+{"id": "thrombosis_prediction:1189", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.0076, "writer": 0.0001}, "two_meanings": false}
+{"id": "thrombosis_prediction:1193", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.004, "writer": 0.0001}, "two_meanings": false}
+{"id": "thrombosis_prediction:1194", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 4}], "shown": [0], "doubt": {"interim": 0.0013, "writer": 0.0032}, "two_meanings": false}
+{"id": "thrombosis_prediction:1195", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 4}], "shown": [0], "doubt": {"interim": 0.0, "writer": 0.0}, "two_meanings": false}
+{"id": "thrombosis_prediction:1198", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 4}], "shown": [0], "doubt": {"interim": 0.0012, "writer": 0.0002}, "two_meanings": false}
+{"id": "thrombosis_prediction:1200", "order": [0, 1], "counts": [{"votes": 3, "fits": 4, "drafts": 3}, {"votes": 2, "fits": 2, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.0008, "writer": 0.0003}, "two_meanings": false}
+{"id": "thrombosis_prediction:1201", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 4}], "shown": [0], "doubt": {"interim": 0.0, "writer": 0.0002}, "two_meanings": false}
+{"id": "thrombosis_prediction:1209", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 4}], "shown": [0], "doubt": {"interim": 0.0004, "writer": 0.0001}, "two_meanings": false}
+{"id": "thrombosis_prediction:1218", "order": [1, 0], "counts": [{"votes": 1, "fits": 1, "drafts": 2}, {"votes": 2, "fits": 2, "drafts": 1}], "shown": [1, 0], "doubt": {"interim": 0.0059, "writer": 0.0003}, "two_meanings": false}
+{"id": "thrombosis_prediction:1220", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 3}], "shown": [0], "doubt": {"interim": 0.0, "writer": 0.0}, "two_meanings": false}
+{"id": "thrombosis_prediction:1224", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.0004, "writer": 0.0}, "two_meanings": false}
+{"id": "thrombosis_prediction:1225", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.0015, "writer": 0.0004}, "two_meanings": false}
+{"id": "thrombosis_prediction:1226", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.0, "writer": 0.0002}, "two_meanings": false}
+{"id": "thrombosis_prediction:1227", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.0, "writer": 0.0001}, "two_meanings": false}
+{"id": "thrombosis_prediction:1228", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.0008, "writer": 0.0}, "two_meanings": false}
+{"id": "thrombosis_prediction:1229", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 1}], "shown": [0], "doubt": {"interim": 0.0003, "writer": 0.0}, "two_meanings": false}
+{"id": "thrombosis_prediction:1232", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.0001, "writer": 0.0002}, "two_meanings": false}
+{"id": "thrombosis_prediction:1237", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.0, "writer": 0.0001}, "two_meanings": false}
+{"id": "thrombosis_prediction:1240", "order": [0, 1], "counts": [{"votes": 5, "fits": 5, "drafts": 3}, {"votes": 0, "fits": 1, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.0, "writer": 0.0001}, "two_meanings": false}
+{"id": "thrombosis_prediction:1243", "order": [1, 0], "counts": [{"votes": 0, "fits": 0, "drafts": 1}, {"votes": 4, "fits": 4, "drafts": 1}], "shown": [1, 0], "doubt": {"interim": 0.0001, "writer": 0.0001}, "two_meanings": false}
+{"id": "thrombosis_prediction:1244", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.0, "writer": 0.0001}, "two_meanings": false}
+{"id": "thrombosis_prediction:1251", "order": [0, 1], "counts": [{"votes": 4, "fits": 4, "drafts": 3}, {"votes": 1, "fits": 2, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.0002, "writer": 0.0}, "two_meanings": false}
+{"id": "thrombosis_prediction:1252", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.0003, "writer": 0.0001}, "two_meanings": false}
+{"id": "thrombosis_prediction:1254", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.0009, "writer": 0.0}, "two_meanings": false}
+{"id": "thrombosis_prediction:1263", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.0159, "writer": 0.0001}, "two_meanings": false}
+{"id": "thrombosis_prediction:1264", "order": [0, 1], "counts": [{"votes": 4, "fits": 4, "drafts": 3}, {"votes": 0, "fits": 0, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.0004, "writer": 0.0006}, "two_meanings": false}
+{"id": "thrombosis_prediction:1271", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 2}], "shown": [0], "doubt": {"interim": 0.0029, "writer": 0.0001}, "two_meanings": false}
+{"id": "thrombosis_prediction:1275", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 3}], "shown": [0], "doubt": {"interim": 0.0004, "writer": 0.0001}, "two_meanings": false}
+{"id": "thrombosis_prediction:1278", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 4}], "shown": [0], "doubt": {"interim": 0.0008, "writer": 0.0001}, "two_meanings": false}
+{"id": "thrombosis_prediction:1279", "order": [2, 1, 0], "counts": [{"votes": 0, "fits": 0, "drafts": 1}, {"votes": 1, "fits": 1, "drafts": 1}, {"votes": 3, "fits": 3, "drafts": 1}], "shown": [2, 1, 0], "doubt": {"interim": 0.0015, "writer": 0.0}, "two_meanings": false}
+{"id": "thrombosis_prediction:1282", "order": [0, 2, 1], "counts": [{"votes": 4, "fits": 4, "drafts": 2}, {"votes": 0, "fits": 0, "drafts": 1}, {"votes": 1, "fits": 1, "drafts": 1}], "shown": [0, 2, 1], "doubt": {"interim": 0.0001, "writer": 0.0002}, "two_meanings": false}
+{"id": "thrombosis_prediction:1283", "order": [0, 1], "counts": [{"votes": 5, "fits": 5, "drafts": 2}, {"votes": 0, "fits": 1, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.0002, "writer": 0.0001}, "two_meanings": false}
+{"id": "thrombosis_prediction:1285", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 3}], "shown": [0], "doubt": {"interim": 0.0138, "writer": 0.0001}, "two_meanings": false}
+{"id": "thrombosis_prediction:1294", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.0, "writer": 0.0001}, "two_meanings": false}
+{"id": "thrombosis_prediction:1296", "order": [2, 0, 1], "counts": [{"votes": 1, "fits": 1, "drafts": 1}, {"votes": 0, "fits": 0, "drafts": 1}, {"votes": 2, "fits": 2, "drafts": 1}], "shown": [2, 0, 1], "doubt": {"interim": 0.0005, "writer": 0.0002}, "two_meanings": false}
+{"id": "thrombosis_prediction:1303", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 4}], "shown": [0], "doubt": {"interim": 0.0001, "writer": 0.0001}, "two_meanings": false}
+{"id": "thrombosis_prediction:1304", "order": [0, 1], "counts": [{"votes": 5, "fits": 5, "drafts": 2}, {"votes": 0, "fits": 0, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.0001, "writer": 0.0001}, "two_meanings": false}
+{"id": "thrombosis_prediction:1306", "order": [0, 1], "counts": [{"votes": 4, "fits": 5, "drafts": 2}, {"votes": 1, "fits": 1, "drafts": 1}], "shown": [0, 1], "doubt": {"interim": 0.0, "writer": 0.0}, "two_meanings": false}
+{"id": "thrombosis_prediction:1307", "order": [], "counts": [], "shown": [], "doubt": {"interim": 0.0002, "writer": 0.0001}, "two_meanings": false}
+{"id": "thrombosis_prediction:1311", "order": [0], "counts": [{"votes": 5, "fits": 5, "drafts": 1}], "shown": [0], "doubt": {"interim": 0.0, "writer": 0.0}, "two_meanings": false}
