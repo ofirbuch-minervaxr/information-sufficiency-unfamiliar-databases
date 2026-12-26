@@ -1,0 +1,222 @@
+{
+ "brokerage:q09:full": [
+  "wrong_logic",
+  "divides whole numbers, so the cents are lost"
+ ],
+ "brokerage:a03:ambiguous": [
+  "wrong_column",
+  "gives the size of the order, not the order"
+ ],
+ "brokerage:a03:resolved": [
+  "wrong_column",
+  "gives many details of the order, but not which order it is"
+ ],
+ "brokerage:a06:ambiguous": [
+  "added_condition",
+  "only accounts opened before 2024; nobody asked for that"
+ ],
+ "brokerage:a06:resolved": [
+  "added_condition",
+  "only accounts opened before 2024; nobody asked for that"
+ ],
+ "brokerage:a07:ambiguous": [
+  "wrong_logic",
+  "counts accounts, not clients"
+ ],
+ "brokerage:a07:resolved": [
+  "wrong_logic",
+  "counts accounts, not clients"
+ ],
+ "brokerage:a08:ambiguous": [
+  "added_condition",
+  "looks at one kind of account only"
+ ],
+ "brokerage:a08:resolved": [
+  "ignored_the_note",
+  "the largest single account; the note asks for all accounts together"
+ ],
+ "credit_union:q05:full": [
+  "wrong_logic",
+  "looks at one day instead of the whole month"
+ ],
+ "credit_union:a01:resolved": [
+  "added_condition",
+  "counts loans of one stage only"
+ ],
+ "credit_union:a02:resolved": [
+  "ignored_the_note",
+  "only active accounts; the note asks for every account"
+ ],
+ "credit_union:a06:resolved": [
+  "ignored_the_note",
+  "the most money; the note asks for the most accounts"
+ ],
+ "fulfilment_warehouse:q02:full": [
+  "added_condition",
+  "also asks for one zone and for large bins"
+ ],
+ "fulfilment_warehouse:q08:full": [
+  "wrong_column",
+  "sorts by what was picked, not by what was missing"
+ ],
+ "fulfilment_warehouse:a03:ambiguous": [
+  "wrong_column",
+  "gives the client's number, not the name"
+ ],
+ "fulfilment_warehouse:a03:resolved": [
+  "wrong_column",
+  "gives the client's number, not the name"
+ ],
+ "fulfilment_warehouse:a08:ambiguous": [
+  "wrong_logic",
+  "counts next-day service only and leaves out same-day service"
+ ],
+ "leave_payroll:a01:resolved": [
+  "ignored_the_note",
+  "sorts by rank; the note asks for the earliest hire date"
+ ],
+ "leave_payroll:a04:resolved": [
+  "ignored_the_note",
+  "adds the days left from last year; the note asks for the new days only"
+ ],
+ "leave_payroll:a06:resolved": [
+  "wrong_logic",
+  "also counts requests that were not approved"
+ ],
+ "motor_insurance:q09:full": [
+  "wrong_logic",
+  "joins a person's number with a vehicle's number"
+ ],
+ "motor_insurance:a03:ambiguous": [
+  "wrong_logic",
+  "takes 'more than zero' for 'paid'"
+ ],
+ "motor_insurance:a03:resolved": [
+  "ignored_the_note",
+  "leaves out declined claims; the note counts them as zero"
+ ],
+ "motor_insurance:a04:ambiguous": [
+  "wrong_logic",
+  "looks at one day instead of the whole month"
+ ],
+ "motor_insurance:a04:resolved": [
+  "ignored_the_note",
+  "the date of the accident; the note asks for the date of the claim"
+ ],
+ "motor_insurance:a05:resolved": [
+  "ignored_the_note",
+  "the most money; the note asks for the most policies"
+ ],
+ "motor_insurance:a06:ambiguous": [
+  "wrong_logic",
+  "the inner query compares a column with itself, so every customer comes back"
+ ],
+ "motor_insurance:a07:resolved": [
+  "ignored_the_note",
+  "business vehicles only; the note also counts taxis and rentals"
+ ],
+ "motor_insurance:a08:ambiguous": [
+  "wrong_column",
+  "adds up what was claimed, not what was paid"
+ ],
+ "motor_insurance:a08:resolved": [
+  "wrong_logic",
+  "the largest single payment, not the sum per kind"
+ ],
+ "parcel_courier:q07:full": [
+  "wrong_column",
+  "looks for the nickname of the depot in the column of its official name"
+ ],
+ "parcel_courier:q09:full": [
+  "wrong_logic",
+  "counts delivery attempts, not parcels"
+ ],
+ "parcel_courier:a04:ambiguous": [
+  "wrong_logic",
+  "a parcel that was tried twice is weighed twice"
+ ],
+ "parcel_courier:a04:resolved": [
+  "wrong_logic",
+  "a parcel that was tried twice is weighed twice"
+ ],
+ "parcel_courier:a06:ambiguous": [
+  "wrong_logic",
+  "counts drivers who were hired in that month"
+ ],
+ "parcel_courier:a06:resolved": [
+  "wrong_logic",
+  "counts drivers who were hired in that month"
+ ],
+ "parcel_courier:a07:ambiguous": [
+  "wrong_logic",
+  "takes the wrong seven days"
+ ],
+ "parcel_courier:a07:resolved": [
+  "wrong_logic",
+  "takes the wrong seven days"
+ ],
+ "recruiting:q05:full": [
+  "wrong_logic",
+  "gives minutes, not hours"
+ ],
+ "recruiting:q10:full": [
+  "wrong_logic",
+  "counts offers, not people"
+ ],
+ "recruiting:q11:full": [
+  "wrong_logic",
+  "counts only one of the two scores that mean 'hire'"
+ ],
+ "recruiting:a01:ambiguous": [
+  "wrong_logic",
+  "takes the code of our own site for job sites"
+ ],
+ "recruiting:a07:ambiguous": [
+  "gold_error",
+  "right, but given in percent (50) where the stored answer is a share (0.5)"
+ ],
+ "recruiting:a07:resolved": [
+  "gold_error",
+  "right, but given in percent (50) where the stored answer is a share (0.5)"
+ ],
+ "staff_training:q02:full": [
+  "added_condition",
+  "also asks for a certificate"
+ ],
+ "staff_training:q03:full": [
+  "added_condition",
+  "leaves out certificates that have expired"
+ ],
+ "staff_training:q04:full": [
+  "wrong_logic",
+  "divides whole numbers, so part of an hour is lost"
+ ],
+ "staff_training:q09:full": [
+  "added_condition",
+  "looks at one grade only"
+ ],
+ "staff_training:a01:resolved": [
+  "ignored_the_note",
+  "only people who passed; the note asks for everyone who sat the course"
+ ],
+ "staff_training:a02:resolved": [
+  "ignored_the_note",
+  "the number of seats; the note asks for the most people booked"
+ ],
+ "staff_training:a03:ambiguous": [
+  "added_condition",
+  "counts one kind of course only"
+ ],
+ "staff_training:a07:ambiguous": [
+  "added_condition",
+  "looks at one kind of course only"
+ ],
+ "staff_training:a08:ambiguous": [
+  "wrong_column",
+  "gives the session's number, not the course and the date"
+ ],
+ "staff_training:a08:resolved": [
+  "wrong_column",
+  "looks at the number of seats, not at how many were taken"
+ ]
+}

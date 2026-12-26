@@ -1,0 +1,18 @@
+{
+  "model": "qwen25coder7",
+  "prompt": "trained_writer_notes",
+  "real_questions": "bird_train",
+  "four_bit": true,
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.05,
+  "target_modules": "all-linear",
+  "lr": 0.0002,
+  "warmup_frac": 0.05,
+  "epochs": 2,
+  "batch_size": 1,
+  "accum": 8,
+  "max_len": 3584,
+  "weight_decay": 0.0,
+  "clip": 1.0
+}

@@ -1,0 +1,16 @@
+{
+  "drafts.qwen25coder7.meanings.jsonl": "1fc219a9b778e23f",
+  "drafts.qwen25coder7.one_answer.jsonl": "ad90b7a4e08b5401",
+  "drafts.w15.trained_writer.jsonl": "c245e9bf3548304e",
+  "drafts.w7.trained_writer_notes.jsonl": "285d01159e85f2bb",
+  "drafts.w7.trained_writer_notes_two.jsonl": "0bf47403b36da86e",
+  "answers.jsonl": "69c95c49b32959e1",
+  "differences.jsonl": "50247413051d5e44",
+  "votes.qwen3_8.jsonl": "17dcc7376ad58fcb",
+  "votes.ministral3_8.jsonl": "b4bbb6c3be2caf60",
+  "votes.gemma4_e4b.jsonl": "f4fb8954c983e063",
+  "votes.olmo3_7.jsonl": "a69a8788e0801a93",
+  "votes.phi4mini.jsonl": "52b150f37804dfcb",
+  "doubts.interim.jsonl": "bc05f12d0b27a813",
+  "doubts.w7.jsonl": "d3a562a95d395358"
+}

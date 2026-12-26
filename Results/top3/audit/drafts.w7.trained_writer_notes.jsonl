@@ -1,0 +1,28 @@
+{"id": "brokerage:q06:blank_plain_doc", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM clients WHERE risk_grade = 1 AND joined_on < '2023-01-01'\n```"}
+{"id": "brokerage:a03:amb_drop_r2", "reply": "One meaning.\n```sql\nSELECT MAX(quantity) FROM orders\n```"}
+{"id": "brokerage:a07:amb_drop_r2", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM accounts WHERE kind = 3\n```"}
+{"id": "credit_union:q09:pair_drop_doc:q04", "reply": "One meaning.\n```sql\nSELECT SUM(a.balance) FROM accounts a JOIN members m ON m.member_id = a.member_id JOIN branches b ON b.branch_id = m.branch_id WHERE b.opened_year < 2000\n```"}
+{"id": "credit_union:q05:pair_drop_col:q09", "reply": "One meaning.\n```sql\nSELECT SUM(amount) FROM repayments WHERE channel = 3 AND paid_on LIKE '2026-02%'\n```"}
+{"id": "credit_union:q11:blank_plain_doc", "reply": "One meaning.\n```sql\nSELECT b.city, COUNT(*) FROM members m JOIN branches b ON b.branch_id = m.branch_id GROUP BY b.city ORDER BY b.city\n```"}
+{"id": "credit_union:a01:resolved_other", "reply": "One meaning.\n```sql\nSELECT b.branch_name FROM loans l JOIN members m ON m.member_id = l.member_id JOIN branches b ON b.branch_id = m.branch_id GROUP BY b.branch_id ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "freight_forwarder:q06:pair_drop_col:q11", "reply": "One meaning.\n```sql\nSELECT DISTINCT s.shipper_name FROM shippers s JOIN bookings b ON b.shipper_id = s.shipper_id JOIN charges c ON c.booking_id = b.booking_id WHERE c.paid_on IS NULL ORDER BY s.shipper_name\n```"}
+{"id": "freight_forwarder:a03:resolved_other", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM bookings WHERE booked_on LIKE '2026-03%'\n```"}
+{"id": "freight_forwarder:a03:amb_drop_r2", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM bookings WHERE booked_on LIKE '2026-03%'\n```"}
+{"id": "freight_forwarder:a08:amb_drop_r2", "reply": "One meaning.\n```sql\nSELECT shipper_name FROM shippers ORDER BY opened_on ASC LIMIT 1\n```"}
+{"id": "fulfilment_warehouse:q10:blank_plain_doc", "reply": "One meaning.\n```sql\nSELECT s.received_on FROM stock s JOIN products p ON p.product_id = s.product_id WHERE p.product_name = 'Glow Serum' ORDER BY s.received_on LIMIT 1\n```"}
+{"id": "fulfilment_warehouse:a02:amb_drop_r2", "reply": "One meaning.\n```sql\nSELECT SUM(s.qty_on_hand) FROM stock s JOIN products p ON p.product_id = s.product_id WHERE p.product_name = 'Glow Serum'\n```"}
+{"id": "leave_payroll:q11:pair_drop_col:q05", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM leave_requests WHERE status = 1\n```"}
+{"id": "motor_insurance:q08:pair_drop_doc:q11", "reply": "One meaning.\n```sql\nSELECT SUM(paid_amount) FROM claims WHERE peril = 3\n```"}
+{"id": "motor_insurance:a01:amb_drop_r2", "reply": "One meaning.\n```sql\nSELECT SUM(paid_amount) FROM claims WHERE peril = 1\n```"}
+{"id": "motor_insurance:a08:resolved_other", "reply": "One meaning.\n```sql\nSELECT peril FROM claims GROUP BY peril ORDER BY AVG(paid_amount) DESC LIMIT 1\n```"}
+{"id": "parcel_courier:q06:pair_drop_col:q10", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM parcels p JOIN customers c ON c.customer_id = p.customer_id WHERE c.account_tier = 3\n```"}
+{"id": "parcel_courier:q10:pair_drop_doc:q12", "reply": "One meaning.\n```sql\nSELECT c.customer_name FROM customers c JOIN parcels p ON p.customer_id = c.customer_id ORDER BY p.weight DESC LIMIT 1\n```"}
+{"id": "parcel_courier:a02:resolved_other", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM delivery_attempts d JOIN drivers v ON v.driver_id = d.driver_id WHERE v.driver_name = 'Rina Levi'\n```"}
+{"id": "parcel_courier:a04:amb_drop_r2", "reply": "One meaning.\n```sql\nSELECT SUM(p.weight) FROM parcels p JOIN delivery_attempts a ON a.parcel_id = p.parcel_id JOIN drivers d ON d.driver_id = a.driver_id WHERE d.driver_name = 'Gil Amar'\n```"}
+{"id": "recruiting:q11:pair_drop_doc:q05", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM interviews WHERE kind = 3 AND score = 1\n```"}
+{"id": "recruiting:q08:blank_plain_doc", "reply": "One meaning.\n```sql\nSELECT d.dept_name, COUNT(a.application_id) FROM departments d LEFT JOIN openings o ON o.dept_id = d.dept_id LEFT JOIN applications a ON a.opening_id = o.opening_id GROUP BY d.dept_id ORDER BY COUNT(*) DESC\n```"}
+{"id": "recruiting:q02:pair_drop_col:q12", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM offers WHERE status = 2\n```"}
+{"id": "recruiting:a03:resolved_other", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM offers WHERE status = 3\n```"}
+{"id": "recruiting:a06:amb_drop_r2", "reply": "One meaning.\n```sql\nSELECT AVG(o.base_pay) FROM offers o JOIN applications a ON a.application_id = o.application_id JOIN openings oj ON oj.opening_id = a.opening_id WHERE oj.level = 4\n```"}
+{"id": "staff_training:q07:pair_drop_doc:q03", "reply": "One meaning.\n```sql\nSELECT AVG(e.rating) FROM enrolments e JOIN employees emp ON emp.emp_id = e.emp_id JOIN departments d ON d.dept_id = emp.dept_id WHERE d.dept_name = 'Warehouse'\n```"}
+{"id": "staff_training:a03:amb_drop_r2", "reply": "One meaning.\n```sql\nSELECT d.dept_name FROM departments d JOIN sessions s ON s.dept_id = d.dept_id JOIN courses c ON c.course_id = s.course_id JOIN enrolments e ON e.session_id = s.session_id GROUP BY d.dept_id ORDER BY SUM(c.price) DESC LIMIT 1\n```"}

@@ -1,0 +1,1022 @@
+{
+  "bakery_wholesale": {
+    "a01": {
+      "table": "order_lines",
+      "text": "A product's sales are the money earned from the units packed for cafes."
+    },
+    "a02": {
+      "table": "order_lines",
+      "text": "An order is worth the value of everything the cafe asked for, even if less was packed."
+    },
+    "a03": {
+      "table": "order_lines",
+      "text": "Shipped quantities are converted from units and reported in cases."
+    },
+    "a04": {
+      "table": "order_lines",
+      "text": "An order's size is the money value of the goods packed for it."
+    },
+    "a05": {
+      "table": "orders",
+      "text": "A cafe is active in a month only if an order it placed then was delivered."
+    },
+    "a06": {
+      "table": "deliveries",
+      "text": "The fewer late runs a vehicle type has, the more reliable we call it."
+    },
+    "a07": {
+      "table": "products",
+      "text": "Products are compared on price by what a whole case costs."
+    },
+    "a08": {
+      "table": "deliveries",
+      "text": "A dispatch window's punctuality is judged by how many of its runs arrive late."
+    }
+  },
+  "bike_share": {
+    "a01": {
+      "table": "maintenance",
+      "text": "The cost of a repair falls in the month the repair was finished."
+    },
+    "a02": {
+      "table": "members",
+      "text": "The business a member gives us is the total they have paid in fares."
+    },
+    "a03": {
+      "table": "trips",
+      "text": "A suburb's amount of riding is the total time its residents spend on our bikes."
+    },
+    "a04": {
+      "table": "maintenance",
+      "text": "A fault is a bigger headache the more its repairs cost us in total."
+    },
+    "a05": {
+      "table": "stations",
+      "text": "Docks add to our capacity only while their station is in service."
+    },
+    "a06": {
+      "table": "stations",
+      "text": "Our network in a precinct is as big as the number of docks there."
+    },
+    "a07": {
+      "table": "members",
+      "text": "We speak of a user only once a member has taken a ride."
+    },
+    "a08": {
+      "table": "trips",
+      "text": "Rides are credited to the neighbourhood where the rider lives."
+    }
+  },
+  "brokerage": {
+    "a01": {
+      "table": "orders",
+      "text": "Cancelled orders and those still waiting to be filled both count as never having gone through."
+    },
+    "a02": {
+      "table": "orders",
+      "text": "Only filled orders enter the average when we work out what an order is worth."
+    },
+    "a03": {
+      "table": "orders",
+      "text": "An order's size means the money it is worth, units times price."
+    },
+    "a04": {
+      "table": "clients",
+      "text": "A client belongs to the city of their advisor's branch, wherever they live."
+    },
+    "a05": {
+      "table": "orders",
+      "text": "Of the orders placed in a month, only the filled ones count as handled."
+    },
+    "a06": {
+      "table": "accounts",
+      "text": "A client trades on margin only once an order has been placed from their margin account."
+    },
+    "a07": {
+      "table": "accounts",
+      "text": "A client has retirement savings only if there is cash in their retirement account."
+    },
+    "a08": {
+      "table": "accounts",
+      "text": "We compare cash balances one account at a time, even for clients with several."
+    }
+  },
+  "catering_company": {
+    "a01": {
+      "table": "shifts",
+      "text": "Servers are compared on busyness by the total time they have worked."
+    },
+    "a02": {
+      "table": "staff",
+      "text": "What we pay a person is the sum of their wages over all shifts worked."
+    },
+    "a03": {
+      "table": "dishes",
+      "text": "We judge a dish's popularity by the total portions ordered."
+    },
+    "a04": {
+      "table": "dishes",
+      "text": "Dish costs are compared by the ingredient spend on all portions ordered."
+    },
+    "a05": {
+      "table": "clients",
+      "text": "A client's business with us is the agreed price of all their events together."
+    },
+    "a06": {
+      "table": "clients",
+      "text": "Someone is our client only while their account is current."
+    },
+    "a07": {
+      "table": "events",
+      "text": "We date a booking by the day it was taken, however far off the event is."
+    },
+    "a08": {
+      "table": "events",
+      "text": "Our charges are always given as a price per guest."
+    }
+  },
+  "city_hotels": {
+    "a01": {
+      "table": "reservations",
+      "text": "A suite is as expensive as the highest nightly rate any guest has agreed to pay for it."
+    },
+    "a02": {
+      "table": "guests",
+      "text": "Guests are compared by the total nights they spent with us over all completed stays."
+    },
+    "a03": {
+      "table": "reservations",
+      "text": "A booking belongs to the month in which the guest arrives, however early it was made."
+    },
+    "a04": {
+      "table": "rooms",
+      "text": "A city's room count covers only the rooms that are open for booking at the moment."
+    },
+    "a05": {
+      "table": "charges",
+      "text": "Restaurant extras are totalled from the items billed to guests; waived ones add nothing."
+    },
+    "a06": {
+      "table": "charges",
+      "text": "Sales of an extra are measured by the summed value of all its charges."
+    },
+    "a07": {
+      "table": "hotels",
+      "text": "A hotel's size is the number of people its rooms can sleep altogether."
+    },
+    "a08": {
+      "table": "hotels",
+      "text": "A hotel's rating is the score its guests give it in reviews."
+    }
+  },
+  "clinic": {
+    "a01": {
+      "table": "doctors",
+      "text": "A doctor's diary is as full as the total time booked in it."
+    },
+    "a02": {
+      "table": "prescriptions",
+      "text": "How widely a medicine is prescribed means how many different patients have received it."
+    },
+    "a03": {
+      "table": "invoices",
+      "text": "An invoice adds to a patient's spend only once it has been settled in full."
+    },
+    "a04": {
+      "table": "appointments",
+      "text": "An appointment counts as recent only if the patient actually attended it."
+    },
+    "a05": {
+      "table": "doctors",
+      "text": "A department's size is the number of appointments its doctors have."
+    },
+    "a06": {
+      "table": "patients",
+      "text": "A patient's seniority is the time since they registered with us, not their age."
+    },
+    "a07": {
+      "table": "invoices",
+      "text": "Payer kinds are compared by the total sum on their invoices."
+    },
+    "a08": {
+      "table": "appointments",
+      "text": "A booking is lost when the patient cancels it or fails to show up."
+    }
+  },
+  "credit_union": {
+    "a01": {
+      "table": "branches",
+      "text": "A branch's borrowing is the total principal lent to its members."
+    },
+    "a02": {
+      "table": "accounts",
+      "text": "Money on deposit means the balances of open accounts only."
+    },
+    "a03": {
+      "table": "loans",
+      "text": "Loan categories are compared by the total amount lent in each."
+    },
+    "a04": {
+      "table": "accounts",
+      "text": "A member has a term deposit only for as long as it remains open."
+    },
+    "a05": {
+      "table": "members",
+      "text": "Membership classes are ranked on borrowing by the number of loans taken out."
+    },
+    "a06": {
+      "table": "accounts",
+      "text": "The size of a savings product is the money members keep in it."
+    },
+    "a07": {
+      "table": "repayments",
+      "text": "Repayment channels are weighed by the dollars that pass through them, not by payment count."
+    },
+    "a08": {
+      "table": "loans",
+      "text": "When lending rates are averaged, each loan is weighted by its principal."
+    }
+  },
+  "electronics_store": {
+    "a01": {
+      "table": "products",
+      "text": "A category's sales are the money customers paid for its products."
+    },
+    "a02": {
+      "table": "warranties",
+      "text": "What we make on warranties is what remains of the fees after the repair lab is paid."
+    },
+    "a03": {
+      "table": "returns",
+      "text": "A returned item is valued at the price the customer originally paid for it."
+    },
+    "a04": {
+      "table": "stores",
+      "text": "A shop's warranty sales are the total fees it collected for them."
+    },
+    "a05": {
+      "table": "claims",
+      "text": "A product's trouble under warranty is gauged by its total repair lab charges."
+    },
+    "a06": {
+      "table": "claims",
+      "text": "A warranty is put to use only when a claim on it is accepted."
+    },
+    "a07": {
+      "table": "products",
+      "text": "Warranty length refers to the maker's guarantee, not the cover we sell on top."
+    },
+    "a08": {
+      "table": "sales",
+      "text": "An item is sold at a shop only if the customer bought it at the till there."
+    }
+  },
+  "event_venues": {
+    "a01": {
+      "table": "venues",
+      "text": "When we talk about the size of a hall, we mean its floor space."
+    },
+    "a02": {
+      "table": "venues",
+      "text": "Unless a weekday is mentioned, a hall's hire price means its weekend price."
+    },
+    "a03": {
+      "table": "bookings",
+      "text": "A hall's busyness is the total number of guests at its events."
+    },
+    "a04": {
+      "table": "clients",
+      "text": "The business a client gives us is the total amount we have invoiced them."
+    },
+    "a05": {
+      "table": "bookings",
+      "text": "A wedding's size is measured by the amount we billed for it."
+    },
+    "a06": {
+      "table": "booking_services",
+      "text": "Popularity of an extra means the units ordered, added up over all bookings."
+    },
+    "a07": {
+      "table": "bookings",
+      "text": "In monthly figures, a booking belongs to the month the reservation was made."
+    },
+    "a08": {
+      "table": "invoices",
+      "text": "An invoice becomes revenue only once the client has paid it."
+    }
+  },
+  "flights": {
+    "a01": {
+      "table": "bookings",
+      "text": "Ticket revenue belongs to the month the flight departs, whenever the ticket was bought."
+    },
+    "a02": {
+      "table": "flights",
+      "text": "Cancelled flights are taken out before we count the flights of a month."
+    },
+    "a03": {
+      "table": "bookings",
+      "text": "Passenger figures count tickets, so a traveller with several tickets counts several times."
+    },
+    "a04": {
+      "table": "passengers",
+      "text": "A customer's size is the total of the fares they have paid us."
+    },
+    "a05": {
+      "table": "bookings",
+      "text": "Sales channels are compared by the total value of the tickets they sell."
+    },
+    "a06": {
+      "table": "aircraft",
+      "text": "We say a plane carries as many passengers as it has seats."
+    },
+    "a07": {
+      "table": "flights",
+      "text": "A flight is called late when it leaves after its scheduled departure time."
+    },
+    "a08": {
+      "table": "passengers",
+      "text": "Loyalty members are as old as their membership, counted from the day they joined."
+    }
+  },
+  "freight_forwarder": {
+    "a01": {
+      "table": "bookings",
+      "text": "A booking counts as handled only once its cargo has been delivered."
+    },
+    "a02": {
+      "table": "sailings",
+      "text": "We measure a sailing's cargo by the number of containers on board."
+    },
+    "a03": {
+      "table": "bookings",
+      "text": "Bookings fall in the month their sailing departs, not the one they were made in."
+    },
+    "a04": {
+      "table": "charges",
+      "text": "Revenue from a shipper is the sum of the charges it has already paid."
+    },
+    "a05": {
+      "table": "shippers",
+      "text": "A shipper counts as served only after making at least one booking with us."
+    },
+    "a06": {
+      "table": "containers",
+      "text": "What an equipment type moves is the total tonnage of its containers."
+    },
+    "a07": {
+      "table": "charges",
+      "text": "We rank kinds of charge by the total amount billed for each."
+    },
+    "a08": {
+      "table": "shippers",
+      "text": "A shipper's time with us starts on the day of its first booking."
+    }
+  },
+  "fulfilment_warehouse": {
+    "a01": {
+      "table": "order_lines",
+      "text": "Units moving through an order are the ones actually picked for it."
+    },
+    "a02": {
+      "table": "bins",
+      "text": "Units in quarantine bins are left out of a product's stock on hand."
+    },
+    "a03": {
+      "table": "orders",
+      "text": "A client's use of our shipping is the total of its shipping fees."
+    },
+    "a04": {
+      "table": "bins",
+      "text": "How full a bin is means the share of its capacity that is in use."
+    },
+    "a05": {
+      "table": "clients",
+      "text": "We last dealt with a client on the day its latest stock arrived here."
+    },
+    "a06": {
+      "table": "products",
+      "text": "The goods we hold for a client are measured by their total weight."
+    },
+    "a07": {
+      "table": "clients",
+      "text": "What a tier pays for shipping is its average fee per order."
+    },
+    "a08": {
+      "table": "orders",
+      "text": "We use the words quick delivery for same-day service only."
+    }
+  },
+  "furniture_retailer": {
+    "a01": {
+      "table": "deliveries",
+      "text": "A delivery is listed under the month the goods really arrived, whatever date was promised."
+    },
+    "a02": {
+      "table": "orders",
+      "text": "What a model sells for is the average price agreed in its orders."
+    },
+    "a03": {
+      "table": "orders",
+      "text": "A category brings in only the money customers have already paid on its orders."
+    },
+    "a04": {
+      "table": "orders",
+      "text": "An order belongs to the city it is delivered to, wherever the customer is based."
+    },
+    "a05": {
+      "table": "suppliers",
+      "text": "A maker's speed is the time its pieces really took to arrive after being ordered."
+    },
+    "a06": {
+      "table": "customers",
+      "text": "The amount a client buys is counted in orders placed, whatever they were worth."
+    },
+    "a07": {
+      "table": "orders",
+      "text": "A sale counts in the month the goods reached the customer."
+    },
+    "a08": {
+      "table": "products",
+      "text": "Made-to-order pieces are called custom just as made-to-measure ones are."
+    }
+  },
+  "language_school": {
+    "a01": {
+      "table": "teachers",
+      "text": "We call teachers French, Spanish and so on by their native language, whatever they teach."
+    },
+    "a02": {
+      "table": "courses",
+      "text": "The length of a course is its total number of teaching hours."
+    },
+    "a03": {
+      "table": "courses",
+      "text": "What we charge for a course is its tuition with the materials fee added."
+    },
+    "a04": {
+      "table": "enrolments",
+      "text": "Only people with a confirmed place count as students of a course."
+    },
+    "a05": {
+      "table": "exams",
+      "text": "In exam tallies we count official certification sittings only."
+    },
+    "a06": {
+      "table": "teachers",
+      "text": "Seniority goes by years of teaching experience, wherever they were gained."
+    },
+    "a07": {
+      "table": "teachers",
+      "text": "What a teacher costs the school is their rate times all the hours they teach."
+    },
+    "a08": {
+      "table": "students",
+      "text": "When we say where a student comes from, we name their country of origin."
+    }
+  },
+  "leave_payroll": {
+    "a01": {
+      "table": "employees",
+      "text": "The higher someone's pay grade, the more senior they are."
+    },
+    "a02": {
+      "table": "bonuses",
+      "text": "A person's bonus is the sum of all amounts awarded to them, not one single award."
+    },
+    "a03": {
+      "table": "leave_requests",
+      "text": "We file a leave request under the month in which it was submitted."
+    },
+    "a04": {
+      "table": "leave_allowances",
+      "text": "A leave allowance is the year's new days plus any carried over."
+    },
+    "a05": {
+      "table": "payslips",
+      "text": "Payroll falls in the month the pay goes out, whichever month the work was done in."
+    },
+    "a06": {
+      "table": "leave_requests",
+      "text": "Sickness is counted in separate approved absences, however long each one lasts."
+    },
+    "a07": {
+      "table": "bonuses",
+      "text": "The reward an employee gets is the total bonus money awarded to them."
+    },
+    "a08": {
+      "table": "teams",
+      "text": "A team's bonus total adds up the amounts proposed for its people, not those finally awarded."
+    }
+  },
+  "library_loans": {
+    "a01": {
+      "table": "branches",
+      "text": "A branch's use is measured by the visitors who come through its door."
+    },
+    "a02": {
+      "table": "books",
+      "text": "A book's popularity is the number of different members who have borrowed it."
+    },
+    "a03": {
+      "table": "fines",
+      "text": "A member's fine bill is made up of the fines they still owe."
+    },
+    "a04": {
+      "table": "loans",
+      "text": "A children's loan is one made to a junior member, whatever title they borrow."
+    },
+    "a05": {
+      "table": "books",
+      "text": "A book's age is counted from the day we acquired our first copy of it."
+    },
+    "a06": {
+      "table": "fines",
+      "text": "For damage, members are compared by the total money they were fined."
+    },
+    "a07": {
+      "table": "loans",
+      "text": "A loan stays on a member's account only until the book is returned."
+    },
+    "a08": {
+      "table": "books",
+      "text": "When we count the books we hold, each title counts once, however many copies there are."
+    }
+  },
+  "motor_insurance": {
+    "a01": {
+      "table": "claims",
+      "text": "We total collision claims by the amounts customers asked us for."
+    },
+    "a02": {
+      "table": "policyholders",
+      "text": "A customer's age is counted from the start of their first policy with us."
+    },
+    "a03": {
+      "table": "claims",
+      "text": "The average payout is taken over the claims we actually paid, leaving out declined ones."
+    },
+    "a04": {
+      "table": "claims",
+      "text": "A claim belongs to the month in which the incident happened."
+    },
+    "a05": {
+      "table": "agents",
+      "text": "An agent's business is the total yearly premium on the policies they sold."
+    },
+    "a06": {
+      "table": "policyholders",
+      "text": "A customer's size is the yearly premium they pay us over all their policies."
+    },
+    "a07": {
+      "table": "vehicles",
+      "text": "Only business fleet vehicles are commercial; taxis and rentals are listed apart."
+    },
+    "a08": {
+      "table": "claims",
+      "text": "Kinds of incident are compared by what a claim of that kind costs us on average."
+    }
+  },
+  "newspaper_publisher": {
+    "a01": {
+      "table": "advertisements",
+      "text": "Advertisers are ranked by the total dollars they have booked with us."
+    },
+    "a02": {
+      "table": "deliveries",
+      "text": "A route's trouble is its total minutes of lateness, not its missed copies."
+    },
+    "a03": {
+      "table": "routes",
+      "text": "A zone's size is the number of subscribers its routes serve."
+    },
+    "a04": {
+      "table": "editions",
+      "text": "An edition's size is its number of pages."
+    },
+    "a05": {
+      "table": "deliveries",
+      "text": "A copy has gone out only if it really reached the subscriber."
+    },
+    "a06": {
+      "table": "advertisements",
+      "text": "Ad formats are ranked as sellers by the total amount booked for each."
+    },
+    "a07": {
+      "table": "editions",
+      "text": "A month's printing is the sum of the pages in all its editions."
+    },
+    "a08": {
+      "table": "deliveries",
+      "text": "A late copy is a delivery problem just as a missed one is."
+    }
+  },
+  "online_courses": {
+    "a01": {
+      "table": "courses",
+      "text": "A category's sales are the fees paid for its courses, added together."
+    },
+    "a02": {
+      "table": "enrolments",
+      "text": "What we make from a course is the fees minus the instructor's share."
+    },
+    "a03": {
+      "table": "courses",
+      "text": "A course's learners are the people still studying on it."
+    },
+    "a04": {
+      "table": "courses",
+      "text": "A course's time commitment is the average time learners really log on it."
+    },
+    "a05": {
+      "table": "quiz_attempts",
+      "text": "Average scores are worked out from graded quizzes only."
+    },
+    "a06": {
+      "table": "learners",
+      "text": "A learner was last active on the day of their latest quiz attempt."
+    },
+    "a07": {
+      "table": "instructors",
+      "text": "An instructor's output of material is the total hours of all their courses."
+    },
+    "a08": {
+      "table": "instructors",
+      "text": "An instructor's cut is the money they receive from fees, not their percentage."
+    }
+  },
+  "parcel_courier": {
+    "a01": {
+      "table": "parcels",
+      "text": "A parcel comes from the city of the depot that first sorted it, wherever its sender is."
+    },
+    "a02": {
+      "table": "drivers",
+      "text": "A driver completes a stop only when the visit ends with the parcel handed over."
+    },
+    "a03": {
+      "table": "customers",
+      "text": "Enterprise accounts are business customers too, along with those on the business-contract tier."
+    },
+    "a04": {
+      "table": "delivery_attempts",
+      "text": "Weight hauled by a driver counts only the parcels they actually delivered."
+    },
+    "a05": {
+      "table": "parcels",
+      "text": "A parcel counts as handled on each day a driver tried to deliver it."
+    },
+    "a06": {
+      "table": "drivers",
+      "text": "A driver counts as working in a month only if they attempted a delivery then."
+    },
+    "a07": {
+      "table": "delivery_attempts",
+      "text": "Our weeks start on Sunday and end on Saturday when attempts are counted."
+    },
+    "a08": {
+      "table": "parcels",
+      "text": "A next-day parcel enters our tallies only once it has been delivered."
+    }
+  },
+  "pharmacy": {
+    "a01": {
+      "table": "branches",
+      "text": "A site counts as one of our pharmacies only while it is trading."
+    },
+    "a02": {
+      "table": "stock",
+      "text": "Low stock is measured by how far the packs have dropped under the reorder point."
+    },
+    "a03": {
+      "table": "prescriptions",
+      "text": "We date a prescription by the day our pharmacy dispensed it."
+    },
+    "a04": {
+      "table": "prescriptions",
+      "text": "A prescription comes from the town where its patient lives."
+    },
+    "a05": {
+      "table": "prescriptions",
+      "text": "The amount of a medicine we dispense is the number of packs handed out."
+    },
+    "a06": {
+      "table": "medicines",
+      "text": "The money a medicine makes us is its takings less the wholesale cost."
+    },
+    "a07": {
+      "table": "stock",
+      "text": "Stock on our shelves is valued at the price we paid the wholesaler."
+    },
+    "a08": {
+      "table": "stock",
+      "text": "A pharmacy stocks a medicine only while it has packs of it on the shelf."
+    }
+  },
+  "property_management": {
+    "a01": {
+      "table": "units",
+      "text": "Rent levels are quoted from the asking rents we advertise, not from signed leases."
+    },
+    "a02": {
+      "table": "leases",
+      "text": "A lease counts as new in the month the tenancy began."
+    },
+    "a03": {
+      "table": "repair_requests",
+      "text": "A repair drops out of a building's request count as soon as it is fixed."
+    },
+    "a04": {
+      "table": "contractors",
+      "text": "A contractor's share of work is weighed by the total price of their jobs."
+    },
+    "a05": {
+      "table": "buildings",
+      "text": "We give the size of a building as the combined floor space of its flats."
+    },
+    "a06": {
+      "table": "contractors",
+      "text": "The jobs a contractor has with us are the ones still unfinished."
+    },
+    "a07": {
+      "table": "repair_requests",
+      "text": "Kinds of repair are compared by what their jobs cost us in total."
+    },
+    "a08": {
+      "table": "contractors",
+      "text": "When we compare what contractors charge, we look at their call-out fee."
+    }
+  },
+  "recruiting": {
+    "a01": {
+      "table": "candidates",
+      "text": "Our own career site counts as a job site, just as outside job boards do."
+    },
+    "a02": {
+      "table": "applications",
+      "text": "An application is tied to the city where the job is based, wherever the applicant lives."
+    },
+    "a03": {
+      "table": "offers",
+      "text": "An offer fell through whether the candidate declined it or we rescinded it."
+    },
+    "a04": {
+      "table": "offers",
+      "text": "Averages of offer size are taken over accepted offers only."
+    },
+    "a05": {
+      "table": "candidates",
+      "text": "A channel is credited only with the people we hired through it."
+    },
+    "a06": {
+      "table": "openings",
+      "text": "A role's typical salary is what its applicants asked for on average, not what we offered."
+    },
+    "a07": {
+      "table": "offers",
+      "text": "The acceptance rate looks only at offers the candidate accepted or declined."
+    },
+    "a08": {
+      "table": "interviews",
+      "text": "Use of an interview format is measured by the total minutes spent in it."
+    }
+  },
+  "restaurant_chain": {
+    "a01": {
+      "table": "branches",
+      "text": "A branch's busyness is judged by the number of servings it sells."
+    },
+    "a02": {
+      "table": "menu_items",
+      "text": "Dishes are ranked as sellers by the dollar value of plates sold at menu prices."
+    },
+    "a03": {
+      "table": "order_lines",
+      "text": "Every serving of a dish counts as one time it was ordered."
+    },
+    "a04": {
+      "table": "orders",
+      "text": "An order's value is what the guest was charged once discounts were taken off."
+    },
+    "a05": {
+      "table": "shifts",
+      "text": "What a person earns is their wages added up over all shifts, not their hourly rate."
+    },
+    "a06": {
+      "table": "shifts",
+      "text": "The labour a branch uses is measured by what its shifts cost in wages."
+    },
+    "a07": {
+      "table": "branches",
+      "text": "We call an outlet a restaurant only if it offers full service."
+    },
+    "a08": {
+      "table": "order_lines",
+      "text": "Discount giving is measured by how much money is taken off in total."
+    }
+  },
+  "sports_shop": {
+    "a01": {
+      "table": "order_items",
+      "text": "A product's sales mean the revenue it has brought in from orders."
+    },
+    "a02": {
+      "table": "orders",
+      "text": "Someone whose orders were all refunded does not count as a buyer."
+    },
+    "a03": {
+      "table": "customers",
+      "text": "We measure how big a customer is by the money they have spent."
+    },
+    "a04": {
+      "table": "customers",
+      "text": "Every loyalty level above standard makes a shopper a premium member."
+    },
+    "a05": {
+      "table": "reviews",
+      "text": "Only reviews visible to shoppers count towards a product's rating."
+    },
+    "a06": {
+      "table": "order_items",
+      "text": "A range's average price is taken over the units ordered, so popular items weigh more."
+    },
+    "a07": {
+      "table": "reviews",
+      "text": "How keen shoppers are on a sport shows in the average rating of its products."
+    },
+    "a08": {
+      "table": "order_items",
+      "text": "Each unit a shopper orders counts as one product bought, repeats of the same item included."
+    }
+  },
+  "staff_training": {
+    "a01": {
+      "table": "enrolments",
+      "text": "Someone has completed a course only if they passed it."
+    },
+    "a02": {
+      "table": "sessions",
+      "text": "A session's size is the number of seats it offers, taken or empty."
+    },
+    "a03": {
+      "table": "courses",
+      "text": "A department's training spend is the total hours its people sat in courses, not the fees."
+    },
+    "a04": {
+      "table": "employees",
+      "text": "Seniority is earned by years of service, so the earliest hire comes first."
+    },
+    "a05": {
+      "table": "sessions",
+      "text": "Blended sessions count as online ones, the same as those held fully online."
+    },
+    "a06": {
+      "table": "courses",
+      "text": "A course's cost to us is its fee added up over every booking."
+    },
+    "a07": {
+      "table": "courses",
+      "text": "The smaller the share of people who pass a course, the more demanding it is."
+    },
+    "a08": {
+      "table": "enrolments",
+      "text": "Filling up is judged by the plain number of bookings a session drew."
+    }
+  },
+  "streaming_service": {
+    "a01": {
+      "table": "subscribers",
+      "text": "An account is on our books only as long as it is active."
+    },
+    "a02": {
+      "table": "titles",
+      "text": "We judge how new a title is by its year of release."
+    },
+    "a03": {
+      "table": "sessions",
+      "text": "Viewing of a title is measured by the total time it was played."
+    },
+    "a04": {
+      "table": "invoices",
+      "text": "Monthly revenue is reported net, as the month's billing with its refunds taken off."
+    },
+    "a05": {
+      "table": "titles",
+      "text": "We measure a genre's part of the catalogue by the total running time of its titles."
+    },
+    "a06": {
+      "table": "subscribers",
+      "text": "Subscribers are as old as their account, however young the person holding it."
+    },
+    "a07": {
+      "table": "subscribers",
+      "text": "A country's size as a market is the total we have billed there."
+    },
+    "a08": {
+      "table": "titles",
+      "text": "A title's rating is the score critics gave it, not the stars from viewers."
+    }
+  },
+  "taxi_fleet": {
+    "a01": {
+      "table": "rides",
+      "text": "A ride counts for a driver only if it was completed."
+    },
+    "a02": {
+      "table": "complaints",
+      "text": "A complaint stands against a driver only while it is still open."
+    },
+    "a03": {
+      "table": "drivers",
+      "text": "A zone's experience is the average time its drivers have been with the fleet."
+    },
+    "a04": {
+      "table": "shifts",
+      "text": "A driver's work is the sum of the hours logged over all shifts."
+    },
+    "a05": {
+      "table": "rides",
+      "text": "Days are compared by the fare money they brought in."
+    },
+    "a06": {
+      "table": "rides",
+      "text": "Money brought in is the fares of completed rides only."
+    },
+    "a07": {
+      "table": "shifts",
+      "text": "A driver was last on the road on the day of their latest shift."
+    },
+    "a08": {
+      "table": "drivers",
+      "text": "The more rides a driver has completed, the more seasoned we call them."
+    }
+  },
+  "university": {
+    "a01": {
+      "table": "courses",
+      "text": "A course's size is given by the credit points it carries."
+    },
+    "a02": {
+      "table": "students",
+      "text": "Study load is the sum of credit points over all courses a student registers for."
+    },
+    "a03": {
+      "table": "fee_payments",
+      "text": "For late penalties, what matters is the total amount a student paid."
+    },
+    "a04": {
+      "table": "courses",
+      "text": "The more credit points a course carries, the more demanding we consider it."
+    },
+    "a05": {
+      "table": "fee_payments",
+      "text": "Months are compared on payments by the total money that came in."
+    },
+    "a06": {
+      "table": "enrolments",
+      "text": "Registrations are counted by calendar year, according to when the term was held."
+    },
+    "a07": {
+      "table": "instructors",
+      "text": "An instructor's seniority is their academic rank, however recently they joined."
+    },
+    "a08": {
+      "table": "fee_payments",
+      "text": "A refundable deposit is never counted as income from a student."
+    }
+  },
+  "veterinary_hospital": {
+    "a01": {
+      "table": "visits",
+      "text": "What a visit earns is the money we have received for it so far."
+    },
+    "a02": {
+      "table": "animals",
+      "text": "The patient list keeps an animal only while its file is active."
+    },
+    "a03": {
+      "table": "vets",
+      "text": "A vet's diary fills up by the total time booked for visits."
+    },
+    "a04": {
+      "table": "services",
+      "text": "Services are ranked as sellers by the total we billed for each."
+    },
+    "a05": {
+      "table": "vets",
+      "text": "A vet's seniority is counted in years at this hospital, not by rank."
+    },
+    "a06": {
+      "table": "owners",
+      "text": "An owner is a new client in the year of their first visit, whenever they signed up."
+    },
+    "a07": {
+      "table": "vets",
+      "text": "Every visit adds one to a vet's patient count, even when the same animal returns."
+    },
+    "a08": {
+      "table": "visits",
+      "text": "A visit stays unpaid until its whole bill has been settled."
+    }
+  }
+}

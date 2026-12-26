@@ -1,0 +1,253 @@
+{
+  "sets": {
+    "student_club": 153,
+    "real_test": 196
+  },
+  "questions": 349,
+  "databases": 5,
+  "right_means": "The same rows as the right query, on the real database (it has no reshuffled copies). Extra columns are allowed, and a row that is listed twice is no mistake.",
+  "several_answers": "existing: up to three meanings",
+  "strict": {
+    "existing: one answer": {
+      "n": {
+        "clear": 349
+      },
+      "answers_shown": 1.0,
+      "clear": {
+        "first_right": 50.429799426934096,
+        "found": 50.429799426934096,
+        "all_found": 50.429799426934096
+      },
+      "overall": {
+        "first_right": 50.429799426934096,
+        "found": 50.429799426934096
+      }
+    },
+    "big model, trained by us": {
+      "n": {
+        "clear": 349
+      },
+      "answers_shown": 1.0,
+      "clear": {
+        "first_right": 47.277936962750715,
+        "found": 47.277936962750715,
+        "all_found": 47.277936962750715
+      },
+      "overall": {
+        "first_right": 47.277936962750715,
+        "found": 47.277936962750715
+      }
+    },
+    "existing: up to three meanings": {
+      "n": {
+        "clear": 349
+      },
+      "answers_shown": 2.67,
+      "clear": {
+        "first_right": 50.1432664756447,
+        "found": 54.154727793696274,
+        "all_found": 54.154727793696274
+      },
+      "overall": {
+        "first_right": 50.1432664756447,
+        "found": 54.154727793696274
+      }
+    },
+    "new system": {
+      "n": {
+        "clear": 349
+      },
+      "answers_shown": 1.35,
+      "clear": {
+        "first_right": 53.86819484240688,
+        "found": 57.59312320916906,
+        "all_found": 57.59312320916906
+      },
+      "overall": {
+        "first_right": 53.86819484240688,
+        "found": 57.59312320916906
+      }
+    },
+    "no judges, writers: w7/trained_writer_notes + w7/trained_writer_notes_two": {
+      "n": {
+        "clear": 349
+      },
+      "answers_shown": 1.21,
+      "clear": {
+        "first_right": 49.570200573065904,
+        "found": 52.43553008595988,
+        "all_found": 52.43553008595988
+      },
+      "overall": {
+        "first_right": 49.570200573065904,
+        "found": 52.43553008595988
+      }
+    },
+    "no judges, writers: w7/trained_writer_notes + w7/trained_writer_notes_two + qwen25coder7/one_answer": {
+      "n": {
+        "clear": 349
+      },
+      "answers_shown": 1.35,
+      "clear": {
+        "first_right": 51.862464183381086,
+        "found": 57.306590257879655,
+        "all_found": 57.306590257879655
+      },
+      "overall": {
+        "first_right": 51.862464183381086,
+        "found": 57.306590257879655
+      }
+    },
+    "differences": {
+      "first answer, new minus existing": {
+        "fixed": 22,
+        "broken": 10,
+        "questions": 349,
+        "interval_95": [
+          0.3,
+          6.6
+        ],
+        "interval_95_whole_databases": [
+          1.8,
+          6.2
+        ]
+      },
+      "meaning shown, new minus existing one answer": [
+        4.0,
+        10.3
+      ],
+      "first answer, new minus first of several": [
+        0.0,
+        7.4
+      ],
+      "meaning shown, new minus existing several answers": [
+        -0.6,
+        7.2
+      ],
+      "first answers right by database": {
+        "student_club": {
+          "questions": 153,
+          "existing": 114,
+          "new": 116
+        },
+        "california_schools": {
+          "questions": 50,
+          "existing": 12,
+          "new": 13
+        },
+        "financial": {
+          "questions": 46,
+          "existing": 7,
+          "new": 10
+        },
+        "formula_1": {
+          "questions": 50,
+          "existing": 30,
+          "new": 33
+        },
+        "thrombosis_prediction": {
+          "questions": 50,
+          "existing": 13,
+          "new": 16
+        }
+      },
+      "meaning shown by database": {
+        "student_club": {
+          "questions": 153,
+          "existing": 118.0,
+          "new": 124.0
+        },
+        "california_schools": {
+          "questions": 50,
+          "existing": 10.0,
+          "new": 13.0
+        },
+        "financial": {
+          "questions": 46,
+          "existing": 10.0,
+          "new": 11.0
+        },
+        "formula_1": {
+          "questions": 50,
+          "existing": 34.0,
+          "new": 36.0
+        },
+        "thrombosis_prediction": {
+          "questions": 50,
+          "existing": 17.0,
+          "new": 17.0
+        }
+      },
+      "new minus each other system": {
+        "big model, trained by us": {
+          "first answer": {
+            "fixed": 29,
+            "broken": 6,
+            "questions": 349,
+            "interval_95": [
+              3.4,
+              10.0
+            ]
+          },
+          "meaning shown": [
+            7.4,
+            13.8
+          ]
+        },
+        "existing: up to three meanings": {
+          "first answer": {
+            "fixed": 28,
+            "broken": 15,
+            "questions": 349,
+            "interval_95": [
+              0.0,
+              7.4
+            ]
+          },
+          "meaning shown": [
+            -0.6,
+            7.2
+          ]
+        },
+        "no judges, writers: w7/trained_writer_notes + w7/trained_writer_notes_two": {
+          "first answer": {
+            "fixed": 22,
+            "broken": 7,
+            "questions": 349,
+            "interval_95": [
+              1.4,
+              7.2
+            ]
+          },
+          "meaning shown": [
+            2.9,
+            7.4
+          ]
+        },
+        "no judges, writers: w7/trained_writer_notes + w7/trained_writer_notes_two + qwen25coder7/one_answer": {
+          "first answer": {
+            "fixed": 13,
+            "broken": 6,
+            "questions": 349,
+            "interval_95": [
+              -0.3,
+              4.3
+            ]
+          },
+          "meaning shown": [
+            0.0,
+            0.9
+          ]
+        }
+      }
+    }
+  },
+  "first_query_does_not_run": {
+    "existing: one answer": 85,
+    "big model, trained by us": 91,
+    "existing: up to three meanings": 89,
+    "new system": 46,
+    "no judges, writers: w7/trained_writer_notes + w7/trained_writer_notes_two": 63,
+    "no judges, writers: w7/trained_writer_notes + w7/trained_writer_notes_two + qwen25coder7/one_answer": 46
+  }
+}

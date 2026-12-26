@@ -20,6 +20,26 @@
   `Results/experiment_logs/necessity_real/`): `budget.amount` is `spent + remaining`, and an email address can stand in
   for a last name. The set has 90 items.
 
+## `student_club_questions.jsonl` (December 2026)
+153 of the 158 `student_club` questions, for the three-answer system (`Code/top3/`), written by `Code/top3/real_questions.py`. Each
+question gets the full description of the database, and only its own BIRD hint as a business term. Nothing is removed from the description. Five questions are left out: in four (1318, 1365,
+1388, 1389) two or more rows share the first place and the stored query shows one of them, and one (1391) has an empty value as its answer.
+
+## `bird_questions.jsonl` and `bird_descriptions.json` (25 December 2026, for round 4)
+1,341 more questions that people wrote, from BIRD, chosen by `Code/top3/real_sets.py` with a fixed seed. No set shares a database with another one.
+
+| Set | Questions | Databases | Used to |
+|---|---|---|---|
+| `bird_train` | 1,025 | 43 of the 69 BIRD training databases | train our writer |
+| `real_val` | 120 | superhero, toxicology, debit_card_specializing (BIRD dev) | choose |
+| `real_test` | 196 | california_schools, financial, formula_1, thrombosis_prediction (BIRD dev) | test once |
+
+- Sources, all CC BY-SA 4.0 or as published there without a sign-in: questions `birdsql/bird23-train-filtered` (revision `4068469807`) and `birdsql/bird_sql_dev_20251106`;
+  training databases `https://bird-bench.oss-cn-beijing.aliyuncs.com/train.zip` (8.9 GB; only databases up to 150 MB are used); dev databases Hugging Face `target-benchmark/bird-corpus-validation`.
+- A question is taken when its stored query runs quickly and has one clear answer: not empty, zero or NULL, no tie at a `LIMIT`, at most 60 rows. For training, the description of the database has at most 3,000 tokens.
+- The databases themselves are not in this repository.
+- In the sample rows, the first part of every e-mail address and the last digits of every telephone number are replaced (`name@...`, `555-0100`), before any model saw them.
+
 ## Limits (state these on the slide)
 - A model may have seen BIRD in pre-training.
 - The columns explain themselves, so no BIRD question needs a column doc: **there are no UNDERSPECIFIED items.**

@@ -1,0 +1,671 @@
+{
+  "set": "real_val",
+  "questions": 120,
+  "right_means": "It must return the same rows as the right query, on the real database and on larger reshuffled\ncopies of it (at least 8 of 10), so that a lucky hit does not count. A copy says nothing when the right query has a tie\nthere, or gives no rows, zero or NULL: another copy is taken. Extra columns are allowed, and a row that is listed twice is no\nmistake. \"Simple\" numbers use the real database only. \"Soft\" numbers are strict, but when the right query has several\ncolumns (the hotel and the room), an answer with only one of them counts too.",
+  "several_answers": "existing: up to three meanings",
+  "strict": {
+    "existing: one answer": {
+      "n": {
+        "clear": 120
+      },
+      "answers_shown": 1.0,
+      "clear": {
+        "first_right": 69.16666666666667,
+        "found": 69.16666666666667,
+        "all_found": 69.16666666666667
+      },
+      "overall": {
+        "first_right": 69.16666666666667,
+        "found": 69.16666666666667
+      }
+    },
+    "big model, trained by us": {
+      "n": {
+        "clear": 120
+      },
+      "answers_shown": 1.0,
+      "clear": {
+        "first_right": 64.16666666666667,
+        "found": 64.16666666666667,
+        "all_found": 64.16666666666667
+      },
+      "overall": {
+        "first_right": 64.16666666666667,
+        "found": 64.16666666666667
+      }
+    },
+    "existing: up to three meanings": {
+      "n": {
+        "clear": 120
+      },
+      "answers_shown": 2.52,
+      "clear": {
+        "first_right": 65.0,
+        "found": 69.16666666666667,
+        "all_found": 69.16666666666667
+      },
+      "overall": {
+        "first_right": 65.0,
+        "found": 69.16666666666667
+      }
+    },
+    "new system": {
+      "n": {
+        "clear": 120
+      },
+      "answers_shown": 1.73,
+      "clear": {
+        "first_right": 75.0,
+        "found": 78.33333333333333,
+        "all_found": 78.33333333333333
+      },
+      "overall": {
+        "first_right": 75.0,
+        "found": 78.33333333333333
+      }
+    },
+    "no judges, writers: w7/trained_writer_notes + w7/trained_writer_notes_two": {
+      "n": {
+        "clear": 120
+      },
+      "answers_shown": 1.55,
+      "clear": {
+        "first_right": 62.5,
+        "found": 70.0,
+        "all_found": 70.0
+      },
+      "overall": {
+        "first_right": 62.5,
+        "found": 70.0
+      }
+    },
+    "no judges, writers: w7/trained_writer_notes + w7/trained_writer_notes_two + qwen25coder7/one_answer": {
+      "n": {
+        "clear": 120
+      },
+      "answers_shown": 1.73,
+      "clear": {
+        "first_right": 66.66666666666667,
+        "found": 78.33333333333333,
+        "all_found": 78.33333333333333
+      },
+      "overall": {
+        "first_right": 66.66666666666667,
+        "found": 78.33333333333333
+      }
+    },
+    "all candidates (upper limit)": {
+      "n": {
+        "clear": 120
+      },
+      "answers_shown": 1.73,
+      "clear": {
+        "first_right": 66.66666666666667,
+        "found": 78.33333333333333,
+        "all_found": 78.33333333333333
+      },
+      "overall": {
+        "first_right": 66.66666666666667,
+        "found": 78.33333333333333
+      }
+    },
+    "differences": {
+      "first answer, new minus existing": {
+        "fixed": 11,
+        "broken": 4,
+        "questions": 120,
+        "interval_95": [
+          0.0,
+          11.7
+        ]
+      },
+      "meaning shown, new minus existing one answer": [
+        4.2,
+        15.0
+      ],
+      "first answer, new minus first of several": [
+        3.3,
+        16.7
+      ],
+      "meaning shown, new minus existing several answers": [
+        2.5,
+        16.7
+      ],
+      "first answers right by database": {
+        "superhero": {
+          "questions": 40,
+          "existing": 36,
+          "new": 37
+        },
+        "toxicology": {
+          "questions": 40,
+          "existing": 22,
+          "new": 22
+        },
+        "debit_card_specializing": {
+          "questions": 40,
+          "existing": 25,
+          "new": 31
+        }
+      },
+      "meaning shown by database": {
+        "superhero": {
+          "questions": 40,
+          "existing": 32.0,
+          "new": 37.0
+        },
+        "toxicology": {
+          "questions": 40,
+          "existing": 25.0,
+          "new": 25.0
+        },
+        "debit_card_specializing": {
+          "questions": 40,
+          "existing": 26.0,
+          "new": 32.0
+        }
+      },
+      "new minus each other system": {
+        "big model, trained by us": {
+          "first answer": {
+            "fixed": 13,
+            "broken": 0,
+            "questions": 120,
+            "interval_95": [
+              5.8,
+              16.7
+            ]
+          },
+          "meaning shown": [
+            8.3,
+            20.8
+          ]
+        },
+        "existing: up to three meanings": {
+          "first answer": {
+            "fixed": 15,
+            "broken": 3,
+            "questions": 120,
+            "interval_95": [
+              3.3,
+              16.7
+            ]
+          },
+          "meaning shown": [
+            2.5,
+            16.7
+          ]
+        },
+        "no judges, writers: w7/trained_writer_notes + w7/trained_writer_notes_two": {
+          "first answer": {
+            "fixed": 15,
+            "broken": 0,
+            "questions": 120,
+            "interval_95": [
+              6.7,
+              19.2
+            ]
+          },
+          "meaning shown": [
+            4.2,
+            13.3
+          ]
+        },
+        "no judges, writers: w7/trained_writer_notes + w7/trained_writer_notes_two + qwen25coder7/one_answer": {
+          "first answer": {
+            "fixed": 10,
+            "broken": 0,
+            "questions": 120,
+            "interval_95": [
+              3.3,
+              13.3
+            ]
+          },
+          "meaning shown": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "still_missing": {
+    "first answer wrong": {
+      "questions": 30,
+      "a right answer is shown lower": 4,
+      "a right answer was cut off after the third": 0,
+      "a right query was lost when equal answers were joined": 1,
+      "nobody wrote a right answer": 25
+    },
+    "two meanings, not both shown": {
+      "questions": 0,
+      "both were written": 0,
+      "nobody wrote both": 0
+    }
+  },
+  "simple": {
+    "existing: one answer": {
+      "n": {
+        "clear": 120
+      },
+      "answers_shown": 1.0,
+      "clear": {
+        "first_right": 69.16666666666667,
+        "found": 69.16666666666667,
+        "all_found": 69.16666666666667
+      },
+      "overall": {
+        "first_right": 69.16666666666667,
+        "found": 69.16666666666667
+      }
+    },
+    "big model, trained by us": {
+      "n": {
+        "clear": 120
+      },
+      "answers_shown": 1.0,
+      "clear": {
+        "first_right": 64.16666666666667,
+        "found": 64.16666666666667,
+        "all_found": 64.16666666666667
+      },
+      "overall": {
+        "first_right": 64.16666666666667,
+        "found": 64.16666666666667
+      }
+    },
+    "existing: up to three meanings": {
+      "n": {
+        "clear": 120
+      },
+      "answers_shown": 2.52,
+      "clear": {
+        "first_right": 65.0,
+        "found": 69.16666666666667,
+        "all_found": 69.16666666666667
+      },
+      "overall": {
+        "first_right": 65.0,
+        "found": 69.16666666666667
+      }
+    },
+    "new system": {
+      "n": {
+        "clear": 120
+      },
+      "answers_shown": 1.73,
+      "clear": {
+        "first_right": 75.0,
+        "found": 78.33333333333333,
+        "all_found": 78.33333333333333
+      },
+      "overall": {
+        "first_right": 75.0,
+        "found": 78.33333333333333
+      }
+    },
+    "no judges, writers: w7/trained_writer_notes + w7/trained_writer_notes_two": {
+      "n": {
+        "clear": 120
+      },
+      "answers_shown": 1.55,
+      "clear": {
+        "first_right": 62.5,
+        "found": 70.0,
+        "all_found": 70.0
+      },
+      "overall": {
+        "first_right": 62.5,
+        "found": 70.0
+      }
+    },
+    "no judges, writers: w7/trained_writer_notes + w7/trained_writer_notes_two + qwen25coder7/one_answer": {
+      "n": {
+        "clear": 120
+      },
+      "answers_shown": 1.73,
+      "clear": {
+        "first_right": 66.66666666666667,
+        "found": 78.33333333333333,
+        "all_found": 78.33333333333333
+      },
+      "overall": {
+        "first_right": 66.66666666666667,
+        "found": 78.33333333333333
+      }
+    },
+    "all candidates (upper limit)": {
+      "n": {
+        "clear": 120
+      },
+      "answers_shown": 1.73,
+      "clear": {
+        "first_right": 66.66666666666667,
+        "found": 78.33333333333333,
+        "all_found": 78.33333333333333
+      },
+      "overall": {
+        "first_right": 66.66666666666667,
+        "found": 78.33333333333333
+      }
+    },
+    "differences": {
+      "first answer, new minus existing": {
+        "fixed": 11,
+        "broken": 4,
+        "questions": 120,
+        "interval_95": [
+          0.0,
+          11.7
+        ]
+      },
+      "meaning shown, new minus existing one answer": [
+        4.2,
+        15.0
+      ],
+      "first answer, new minus first of several": [
+        3.3,
+        16.7
+      ],
+      "meaning shown, new minus existing several answers": [
+        2.5,
+        16.7
+      ],
+      "first answers right by database": {
+        "superhero": {
+          "questions": 40,
+          "existing": 36,
+          "new": 37
+        },
+        "toxicology": {
+          "questions": 40,
+          "existing": 22,
+          "new": 22
+        },
+        "debit_card_specializing": {
+          "questions": 40,
+          "existing": 25,
+          "new": 31
+        }
+      },
+      "meaning shown by database": {
+        "superhero": {
+          "questions": 40,
+          "existing": 32.0,
+          "new": 37.0
+        },
+        "toxicology": {
+          "questions": 40,
+          "existing": 25.0,
+          "new": 25.0
+        },
+        "debit_card_specializing": {
+          "questions": 40,
+          "existing": 26.0,
+          "new": 32.0
+        }
+      }
+    }
+  },
+  "soft": {
+    "existing: one answer": {
+      "n": {
+        "clear": 120
+      },
+      "answers_shown": 1.0,
+      "clear": {
+        "first_right": 75.0,
+        "found": 75.0,
+        "all_found": 75.0
+      },
+      "overall": {
+        "first_right": 75.0,
+        "found": 75.0
+      }
+    },
+    "big model, trained by us": {
+      "n": {
+        "clear": 120
+      },
+      "answers_shown": 1.0,
+      "clear": {
+        "first_right": 67.5,
+        "found": 67.5,
+        "all_found": 67.5
+      },
+      "overall": {
+        "first_right": 67.5,
+        "found": 67.5
+      }
+    },
+    "existing: up to three meanings": {
+      "n": {
+        "clear": 120
+      },
+      "answers_shown": 2.52,
+      "clear": {
+        "first_right": 70.0,
+        "found": 73.33333333333333,
+        "all_found": 73.33333333333333
+      },
+      "overall": {
+        "first_right": 70.0,
+        "found": 73.33333333333333
+      }
+    },
+    "new system": {
+      "n": {
+        "clear": 120
+      },
+      "answers_shown": 1.73,
+      "clear": {
+        "first_right": 80.83333333333333,
+        "found": 86.66666666666667,
+        "all_found": 86.66666666666667
+      },
+      "overall": {
+        "first_right": 80.83333333333333,
+        "found": 86.66666666666667
+      }
+    },
+    "no judges, writers: w7/trained_writer_notes + w7/trained_writer_notes_two": {
+      "n": {
+        "clear": 120
+      },
+      "answers_shown": 1.55,
+      "clear": {
+        "first_right": 66.66666666666667,
+        "found": 75.83333333333333,
+        "all_found": 75.83333333333333
+      },
+      "overall": {
+        "first_right": 66.66666666666667,
+        "found": 75.83333333333333
+      }
+    },
+    "no judges, writers: w7/trained_writer_notes + w7/trained_writer_notes_two + qwen25coder7/one_answer": {
+      "n": {
+        "clear": 120
+      },
+      "answers_shown": 1.73,
+      "clear": {
+        "first_right": 72.5,
+        "found": 86.66666666666667,
+        "all_found": 86.66666666666667
+      },
+      "overall": {
+        "first_right": 72.5,
+        "found": 86.66666666666667
+      }
+    },
+    "all candidates (upper limit)": {
+      "n": {
+        "clear": 120
+      },
+      "answers_shown": 1.73,
+      "clear": {
+        "first_right": 72.5,
+        "found": 86.66666666666667,
+        "all_found": 86.66666666666667
+      },
+      "overall": {
+        "first_right": 72.5,
+        "found": 86.66666666666667
+      }
+    },
+    "differences": {
+      "first answer, new minus existing": {
+        "fixed": 12,
+        "broken": 5,
+        "questions": 120,
+        "interval_95": [
+          -0.8,
+          12.5
+        ]
+      },
+      "meaning shown, new minus existing one answer": [
+        6.7,
+        17.5
+      ],
+      "first answer, new minus first of several": [
+        3.3,
+        18.3
+      ],
+      "meaning shown, new minus existing several answers": [
+        6.7,
+        20.8
+      ],
+      "first answers right by database": {
+        "superhero": {
+          "questions": 40,
+          "existing": 38,
+          "new": 39
+        },
+        "toxicology": {
+          "questions": 40,
+          "existing": 25,
+          "new": 25
+        },
+        "debit_card_specializing": {
+          "questions": 40,
+          "existing": 27,
+          "new": 33
+        }
+      },
+      "meaning shown by database": {
+        "superhero": {
+          "questions": 40,
+          "existing": 34.0,
+          "new": 39.0
+        },
+        "toxicology": {
+          "questions": 40,
+          "existing": 26.0,
+          "new": 30.0
+        },
+        "debit_card_specializing": {
+          "questions": 40,
+          "existing": 28.0,
+          "new": 35.0
+        }
+      }
+    }
+  },
+  "first_query_does_not_run": {
+    "existing: one answer": 8,
+    "big model, trained by us": 12,
+    "existing: up to three meanings": 9,
+    "new system": 2,
+    "no judges, writers: w7/trained_writer_notes + w7/trained_writer_notes_two": 5,
+    "no judges, writers: w7/trained_writer_notes + w7/trained_writer_notes_two + qwen25coder7/one_answer": 2
+  },
+  "two_meanings_mark": {
+    "new system": {
+      "against clear questions": {
+        "marked_right": 0,
+        "marked_wrong": 1,
+        "of": 0,
+        "clear_questions": 120,
+        "precision": 0.0,
+        "recall": NaN,
+        "f1": NaN
+      },
+      "against clear and settled": {
+        "marked_right": 0,
+        "marked_wrong": 1,
+        "of": 0,
+        "clear_questions": 120,
+        "precision": 0.0,
+        "recall": NaN,
+        "f1": NaN
+      }
+    },
+    "judges split 3-2 or wider": {
+      "against clear questions": {
+        "marked_right": 0,
+        "marked_wrong": 8,
+        "of": 0,
+        "clear_questions": 120,
+        "precision": 0.0,
+        "recall": NaN,
+        "f1": NaN
+      },
+      "against clear and settled": {
+        "marked_right": 0,
+        "marked_wrong": 8,
+        "of": 0,
+        "clear_questions": 120,
+        "precision": 0.0,
+        "recall": NaN,
+        "f1": NaN
+      }
+    }
+  },
+  "judges": {
+    "names": [
+      "qwen3_8",
+      "ministral3_8",
+      "gemma4_e4b",
+      "olmo3_7",
+      "phi4mini"
+    ],
+    "questions_with_one_answer": 47,
+    "questions_voted_on": 71,
+    "of_these_every_vote_is_readable": 59,
+    "unreadable_votes": {
+      "qwen3_8": 0,
+      "ministral3_8": 1,
+      "gemma4_e4b": 4,
+      "olmo3_7": 11,
+      "phi4mini": 0
+    },
+    "votes_that_no_answer_is_right": {
+      "qwen3_8": 2,
+      "ministral3_8": 9,
+      "gemma4_e4b": 1,
+      "olmo3_7": 2,
+      "phi4mini": 2
+    },
+    "best answer": {
+      "pairs_that_agree": 0.8152542372881356,
+      "kappa": 0.6575916230366492,
+      "fleiss_kappa": 0.583419702544437,
+      "krippendorff_alpha": 0.5250665430866486
+    },
+    "a second answer also fits": {
+      "pairs_that_agree": 0.8542372881355932,
+      "fleiss_kappa": 0.02483087330873296
+    },
+    "first answer right when only they vote": {
+      "alone": {
+        "qwen3_8": 75.0,
+        "ministral3_8": 74.16666666666667,
+        "gemma4_e4b": 73.33333333333333,
+        "olmo3_7": 70.0,
+        "phi4mini": 70.83333333333333
+      },
+      "three": 74.5,
+      "all": 75.0
+    }
+  }
+}

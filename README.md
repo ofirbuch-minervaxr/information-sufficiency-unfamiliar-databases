@@ -8,6 +8,55 @@ from it: **yes**, **which of two readings do you mean**, or **no, and this is wh
 **Research question:** can synthetic training data built by controlled removal teach a small model to tell whether the
 available information is enough to answer a question about an unfamiliar database?
 
+## Since the interim: the closest answer, and up to two more
+
+The interim model says whether a question can be answered. The new system answers it: it shows **the closest answer, up to
+two more that are probably close, and a mark when the question can mean more than one thing**. An existing model and a version
+of it that we trained write queries, the database runs them, equal results become one answer, and five judges of five makers
+vote, each alone.
+
+![Visual abstract: a question goes through five steps: write queries, run them, merge equal answers, five judges vote, show the closest answer and up to two more](Visuals/visual_abstract_final.png)
+
+<!-- BEGIN closest -->
+A real test question (`motor_insurance:a05:ambiguous`): **“Which agent brings in the most business?”**
+
+| Existing model | New system |
+|---|---|
+| **Hila Dor, 15800.0** The name of the agent with the highest total annual premium from all policies they sold. | ⚠ This question can mean more than one thing.<br>1. **Hila Dor** The name of the agent with the highest total annual premium.<br>2. **Sivan Bar** The name of the agent who has sold the most policies. |
+
+| 253 test questions on 9 databases that we never trained on | Existing model, one answer | Existing model, up to three answers | New system |
+|---|---|---|---|
+| The first answer is right | 74.3% | 76.3% | 88.5% |
+| What the user meant is among the answers | 64.4% | 71.5% | 85.0% |
+| Both meanings are shown (72 questions with two) | 0.0% | 25.0% | 43.1% |
+| Marked “this can mean more than one thing” | never | never | 44 of 72, and 4 of the other 181 by mistake |
+
+- First answers against the existing model: 44 fixed, 8 broken (95% interval of the difference +8.0 to +20.7 points; +6.7 to +22.4 when whole databases are drawn instead of questions). More right answers in 7 of 9 databases, as many in 1.
+- Up to three answers against up to three: the difference in “what the user meant is among the answers” is +9.2 to +18.3 points (95% interval). The new system is ahead in 9 of 9 databases.
+- The existing model is Qwen2.5-Coder-7B with a usual prompt. The interim had no model that answers the user, so it is a stand-in. For up to three answers it is asked for up to three different meanings, with the notes of the database beside the question: of all the ways that we tried, this one did best on our development questions.
+- An answer is right when it returns the same rows as the right query, on the database and on at least 8 of 10 larger copies of it.
+- Where the gain comes from: the same existing model after our training, alone, is right first in 86.2% and shows what the user meant in 74.9%. The whole system: 88.5% (10 fixed, 4 broken, -0.4 to +5.4 points) and 85.0% (+7.3 to +13.3 points).
+- What still goes wrong: 29 first answers. In 15 of them no model wrote the right query, in 8 a right answer is shown second or third, and in 6 a right query was written but lost when equal answers were joined: a wrong one that came before it gave the same rows on the small real database. In 41 questions with two meanings the user does not see both; in 41 of these no model wrote the second one.
+- Reading or habit? In our data the note that settles a question points to the first of its two meanings. With a note for the other meaning (72 questions) the first answer is right in 36.1% (usual note: 62.5%) with the existing model and in 72.2% (usual note: 86.1%) with the new system.
+- On 349 questions that people wrote about 5 real databases (BIRD) the first answer is right in 50.4% with the existing model and 53.9% with the new system (22 fixed, 10 broken, 95% interval of the difference +0.3 to +6.6 points; +1.8 to +6.2 when whole databases are drawn). The right answer is among the answers shown in 50.4% with one answer, 54.2% with up to three, and 57.6% with the new system (new minus one answer: +4.0 to +10.3 points; new minus up to three: -0.6 to +7.2).
+- Each set by itself, existing model to new system: `student_club` (153 questions) 74.5% to 75.8% first right, 77.1% (up to three) to 81.0% shown; `real_test` (196 questions) 31.6% to 36.7% first right, 36.2% (up to three) to 39.3% shown.
+- On these questions the model that we trained is weaker than before the training when it works alone: 47.3%. It learned only from questions and small databases that we made.
+- We tried to repair that, and it failed: the same model was trained once more, with 1,025 more questions that people wrote about 43 other databases. On 120 real questions the whole system was then right on 87, before on 90. By the rule that was written before, the new model was left out.
+- What the five judges add to the first answer: on our test questions 87.4% to 88.5% (6 fixed, 3 broken, 95% interval -1.2 to +3.6 points); on the questions that people wrote 51.9% to 53.9% (13 fixed, 6 broken, 95% interval -0.3 to +4.3 points); with a note for the other meaning 56.9% to 72.2% (13 fixed, 2 broken, 95% interval +5.6 to +26.4 points).
+- The mark against one person, on 39 older questions: the same decision on 67%, kappa 0.03 (95% interval -0.25 to +0.36). That is too few questions to say how well they agree.
+- Two people have not judged the questions yet, so there is no kappa between people for this system.
+<!-- END closest -->
+
+![Existing model against new system, by kind of question](Visuals/result_figures/top3_main.png)
+
+- **Try it:** open [Results/top3/demo.html](Results/top3/demo.html) in a browser (stored answers, nothing to install).
+- **How it works, and the commands:** [Code/top3/README.md](Code/top3/README.md).
+- **How it was developed,** with the rounds that failed: [Results/top3/DEVELOPMENT.md](Results/top3/DEVELOPMENT.md). What was fixed
+  before the test ran: [Results/top3/PLAN.md](Results/top3/PLAN.md).
+- **Slides:** [six minutes](Slides/Final/closest-answer-short.pdf), [twelve minutes and the backup slides](Slides/Final/closest-answer.pdf).
+
+The rest of this file describes the interim: the data, the first model and its results.
+
 ## 1. Motivation
 
 Organizations depend on databases that are poorly documented, often after the people who built them have left. Language
@@ -753,11 +802,11 @@ in probability, another batch size or GPU can pick the other one (16-bit arithme
 
 | Folder | Contents |
 |---|---|
-| [Code/](Code/) | data, training, evaluation, app, configs, tests; start with [CODE_TOUR.md](Code/CODE_TOUR.md) |
+| [Code/](Code/) | the closest-answer system in [Code/top3/](Code/top3/README.md); the interim's data, training, evaluation and app ([CODE_TOUR.md](Code/CODE_TOUR.md)); configs, tests |
 | [Data/](Data/) | specs, built items, real set, samples, human label pages |
-| [Results/](Results/) | metrics, predictions, logs, tables, preregistration |
+| [Results/](Results/) | the closest-answer system in [Results/top3/](Results/top3/); the interim's metrics, predictions, logs, tables, preregistration |
 | [Visuals/](Visuals/) | visual abstract, pipeline, figures |
-| [Slides/](Slides/) | proposal and interim slides |
+| [Slides/](Slides/) | proposal, interim and final slides |
 | [Project Notes/](Project%20Notes/) | plan, build log, label rules, reverse-engineering notes |
 
 ## 12. Team members and contributions
@@ -776,26 +825,28 @@ the documentation were produced with **Claude Code** (an AI coding agent) workin
 - Four statuses became **three outcomes**, with the reason (UNDERSPECIFIED or NOT_PRESENT) under NOT_ANSWERABLE.
 - The model no longer **reports a confidence**. Probabilities come from label scoring; a calibration study is planned
   after the interim.
-- **Gemma is out** (it needs a licence login); SmolLM2 is planned as the second model family after the interim.
+- **Gemma was out** for the interim (it needed a licence login). Gemma 4 is open, and it is one of the five judges now.
 - Fewer databases than first planned (counts in section 4), each with stronger checks: paired controls and the solver
   check.
 - Added: label scoring, a panel of three as a baseline, a pressure test (does a right verdict survive push-back?), and a
   real database for testing only.
-- Not done yet: removing whole tables or business terms, the rubric-based judge of explanations, the second model family.
+- After the interim: the system **answers the question itself**, with the closest answer, up to two more, and a mark (the section at the
+  top). Models of five makers take part now, so the second model family is no longer planned separately.
+- Not done: removing whole tables or business terms, the rubric-based judge of explanations.
 
 ## 14. Submission checklist
 
 | Item | State |
 |---|---|
 | Meaningful repository name and README | done |
-| Slides in PPT and PDF | proposal and interim; final later |
+| Slides in PPT and PDF | proposal, interim and final |
 | Organized code, documented dependencies | done |
 | Sample data or download instructions | done |
-| Training and evaluation commands | done (sections 7, 8, 10) |
+| Training and evaluation commands | done (sections 7, 8, 10; new system: [Code/top3/README.md](Code/top3/README.md)) |
 | Result files, readable figures, consistent numbers | tables written by script from the result files |
 | No keys or private information | no keys are used |
 | All links work | checked before the pull request |
-| Another person can reproduce the main result | commands in section 10; weights are not committed |
+| Another person can reproduce the main result | commands in section 10 and in [Code/top3/README.md](Code/top3/README.md); weights are not committed |
 
 ## Licence
 

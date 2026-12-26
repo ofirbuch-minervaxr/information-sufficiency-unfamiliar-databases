@@ -69,6 +69,8 @@ def test_results_compare_as_bags():
     assert not spec_lib.same_result([(1,)], [(1,), (1,)])
     assert spec_lib.contains_result([("A", 5), ("B", 7)], [(7,), (5,)])
     assert not spec_lib.contains_result([("A", 5)], [(6,)])
+    assert spec_lib.contains_result([(1, 2), (1, 3)], [(1,), (2,)])            # the first row has to give up its place
+    assert not spec_lib.contains_result([(1, k) for k in range(60)], [(1,)] * 59 + [(99,)])      # and this ends quickly
 
 
 def test_context_leaves_out_what_was_dropped():

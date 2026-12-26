@@ -1,0 +1,52 @@
+{
+  "set": "val",
+  "questions": 87,
+  "chosen": "existing: up to three meanings",
+  "all": {
+    "existing: three answers": {
+      "first_right": 70.11494252873563,
+      "meaning_shown": 72.98850574712644,
+      "first_right_clear": 79.48717948717949,
+      "first_right_settled": 54.166666666666664,
+      "first_right_two_meanings": 70.83333333333333,
+      "both_meanings": 25.0,
+      "answers_shown": 3.0
+    },
+    "existing: one answer, notes repeated": {
+      "first_right": 71.26436781609195,
+      "meaning_shown": 62.06896551724138,
+      "first_right_clear": 66.66666666666667,
+      "first_right_settled": 83.33333333333333,
+      "first_right_two_meanings": 66.66666666666667,
+      "both_meanings": 0.0,
+      "answers_shown": 1.0
+    },
+    "existing: three answers, notes repeated": {
+      "first_right": 72.41379310344827,
+      "meaning_shown": 69.54022988505747,
+      "first_right_clear": 71.7948717948718,
+      "first_right_settled": 79.16666666666667,
+      "first_right_two_meanings": 66.66666666666667,
+      "both_meanings": 12.5,
+      "answers_shown": 3.0
+    },
+    "existing: up to three meanings": {
+      "first_right": 73.5632183908046,
+      "meaning_shown": 73.5632183908046,
+      "first_right_clear": 79.48717948717949,
+      "first_right_settled": 75.0,
+      "first_right_two_meanings": 62.5,
+      "both_meanings": 33.333333333333336,
+      "answers_shown": 3.0
+    },
+    "existing: asked 8 times, the most frequent answers": {
+      "first_right": 68.96551724137932,
+      "meaning_shown": 73.5632183908046,
+      "first_right_clear": 71.7948717948718,
+      "first_right_settled": 58.333333333333336,
+      "first_right_two_meanings": 75.0,
+      "both_meanings": 25.0,
+      "answers_shown": 1.57
+    }
+  }
+}

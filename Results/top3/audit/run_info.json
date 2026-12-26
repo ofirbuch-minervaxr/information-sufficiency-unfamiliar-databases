@@ -1,0 +1,842 @@
+[
+  {
+    "started": "2026-12-25 00:58",
+    "finished": "2026-12-25 05:48",
+    "commit": "d7000bfeb81714a82e462bec684019d265fe566a",
+    "config": {
+      "existing": {
+        "model": "qwen25coder7",
+        "prompt": "one_answer"
+      },
+      "compare": [
+        {
+          "name": "small model, trained by us",
+          "model": "w15",
+          "prompt": "trained_writer",
+          "trained_on": [
+            "train120"
+          ]
+        },
+        {
+          "name": "big model, trained by us",
+          "model": "w7",
+          "prompt": "trained_writer_notes",
+          "trained_on": [
+            "train120"
+          ]
+        },
+        {
+          "name": "existing: up to three meanings",
+          "model": "qwen25coder7",
+          "prompt": "meanings"
+        }
+      ],
+      "drafts": [
+        {
+          "model": "w7",
+          "prompt": "trained_writer_notes",
+          "trained_on": [
+            "train120"
+          ]
+        },
+        {
+          "model": "w7",
+          "prompt": "trained_writer_notes_two",
+          "trained_on": [
+            "train120"
+          ]
+        },
+        {
+          "model": "qwen25coder7",
+          "prompt": "one_answer"
+        }
+      ],
+      "describer": "qwen25coder7",
+      "judges": [
+        "qwen3_8",
+        "ministral3_8",
+        "gemma4_e4b",
+        "olmo3_7",
+        "phi4mini"
+      ],
+      "mark": {
+        "average_of_both_at_least": 0.3
+      },
+      "doubting_writer": {
+        "model": "w7",
+        "prompt": "trained_writer_notes",
+        "trained_on": [
+          "train120"
+        ]
+      },
+      "several_answers": "existing: up to three meanings",
+      "say_how_answers_differ": true
+    },
+    "models": {
+      "gemma4_e4b": {
+        "id": "unsloth/gemma-4-E4B-it-unsloth-bnb-4bit",
+        "revision": "6f10b2aa522ba471321d8246fd71a3dfa8c5b9a2",
+        "license": "Apache-2.0",
+        "made_by": "Google",
+        "keep_in_main_memory": "model.language_model.embed_tokens_per_layer",
+        "fingerprint": "49ac1c22a00344c5"
+      },
+      "ministral3_8": {
+        "id": "unsloth/Ministral-3-8B-Instruct-2512-bnb-4bit",
+        "revision": "628055830d53521a80d2b1d32e7cb876e2ba16e9",
+        "license": "Apache-2.0",
+        "made_by": "Mistral AI",
+        "fingerprint": "d5c81423cfbf3c43"
+      },
+      "olmo3_7": {
+        "id": "unsloth/Olmo-3-7B-Instruct-unsloth-bnb-4bit",
+        "revision": "5d19c438a3f72bd74a2b1e1f7aa90e24d359c690",
+        "license": "Apache-2.0",
+        "made_by": "Allen Institute for AI",
+        "fingerprint": "930fa96ddd6d3fdb"
+      },
+      "phi4mini": {
+        "id": "microsoft/Phi-4-mini-instruct",
+        "revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+        "license": "MIT",
+        "made_by": "Microsoft",
+        "fingerprint": "d4182d33ce73750f"
+      },
+      "qwen25coder7": {
+        "id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+        "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+        "license": "Apache-2.0",
+        "made_by": "Alibaba",
+        "fingerprint": "8b69655d67457983"
+      },
+      "qwen3_8": {
+        "id": "unsloth/Qwen3-8B-bnb-4bit",
+        "revision": "1deaf68f694c40dbce295da300851729d759b21a",
+        "license": "Apache-2.0",
+        "made_by": "Alibaba",
+        "fingerprint": "c29891c4b8dea549"
+      },
+      "t1": {
+        "id": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "license": "Apache-2.0",
+        "adapter": "runs/t1-seed1/final",
+        "made_by": "us, for the interim",
+        "full_precision": true,
+        "fingerprint": "1f75e2926bb1e5b6"
+      },
+      "w15": {
+        "id": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "license": "Apache-2.0",
+        "adapter": "runs/top3/w15-seed1/final",
+        "made_by": "us, on Qwen2.5-1.5B-Instruct",
+        "full_precision": true,
+        "fingerprint": "5d78a761686a1d16"
+      },
+      "w7": {
+        "id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+        "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+        "license": "Apache-2.0",
+        "adapter": "runs/top3/w7-seed1/final",
+        "made_by": "us, on Qwen2.5-Coder-7B-Instruct",
+        "fingerprint": "a78bcb4320b5b26c"
+      }
+    },
+    "prompts": {
+      "describe": "You see a description of a database and one SQL query on it. Say what the query works out, in one short sentence that a business user understands: what is counted, summed or listed, and every condition it applies. Use the meaning of codes, not the codes.\nYou do not know the result, so do not write any number or name that the query would find. Do not mention SQL, tables or joins.\nStart directly, for example with \"The number of\" or \"The name of the\". Reply with that sentence only.",
+      "differences": "You see a description of a database, one question from a business user, and a few SQL queries. Every query understands the question in its own way. Say for each query how it understands the question, so that the user sees at once how the answers differ.\n- Look for what is different: what is measured, a count or a sum, which date, all rows or only some of them, who or what is listed.\n- Use 3 to 12 words for each query. Use the meaning of columns and codes, not their names. Do not mention SQL, tables or columns.\n- You do not know the results, so do not write any number or name that a query would find.\n\nReply with one line for each query and nothing else, in this form:\nA: <words>\nB: <words>",
+      "judge": "You are one of several judges who work alone. You see a description of a database, a question from a business user, the notes of that database, and a few answers. Each answer shows what it returns, its SQL and its result.\nPick the answer that fits the question best:\n- Read the notes first. If a note says how something is counted, measured or understood here, only an answer that follows the note is right.\n- An answer that adds a condition the question does not ask for, or leaves one out, is wrong.\n- Check the meaning of codes and units. When the user asks who or which, a name is better than an id number.\n- The database is small, so an empty or strange result proves nothing.\nThen think of other users who type exactly the same words. Which other answers could one of them mean? An answer with a mistake does not count, and neither does an answer that goes against a note. If there is none, write NONE.\n\nFirst write one or two short sentences of reasoning. Then end with exactly these two lines:\nBEST: <letter>\nALSO: <letters, or NONE>",
+      "meanings": "You help business users who ask questions about a database. You see a description of the database, one question, and the notes of that database.\nA short question can often be understood in more than one way: another column measures it, a count or a sum, another date, all rows or only the finished ones, each thing once or every time it appears.\nWrite down up to three different meanings that a reasonable user could have in mind, the most likely one first.\n- If a note says how something is counted, measured or understood here, that is the only meaning. Write only that one.\n- Never add a condition, a special term or a period that the question does not mention.\n- Use only what the description shows. Return only the columns the question asks for, and names instead of id numbers.\n\nReply in exactly this form:\nMeaning 1: <one short sentence>\n```sql\n<SQLite query>\n```\nMeaning 2: <one short sentence>\n```sql\n<SQLite query>\n```",
+      "one_answer": "You write SQL for SQLite. You see a description of a database and one question from a business user.\nWrite one SELECT statement that answers the question. Return only the columns the question asks for.\nReply with the SQL in one ```sql block and nothing else.",
+      "trained_writer": "You write SQL for SQLite. You see a description of a database and one question from a business user.\nIf the question has one meaning on this database, write \"One meaning.\" and its SQL. If it has two, write \"Two meanings.\" and then, for each meaning, one short sentence and its SQL.",
+      "trained_writer_notes": "You write SQL for SQLite. You see a description of a database, one question from a business user, and the notes of that database.\nIf the question has one meaning on this database, write \"One meaning.\" and its SQL. If it has two, write \"Two meanings.\" and then, for each meaning, one short sentence and its SQL.\nIf a note says how something is counted, measured or understood here, the question has one meaning."
+    },
+    "settings": {
+      "weights": "4 bits (NF4); models marked full_precision: 16 bits",
+      "choice of words": "the likeliest one, no chance (temperature 0); prompts that end in _x8: temperature 0.8, top_p 0.95",
+      "longest reply in tokens": {
+        "describe": 90,
+        "differences": 200,
+        "judge": 512,
+        "meanings": 720,
+        "one_answer": 256,
+        "trained_writer": 512,
+        "trained_writer_notes": 512
+      },
+      "card memory for one batch of texts": "3.5 GB"
+    }
+  },
+  {
+    "started": "2026-12-25 05:53",
+    "finished": "2026-12-25 05:53",
+    "commit": "425b2421d78d20f39217fc3b9de252135c04624d",
+    "config": {
+      "existing": {
+        "model": "qwen25coder7",
+        "prompt": "one_answer"
+      },
+      "compare": [
+        {
+          "name": "small model, trained by us",
+          "model": "w15",
+          "prompt": "trained_writer",
+          "trained_on": [
+            "train120"
+          ]
+        },
+        {
+          "name": "big model, trained by us",
+          "model": "w7",
+          "prompt": "trained_writer_notes",
+          "trained_on": [
+            "train120"
+          ]
+        },
+        {
+          "name": "existing: up to three meanings",
+          "model": "qwen25coder7",
+          "prompt": "meanings"
+        }
+      ],
+      "drafts": [
+        {
+          "model": "w7",
+          "prompt": "trained_writer_notes",
+          "trained_on": [
+            "train120"
+          ]
+        },
+        {
+          "model": "w7",
+          "prompt": "trained_writer_notes_two",
+          "trained_on": [
+            "train120"
+          ]
+        },
+        {
+          "model": "qwen25coder7",
+          "prompt": "one_answer"
+        }
+      ],
+      "describer": "qwen25coder7",
+      "judges": [
+        "qwen3_8",
+        "ministral3_8",
+        "gemma4_e4b",
+        "olmo3_7",
+        "phi4mini"
+      ],
+      "mark": {
+        "average_of_both_at_least": 0.3
+      },
+      "doubting_writer": {
+        "model": "w7",
+        "prompt": "trained_writer_notes",
+        "trained_on": [
+          "train120"
+        ]
+      },
+      "several_answers": "existing: up to three meanings",
+      "say_how_answers_differ": true
+    },
+    "models": {
+      "gemma4_e4b": {
+        "id": "unsloth/gemma-4-E4B-it-unsloth-bnb-4bit",
+        "revision": "6f10b2aa522ba471321d8246fd71a3dfa8c5b9a2",
+        "license": "Apache-2.0",
+        "made_by": "Google",
+        "keep_in_main_memory": "model.language_model.embed_tokens_per_layer",
+        "fingerprint": "49ac1c22a00344c5"
+      },
+      "ministral3_8": {
+        "id": "unsloth/Ministral-3-8B-Instruct-2512-bnb-4bit",
+        "revision": "628055830d53521a80d2b1d32e7cb876e2ba16e9",
+        "license": "Apache-2.0",
+        "made_by": "Mistral AI",
+        "fingerprint": "d5c81423cfbf3c43"
+      },
+      "olmo3_7": {
+        "id": "unsloth/Olmo-3-7B-Instruct-unsloth-bnb-4bit",
+        "revision": "5d19c438a3f72bd74a2b1e1f7aa90e24d359c690",
+        "license": "Apache-2.0",
+        "made_by": "Allen Institute for AI",
+        "fingerprint": "930fa96ddd6d3fdb"
+      },
+      "phi4mini": {
+        "id": "microsoft/Phi-4-mini-instruct",
+        "revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+        "license": "MIT",
+        "made_by": "Microsoft",
+        "fingerprint": "d4182d33ce73750f"
+      },
+      "qwen25coder7": {
+        "id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+        "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+        "license": "Apache-2.0",
+        "made_by": "Alibaba",
+        "fingerprint": "8b69655d67457983"
+      },
+      "qwen3_8": {
+        "id": "unsloth/Qwen3-8B-bnb-4bit",
+        "revision": "1deaf68f694c40dbce295da300851729d759b21a",
+        "license": "Apache-2.0",
+        "made_by": "Alibaba",
+        "fingerprint": "c29891c4b8dea549"
+      },
+      "t1": {
+        "id": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "license": "Apache-2.0",
+        "adapter": "runs/t1-seed1/final",
+        "made_by": "us, for the interim",
+        "full_precision": true,
+        "fingerprint": "1f75e2926bb1e5b6"
+      },
+      "w15": {
+        "id": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "license": "Apache-2.0",
+        "adapter": "runs/top3/w15-seed1/final",
+        "made_by": "us, on Qwen2.5-1.5B-Instruct",
+        "full_precision": true,
+        "fingerprint": "5d78a761686a1d16"
+      },
+      "w7": {
+        "id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+        "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+        "license": "Apache-2.0",
+        "adapter": "runs/top3/w7-seed1/final",
+        "made_by": "us, on Qwen2.5-Coder-7B-Instruct",
+        "fingerprint": "a78bcb4320b5b26c"
+      }
+    },
+    "prompts": {
+      "describe": "You see a description of a database and one SQL query on it. Say what the query works out, in one short sentence that a business user understands: what is counted, summed or listed, and every condition it applies. Use the meaning of codes, not the codes.\nYou do not know the result, so do not write any number or name that the query would find. Do not mention SQL, tables or joins.\nStart directly, for example with \"The number of\" or \"The name of the\". Reply with that sentence only.",
+      "differences": "You see a description of a database, one question from a business user, and a few SQL queries. Every query understands the question in its own way. Say for each query how it understands the question, so that the user sees at once how the answers differ.\n- Look for what is different: what is measured, a count or a sum, which date, all rows or only some of them, who or what is listed.\n- Use 3 to 12 words for each query. Use the meaning of columns and codes, not their names. Do not mention SQL, tables or columns.\n- You do not know the results, so do not write any number or name that a query would find.\n\nReply with one line for each query and nothing else, in this form:\nA: <words>\nB: <words>",
+      "judge": "You are one of several judges who work alone. You see a description of a database, a question from a business user, the notes of that database, and a few answers. Each answer shows what it returns, its SQL and its result.\nPick the answer that fits the question best:\n- Read the notes first. If a note says how something is counted, measured or understood here, only an answer that follows the note is right.\n- An answer that adds a condition the question does not ask for, or leaves one out, is wrong.\n- Check the meaning of codes and units. When the user asks who or which, a name is better than an id number.\n- The database is small, so an empty or strange result proves nothing.\nThen think of other users who type exactly the same words. Which other answers could one of them mean? An answer with a mistake does not count, and neither does an answer that goes against a note. If there is none, write NONE.\n\nFirst write one or two short sentences of reasoning. Then end with exactly these two lines:\nBEST: <letter>\nALSO: <letters, or NONE>",
+      "meanings": "You help business users who ask questions about a database. You see a description of the database, one question, and the notes of that database.\nA short question can often be understood in more than one way: another column measures it, a count or a sum, another date, all rows or only the finished ones, each thing once or every time it appears.\nWrite down up to three different meanings that a reasonable user could have in mind, the most likely one first.\n- If a note says how something is counted, measured or understood here, that is the only meaning. Write only that one.\n- Never add a condition, a special term or a period that the question does not mention.\n- Use only what the description shows. Return only the columns the question asks for, and names instead of id numbers.\n\nReply in exactly this form:\nMeaning 1: <one short sentence>\n```sql\n<SQLite query>\n```\nMeaning 2: <one short sentence>\n```sql\n<SQLite query>\n```",
+      "one_answer": "You write SQL for SQLite. You see a description of a database and one question from a business user.\nWrite one SELECT statement that answers the question. Return only the columns the question asks for.\nReply with the SQL in one ```sql block and nothing else.",
+      "trained_writer": "You write SQL for SQLite. You see a description of a database and one question from a business user.\nIf the question has one meaning on this database, write \"One meaning.\" and its SQL. If it has two, write \"Two meanings.\" and then, for each meaning, one short sentence and its SQL.",
+      "trained_writer_notes": "You write SQL for SQLite. You see a description of a database, one question from a business user, and the notes of that database.\nIf the question has one meaning on this database, write \"One meaning.\" and its SQL. If it has two, write \"Two meanings.\" and then, for each meaning, one short sentence and its SQL.\nIf a note says how something is counted, measured or understood here, the question has one meaning."
+    },
+    "settings": {
+      "weights": "4 bits (NF4); models marked full_precision: 16 bits",
+      "choice of words": "the likeliest one, no chance (temperature 0); prompts that end in _x8: temperature 0.8, top_p 0.95",
+      "longest reply in tokens": {
+        "describe": 90,
+        "differences": 200,
+        "judge": 512,
+        "meanings": 720,
+        "one_answer": 256,
+        "trained_writer": 512,
+        "trained_writer_notes": 512
+      },
+      "card memory for one batch of texts": "3.5 GB"
+    }
+  },
+  {
+    "started": "2026-12-25 05:54",
+    "finished": "2026-12-25 05:54",
+    "commit": "425b2421d78d20f39217fc3b9de252135c04624d",
+    "config": {
+      "existing": {
+        "model": "qwen25coder7",
+        "prompt": "one_answer"
+      },
+      "compare": [
+        {
+          "name": "small model, trained by us",
+          "model": "w15",
+          "prompt": "trained_writer",
+          "trained_on": [
+            "train120"
+          ]
+        },
+        {
+          "name": "big model, trained by us",
+          "model": "w7",
+          "prompt": "trained_writer_notes",
+          "trained_on": [
+            "train120"
+          ]
+        },
+        {
+          "name": "existing: up to three meanings",
+          "model": "qwen25coder7",
+          "prompt": "meanings"
+        }
+      ],
+      "drafts": [
+        {
+          "model": "w7",
+          "prompt": "trained_writer_notes",
+          "trained_on": [
+            "train120"
+          ]
+        },
+        {
+          "model": "w7",
+          "prompt": "trained_writer_notes_two",
+          "trained_on": [
+            "train120"
+          ]
+        },
+        {
+          "model": "qwen25coder7",
+          "prompt": "one_answer"
+        }
+      ],
+      "describer": "qwen25coder7",
+      "judges": [
+        "qwen3_8",
+        "ministral3_8",
+        "gemma4_e4b",
+        "olmo3_7",
+        "phi4mini"
+      ],
+      "mark": {
+        "average_of_both_at_least": 0.3
+      },
+      "doubting_writer": {
+        "model": "w7",
+        "prompt": "trained_writer_notes",
+        "trained_on": [
+          "train120"
+        ]
+      },
+      "several_answers": "existing: up to three meanings",
+      "say_how_answers_differ": true
+    },
+    "models": {
+      "gemma4_e4b": {
+        "id": "unsloth/gemma-4-E4B-it-unsloth-bnb-4bit",
+        "revision": "6f10b2aa522ba471321d8246fd71a3dfa8c5b9a2",
+        "license": "Apache-2.0",
+        "made_by": "Google",
+        "keep_in_main_memory": "model.language_model.embed_tokens_per_layer",
+        "fingerprint": "49ac1c22a00344c5"
+      },
+      "ministral3_8": {
+        "id": "unsloth/Ministral-3-8B-Instruct-2512-bnb-4bit",
+        "revision": "628055830d53521a80d2b1d32e7cb876e2ba16e9",
+        "license": "Apache-2.0",
+        "made_by": "Mistral AI",
+        "fingerprint": "d5c81423cfbf3c43"
+      },
+      "olmo3_7": {
+        "id": "unsloth/Olmo-3-7B-Instruct-unsloth-bnb-4bit",
+        "revision": "5d19c438a3f72bd74a2b1e1f7aa90e24d359c690",
+        "license": "Apache-2.0",
+        "made_by": "Allen Institute for AI",
+        "fingerprint": "930fa96ddd6d3fdb"
+      },
+      "phi4mini": {
+        "id": "microsoft/Phi-4-mini-instruct",
+        "revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+        "license": "MIT",
+        "made_by": "Microsoft",
+        "fingerprint": "d4182d33ce73750f"
+      },
+      "qwen25coder7": {
+        "id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+        "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+        "license": "Apache-2.0",
+        "made_by": "Alibaba",
+        "fingerprint": "8b69655d67457983"
+      },
+      "qwen3_8": {
+        "id": "unsloth/Qwen3-8B-bnb-4bit",
+        "revision": "1deaf68f694c40dbce295da300851729d759b21a",
+        "license": "Apache-2.0",
+        "made_by": "Alibaba",
+        "fingerprint": "c29891c4b8dea549"
+      },
+      "t1": {
+        "id": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "license": "Apache-2.0",
+        "adapter": "runs/t1-seed1/final",
+        "made_by": "us, for the interim",
+        "full_precision": true,
+        "fingerprint": "1f75e2926bb1e5b6"
+      },
+      "w15": {
+        "id": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "license": "Apache-2.0",
+        "adapter": "runs/top3/w15-seed1/final",
+        "made_by": "us, on Qwen2.5-1.5B-Instruct",
+        "full_precision": true,
+        "fingerprint": "5d78a761686a1d16"
+      },
+      "w7": {
+        "id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+        "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+        "license": "Apache-2.0",
+        "adapter": "runs/top3/w7-seed1/final",
+        "made_by": "us, on Qwen2.5-Coder-7B-Instruct",
+        "fingerprint": "a78bcb4320b5b26c"
+      }
+    },
+    "prompts": {
+      "describe": "You see a description of a database and one SQL query on it. Say what the query works out, in one short sentence that a business user understands: what is counted, summed or listed, and every condition it applies. Use the meaning of codes, not the codes.\nYou do not know the result, so do not write any number or name that the query would find. Do not mention SQL, tables or joins.\nStart directly, for example with \"The number of\" or \"The name of the\". Reply with that sentence only.",
+      "differences": "You see a description of a database, one question from a business user, and a few SQL queries. Every query understands the question in its own way. Say for each query how it understands the question, so that the user sees at once how the answers differ.\n- Look for what is different: what is measured, a count or a sum, which date, all rows or only some of them, who or what is listed.\n- Use 3 to 12 words for each query. Use the meaning of columns and codes, not their names. Do not mention SQL, tables or columns.\n- You do not know the results, so do not write any number or name that a query would find.\n\nReply with one line for each query and nothing else, in this form:\nA: <words>\nB: <words>",
+      "judge": "You are one of several judges who work alone. You see a description of a database, a question from a business user, the notes of that database, and a few answers. Each answer shows what it returns, its SQL and its result.\nPick the answer that fits the question best:\n- Read the notes first. If a note says how something is counted, measured or understood here, only an answer that follows the note is right.\n- An answer that adds a condition the question does not ask for, or leaves one out, is wrong.\n- Check the meaning of codes and units. When the user asks who or which, a name is better than an id number.\n- The database is small, so an empty or strange result proves nothing.\nThen think of other users who type exactly the same words. Which other answers could one of them mean? An answer with a mistake does not count, and neither does an answer that goes against a note. If there is none, write NONE.\n\nFirst write one or two short sentences of reasoning. Then end with exactly these two lines:\nBEST: <letter>\nALSO: <letters, or NONE>",
+      "meanings": "You help business users who ask questions about a database. You see a description of the database, one question, and the notes of that database.\nA short question can often be understood in more than one way: another column measures it, a count or a sum, another date, all rows or only the finished ones, each thing once or every time it appears.\nWrite down up to three different meanings that a reasonable user could have in mind, the most likely one first.\n- If a note says how something is counted, measured or understood here, that is the only meaning. Write only that one.\n- Never add a condition, a special term or a period that the question does not mention.\n- Use only what the description shows. Return only the columns the question asks for, and names instead of id numbers.\n\nReply in exactly this form:\nMeaning 1: <one short sentence>\n```sql\n<SQLite query>\n```\nMeaning 2: <one short sentence>\n```sql\n<SQLite query>\n```",
+      "one_answer": "You write SQL for SQLite. You see a description of a database and one question from a business user.\nWrite one SELECT statement that answers the question. Return only the columns the question asks for.\nReply with the SQL in one ```sql block and nothing else.",
+      "trained_writer": "You write SQL for SQLite. You see a description of a database and one question from a business user.\nIf the question has one meaning on this database, write \"One meaning.\" and its SQL. If it has two, write \"Two meanings.\" and then, for each meaning, one short sentence and its SQL.",
+      "trained_writer_notes": "You write SQL for SQLite. You see a description of a database, one question from a business user, and the notes of that database.\nIf the question has one meaning on this database, write \"One meaning.\" and its SQL. If it has two, write \"Two meanings.\" and then, for each meaning, one short sentence and its SQL.\nIf a note says how something is counted, measured or understood here, the question has one meaning."
+    },
+    "settings": {
+      "weights": "4 bits (NF4); models marked full_precision: 16 bits",
+      "choice of words": "the likeliest one, no chance (temperature 0); prompts that end in _x8: temperature 0.8, top_p 0.95",
+      "longest reply in tokens": {
+        "describe": 90,
+        "differences": 200,
+        "judge": 512,
+        "meanings": 720,
+        "one_answer": 256,
+        "trained_writer": 512,
+        "trained_writer_notes": 512
+      },
+      "card memory for one batch of texts": "3.5 GB"
+    }
+  },
+  {
+    "started": "2026-12-25 05:55",
+    "finished": "2026-12-25 05:55",
+    "commit": "425b2421d78d20f39217fc3b9de252135c04624d",
+    "config": {
+      "existing": {
+        "model": "qwen25coder7",
+        "prompt": "one_answer"
+      },
+      "compare": [
+        {
+          "name": "small model, trained by us",
+          "model": "w15",
+          "prompt": "trained_writer",
+          "trained_on": [
+            "train120"
+          ]
+        },
+        {
+          "name": "big model, trained by us",
+          "model": "w7",
+          "prompt": "trained_writer_notes",
+          "trained_on": [
+            "train120"
+          ]
+        },
+        {
+          "name": "existing: up to three meanings",
+          "model": "qwen25coder7",
+          "prompt": "meanings"
+        }
+      ],
+      "drafts": [
+        {
+          "model": "w7",
+          "prompt": "trained_writer_notes",
+          "trained_on": [
+            "train120"
+          ]
+        },
+        {
+          "model": "w7",
+          "prompt": "trained_writer_notes_two",
+          "trained_on": [
+            "train120"
+          ]
+        },
+        {
+          "model": "qwen25coder7",
+          "prompt": "one_answer"
+        }
+      ],
+      "describer": "qwen25coder7",
+      "judges": [
+        "qwen3_8",
+        "ministral3_8",
+        "gemma4_e4b",
+        "olmo3_7",
+        "phi4mini"
+      ],
+      "mark": {
+        "average_of_both_at_least": 0.3
+      },
+      "doubting_writer": {
+        "model": "w7",
+        "prompt": "trained_writer_notes",
+        "trained_on": [
+          "train120"
+        ]
+      },
+      "several_answers": "existing: up to three meanings",
+      "say_how_answers_differ": true
+    },
+    "models": {
+      "gemma4_e4b": {
+        "id": "unsloth/gemma-4-E4B-it-unsloth-bnb-4bit",
+        "revision": "6f10b2aa522ba471321d8246fd71a3dfa8c5b9a2",
+        "license": "Apache-2.0",
+        "made_by": "Google",
+        "keep_in_main_memory": "model.language_model.embed_tokens_per_layer",
+        "fingerprint": "49ac1c22a00344c5"
+      },
+      "ministral3_8": {
+        "id": "unsloth/Ministral-3-8B-Instruct-2512-bnb-4bit",
+        "revision": "628055830d53521a80d2b1d32e7cb876e2ba16e9",
+        "license": "Apache-2.0",
+        "made_by": "Mistral AI",
+        "fingerprint": "d5c81423cfbf3c43"
+      },
+      "olmo3_7": {
+        "id": "unsloth/Olmo-3-7B-Instruct-unsloth-bnb-4bit",
+        "revision": "5d19c438a3f72bd74a2b1e1f7aa90e24d359c690",
+        "license": "Apache-2.0",
+        "made_by": "Allen Institute for AI",
+        "fingerprint": "930fa96ddd6d3fdb"
+      },
+      "phi4mini": {
+        "id": "microsoft/Phi-4-mini-instruct",
+        "revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+        "license": "MIT",
+        "made_by": "Microsoft",
+        "fingerprint": "d4182d33ce73750f"
+      },
+      "qwen25coder7": {
+        "id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+        "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+        "license": "Apache-2.0",
+        "made_by": "Alibaba",
+        "fingerprint": "8b69655d67457983"
+      },
+      "qwen3_8": {
+        "id": "unsloth/Qwen3-8B-bnb-4bit",
+        "revision": "1deaf68f694c40dbce295da300851729d759b21a",
+        "license": "Apache-2.0",
+        "made_by": "Alibaba",
+        "fingerprint": "c29891c4b8dea549"
+      },
+      "t1": {
+        "id": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "license": "Apache-2.0",
+        "adapter": "runs/t1-seed1/final",
+        "made_by": "us, for the interim",
+        "full_precision": true,
+        "fingerprint": "1f75e2926bb1e5b6"
+      },
+      "w15": {
+        "id": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "license": "Apache-2.0",
+        "adapter": "runs/top3/w15-seed1/final",
+        "made_by": "us, on Qwen2.5-1.5B-Instruct",
+        "full_precision": true,
+        "fingerprint": "5d78a761686a1d16"
+      },
+      "w7": {
+        "id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+        "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+        "license": "Apache-2.0",
+        "adapter": "runs/top3/w7-seed1/final",
+        "made_by": "us, on Qwen2.5-Coder-7B-Instruct",
+        "fingerprint": "a78bcb4320b5b26c"
+      }
+    },
+    "prompts": {
+      "describe": "You see a description of a database and one SQL query on it. Say what the query works out, in one short sentence that a business user understands: what is counted, summed or listed, and every condition it applies. Use the meaning of codes, not the codes.\nYou do not know the result, so do not write any number or name that the query would find. Do not mention SQL, tables or joins.\nStart directly, for example with \"The number of\" or \"The name of the\". Reply with that sentence only.",
+      "differences": "You see a description of a database, one question from a business user, and a few SQL queries. Every query understands the question in its own way. Say for each query how it understands the question, so that the user sees at once how the answers differ.\n- Look for what is different: what is measured, a count or a sum, which date, all rows or only some of them, who or what is listed.\n- Use 3 to 12 words for each query. Use the meaning of columns and codes, not their names. Do not mention SQL, tables or columns.\n- You do not know the results, so do not write any number or name that a query would find.\n\nReply with one line for each query and nothing else, in this form:\nA: <words>\nB: <words>",
+      "judge": "You are one of several judges who work alone. You see a description of a database, a question from a business user, the notes of that database, and a few answers. Each answer shows what it returns, its SQL and its result.\nPick the answer that fits the question best:\n- Read the notes first. If a note says how something is counted, measured or understood here, only an answer that follows the note is right.\n- An answer that adds a condition the question does not ask for, or leaves one out, is wrong.\n- Check the meaning of codes and units. When the user asks who or which, a name is better than an id number.\n- The database is small, so an empty or strange result proves nothing.\nThen think of other users who type exactly the same words. Which other answers could one of them mean? An answer with a mistake does not count, and neither does an answer that goes against a note. If there is none, write NONE.\n\nFirst write one or two short sentences of reasoning. Then end with exactly these two lines:\nBEST: <letter>\nALSO: <letters, or NONE>",
+      "meanings": "You help business users who ask questions about a database. You see a description of the database, one question, and the notes of that database.\nA short question can often be understood in more than one way: another column measures it, a count or a sum, another date, all rows or only the finished ones, each thing once or every time it appears.\nWrite down up to three different meanings that a reasonable user could have in mind, the most likely one first.\n- If a note says how something is counted, measured or understood here, that is the only meaning. Write only that one.\n- Never add a condition, a special term or a period that the question does not mention.\n- Use only what the description shows. Return only the columns the question asks for, and names instead of id numbers.\n\nReply in exactly this form:\nMeaning 1: <one short sentence>\n```sql\n<SQLite query>\n```\nMeaning 2: <one short sentence>\n```sql\n<SQLite query>\n```",
+      "one_answer": "You write SQL for SQLite. You see a description of a database and one question from a business user.\nWrite one SELECT statement that answers the question. Return only the columns the question asks for.\nReply with the SQL in one ```sql block and nothing else.",
+      "trained_writer": "You write SQL for SQLite. You see a description of a database and one question from a business user.\nIf the question has one meaning on this database, write \"One meaning.\" and its SQL. If it has two, write \"Two meanings.\" and then, for each meaning, one short sentence and its SQL.",
+      "trained_writer_notes": "You write SQL for SQLite. You see a description of a database, one question from a business user, and the notes of that database.\nIf the question has one meaning on this database, write \"One meaning.\" and its SQL. If it has two, write \"Two meanings.\" and then, for each meaning, one short sentence and its SQL.\nIf a note says how something is counted, measured or understood here, the question has one meaning."
+    },
+    "settings": {
+      "weights": "4 bits (NF4); models marked full_precision: 16 bits",
+      "choice of words": "the likeliest one, no chance (temperature 0); prompts that end in _x8: temperature 0.8, top_p 0.95",
+      "longest reply in tokens": {
+        "describe": 90,
+        "differences": 200,
+        "judge": 512,
+        "meanings": 720,
+        "one_answer": 256,
+        "trained_writer": 512,
+        "trained_writer_notes": 512
+      },
+      "card memory for one batch of texts": "3.5 GB"
+    }
+  },
+  {
+    "started": "2026-12-25 05:56",
+    "finished": "2026-12-25 05:56",
+    "commit": "425b2421d78d20f39217fc3b9de252135c04624d",
+    "config": {
+      "existing": {
+        "model": "qwen25coder7",
+        "prompt": "one_answer"
+      },
+      "compare": [
+        {
+          "name": "small model, trained by us",
+          "model": "w15",
+          "prompt": "trained_writer",
+          "trained_on": [
+            "train120"
+          ]
+        },
+        {
+          "name": "big model, trained by us",
+          "model": "w7",
+          "prompt": "trained_writer_notes",
+          "trained_on": [
+            "train120"
+          ]
+        },
+        {
+          "name": "existing: up to three meanings",
+          "model": "qwen25coder7",
+          "prompt": "meanings"
+        }
+      ],
+      "drafts": [
+        {
+          "model": "w7",
+          "prompt": "trained_writer_notes",
+          "trained_on": [
+            "train120"
+          ]
+        },
+        {
+          "model": "w7",
+          "prompt": "trained_writer_notes_two",
+          "trained_on": [
+            "train120"
+          ]
+        },
+        {
+          "model": "qwen25coder7",
+          "prompt": "one_answer"
+        }
+      ],
+      "describer": "qwen25coder7",
+      "judges": [
+        "qwen3_8",
+        "ministral3_8",
+        "gemma4_e4b",
+        "olmo3_7",
+        "phi4mini"
+      ],
+      "mark": {
+        "average_of_both_at_least": 0.3
+      },
+      "doubting_writer": {
+        "model": "w7",
+        "prompt": "trained_writer_notes",
+        "trained_on": [
+          "train120"
+        ]
+      },
+      "several_answers": "existing: up to three meanings",
+      "say_how_answers_differ": true
+    },
+    "models": {
+      "gemma4_e4b": {
+        "id": "unsloth/gemma-4-E4B-it-unsloth-bnb-4bit",
+        "revision": "6f10b2aa522ba471321d8246fd71a3dfa8c5b9a2",
+        "license": "Apache-2.0",
+        "made_by": "Google",
+        "keep_in_main_memory": "model.language_model.embed_tokens_per_layer",
+        "fingerprint": "49ac1c22a00344c5"
+      },
+      "ministral3_8": {
+        "id": "unsloth/Ministral-3-8B-Instruct-2512-bnb-4bit",
+        "revision": "628055830d53521a80d2b1d32e7cb876e2ba16e9",
+        "license": "Apache-2.0",
+        "made_by": "Mistral AI",
+        "fingerprint": "d5c81423cfbf3c43"
+      },
+      "olmo3_7": {
+        "id": "unsloth/Olmo-3-7B-Instruct-unsloth-bnb-4bit",
+        "revision": "5d19c438a3f72bd74a2b1e1f7aa90e24d359c690",
+        "license": "Apache-2.0",
+        "made_by": "Allen Institute for AI",
+        "fingerprint": "930fa96ddd6d3fdb"
+      },
+      "phi4mini": {
+        "id": "microsoft/Phi-4-mini-instruct",
+        "revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+        "license": "MIT",
+        "made_by": "Microsoft",
+        "fingerprint": "d4182d33ce73750f"
+      },
+      "qwen25coder7": {
+        "id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+        "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+        "license": "Apache-2.0",
+        "made_by": "Alibaba",
+        "fingerprint": "8b69655d67457983"
+      },
+      "qwen3_8": {
+        "id": "unsloth/Qwen3-8B-bnb-4bit",
+        "revision": "1deaf68f694c40dbce295da300851729d759b21a",
+        "license": "Apache-2.0",
+        "made_by": "Alibaba",
+        "fingerprint": "c29891c4b8dea549"
+      },
+      "t1": {
+        "id": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "license": "Apache-2.0",
+        "adapter": "runs/t1-seed1/final",
+        "made_by": "us, for the interim",
+        "full_precision": true,
+        "fingerprint": "1f75e2926bb1e5b6"
+      },
+      "w15": {
+        "id": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "license": "Apache-2.0",
+        "adapter": "runs/top3/w15-seed1/final",
+        "made_by": "us, on Qwen2.5-1.5B-Instruct",
+        "full_precision": true,
+        "fingerprint": "5d78a761686a1d16"
+      },
+      "w7": {
+        "id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+        "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+        "license": "Apache-2.0",
+        "adapter": "runs/top3/w7-seed1/final",
+        "made_by": "us, on Qwen2.5-Coder-7B-Instruct",
+        "fingerprint": "a78bcb4320b5b26c"
+      }
+    },
+    "prompts": {
+      "describe": "You see a description of a database and one SQL query on it. Say what the query works out, in one short sentence that a business user understands: what is counted, summed or listed, and every condition it applies. Use the meaning of codes, not the codes.\nYou do not know the result, so do not write any number or name that the query would find. Do not mention SQL, tables or joins.\nStart directly, for example with \"The number of\" or \"The name of the\". Reply with that sentence only.",
+      "differences": "You see a description of a database, one question from a business user, and a few SQL queries. Every query understands the question in its own way. Say for each query how it understands the question, so that the user sees at once how the answers differ.\n- Look for what is different: what is measured, a count or a sum, which date, all rows or only some of them, who or what is listed.\n- Use 3 to 12 words for each query. Use the meaning of columns and codes, not their names. Do not mention SQL, tables or columns.\n- You do not know the results, so do not write any number or name that a query would find.\n\nReply with one line for each query and nothing else, in this form:\nA: <words>\nB: <words>",
+      "judge": "You are one of several judges who work alone. You see a description of a database, a question from a business user, the notes of that database, and a few answers. Each answer shows what it returns, its SQL and its result.\nPick the answer that fits the question best:\n- Read the notes first. If a note says how something is counted, measured or understood here, only an answer that follows the note is right.\n- An answer that adds a condition the question does not ask for, or leaves one out, is wrong.\n- Check the meaning of codes and units. When the user asks who or which, a name is better than an id number.\n- The database is small, so an empty or strange result proves nothing.\nThen think of other users who type exactly the same words. Which other answers could one of them mean? An answer with a mistake does not count, and neither does an answer that goes against a note. If there is none, write NONE.\n\nFirst write one or two short sentences of reasoning. Then end with exactly these two lines:\nBEST: <letter>\nALSO: <letters, or NONE>",
+      "meanings": "You help business users who ask questions about a database. You see a description of the database, one question, and the notes of that database.\nA short question can often be understood in more than one way: another column measures it, a count or a sum, another date, all rows or only the finished ones, each thing once or every time it appears.\nWrite down up to three different meanings that a reasonable user could have in mind, the most likely one first.\n- If a note says how something is counted, measured or understood here, that is the only meaning. Write only that one.\n- Never add a condition, a special term or a period that the question does not mention.\n- Use only what the description shows. Return only the columns the question asks for, and names instead of id numbers.\n\nReply in exactly this form:\nMeaning 1: <one short sentence>\n```sql\n<SQLite query>\n```\nMeaning 2: <one short sentence>\n```sql\n<SQLite query>\n```",
+      "one_answer": "You write SQL for SQLite. You see a description of a database and one question from a business user.\nWrite one SELECT statement that answers the question. Return only the columns the question asks for.\nReply with the SQL in one ```sql block and nothing else.",
+      "trained_writer": "You write SQL for SQLite. You see a description of a database and one question from a business user.\nIf the question has one meaning on this database, write \"One meaning.\" and its SQL. If it has two, write \"Two meanings.\" and then, for each meaning, one short sentence and its SQL.",
+      "trained_writer_notes": "You write SQL for SQLite. You see a description of a database, one question from a business user, and the notes of that database.\nIf the question has one meaning on this database, write \"One meaning.\" and its SQL. If it has two, write \"Two meanings.\" and then, for each meaning, one short sentence and its SQL.\nIf a note says how something is counted, measured or understood here, the question has one meaning."
+    },
+    "settings": {
+      "weights": "4 bits (NF4); models marked full_precision: 16 bits",
+      "choice of words": "the likeliest one, no chance (temperature 0); prompts that end in _x8: temperature 0.8, top_p 0.95",
+      "longest reply in tokens": {
+        "describe": 90,
+        "differences": 200,
+        "judge": 512,
+        "meanings": 720,
+        "one_answer": 256,
+        "trained_writer": 512,
+        "trained_writer_notes": 512
+      },
+      "card memory for one batch of texts": "3.5 GB"
+    }
+  }
+]

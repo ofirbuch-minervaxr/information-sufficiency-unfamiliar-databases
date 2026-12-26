@@ -1,0 +1,48 @@
+{
+  "questions": 87,
+  "rounds": [
+    {
+      "name": "Existing model",
+      "saw": "One answer, and no warning when a question has two meanings",
+      "changed": "-",
+      "file": "rounds/1/development.json",
+      "row": "existing model, one answer"
+    },
+    {
+      "name": "Round 1",
+      "saw": "One writer finds one meaning",
+      "changed": "Several writers, and one judge picks the best answer",
+      "file": "rounds/1/development.json",
+      "row": "qwen3_8"
+    },
+    {
+      "name": "Round 2",
+      "saw": "The judge overlooked notes and believed wrong descriptions",
+      "changed": "The notes stand beside the question. Descriptions state no values",
+      "file": "rounds/2/development.json",
+      "row": "qwen3_8"
+    },
+    {
+      "name": "Round 3",
+      "saw": "The second meaning was often not written at all",
+      "changed": "We trained the big model to write the meanings",
+      "file": "development.json",
+      "row": "qwen3_8"
+    },
+    {
+      "name": "Final",
+      "saw": "One judge has its own habits",
+      "changed": "Five judges vote, each from another maker",
+      "file": "development.json",
+      "row": "qwen3_8+ministral3_8+gemma4_e4b+olmo3_7+phi4mini"
+    }
+  ],
+  "left_out": {
+    "name": "Round 4, left out",
+    "saw": "On questions that people wrote, our trained model was weaker",
+    "changed": "Trained it on {more:,} such questions too. On {of} others: {now} right, before {before}",
+    "file": "rounds/4/development.json",
+    "decision": "rounds/4/decision.json",
+    "row": "qwen3_8+ministral3_8+gemma4_e4b+olmo3_7+phi4mini"
+  }
+}

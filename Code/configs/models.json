@@ -2,11 +2,75 @@
   "qwen15": {
     "id": "Qwen/Qwen2.5-1.5B-Instruct",
     "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
-    "license": "Apache-2.0"
+    "license": "Apache-2.0",
+    "made_by": "Alibaba",
+    "full_precision": true
   },
   "phi4mini": {
     "id": "microsoft/Phi-4-mini-instruct",
     "revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
-    "license": "MIT"
+    "license": "MIT",
+    "made_by": "Microsoft"
+  },
+  "qwen25coder7": {
+    "id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+    "license": "Apache-2.0",
+    "made_by": "Alibaba"
+  },
+  "qwen3_8": {
+    "id": "unsloth/Qwen3-8B-bnb-4bit",
+    "revision": "1deaf68f694c40dbce295da300851729d759b21a",
+    "license": "Apache-2.0",
+    "made_by": "Alibaba"
+  },
+  "ministral3_8": {
+    "id": "unsloth/Ministral-3-8B-Instruct-2512-bnb-4bit",
+    "revision": "628055830d53521a80d2b1d32e7cb876e2ba16e9",
+    "license": "Apache-2.0",
+    "made_by": "Mistral AI"
+  },
+  "gemma4_e4b": {
+    "id": "unsloth/gemma-4-E4B-it-unsloth-bnb-4bit",
+    "revision": "6f10b2aa522ba471321d8246fd71a3dfa8c5b9a2",
+    "license": "Apache-2.0",
+    "made_by": "Google",
+    "keep_in_main_memory": "model.language_model.embed_tokens_per_layer"
+  },
+  "olmo3_7": {
+    "id": "unsloth/Olmo-3-7B-Instruct-unsloth-bnb-4bit",
+    "revision": "5d19c438a3f72bd74a2b1e1f7aa90e24d359c690",
+    "license": "Apache-2.0",
+    "made_by": "Allen Institute for AI"
+  },
+  "w15": {
+    "id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "license": "Apache-2.0",
+    "adapter": "runs/top3/w15-seed1/final",
+    "made_by": "us, on Qwen2.5-1.5B-Instruct",
+    "full_precision": true
+  },
+  "t1": {
+    "id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "license": "Apache-2.0",
+    "adapter": "runs/t1-seed1/final",
+    "made_by": "us, for the interim",
+    "full_precision": true
+  },
+  "w7": {
+    "id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+    "license": "Apache-2.0",
+    "adapter": "runs/top3/w7-seed1/final",
+    "made_by": "us, on Qwen2.5-Coder-7B-Instruct"
+  },
+  "w7r": {
+    "id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+    "license": "Apache-2.0",
+    "adapter": "runs/top3/w7r-seed1/final",
+    "made_by": "us, on Qwen2.5-Coder-7B-Instruct, with questions that people wrote (round 4)"
   }
 }

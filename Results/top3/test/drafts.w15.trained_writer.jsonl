@@ -1,0 +1,253 @@
+{"id": "brokerage:q01:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM clients WHERE risk_grade = 3\n```"}
+{"id": "brokerage:q02:full", "reply": "One meaning.\n```sql\nSELECT SUM(cash_balance) FROM accounts WHERE kind = 3\n```"}
+{"id": "brokerage:q03:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM orders WHERE side = 2 AND status = 3\n```"}
+{"id": "brokerage:q04:full", "reply": "One meaning.\n```sql\nSELECT symbol FROM instruments WHERE asset_class = 3\n```"}
+{"id": "brokerage:q05:full", "reply": "One meaning.\n```sql\nSELECT city FROM clients GROUP BY city ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "brokerage:q06:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM clients WHERE risk_grade = 1 AND joined_on < '2023-01-01'\n```"}
+{"id": "brokerage:q07:full", "reply": "One meaning.\n```sql\nSELECT SUM(o.quantity * i.unit_price) / 100.0 FROM orders o JOIN accounts a ON a.account_id = o.account_id JOIN instruments i ON i.instrument_id = o.instrument_id WHERE a.kind = 2 AND a.opened_on < '2024-01-01'\n```"}
+{"id": "brokerage:q08:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM orders WHERE quantity >= 200 AND placed_on LIKE '2026%'\n```"}
+{"id": "brokerage:q09:full", "reply": "One meaning.\n```sql\nSELECT SUM(o.quantity * o.unit_price) / 100.0 FROM orders o JOIN accounts a ON a.account_id = o.account_id WHERE o.side = 1 AND o.status = 2\n```"}
+{"id": "brokerage:q10:full", "reply": "One meaning.\n```sql\nSELECT exchange FROM instruments GROUP BY exchange ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "brokerage:q11:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM orders o JOIN clients c ON c.client_id = o.account_id WHERE c.risk_grade = 2\n```"}
+{"id": "brokerage:q12:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM accounts WHERE kind = 1 AND opened_on >= '2021-01-01'\n```"}
+{"id": "brokerage:a01:ambiguous", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM orders WHERE status = 3\n```"}
+{"id": "brokerage:a01:resolved", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM orders WHERE status = 3\n```"}
+{"id": "brokerage:a02:ambiguous", "reply": "One meaning.\n```sql\nSELECT AVG(unit_price * quantity) / 100.0 FROM orders\n```"}
+{"id": "brokerage:a02:resolved", "reply": "One meaning.\n```sql\nSELECT AVG(unit_price) * quantity FROM orders\n```"}
+{"id": "brokerage:a03:ambiguous", "reply": "One meaning.\n```sql\nSELECT instrument_id, quantity FROM orders GROUP BY instrument_id ORDER BY quantity DESC LIMIT 1\n```"}
+{"id": "brokerage:a03:resolved", "reply": "One meaning.\n```sql\nSELECT o.quantity FROM orders o ORDER BY o.quantity DESC LIMIT 1\n```"}
+{"id": "brokerage:a04:ambiguous", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM clients WHERE city = 'Haifa'\n```"}
+{"id": "brokerage:a04:resolved", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM clients WHERE city = 'Haifa'\n```"}
+{"id": "brokerage:a05:ambiguous", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM orders WHERE placed_on LIKE '2026-03%'\n```"}
+{"id": "brokerage:a05:resolved", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM orders WHERE placed_on LIKE '2026-03%'\n```"}
+{"id": "brokerage:a06:ambiguous", "reply": "One meaning.\n```sql\nSELECT DISTINCT c.name FROM clients c JOIN accounts a ON a.client_id = c.client_id WHERE a.kind = 2 ORDER BY c.name\n```"}
+{"id": "brokerage:a06:resolved", "reply": "One meaning.\n```sql\nSELECT DISTINCT c.name FROM clients c JOIN accounts a ON a.client_id = c.client_id WHERE a.kind = 2 ORDER BY c.name\n```"}
+{"id": "brokerage:a07:ambiguous", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM accounts WHERE kind = 3\n```"}
+{"id": "brokerage:a07:resolved", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM accounts WHERE kind = 3\n```"}
+{"id": "brokerage:a08:ambiguous", "reply": "One meaning.\n```sql\nSELECT c.name FROM clients c JOIN accounts a ON a.client_id = c.client_id ORDER BY a.cash_balance DESC LIMIT 1\n```"}
+{"id": "brokerage:a08:resolved", "reply": "One meaning.\n```sql\nSELECT c.name FROM accounts a JOIN clients c ON c.client_id = a.client_id ORDER BY a.cash_balance DESC LIMIT 1\n```"}
+{"id": "credit_union:q01:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM members WHERE tier = 2\n```"}
+{"id": "credit_union:q02:full", "reply": "One meaning.\n```sql\nSELECT SUM(balance) FROM accounts WHERE product = 'B' AND status = 1\n```"}
+{"id": "credit_union:q03:full", "reply": "One meaning.\n```sql\nSELECT l.member_id, m.full_name FROM loans l JOIN members m ON m.member_id = l.member_id WHERE l.kind = 2 ORDER BY l.rate_bp DESC LIMIT 1\n```"}
+{"id": "credit_union:q04:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM loans WHERE stage = 2\n```"}
+{"id": "credit_union:q05:full", "reply": "One meaning.\n```sql\nSELECT SUM(amount) FROM repayments WHERE channel = 3 AND paid_on LIKE '2026-02%'\n```"}
+{"id": "credit_union:q06:full", "reply": "One meaning.\n```sql\nSELECT SUM(principal) * 1000 FROM loans WHERE kind = 1\n```"}
+{"id": "credit_union:q07:full", "reply": "One meaning.\n```sql\nSELECT full_name FROM members WHERE joined_on > '2010-01-01' AND branch_id = 1\n```"}
+{"id": "credit_union:q08:full", "reply": "One meaning.\n```sql\nSELECT m.full_name FROM members m JOIN branches b ON b.branch_id = m.branch_id WHERE m.joined_on < '2010-01-01' AND m.tier = 3\n```"}
+{"id": "credit_union:q09:full", "reply": "One meaning.\n```sql\nSELECT SUM(a.balance) FROM accounts a JOIN members m ON m.member_id = a.member_id JOIN branches b ON b.branch_id = m.branch_id WHERE b.opened_year < 2000\n```"}
+{"id": "credit_union:q10:full", "reply": "One meaning.\n```sql\nSELECT AVG(rate_bp) / 100.0 FROM loans WHERE term_months > 120\n```"}
+{"id": "credit_union:q11:full", "reply": "One meaning.\n```sql\nSELECT city, COUNT(*) FROM members m JOIN branches b ON b.branch_id = m.branch_id GROUP BY city ORDER BY city\n```"}
+{"id": "credit_union:q12:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) AS num_dormant, SUM(balance) AS total_balance FROM accounts WHERE status = 2\n```"}
+{"id": "credit_union:a01:ambiguous", "reply": "One meaning.\n```sql\nSELECT b.branch_name FROM loans l JOIN members m ON m.member_id = l.member_id JOIN branches b ON b.branch_id = m.branch_id GROUP BY b.branch_id ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "credit_union:a01:resolved", "reply": "One meaning.\n```sql\nSELECT b.branch_name FROM loans l JOIN members m ON m.member_id = l.member_id JOIN branches b ON b.branch_id = m.branch_id GROUP BY b.branch_id ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "credit_union:a02:ambiguous", "reply": "One meaning.\n```sql\nSELECT SUM(balance) FROM accounts\n```"}
+{"id": "credit_union:a02:resolved", "reply": "One meaning.\n```sql\nSELECT SUM(balance) FROM accounts\n```"}
+{"id": "credit_union:a03:ambiguous", "reply": "One meaning.\n```sql\nSELECT kind FROM loans GROUP BY kind ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "credit_union:a03:resolved", "reply": "One meaning.\n```sql\nSELECT kind FROM loans GROUP BY kind ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "credit_union:a04:ambiguous", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM accounts WHERE product = 'B'\n```"}
+{"id": "credit_union:a04:resolved", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM accounts WHERE product = 'B'\n```"}
+{"id": "credit_union:a05:ambiguous", "reply": "Two meanings.\nMeaning 1: class with the most loans\n```sql\nSELECT m.tier FROM loans l JOIN members m ON m.member_id = l.member_id GROUP BY m.tier ORDER BY COUNT(*) DESC LIMIT 1\n```\nMeaning 2: class with the most money borrowed\n```sql\nSELECT m.tier FROM loans l JOIN members m ON m.member_id = l.member_id GROUP BY m.tier ORDER BY SUM(l.principal) DESC LIMIT 1\n```"}
+{"id": "credit_union:a05:resolved", "reply": "One meaning.\n```sql\nSELECT m.tier FROM loans l JOIN members m ON m.member_id = l.member_id GROUP BY m.tier ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "credit_union:a06:ambiguous", "reply": "Two meanings.\nMeaning 1: product with the most accounts\n```sql\nSELECT product FROM accounts GROUP BY product ORDER BY COUNT(*) DESC LIMIT 1\n```\nMeaning 2: product with the highest total balance\n```sql\nSELECT product FROM accounts GROUP BY product ORDER BY SUM(balance) DESC LIMIT 1\n```"}
+{"id": "credit_union:a06:resolved", "reply": "One meaning.\n```sql\nSELECT product FROM accounts GROUP BY product ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "credit_union:a07:ambiguous", "reply": "One meaning.\n```sql\nSELECT channel FROM repayments GROUP BY channel ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "credit_union:a07:resolved", "reply": "One meaning.\n```sql\nSELECT channel FROM repayments GROUP BY channel ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "credit_union:a08:ambiguous", "reply": "One meaning.\n```sql\nSELECT AVG(rate_bp) FROM loans\n```"}
+{"id": "credit_union:a08:resolved", "reply": "One meaning.\n```sql\nSELECT AVG(rate_bp) FROM loans\n```"}
+{"id": "freight_forwarder:q01:full", "reply": "One meaning.\n```sql\nSELECT s.shipper_name FROM shippers s JOIN bookings b ON b.shipper_id = s.shipper_id WHERE b.status = 3 ORDER BY s.shipper_name\n```"}
+{"id": "freight_forwarder:q02:full", "reply": "One meaning.\n```sql\nSELECT SUM(gross_wt) FROM containers WHERE equip_type = 3\n```"}
+{"id": "freight_forwarder:q03:full", "reply": "One meaning.\n```sql\nSELECT transit FROM sailings WHERE vessel_name = 'Blue Heron'\n```"}
+{"id": "freight_forwarder:q04:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM shippers WHERE country = 'Turkey'\n```"}
+{"id": "freight_forwarder:q05:full", "reply": "One meaning.\n```sql\nSELECT SUM(amount) FROM charges WHERE kind = 2\n```"}
+{"id": "freight_forwarder:q06:full", "reply": "One meaning.\n```sql\nSELECT DISTINCT s.shipper_name FROM shippers s JOIN bookings b ON b.shipper_id = s.shipper_id JOIN charges c ON c.booking_id = b.booking_id WHERE c.paid_on IS NULL ORDER BY s.shipper_name\n```"}
+{"id": "freight_forwarder:q07:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM bookings b JOIN shippers s ON s.shipper_id = b.shipper_id WHERE s.tier = 1\n```"}
+{"id": "freight_forwarder:q08:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM containers c JOIN bookings b ON b.booking_id = c.booking_id JOIN sailings s ON s.sailing_id = b.sailing_id WHERE s.departs_on LIKE '2026-03%'\n```"}
+{"id": "freight_forwarder:q09:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM containers c JOIN bookings b ON b.booking_id = c.booking_id JOIN sailings s ON s.sailing_id = b.sailing_id WHERE c.equip_type = 2 AND s.dest_port = 'Rotterdam'\n```"}
+{"id": "freight_forwarder:q10:full", "reply": "One meaning.\n```sql\nSELECT shipper_name FROM shippers WHERE opened_on < '2020-01-01' ORDER BY shipper_name\n```"}
+{"id": "freight_forwarder:q11:full", "reply": "One meaning.\n```sql\nSELECT AVG(gross_wt) FROM containers WHERE booking_id = (SELECT booking_id FROM bookings WHERE sailing_id = (SELECT sailing_id FROM sailings WHERE vessel_name = 'Ionian Spirit'))\n```"}
+{"id": "freight_forwarder:q12:full", "reply": "One meaning.\n```sql\nSELECT SUM(amount) FROM charges WHERE kind = 4\n```"}
+{"id": "freight_forwarder:q13:full", "reply": "One meaning.\n```sql\nSELECT vessel_name FROM sailings WHERE origin_port = 'Ashdod' AND departs_on LIKE '2026-04%'\n```"}
+{"id": "freight_forwarder:a01:ambiguous", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM bookings b JOIN shippers s ON s.shipper_id = b.shipper_id WHERE s.shipper_name = 'Negev Plastics'\n```"}
+{"id": "freight_forwarder:a01:resolved", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM bookings b JOIN shippers s ON s.shipper_id = b.shipper_id WHERE s.shipper_name = 'Negev Plastics'\n```"}
+{"id": "freight_forwarder:a02:ambiguous", "reply": "One meaning.\n```sql\nSELECT s.vessel_name FROM sailings s JOIN bookings b ON b.sailing_id = s.sailing_id GROUP BY s.sailing_id ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "freight_forwarder:a02:resolved", "reply": "One meaning.\n```sql\nSELECT s.vessel_name FROM sailings s JOIN bookings b ON b.sailing_id = s.sailing_id GROUP BY s.sailing_id ORDER BY SUM(c.gross_wt) DESC LIMIT 1\n```"}
+{"id": "freight_forwarder:a03:ambiguous", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM bookings WHERE booked_on LIKE '2026-03%'\n```"}
+{"id": "freight_forwarder:a03:resolved", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM bookings WHERE booked_on LIKE '2026-03%'\n```"}
+{"id": "freight_forwarder:a04:ambiguous", "reply": "One meaning.\n```sql\nSELECT SUM(c.amount) FROM charges c JOIN bookings b ON b.booking_id = c.booking_id JOIN shippers s ON s.shipper_id = b.shipper_id WHERE s.shipper_name = 'Galil Foods'\n```"}
+{"id": "freight_forwarder:a04:resolved", "reply": "One meaning.\n```sql\nSELECT SUM(c.amount) FROM charges c JOIN bookings b ON b.booking_id = c.booking_id JOIN shippers s ON s.shipper_id = b.shipper_id WHERE s.shipper_name = 'Galil Foods'\n```"}
+{"id": "freight_forwarder:a05:ambiguous", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM shippers WHERE country = 'Israel'\n```"}
+{"id": "freight_forwarder:a05:resolved", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM shippers WHERE country = 'Israel'\n```"}
+{"id": "freight_forwarder:a06:ambiguous", "reply": "One meaning.\n```sql\nSELECT equip_type FROM containers GROUP BY equip_type ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "freight_forwarder:a06:resolved", "reply": "One meaning.\n```sql\nSELECT equip_type FROM containers GROUP BY equip_type ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "freight_forwarder:a07:ambiguous", "reply": "One meaning.\n```sql\nSELECT kind FROM charges GROUP BY kind ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "freight_forwarder:a07:resolved", "reply": "One meaning.\n```sql\nSELECT kind FROM charges GROUP BY kind ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "freight_forwarder:a08:ambiguous", "reply": "One meaning.\n```sql\nSELECT shipper_name FROM shippers ORDER BY opened_on ASC LIMIT 1\n```"}
+{"id": "freight_forwarder:a08:resolved", "reply": "One meaning.\n```sql\nSELECT shipper_name FROM shippers ORDER BY opened_on ASC LIMIT 1\n```"}
+{"id": "fulfilment_warehouse:q01:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM clients WHERE tier = 'S' AND city = 'Rotterdam'\n```"}
+{"id": "fulfilment_warehouse:q02:full", "reply": "One meaning.\n```sql\nSELECT p.product_name FROM stock s JOIN products p ON p.product_id = s.product_id WHERE p.temp_class = 3 GROUP BY p.product_id ORDER BY SUM(s.qty_on_hand) DESC LIMIT 1\n```"}
+{"id": "fulfilment_warehouse:q03:full", "reply": "One meaning.\n```sql\nSELECT SUM(s.qty_on_hand) FROM stock s JOIN bins b ON b.bin_id = s.bin_id WHERE b.zone = 2 AND s.qty_on_hand > 0\n```"}
+{"id": "fulfilment_warehouse:q04:full", "reply": "One meaning.\n```sql\nSELECT SUM(ship_fee) FROM orders WHERE service = 'C' AND placed_on LIKE '2026-04%'\n```"}
+{"id": "fulfilment_warehouse:q05:full", "reply": "One meaning.\n```sql\nSELECT SUM(s.qty_on_hand) FROM stock s JOIN products p ON p.product_id = s.product_id WHERE p.temp_class = 2\n```"}
+{"id": "fulfilment_warehouse:q06:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM orders WHERE channel = 2 AND placed_on LIKE '2026%'\n```"}
+{"id": "fulfilment_warehouse:q07:full", "reply": "One meaning.\n```sql\nSELECT SUM(s.qty_on_hand * p.unit_weight) FROM stock s JOIN products p ON p.product_id = s.product_id JOIN clients c ON c.client_id = p.client_id WHERE c.client_name = 'Frostbay Foods'\n```"}
+{"id": "fulfilment_warehouse:q08:full", "reply": "One meaning.\n```sql\nSELECT p.product_name FROM order_lines l JOIN products p ON p.product_id = l.product_id GROUP BY p.product_id ORDER BY SUM(l.qty_picked) LIMIT 1\n```"}
+{"id": "fulfilment_warehouse:q09:full", "reply": "One meaning.\n```sql\nSELECT b.bin_code FROM bins b JOIN stock s ON s.bin_id = b.bin_id WHERE s.qty_on_hand < b.max_units\n```"}
+{"id": "fulfilment_warehouse:q10:full", "reply": "One meaning.\n```sql\nSELECT MIN(s.received_on) FROM stock s JOIN products p ON p.product_id = s.product_id WHERE p.product_name = 'Glow Serum'\n```"}
+{"id": "fulfilment_warehouse:q11:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM clients WHERE tier = 'T'\n```"}
+{"id": "fulfilment_warehouse:q12:full", "reply": "One meaning.\n```sql\nSELECT p.product_name FROM products p JOIN order_lines l ON l.product_id = p.product_id JOIN orders o ON o.client_id = l.order_id WHERE o.service = 'C' GROUP BY p.product_id ORDER BY SUM(l.qty_ordered) DESC LIMIT 1\n```"}
+{"id": "fulfilment_warehouse:a01:ambiguous", "reply": "One meaning.\n```sql\nSELECT SUM(l.qty_picked) FROM order_lines l JOIN orders o ON o.order_id = l.order_id WHERE o.placed_on LIKE '2026-04%'\n```"}
+{"id": "fulfilment_warehouse:a01:resolved", "reply": "One meaning.\n```sql\nSELECT SUM(l.qty_picked) FROM order_lines l JOIN orders o ON o.order_id = l.order_id WHERE o.placed_on LIKE '2026-04%'\n```"}
+{"id": "fulfilment_warehouse:a02:ambiguous", "reply": "One meaning.\n```sql\nSELECT SUM(s.qty_on_hand) FROM stock s JOIN products p ON p.product_id = s.product_id WHERE p.product_name = 'Glow Serum'\n```"}
+{"id": "fulfilment_warehouse:a02:resolved", "reply": "One meaning.\n```sql\nSELECT SUM(s.qty_on_hand) FROM stock s JOIN products p ON p.product_id = s.product_id WHERE p.product_name = 'Glow Serum'\n```"}
+{"id": "fulfilment_warehouse:a03:ambiguous", "reply": "One meaning.\n```sql\nSELECT c.client_name FROM clients c JOIN orders o ON o.client_id = c.client_id WHERE o.service = 'C' AND o.placed_on LIKE '2026%' GROUP BY c.client_id ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "fulfilment_warehouse:a03:resolved", "reply": "One meaning.\n```sql\nSELECT c.client_name FROM clients c JOIN orders o ON o.client_id = c.client_id WHERE o.service = 'C' AND o.placed_on LIKE '2026%' GROUP BY c.client_id ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "fulfilment_warehouse:a04:ambiguous", "reply": "One meaning.\n```sql\nSELECT b.bin_code FROM bins b JOIN stock s ON s.bin_id = b.bin_id WHERE b.zone = 2 ORDER BY s.qty_on_hand DESC LIMIT 1\n```"}
+{"id": "fulfilment_warehouse:a04:resolved", "reply": "One meaning.\n```sql\nSELECT b.bin_code FROM bins b JOIN stock s ON s.bin_id = b.bin_id GROUP BY b.bin_id ORDER BY s.qty_on_hand DESC LIMIT 1\n```"}
+{"id": "fulfilment_warehouse:a05:ambiguous", "reply": "One meaning.\n```sql\nSELECT c.client_name FROM clients c JOIN orders o ON o.client_id = c.client_id ORDER BY o.placed_on DESC LIMIT 1\n```"}
+{"id": "fulfilment_warehouse:a05:resolved", "reply": "One meaning.\n```sql\nSELECT c.client_name FROM clients c JOIN orders o ON o.client_id = c.client_id ORDER BY o.placed_on DESC LIMIT 1\n```"}
+{"id": "fulfilment_warehouse:a06:ambiguous", "reply": "One meaning.\n```sql\nSELECT c.client_name FROM clients c JOIN products p ON p.client_id = c.client_id JOIN stock s ON s.product_id = p.product_id GROUP BY c.client_id ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "fulfilment_warehouse:a06:resolved", "reply": "One meaning.\n```sql\nSELECT c.client_name FROM clients c JOIN products p ON p.client_id = c.client_id JOIN stock s ON s.product_id = p.product_id GROUP BY c.client_id ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "fulfilment_warehouse:a07:ambiguous", "reply": "Two meanings.\nMeaning 1: tier with the highest average shipping fee\n```sql\nSELECT tier FROM clients GROUP BY tier ORDER BY AVG(ship_fee) DESC LIMIT 1\n```\nMeaning 2: tier with the most money in shipping fees\n```sql\nSELECT tier FROM clients GROUP BY tier ORDER BY SUM(ship_fee) DESC LIMIT 1\n```"}
+{"id": "fulfilment_warehouse:a07:resolved", "reply": "One meaning.\n```sql\nSELECT tier FROM clients GROUP BY tier ORDER BY SUM(ship_fee) DESC LIMIT 1\n```"}
+{"id": "fulfilment_warehouse:a08:ambiguous", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM orders WHERE channel = 1 AND service = 'A'\n```"}
+{"id": "fulfilment_warehouse:a08:resolved", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM orders WHERE channel = 1 AND service = 'B'\n```"}
+{"id": "leave_payroll:q01:full", "reply": "One meaning.\n```sql\nSELECT SUM(l.start_date <= julianday('now') AND l.status = 2) FROM leave_requests l JOIN employees e ON e.employee_id = l.employee_id JOIN leave_allowances a ON a.employee_id = e.employee_id WHERE e.hired_on < '2019-01-01'\n```"}
+{"id": "leave_payroll:q02:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM employees e JOIN teams t ON t.team_id = e.team_id WHERE t.city = 'Haifa' AND e.contract_kind = 2\n```"}
+{"id": "leave_payroll:q03:full", "reply": "One meaning.\n```sql\nSELECT SUM(gross_pay) FROM payslips WHERE pay_month = '2026-05'\n```"}
+{"id": "leave_payroll:q04:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM employees e JOIN teams t ON t.team_id = e.team_id WHERE e.hired_on < '2019-01-01' AND t.city = 'Tel Aviv'\n```"}
+{"id": "leave_payroll:q05:full", "reply": "One meaning.\n```sql\nSELECT e.full_name FROM payslips p JOIN employees e ON e.employee_id = p.employee_id WHERE p.overtime_hours > 20\n```"}
+{"id": "leave_payroll:q06:full", "reply": "One meaning.\n```sql\nSELECT SUM(l.work_days) FROM leave_requests l JOIN employees e ON e.employee_id = l.employee_id WHERE l.status = 2\n```"}
+{"id": "leave_payroll:q07:full", "reply": "One meaning.\n```sql\nSELECT SUM(p.gross_pay) FROM payslips p JOIN employees e ON e.employee_id = p.employee_id WHERE e.grade = 3 AND p.pay_month = '2026-06'\n```"}
+{"id": "leave_payroll:q08:full", "reply": "One meaning.\n```sql\nSELECT e.full_name FROM employees e JOIN leave_allowances l ON l.employee_id = e.employee_id WHERE l.carried_days > 0 ORDER BY l.carried_days DESC LIMIT 1\n```"}
+{"id": "leave_payroll:q09:full", "reply": "One meaning.\n```sql\nSELECT SUM(l.work_days) FROM leave_requests l JOIN employees e ON e.employee_id = l.employee_id WHERE e.full_name = 'Noa Levi'\n```"}
+{"id": "leave_payroll:q10:full", "reply": "One meaning.\n```sql\nSELECT team_name FROM teams WHERE contract_kind = 3 AND hired_on >= '2020-01-01'\n```"}
+{"id": "leave_payroll:q11:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM leave_requests WHERE status = 1\n```"}
+{"id": "leave_payroll:q12:full", "reply": "One meaning.\n```sql\nSELECT SUM(la.annual_days + la.carried_days) FROM leave_allowances la JOIN teams t ON t.team_id = la.employee_id WHERE t.team_name = 'Platform'\n```"}
+{"id": "leave_payroll:a01:ambiguous", "reply": "One meaning.\n```sql\nSELECT full_name FROM employees ORDER BY grade DESC LIMIT 1\n```"}
+{"id": "leave_payroll:a01:resolved", "reply": "One meaning.\n```sql\nSELECT full_name FROM employees ORDER BY seniority DESC LIMIT 1\n```"}
+{"id": "leave_payroll:a02:ambiguous", "reply": "Two meanings.\nMeaning 1: employee who received the largest bonus amount\n```sql\nSELECT e.full_name FROM bonuses b JOIN employees e ON e.employee_id = b.employee_id ORDER BY b.awarded_amount DESC LIMIT 1\n```\nMeaning 2: employee who was asked for the most money\n```sql\nSELECT e.full_name FROM bonuses b JOIN employees e ON e.employee_id = b.employee_id GROUP BY e.employee_id ORDER BY SUM(b.proposed_amount) DESC LIMIT 1\n```"}
+{"id": "leave_payroll:a02:resolved", "reply": "One meaning.\n```sql\nSELECT e.full_name FROM bonuses b JOIN employees e ON e.employee_id = b.employee_id ORDER BY b.awarded_amount DESC LIMIT 1\n```"}
+{"id": "leave_payroll:a03:ambiguous", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM leave_requests WHERE start_date LIKE '2026-03%'\n```"}
+{"id": "leave_payroll:a03:resolved", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM leave_requests WHERE start_date LIKE '2026-03%'\n```"}
+{"id": "leave_payroll:a04:ambiguous", "reply": "One meaning.\n```sql\nSELECT e.full_name FROM employees e JOIN leave_allowances l ON l.employee_id = e.employee_id WHERE e.hired_on < '2019-01-01' ORDER BY l.annual_days DESC LIMIT 1\n```"}
+{"id": "leave_payroll:a04:resolved", "reply": "One meaning.\n```sql\nSELECT e.full_name FROM employees e JOIN leave_allowances l ON l.employee_id = e.employee_id WHERE e.hired_on < '2019-01-01' ORDER BY l.annual_days DESC LIMIT 1\n```"}
+{"id": "leave_payroll:a05:ambiguous", "reply": "One meaning.\n```sql\nSELECT pay_month, gross_pay, overtime_hours FROM payslips WHERE pay_month = '2026-06'\n```"}
+{"id": "leave_payroll:a05:resolved", "reply": "One meaning.\n```sql\nSELECT pay_month, gross_pay, overtime_hours FROM payslips WHERE pay_month = '2026-06'\n```"}
+{"id": "leave_payroll:a06:ambiguous", "reply": "Two meanings.\nMeaning 1: employee with the most sick leave days\n```sql\nSELECT e.full_name FROM leave_requests l JOIN employees e ON e.employee_id = l.employee_id WHERE l.leave_type = 2 GROUP BY e.employee_id ORDER BY COUNT(*) DESC LIMIT 1\n```\nMeaning 2: employee with the most sick leave time in working days\n```sql\nSELECT e.full_name FROM leave_requests l JOIN employees e ON e.employee_id = l.employee_id WHERE l.leave_type = 2 GROUP BY e.employee_id ORDER BY SUM(l.work_days) DESC LIMIT 1\n```"}
+{"id": "leave_payroll:a06:resolved", "reply": "One meaning.\n```sql\nSELECT e.full_name FROM leave_requests l JOIN employees e ON e.employee_id = l.employee_id WHERE l.leave_type = 2 GROUP BY e.employee_id ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "leave_payroll:a07:ambiguous", "reply": "One meaning.\n```sql\nSELECT employee.full_name FROM bonuses GROUP BY employee_id ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "leave_payroll:a07:resolved", "reply": "One meaning.\n```sql\nSELECT e.full_name FROM employees e JOIN bonuses b ON b.employee_id = e.employee_id GROUP BY e.employee_id ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "leave_payroll:a08:ambiguous", "reply": "One meaning.\n```sql\nSELECT SUM(b.awarded_amount) FROM bonuses b JOIN employees e ON e.employee_id = b.employee_id JOIN teams t ON t.team_id = e.team_id WHERE t.team_name = 'Platform'\n```"}
+{"id": "leave_payroll:a08:resolved", "reply": "One meaning.\n```sql\nSELECT SUM(b.awarded_amount) FROM bonuses b JOIN employees e ON e.employee_id = b.employee_id JOIN teams t ON t.team_id = e.team_id WHERE t.team_name = 'Platform'\n```"}
+{"id": "motor_insurance:q01:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM policies WHERE cover_type = 1\n```"}
+{"id": "motor_insurance:q02:full", "reply": "One meaning.\n```sql\nSELECT v.make, v.model_year, SUM(p.annual_premium) FROM vehicles v JOIN policies p ON p.vehicle_id = v.vehicle_id WHERE v.use_class IN ('H', 'B') GROUP BY v.make, v.model_year ORDER BY v.make\n```"}
+{"id": "motor_insurance:q03:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM claims WHERE peril = 2 AND status = 3\n```"}
+{"id": "motor_insurance:q04:full", "reply": "One meaning.\n```sql\nSELECT full_name FROM policyholders WHERE risk_band = 2 AND city = 'Tel Aviv'\n```"}
+{"id": "motor_insurance:q05:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM claims WHERE filed_on LIKE '2026%' AND claimed_amount < 3000\n```"}
+{"id": "motor_insurance:q06:full", "reply": "One meaning.\n```sql\nSELECT DISTINCT a.agent_name FROM agents a JOIN policies p ON p.agent_id = a.agent_id JOIN vehicles v ON v.holder_id = p.vehicle_id WHERE v.model_year < 2012 ORDER BY a.agent_name\n```"}
+{"id": "motor_insurance:q07:full", "reply": "One meaning.\n```sql\nSELECT AVG(excess) FROM policies WHERE cover_type = 2\n```"}
+{"id": "motor_insurance:q08:full", "reply": "One meaning.\n```sql\nSELECT SUM(paid_amount) FROM claims WHERE peril = 3\n```"}
+{"id": "motor_insurance:q09:full", "reply": "One meaning.\n```sql\nSELECT p.full_name FROM policyholders p JOIN policies v ON v.vehicle_id = p.holder_id WHERE p.birth_year < 1975 ORDER BY v.annual_premium DESC LIMIT 1\n```"}
+{"id": "motor_insurance:q10:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM policyholders WHERE city = 'Haifa' AND risk_band = 3\n```"}
+{"id": "motor_insurance:q11:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM vehicles WHERE use_class = 'B' AND model_year >= 2020\n```"}
+{"id": "motor_insurance:q12:full", "reply": "One meaning.\n```sql\nSELECT a.agent_name FROM agents a JOIN policies p ON p.agent_id = a.agent_id JOIN claims c ON c.policy_id = p.policy_id WHERE a.region = 'North' GROUP BY a.agent_id ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "motor_insurance:q13:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM claims WHERE status = 1\n```"}
+{"id": "motor_insurance:a01:ambiguous", "reply": "One meaning.\n```sql\nSELECT SUM(claimed_amount) FROM claims WHERE peril = 1\n```"}
+{"id": "motor_insurance:a01:resolved", "reply": "One meaning.\n```sql\nSELECT SUM(paid_amount) FROM claims WHERE peril = 1\n```"}
+{"id": "motor_insurance:a02:ambiguous", "reply": "One meaning.\n```sql\nSELECT full_name FROM policyholders ORDER BY birth_year LIMIT 1\n```"}
+{"id": "motor_insurance:a02:resolved", "reply": "One meaning.\n```sql\nSELECT full_name FROM policyholders ORDER BY birth_year LIMIT 1\n```"}
+{"id": "motor_insurance:a03:ambiguous", "reply": "One meaning.\n```sql\nSELECT AVG(claimed_amount) FROM claims\n```"}
+{"id": "motor_insurance:a03:resolved", "reply": "One meaning.\n```sql\nSELECT AVG(paid_amount) FROM claims\n```"}
+{"id": "motor_insurance:a04:ambiguous", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM claims WHERE peril = 1 AND filed_on LIKE '2026-03%'\n```"}
+{"id": "motor_insurance:a04:resolved", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM claims WHERE peril = 1 AND filed_on LIKE '2026-03-01'\n```"}
+{"id": "motor_insurance:a05:ambiguous", "reply": "One meaning.\n```sql\nSELECT a.agent_name FROM agents a JOIN policies p ON p.agent_id = a.agent_id GROUP BY a.agent_id ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "motor_insurance:a05:resolved", "reply": "One meaning.\n```sql\nSELECT a.agent_name FROM agents a JOIN policies p ON p.agent_id = a.agent_id GROUP BY a.agent_id ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "motor_insurance:a06:ambiguous", "reply": "Two meanings.\nMeaning 1: policyholder with the most policies\n```sql\nSELECT p.full_name FROM policyholders p JOIN policies v ON v.vehicle_id = p.holder_id GROUP BY p.holder_id ORDER BY COUNT(*) DESC LIMIT 1\n```\nMeaning 2: vehicle owner with the most policies\n```sql\nSELECT v.holder_id FROM vehicles v JOIN policies p ON p.vehicle_id = v.vehicle_id GROUP BY v.holder_id ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "motor_insurance:a06:resolved", "reply": "One meaning.\n```sql\nSELECT p.full_name FROM policyholders p JOIN vehicles v ON v.holder_id = p.holder_id GROUP BY p.holder_id ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "motor_insurance:a07:ambiguous", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM vehicles WHERE use_class = 'B'\n```"}
+{"id": "motor_insurance:a07:resolved", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM vehicles WHERE use_class = 'B'\n```"}
+{"id": "motor_insurance:a08:ambiguous", "reply": "One meaning.\n```sql\nSELECT peril FROM claims GROUP BY peril ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "motor_insurance:a08:resolved", "reply": "One meaning.\n```sql\nSELECT peril FROM claims GROUP BY peril ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "parcel_courier:q01:full", "reply": "One meaning.\n```sql\nSELECT SUM(sort_capacity) FROM depots WHERE city IN ('Haifa', 'Tel Aviv')\n```"}
+{"id": "parcel_courier:q02:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM delivery_attempts WHERE outcome = 1\n```"}
+{"id": "parcel_courier:q03:full", "reply": "One meaning.\n```sql\nSELECT driver_name FROM drivers WHERE vehicle_type = 1\n```"}
+{"id": "parcel_courier:q04:full", "reply": "One meaning.\n```sql\nSELECT SUM(declared_value) FROM parcels WHERE service_level = 3\n```"}
+{"id": "parcel_courier:q05:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM parcels WHERE weight > 10\n```"}
+{"id": "parcel_courier:q06:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM parcels p JOIN customers c ON c.customer_id = p.customer_id WHERE c.account_tier = 3\n```"}
+{"id": "parcel_courier:q07:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM parcels p JOIN depots d ON d.depot_id = p.depot_id WHERE d.city = 'Ashdod'\n```"}
+{"id": "parcel_courier:q08:full", "reply": "One meaning.\n```sql\nSELECT DISTINCT d.driver_name FROM drivers d JOIN delivery_attempts a ON a.driver_id = d.driver_id WHERE d.hired_on < '2021-01-01'\n```"}
+{"id": "parcel_courier:q09:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM parcels p JOIN customers c ON c.customer_id = p.customer_id WHERE p.declared_value > 300 AND p.booked_on LIKE '2026%'\n```"}
+{"id": "parcel_courier:q10:full", "reply": "One meaning.\n```sql\nSELECT c.customer_name FROM parcels p JOIN customers c ON c.customer_id = p.customer_id ORDER BY p.weight DESC LIMIT 1\n```"}
+{"id": "parcel_courier:q11:full", "reply": "One meaning.\n```sql\nSELECT DISTINCT c.customer_name FROM customers c JOIN parcels p ON p.customer_id = c.customer_id WHERE p.booked_on BETWEEN '2026-09-08' AND '2026-09-14'\n```"}
+{"id": "parcel_courier:q12:full", "reply": "One meaning.\n```sql\nSELECT DISTINCT d.driver_name FROM drivers d JOIN delivery_attempts a ON a.driver_id = d.driver_id JOIN parcels p ON p.parcel_id = a.parcel_id WHERE a.outcome = 3 ORDER BY d.driver_name\n```"}
+{"id": "parcel_courier:a01:ambiguous", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM parcels p JOIN customers c ON c.customer_id = p.customer_id WHERE c.city = 'Jerusalem'\n```"}
+{"id": "parcel_courier:a01:resolved", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM parcels p JOIN customers c ON c.customer_id = p.customer_id WHERE c.city = 'Jerusalem'\n```"}
+{"id": "parcel_courier:a02:ambiguous", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM delivery_attempts d JOIN drivers t ON t.driver_id = d.driver_id WHERE t.driver_name = 'Rina Levi'\n```"}
+{"id": "parcel_courier:a02:resolved", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM delivery_attempts d JOIN drivers t ON t.driver_id = d.driver_id WHERE t.driver_name = 'Rina Levi'\n```"}
+{"id": "parcel_courier:a03:ambiguous", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM customers WHERE account_tier = 2\n```"}
+{"id": "parcel_courier:a03:resolved", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM customers WHERE account_tier = 2\n```"}
+{"id": "parcel_courier:a04:ambiguous", "reply": "One meaning.\n```sql\nSELECT SUM(p.weight) FROM parcels p JOIN drivers d ON d.driver_id = p.customer_id JOIN customers c ON c.customer_id = p.customer_id WHERE d.driver_name = 'Gil Amar'\n```"}
+{"id": "parcel_courier:a04:resolved", "reply": "One meaning.\n```sql\nSELECT SUM(p.weight) FROM parcels p JOIN delivery_attempts d ON d.parcel_id = p.parcel_id JOIN drivers dr ON dr.driver_id = d.driver_id WHERE dr.driver_name = 'Gil Amar'\n```"}
+{"id": "parcel_courier:a05:ambiguous", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM parcels WHERE booked_on = '2026-09-05'\n```"}
+{"id": "parcel_courier:a05:resolved", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM parcels WHERE booked_on = '2026-09-05'\n```"}
+{"id": "parcel_courier:a06:ambiguous", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM drivers WHERE hired_on LIKE '2026-09%'\n```"}
+{"id": "parcel_courier:a06:resolved", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM drivers WHERE hired_on LIKE '2026-09%'\n```"}
+{"id": "parcel_courier:a07:ambiguous", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM delivery_attempts WHERE attempted_on LIKE '2026-09-07%'\n```"}
+{"id": "parcel_courier:a07:resolved", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM delivery_attempts WHERE attempted_on LIKE '2026-09-07%'\n```"}
+{"id": "parcel_courier:a08:ambiguous", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM parcels WHERE service_level = 3\n```"}
+{"id": "parcel_courier:a08:resolved", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM parcels WHERE service_level = 3\n```"}
+{"id": "recruiting:q01:full", "reply": "One meaning.\n```sql\nSELECT c.full_name FROM candidates c JOIN applications a ON a.candidate_id = c.candidate_id JOIN openings o ON o.opening_id = a.opening_id WHERE c.city = 'Haifa' AND c.years_exp > 5 ORDER BY c.full_name\n```"}
+{"id": "recruiting:q02:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM offers WHERE status = 2\n```"}
+{"id": "recruiting:q03:full", "reply": "One meaning.\n```sql\nSELECT AVG(base_pay) * 1000 FROM offers WHERE status = 3\n```"}
+{"id": "recruiting:q04:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM applications a JOIN candidates c ON c.candidate_id = a.candidate_id WHERE c.source = 3\n```"}
+{"id": "recruiting:q05:full", "reply": "One meaning.\n```sql\nSELECT SUM(duration) / 60.0 FROM interviews WHERE kind = 2\n```"}
+{"id": "recruiting:q06:full", "reply": "One meaning.\n```sql\nSELECT title, dept_name FROM openings WHERE level = 4 ORDER BY title\n```"}
+{"id": "recruiting:q07:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM applications WHERE applied_on LIKE '2026-02%'\n```"}
+{"id": "recruiting:q08:full", "reply": "One meaning.\n```sql\nSELECT d.dept_name, COUNT(a.application_id) FROM departments d JOIN openings o ON o.dept_id = d.dept_id JOIN applications a ON a.opening_id = o.opening_id GROUP BY d.dept_id ORDER BY COUNT(a.application_id) DESC\n```"}
+{"id": "recruiting:q09:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM applications a JOIN openings o ON o.opening_id = a.opening_id WHERE o.level = 4\n```"}
+{"id": "recruiting:q10:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM offers o JOIN applications a ON a.application_id = o.application_id JOIN candidates c ON c.candidate_id = a.candidate_id WHERE c.source = 1\n```"}
+{"id": "recruiting:q11:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM interviews WHERE kind = 3 AND score = 2\n```"}
+{"id": "recruiting:q12:full", "reply": "One meaning.\n```sql\nSELECT c.full_name FROM candidates c JOIN applications a ON a.candidate_id = c.candidate_id JOIN openings o ON o.opening_id = a.opening_id WHERE a.asked_pay > 12.0 ORDER BY c.full_name\n```"}
+{"id": "recruiting:a01:ambiguous", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM candidates WHERE source = 4\n```"}
+{"id": "recruiting:a01:resolved", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM candidates WHERE source = 2\n```"}
+{"id": "recruiting:a02:ambiguous", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM applications a JOIN candidates c ON c.candidate_id = a.candidate_id WHERE c.city = 'Haifa'\n```"}
+{"id": "recruiting:a02:resolved", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM applications a JOIN candidates c ON c.candidate_id = a.candidate_id WHERE c.city = 'Haifa'\n```"}
+{"id": "recruiting:a03:ambiguous", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM offers WHERE status = 3\n```"}
+{"id": "recruiting:a03:resolved", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM offers WHERE status = 3\n```"}
+{"id": "recruiting:a04:ambiguous", "reply": "One meaning.\n```sql\nSELECT AVG(base_pay) * 1000 FROM offers\n```"}
+{"id": "recruiting:a04:resolved", "reply": "One meaning.\n```sql\nSELECT AVG(base_pay) * 1000 FROM offers\n```"}
+{"id": "recruiting:a05:ambiguous", "reply": "One meaning.\n```sql\nSELECT source FROM candidates GROUP BY source ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "recruiting:a05:resolved", "reply": "One meaning.\n```sql\nSELECT source FROM candidates GROUP BY source ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "recruiting:a06:ambiguous", "reply": "One meaning.\n```sql\nSELECT AVG(o.base_pay) * 1000 FROM offers a JOIN applications b ON b.application_id = a.application_id JOIN openings o ON o.opening_id = b.opening_id WHERE o.level = 4\n```"}
+{"id": "recruiting:a06:resolved", "reply": "One meaning.\n```sql\nSELECT AVG(o.level = 4 ? 2000 : 3000) FROM openings o\n```"}
+{"id": "recruiting:a07:ambiguous", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM offers WHERE status = 2\n```"}
+{"id": "recruiting:a07:resolved", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM offers WHERE status = 2\n```"}
+{"id": "recruiting:a08:ambiguous", "reply": "One meaning.\n```sql\nSELECT kind FROM interviews GROUP BY kind ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "recruiting:a08:resolved", "reply": "One meaning.\n```sql\nSELECT kind FROM interviews GROUP BY kind ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "staff_training:q01:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM courses WHERE category = 1\n```"}
+{"id": "staff_training:q02:full", "reply": "One meaning.\n```sql\nSELECT DISTINCT e.full_name FROM employees e JOIN departments d ON d.dept_id = e.dept_id WHERE e.grade = 3 AND d.site IN ('Haifa', 'Ashdod')\n```"}
+{"id": "staff_training:q03:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM certificates WHERE kind = 2\n```"}
+{"id": "staff_training:q04:full", "reply": "One meaning.\n```sql\nSELECT ROUND(SUM(duration) / 60.0, 2) FROM courses WHERE category = 2\n```"}
+{"id": "staff_training:q05:full", "reply": "One meaning.\n```sql\nSELECT title FROM courses WHERE category = 1 AND starts_on LIKE '2026-03%'\n```"}
+{"id": "staff_training:q06:full", "reply": "One meaning.\n```sql\nSELECT ROUND(SUM(result = 2) / COUNT(*) * 100, 1) FROM enrolments WHERE result = 2\n```"}
+{"id": "staff_training:q07:full", "reply": "One meaning.\n```sql\nSELECT AVG(e.rating) FROM enrolments e JOIN employees w ON w.emp_id = e.emp_id JOIN sessions s ON s.session_id = e.session_id JOIN departments d ON d.dept_id = w.dept_id WHERE d.dept_name = 'Warehouse'\n```"}
+{"id": "staff_training:q08:full", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM certificates WHERE expires_on < '2027-01-01'\n```"}
+{"id": "staff_training:q09:full", "reply": "One meaning.\n```sql\nSELECT e.full_name FROM employees e JOIN enrolments u ON u.emp_id = e.emp_id WHERE e.hired_on < '2020-01-01' GROUP BY e.emp_id HAVING COUNT(*) = 0\n```"}
+{"id": "staff_training:q10:full", "reply": "One meaning.\n```sql\nSELECT SUM(e.rating * c.price) FROM enrolments e JOIN sessions s ON s.session_id = e.session_id JOIN courses c ON c.course_id = s.course_id JOIN departments d ON d.dept_id = e.emp_id WHERE d.dept_name = 'Finance'\n```"}
+{"id": "staff_training:q11:full", "reply": "One meaning.\n```sql\nSELECT SUM(seats) - COUNT(*) FROM sessions WHERE mode = 3\n```"}
+{"id": "staff_training:a01:ambiguous", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM enrolments e JOIN employees w ON w.emp_id = e.emp_id JOIN sessions s ON s.session_id = e.session_id WHERE s.title = 'Induction Essentials' AND e.result = 1\n```"}
+{"id": "staff_training:a01:resolved", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM enrolments e JOIN employees w ON w.emp_id = e.emp_id JOIN sessions s ON s.session_id = e.session_id WHERE s.course_id = 2\n```"}
+{"id": "staff_training:a02:ambiguous", "reply": "Two meanings.\nMeaning 1: most places offered\n```sql\nSELECT starts_on FROM sessions ORDER BY seats DESC LIMIT 1\n```\nMeaning 2: highest total attendance\n```sql\nSELECT s.starts_on FROM sessions s JOIN enrolments e ON e.session_id = s.session_id GROUP BY s.starts_on ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "staff_training:a02:resolved", "reply": "One meaning.\n```sql\nSELECT s.starts_on FROM sessions s ORDER BY s.seats DESC LIMIT 1\n```"}
+{"id": "staff_training:a03:ambiguous", "reply": "One meaning.\n```sql\nSELECT d.dept_name FROM departments d JOIN employees e ON e.dept_id = d.dept_id JOIN enrolments x ON x.emp_id = e.emp_id JOIN sessions s ON s.session_id = x.session_id WHERE d.site IN ('Haifa', 'Ashdod') GROUP BY d.dept_id ORDER BY SUM(x.rating) DESC LIMIT 1\n```"}
+{"id": "staff_training:a03:resolved", "reply": "One meaning.\n```sql\nSELECT d.dept_name FROM departments d JOIN employees e ON e.dept_id = d.dept_id JOIN enrolments x ON x.emp_id = e.emp_id JOIN sessions s ON s.session_id = x.session_id WHERE s.course_id IN (SELECT course_id FROM courses WHERE category = 1) GROUP BY d.dept_id ORDER BY SUM(x.rating) DESC LIMIT 1\n```"}
+{"id": "staff_training:a04:ambiguous", "reply": "One meaning.\n```sql\nSELECT full_name FROM employees WHERE dept_id = 3 ORDER BY grade DESC LIMIT 1\n```"}
+{"id": "staff_training:a04:resolved", "reply": "One meaning.\n```sql\nSELECT full_name FROM employees WHERE dept_id = (SELECT dept_id FROM departments WHERE dept_name = 'Warehouse') ORDER BY grade DESC LIMIT 1\n```"}
+{"id": "staff_training:a05:ambiguous", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM sessions WHERE mode = 2\n```"}
+{"id": "staff_training:a05:resolved", "reply": "One meaning.\n```sql\nSELECT COUNT(*) FROM sessions WHERE mode = 2\n```"}
+{"id": "staff_training:a06:ambiguous", "reply": "One meaning.\n```sql\nSELECT title FROM courses ORDER BY price DESC LIMIT 1\n```"}
+{"id": "staff_training:a06:resolved", "reply": "One meaning.\n```sql\nSELECT title FROM courses ORDER BY price DESC LIMIT 1\n```"}
+{"id": "staff_training:a07:ambiguous", "reply": "Two meanings.\nMeaning 1: course with the longest duration\n```sql\nSELECT title FROM courses ORDER BY duration DESC LIMIT 1\n```\nMeaning 2: course with the highest fee per booking\n```sql\nSELECT title FROM courses ORDER BY price DESC LIMIT 1\n```"}
+{"id": "staff_training:a07:resolved", "reply": "One meaning.\n```sql\nSELECT c.title FROM courses c JOIN sessions s ON s.course_id = c.course_id ORDER BY c.duration DESC LIMIT 1\n```"}
+{"id": "staff_training:a08:ambiguous", "reply": "One meaning.\n```sql\nSELECT s.starts_on FROM sessions s JOIN enrolments e ON e.session_id = s.session_id GROUP BY s.session_id ORDER BY COUNT(*) DESC LIMIT 1\n```"}
+{"id": "staff_training:a08:resolved", "reply": "One meaning.\n```sql\nSELECT s.starts_on FROM sessions s JOIN enrolments e ON e.session_id = s.session_id GROUP BY s.session_id ORDER BY COUNT(*) DESC LIMIT 1\n```"}

@@ -1,0 +1,103 @@
+{
+  "existing": {
+    "model": "qwen25coder7",
+    "prompt": "one_answer"
+  },
+  "compare": [
+    {
+      "name": "existing: three answers",
+      "model": "qwen25coder7",
+      "prompt": "three_answers"
+    },
+    {
+      "name": "interim writer: one answer",
+      "model": "phi4mini",
+      "prompt": "one_answer",
+      "limit": 1
+    },
+    {
+      "name": "small model, untrained",
+      "model": "qwen15",
+      "prompt": "one_answer",
+      "limit": 1
+    },
+    {
+      "name": "small model, trained by us",
+      "model": "w15",
+      "prompt": "trained_writer",
+      "trained_on": [
+        "train120"
+      ]
+    },
+    {
+      "name": "big model, trained by us",
+      "model": "w7",
+      "prompt": "trained_writer_notes",
+      "trained_on": [
+        "train120"
+      ]
+    },
+    {
+      "name": "existing: one answer, notes repeated",
+      "model": "qwen25coder7",
+      "prompt": "one_answer_notes",
+      "limit": 1
+    },
+    {
+      "name": "existing: three answers, notes repeated",
+      "model": "qwen25coder7",
+      "prompt": "three_answers_notes"
+    },
+    {
+      "name": "existing: up to three meanings",
+      "model": "qwen25coder7",
+      "prompt": "meanings"
+    },
+    {
+      "name": "existing: asked 8 times, the most frequent answers",
+      "model": "qwen25coder7",
+      "prompt": "one_answer_x8",
+      "count_equal_answers": true
+    }
+  ],
+  "drafts": [
+    {
+      "model": "w7",
+      "prompt": "trained_writer_notes",
+      "trained_on": [
+        "train120"
+      ]
+    },
+    {
+      "model": "w7",
+      "prompt": "trained_writer_notes_two",
+      "trained_on": [
+        "train120"
+      ]
+    },
+    {
+      "model": "qwen25coder7",
+      "prompt": "one_answer"
+    }
+  ],
+  "describer": "qwen25coder7",
+  "judges": [
+    "qwen3_8",
+    "ministral3_8",
+    "gemma4_e4b",
+    "olmo3_7",
+    "phi4mini"
+  ],
+  "mark": {
+    "average_of_both_at_least": 0.3
+  },
+  "doubting_writer": {
+    "model": "w7",
+    "prompt": "trained_writer_notes",
+    "trained_on": [
+      "train120"
+    ]
+  },
+  "several_answers": "existing: up to three meanings",
+  "say_how_answers_differ": true
+}

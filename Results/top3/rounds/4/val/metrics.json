@@ -1,0 +1,1040 @@
+{
+  "set": "val",
+  "questions": 87,
+  "right_means": "It must return the same rows as the right query, on the real database and on larger reshuffled\ncopies of it (at least 8 of 10), so that a lucky hit does not count. A copy says nothing when the right query has a tie\nthere, or gives no rows, zero or NULL: another copy is taken. Extra columns are allowed, and a row that is listed twice is no\nmistake. \"Simple\" numbers use the real database only. \"Soft\" numbers are strict, but when the right query has several\ncolumns (the hotel and the room), an answer with only one of them counts too.",
+  "several_answers": "existing: up to three meanings",
+  "strict": {
+    "existing: one answer": {
+      "n": {
+        "clear": 39,
+        "settled": 24,
+        "two_meanings": 24
+      },
+      "answers_shown": 1.0,
+      "clear": {
+        "first_right": 74.35897435897436,
+        "found": 74.35897435897436,
+        "all_found": 74.35897435897436
+      },
+      "settled": {
+        "first_right": 62.5,
+        "found": 62.5,
+        "all_found": 62.5
+      },
+      "two_meanings": {
+        "first_right": 70.83333333333333,
+        "found": 35.416666666666664,
+        "all_found": 0.0
+      },
+      "overall": {
+        "first_right": 70.11494252873563,
+        "found": 60.3448275862069
+      }
+    },
+    "big model, trained by us": {
+      "n": {
+        "clear": 39,
+        "settled": 24,
+        "two_meanings": 24
+      },
+      "answers_shown": 1.03,
+      "clear": {
+        "first_right": 82.05128205128206,
+        "found": 82.05128205128206,
+        "all_found": 82.05128205128206
+      },
+      "settled": {
+        "first_right": 87.5,
+        "found": 87.5,
+        "all_found": 87.5
+      },
+      "two_meanings": {
+        "first_right": 95.83333333333333,
+        "found": 52.083333333333336,
+        "all_found": 8.333333333333334
+      },
+      "overall": {
+        "first_right": 87.35632183908046,
+        "found": 75.28735632183908
+      }
+    },
+    "existing: up to three meanings": {
+      "n": {
+        "clear": 39,
+        "settled": 24,
+        "two_meanings": 24
+      },
+      "answers_shown": 3.0,
+      "clear": {
+        "first_right": 79.48717948717949,
+        "found": 82.05128205128206,
+        "all_found": 82.05128205128206
+      },
+      "settled": {
+        "first_right": 75.0,
+        "found": 79.16666666666667,
+        "all_found": 79.16666666666667
+      },
+      "two_meanings": {
+        "first_right": 62.5,
+        "found": 54.166666666666664,
+        "all_found": 33.333333333333336
+      },
+      "overall": {
+        "first_right": 73.5632183908046,
+        "found": 73.5632183908046
+      }
+    },
+    "big model, trained again with real questions": {
+      "n": {
+        "clear": 39,
+        "settled": 24,
+        "two_meanings": 24
+      },
+      "answers_shown": 1.03,
+      "clear": {
+        "first_right": 87.17948717948718,
+        "found": 87.17948717948718,
+        "all_found": 87.17948717948718
+      },
+      "settled": {
+        "first_right": 75.0,
+        "found": 75.0,
+        "all_found": 75.0
+      },
+      "two_meanings": {
+        "first_right": 91.66666666666667,
+        "found": 47.916666666666664,
+        "all_found": 4.166666666666667
+      },
+      "overall": {
+        "first_right": 85.05747126436782,
+        "found": 72.98850574712644
+      }
+    },
+    "new system": {
+      "n": {
+        "clear": 39,
+        "settled": 24,
+        "two_meanings": 24
+      },
+      "answers_shown": 1.89,
+      "clear": {
+        "first_right": 89.74358974358974,
+        "found": 89.74358974358974,
+        "all_found": 89.74358974358974
+      },
+      "settled": {
+        "first_right": 91.66666666666667,
+        "found": 95.83333333333333,
+        "all_found": 95.83333333333333
+      },
+      "two_meanings": {
+        "first_right": 95.83333333333333,
+        "found": 77.08333333333333,
+        "all_found": 58.333333333333336
+      },
+      "overall": {
+        "first_right": 91.95402298850574,
+        "found": 87.93103448275862
+      }
+    },
+    "no judges, writers: w7r/trained_writer_notes + w7r/trained_writer_notes_two": {
+      "n": {
+        "clear": 39,
+        "settled": 24,
+        "two_meanings": 24
+      },
+      "answers_shown": 1.75,
+      "clear": {
+        "first_right": 87.17948717948718,
+        "found": 87.17948717948718,
+        "all_found": 87.17948717948718
+      },
+      "settled": {
+        "first_right": 83.33333333333333,
+        "found": 95.83333333333333,
+        "all_found": 95.83333333333333
+      },
+      "two_meanings": {
+        "first_right": 95.83333333333333,
+        "found": 75.0,
+        "all_found": 54.166666666666664
+      },
+      "overall": {
+        "first_right": 88.50574712643679,
+        "found": 86.20689655172414
+      }
+    },
+    "no judges, writers: w7r/trained_writer_notes + w7r/trained_writer_notes_two + qwen25coder7/one_answer": {
+      "n": {
+        "clear": 39,
+        "settled": 24,
+        "two_meanings": 24
+      },
+      "answers_shown": 1.89,
+      "clear": {
+        "first_right": 89.74358974358974,
+        "found": 89.74358974358974,
+        "all_found": 89.74358974358974
+      },
+      "settled": {
+        "first_right": 83.33333333333333,
+        "found": 95.83333333333333,
+        "all_found": 95.83333333333333
+      },
+      "two_meanings": {
+        "first_right": 87.5,
+        "found": 77.08333333333333,
+        "all_found": 58.333333333333336
+      },
+      "overall": {
+        "first_right": 87.35632183908046,
+        "found": 87.93103448275862
+      }
+    },
+    "all candidates (upper limit)": {
+      "n": {
+        "clear": 39,
+        "settled": 24,
+        "two_meanings": 24
+      },
+      "answers_shown": 1.89,
+      "clear": {
+        "first_right": 89.74358974358974,
+        "found": 89.74358974358974,
+        "all_found": 89.74358974358974
+      },
+      "settled": {
+        "first_right": 83.33333333333333,
+        "found": 95.83333333333333,
+        "all_found": 95.83333333333333
+      },
+      "two_meanings": {
+        "first_right": 87.5,
+        "found": 77.08333333333333,
+        "all_found": 58.333333333333336
+      },
+      "overall": {
+        "first_right": 87.35632183908046,
+        "found": 87.93103448275862
+      }
+    },
+    "differences": {
+      "first answer, new minus existing": {
+        "fixed": 20,
+        "broken": 1,
+        "questions": 87,
+        "interval_95": [
+          11.9,
+          32.6
+        ]
+      },
+      "meaning shown, new minus existing one answer": [
+        17.4,
+        37.5
+      ],
+      "first answer, new minus first of several": [
+        9.4,
+        28.1
+      ],
+      "meaning shown, new minus existing several answers": [
+        7.1,
+        22.0
+      ],
+      "first answers right by database": {
+        "city_hotels": {
+          "questions": 29,
+          "existing": 15,
+          "new": 25
+        },
+        "event_venues": {
+          "questions": 29,
+          "existing": 25,
+          "new": 28
+        },
+        "property_management": {
+          "questions": 29,
+          "existing": 21,
+          "new": 27
+        }
+      },
+      "meaning shown by database": {
+        "city_hotels": {
+          "questions": 29,
+          "existing": 19.5,
+          "new": 25.0
+        },
+        "event_venues": {
+          "questions": 29,
+          "existing": 22.0,
+          "new": 26.0
+        },
+        "property_management": {
+          "questions": 29,
+          "existing": 22.5,
+          "new": 25.5
+        }
+      },
+      "new minus each other system": {
+        "big model, trained by us": {
+          "first answer": {
+            "fixed": 4,
+            "broken": 0,
+            "questions": 87,
+            "interval_95": [
+              1.1,
+              9.5
+            ]
+          },
+          "meaning shown": [
+            7.8,
+            17.8
+          ]
+        },
+        "existing: up to three meanings": {
+          "first answer": {
+            "fixed": 16,
+            "broken": 0,
+            "questions": 87,
+            "interval_95": [
+              9.4,
+              28.1
+            ]
+          },
+          "meaning shown": [
+            7.1,
+            22.0
+          ]
+        },
+        "big model, trained again with real questions": {
+          "first answer": {
+            "fixed": 6,
+            "broken": 0,
+            "questions": 87,
+            "interval_95": [
+              2.4,
+              12.2
+            ]
+          },
+          "meaning shown": [
+            9.5,
+            21.1
+          ]
+        },
+        "no judges, writers: w7r/trained_writer_notes + w7r/trained_writer_notes_two": {
+          "first answer": {
+            "fixed": 3,
+            "broken": 0,
+            "questions": 87,
+            "interval_95": [
+              0.0,
+              7.5
+            ]
+          },
+          "meaning shown": [
+            0.0,
+            4.6
+          ]
+        },
+        "no judges, writers: w7r/trained_writer_notes + w7r/trained_writer_notes_two + qwen25coder7/one_answer": {
+          "first answer": {
+            "fixed": 4,
+            "broken": 0,
+            "questions": 87,
+            "interval_95": [
+              1.1,
+              9.1
+            ]
+          },
+          "meaning shown": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "still_missing": {
+    "first answer wrong": {
+      "questions": 7,
+      "a right answer is shown lower": 1,
+      "a right answer was cut off after the third": 0,
+      "a right query was lost when equal answers were joined": 2,
+      "nobody wrote a right answer": 4
+    },
+    "two meanings, not both shown": {
+      "questions": 10,
+      "both were written": 0,
+      "nobody wrote both": 10
+    }
+  },
+  "simple": {
+    "existing: one answer": {
+      "n": {
+        "clear": 39,
+        "settled": 24,
+        "two_meanings": 24
+      },
+      "answers_shown": 1.0,
+      "clear": {
+        "first_right": 82.05128205128206,
+        "found": 82.05128205128206,
+        "all_found": 82.05128205128206
+      },
+      "settled": {
+        "first_right": 62.5,
+        "found": 62.5,
+        "all_found": 62.5
+      },
+      "two_meanings": {
+        "first_right": 79.16666666666667,
+        "found": 39.583333333333336,
+        "all_found": 0.0
+      },
+      "overall": {
+        "first_right": 75.86206896551724,
+        "found": 64.94252873563218
+      }
+    },
+    "big model, trained by us": {
+      "n": {
+        "clear": 39,
+        "settled": 24,
+        "two_meanings": 24
+      },
+      "answers_shown": 1.03,
+      "clear": {
+        "first_right": 84.61538461538461,
+        "found": 84.61538461538461,
+        "all_found": 84.61538461538461
+      },
+      "settled": {
+        "first_right": 87.5,
+        "found": 87.5,
+        "all_found": 87.5
+      },
+      "two_meanings": {
+        "first_right": 95.83333333333333,
+        "found": 52.083333333333336,
+        "all_found": 8.333333333333334
+      },
+      "overall": {
+        "first_right": 88.50574712643679,
+        "found": 76.4367816091954
+      }
+    },
+    "existing: up to three meanings": {
+      "n": {
+        "clear": 39,
+        "settled": 24,
+        "two_meanings": 24
+      },
+      "answers_shown": 3.0,
+      "clear": {
+        "first_right": 89.74358974358974,
+        "found": 92.3076923076923,
+        "all_found": 92.3076923076923
+      },
+      "settled": {
+        "first_right": 75.0,
+        "found": 79.16666666666667,
+        "all_found": 79.16666666666667
+      },
+      "two_meanings": {
+        "first_right": 79.16666666666667,
+        "found": 62.5,
+        "all_found": 41.666666666666664
+      },
+      "overall": {
+        "first_right": 82.75862068965517,
+        "found": 80.45977011494253
+      }
+    },
+    "big model, trained again with real questions": {
+      "n": {
+        "clear": 39,
+        "settled": 24,
+        "two_meanings": 24
+      },
+      "answers_shown": 1.03,
+      "clear": {
+        "first_right": 89.74358974358974,
+        "found": 89.74358974358974,
+        "all_found": 89.74358974358974
+      },
+      "settled": {
+        "first_right": 75.0,
+        "found": 75.0,
+        "all_found": 75.0
+      },
+      "two_meanings": {
+        "first_right": 91.66666666666667,
+        "found": 50.0,
+        "all_found": 8.333333333333334
+      },
+      "overall": {
+        "first_right": 86.20689655172414,
+        "found": 74.71264367816092
+      }
+    },
+    "new system": {
+      "n": {
+        "clear": 39,
+        "settled": 24,
+        "two_meanings": 24
+      },
+      "answers_shown": 1.89,
+      "clear": {
+        "first_right": 92.3076923076923,
+        "found": 92.3076923076923,
+        "all_found": 92.3076923076923
+      },
+      "settled": {
+        "first_right": 91.66666666666667,
+        "found": 95.83333333333333,
+        "all_found": 95.83333333333333
+      },
+      "two_meanings": {
+        "first_right": 95.83333333333333,
+        "found": 81.25,
+        "all_found": 66.66666666666667
+      },
+      "overall": {
+        "first_right": 93.10344827586206,
+        "found": 90.22988505747126
+      }
+    },
+    "no judges, writers: w7r/trained_writer_notes + w7r/trained_writer_notes_two": {
+      "n": {
+        "clear": 39,
+        "settled": 24,
+        "two_meanings": 24
+      },
+      "answers_shown": 1.75,
+      "clear": {
+        "first_right": 89.74358974358974,
+        "found": 89.74358974358974,
+        "all_found": 89.74358974358974
+      },
+      "settled": {
+        "first_right": 83.33333333333333,
+        "found": 95.83333333333333,
+        "all_found": 95.83333333333333
+      },
+      "two_meanings": {
+        "first_right": 95.83333333333333,
+        "found": 79.16666666666667,
+        "all_found": 62.5
+      },
+      "overall": {
+        "first_right": 89.65517241379311,
+        "found": 88.50574712643679
+      }
+    },
+    "no judges, writers: w7r/trained_writer_notes + w7r/trained_writer_notes_two + qwen25coder7/one_answer": {
+      "n": {
+        "clear": 39,
+        "settled": 24,
+        "two_meanings": 24
+      },
+      "answers_shown": 1.89,
+      "clear": {
+        "first_right": 92.3076923076923,
+        "found": 92.3076923076923,
+        "all_found": 92.3076923076923
+      },
+      "settled": {
+        "first_right": 83.33333333333333,
+        "found": 95.83333333333333,
+        "all_found": 95.83333333333333
+      },
+      "two_meanings": {
+        "first_right": 91.66666666666667,
+        "found": 81.25,
+        "all_found": 66.66666666666667
+      },
+      "overall": {
+        "first_right": 89.65517241379311,
+        "found": 90.22988505747126
+      }
+    },
+    "all candidates (upper limit)": {
+      "n": {
+        "clear": 39,
+        "settled": 24,
+        "two_meanings": 24
+      },
+      "answers_shown": 1.89,
+      "clear": {
+        "first_right": 92.3076923076923,
+        "found": 92.3076923076923,
+        "all_found": 92.3076923076923
+      },
+      "settled": {
+        "first_right": 83.33333333333333,
+        "found": 95.83333333333333,
+        "all_found": 95.83333333333333
+      },
+      "two_meanings": {
+        "first_right": 91.66666666666667,
+        "found": 81.25,
+        "all_found": 66.66666666666667
+      },
+      "overall": {
+        "first_right": 89.65517241379311,
+        "found": 90.22988505747126
+      }
+    },
+    "differences": {
+      "first answer, new minus existing": {
+        "fixed": 16,
+        "broken": 1,
+        "questions": 87,
+        "interval_95": [
+          8.1,
+          27.2
+        ]
+      },
+      "meaning shown, new minus existing one answer": [
+        15.7,
+        34.8
+      ],
+      "first answer, new minus first of several": [
+        3.5,
+        18.2
+      ],
+      "meaning shown, new minus existing several answers": [
+        3.6,
+        16.7
+      ],
+      "first answers right by database": {
+        "city_hotels": {
+          "questions": 29,
+          "existing": 16,
+          "new": 25
+        },
+        "event_venues": {
+          "questions": 29,
+          "existing": 27,
+          "new": 29
+        },
+        "property_management": {
+          "questions": 29,
+          "existing": 23,
+          "new": 27
+        }
+      },
+      "meaning shown by database": {
+        "city_hotels": {
+          "questions": 29,
+          "existing": 22.0,
+          "new": 25.0
+        },
+        "event_venues": {
+          "questions": 29,
+          "existing": 24.0,
+          "new": 27.5
+        },
+        "property_management": {
+          "questions": 29,
+          "existing": 24.0,
+          "new": 26.0
+        }
+      }
+    }
+  },
+  "soft": {
+    "existing: one answer": {
+      "n": {
+        "clear": 39,
+        "settled": 24,
+        "two_meanings": 24
+      },
+      "answers_shown": 1.0,
+      "clear": {
+        "first_right": 76.92307692307692,
+        "found": 76.92307692307692,
+        "all_found": 76.92307692307692
+      },
+      "settled": {
+        "first_right": 66.66666666666667,
+        "found": 66.66666666666667,
+        "all_found": 66.66666666666667
+      },
+      "two_meanings": {
+        "first_right": 75.0,
+        "found": 37.5,
+        "all_found": 0.0
+      },
+      "overall": {
+        "first_right": 73.5632183908046,
+        "found": 63.2183908045977
+      }
+    },
+    "big model, trained by us": {
+      "n": {
+        "clear": 39,
+        "settled": 24,
+        "two_meanings": 24
+      },
+      "answers_shown": 1.03,
+      "clear": {
+        "first_right": 87.17948717948718,
+        "found": 87.17948717948718,
+        "all_found": 87.17948717948718
+      },
+      "settled": {
+        "first_right": 91.66666666666667,
+        "found": 91.66666666666667,
+        "all_found": 91.66666666666667
+      },
+      "two_meanings": {
+        "first_right": 100.0,
+        "found": 54.166666666666664,
+        "all_found": 8.333333333333334
+      },
+      "overall": {
+        "first_right": 91.95402298850574,
+        "found": 79.3103448275862
+      }
+    },
+    "existing: up to three meanings": {
+      "n": {
+        "clear": 39,
+        "settled": 24,
+        "two_meanings": 24
+      },
+      "answers_shown": 3.0,
+      "clear": {
+        "first_right": 84.61538461538461,
+        "found": 87.17948717948718,
+        "all_found": 87.17948717948718
+      },
+      "settled": {
+        "first_right": 75.0,
+        "found": 79.16666666666667,
+        "all_found": 79.16666666666667
+      },
+      "two_meanings": {
+        "first_right": 62.5,
+        "found": 54.166666666666664,
+        "all_found": 33.333333333333336
+      },
+      "overall": {
+        "first_right": 75.86206896551724,
+        "found": 75.86206896551724
+      }
+    },
+    "big model, trained again with real questions": {
+      "n": {
+        "clear": 39,
+        "settled": 24,
+        "two_meanings": 24
+      },
+      "answers_shown": 1.03,
+      "clear": {
+        "first_right": 92.3076923076923,
+        "found": 92.3076923076923,
+        "all_found": 92.3076923076923
+      },
+      "settled": {
+        "first_right": 79.16666666666667,
+        "found": 79.16666666666667,
+        "all_found": 79.16666666666667
+      },
+      "two_meanings": {
+        "first_right": 95.83333333333333,
+        "found": 50.0,
+        "all_found": 4.166666666666667
+      },
+      "overall": {
+        "first_right": 89.65517241379311,
+        "found": 77.01149425287356
+      }
+    },
+    "new system": {
+      "n": {
+        "clear": 39,
+        "settled": 24,
+        "two_meanings": 24
+      },
+      "answers_shown": 1.89,
+      "clear": {
+        "first_right": 94.87179487179488,
+        "found": 94.87179487179488,
+        "all_found": 94.87179487179488
+      },
+      "settled": {
+        "first_right": 95.83333333333333,
+        "found": 100.0,
+        "all_found": 100.0
+      },
+      "two_meanings": {
+        "first_right": 100.0,
+        "found": 79.16666666666667,
+        "all_found": 58.333333333333336
+      },
+      "overall": {
+        "first_right": 96.55172413793103,
+        "found": 91.95402298850574
+      }
+    },
+    "no judges, writers: w7r/trained_writer_notes + w7r/trained_writer_notes_two": {
+      "n": {
+        "clear": 39,
+        "settled": 24,
+        "two_meanings": 24
+      },
+      "answers_shown": 1.75,
+      "clear": {
+        "first_right": 92.3076923076923,
+        "found": 92.3076923076923,
+        "all_found": 92.3076923076923
+      },
+      "settled": {
+        "first_right": 87.5,
+        "found": 100.0,
+        "all_found": 100.0
+      },
+      "two_meanings": {
+        "first_right": 100.0,
+        "found": 77.08333333333333,
+        "all_found": 54.166666666666664
+      },
+      "overall": {
+        "first_right": 93.10344827586206,
+        "found": 90.22988505747126
+      }
+    },
+    "no judges, writers: w7r/trained_writer_notes + w7r/trained_writer_notes_two + qwen25coder7/one_answer": {
+      "n": {
+        "clear": 39,
+        "settled": 24,
+        "two_meanings": 24
+      },
+      "answers_shown": 1.89,
+      "clear": {
+        "first_right": 94.87179487179488,
+        "found": 94.87179487179488,
+        "all_found": 94.87179487179488
+      },
+      "settled": {
+        "first_right": 87.5,
+        "found": 100.0,
+        "all_found": 100.0
+      },
+      "two_meanings": {
+        "first_right": 91.66666666666667,
+        "found": 79.16666666666667,
+        "all_found": 58.333333333333336
+      },
+      "overall": {
+        "first_right": 91.95402298850574,
+        "found": 91.95402298850574
+      }
+    },
+    "all candidates (upper limit)": {
+      "n": {
+        "clear": 39,
+        "settled": 24,
+        "two_meanings": 24
+      },
+      "answers_shown": 1.89,
+      "clear": {
+        "first_right": 94.87179487179488,
+        "found": 94.87179487179488,
+        "all_found": 94.87179487179488
+      },
+      "settled": {
+        "first_right": 87.5,
+        "found": 100.0,
+        "all_found": 100.0
+      },
+      "two_meanings": {
+        "first_right": 91.66666666666667,
+        "found": 79.16666666666667,
+        "all_found": 58.333333333333336
+      },
+      "overall": {
+        "first_right": 91.95402298850574,
+        "found": 91.95402298850574
+      }
+    },
+    "differences": {
+      "first answer, new minus existing": {
+        "fixed": 20,
+        "broken": 0,
+        "questions": 87,
+        "interval_95": [
+          13.8,
+          33.3
+        ]
+      },
+      "meaning shown, new minus existing one answer": [
+        19.5,
+        38.3
+      ],
+      "first answer, new minus first of several": [
+        11.2,
+        30.6
+      ],
+      "meaning shown, new minus existing several answers": [
+        8.6,
+        23.9
+      ],
+      "first answers right by database": {
+        "city_hotels": {
+          "questions": 29,
+          "existing": 17,
+          "new": 27
+        },
+        "event_venues": {
+          "questions": 29,
+          "existing": 25,
+          "new": 28
+        },
+        "property_management": {
+          "questions": 29,
+          "existing": 22,
+          "new": 29
+        }
+      },
+      "meaning shown by database": {
+        "city_hotels": {
+          "questions": 29,
+          "existing": 19.5,
+          "new": 26.5
+        },
+        "event_venues": {
+          "questions": 29,
+          "existing": 22.0,
+          "new": 26.0
+        },
+        "property_management": {
+          "questions": 29,
+          "existing": 24.5,
+          "new": 27.5
+        }
+      }
+    }
+  },
+  "first_query_does_not_run": {
+    "existing: one answer": 2,
+    "big model, trained by us": 2,
+    "existing: up to three meanings": 0,
+    "big model, trained again with real questions": 5,
+    "new system": 0,
+    "no judges, writers: w7r/trained_writer_notes + w7r/trained_writer_notes_two": 1,
+    "no judges, writers: w7r/trained_writer_notes + w7r/trained_writer_notes_two + qwen25coder7/one_answer": 0
+  },
+  "two_meanings_mark": {
+    "new system": {
+      "against clear questions": {
+        "marked_right": 19,
+        "marked_wrong": 0,
+        "of": 24,
+        "clear_questions": 39,
+        "precision": 100.0,
+        "recall": 79.16666666666666,
+        "f1": 88.37209302325581
+      },
+      "against clear and settled": {
+        "marked_right": 19,
+        "marked_wrong": 1,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 95.0,
+        "recall": 79.16666666666666,
+        "f1": 86.36363636363636
+      }
+    },
+    "judges split 3-2 or wider": {
+      "against clear questions": {
+        "marked_right": 5,
+        "marked_wrong": 3,
+        "of": 24,
+        "clear_questions": 39,
+        "precision": 62.5,
+        "recall": 20.833333333333336,
+        "f1": 31.25
+      },
+      "against clear and settled": {
+        "marked_right": 5,
+        "marked_wrong": 4,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 55.55555555555556,
+        "recall": 20.833333333333336,
+        "f1": 30.303030303030305
+      }
+    },
+    "interim judge (T1)": {
+      "against clear questions": {
+        "marked_right": 14,
+        "marked_wrong": 0,
+        "of": 24,
+        "clear_questions": 39,
+        "precision": 100.0,
+        "recall": 58.333333333333336,
+        "f1": 73.68421052631578
+      },
+      "against clear and settled": {
+        "marked_right": 14,
+        "marked_wrong": 1,
+        "of": 24,
+        "clear_questions": 63,
+        "precision": 93.33333333333333,
+        "recall": 58.333333333333336,
+        "f1": 71.79487179487181
+      }
+    }
+  },
+  "judges": {
+    "names": [
+      "qwen3_8",
+      "ministral3_8",
+      "gemma4_e4b",
+      "olmo3_7",
+      "phi4mini"
+    ],
+    "questions_with_one_answer": 18,
+    "questions_voted_on": 69,
+    "of_these_every_vote_is_readable": 62,
+    "unreadable_votes": {
+      "qwen3_8": 0,
+      "ministral3_8": 0,
+      "gemma4_e4b": 0,
+      "olmo3_7": 6,
+      "phi4mini": 1
+    },
+    "votes_that_no_answer_is_right": {
+      "qwen3_8": 1,
+      "ministral3_8": 3,
+      "gemma4_e4b": 1,
+      "olmo3_7": 1,
+      "phi4mini": 1
+    },
+    "best answer": {
+      "pairs_that_agree": 0.7548387096774193,
+      "kappa": 0.5249999999999998,
+      "fleiss_kappa": 0.2504930966469422,
+      "krippendorff_alpha": 0.2517761989342805
+    },
+    "a second answer also fits": {
+      "pairs_that_agree": 0.7741935483870968,
+      "fleiss_kappa": 0.03606965174129321
+    },
+    "first answer right when only they vote": {
+      "alone": {
+        "qwen3_8": 89.65517241379311,
+        "ministral3_8": 89.65517241379311,
+        "gemma4_e4b": 91.95402298850574,
+        "olmo3_7": 85.05747126436782,
+        "phi4mini": 71.26436781609195
+      },
+      "three": 90.45977011494253,
+      "all": 91.95402298850574
+    }
+  }
+}
