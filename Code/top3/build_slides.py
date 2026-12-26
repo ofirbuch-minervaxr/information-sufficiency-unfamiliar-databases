@@ -69,7 +69,7 @@ class Numbers:
         self.views = {v["id"]: v for v in demo.stored("test", self.config)}
         self.answers = {r["id"]: r for r in common.load_jsonl(core.RESULTS / "test" / "answers.jsonl")}
         self.databases = len({v["db"] for v in self.views.values()})
-        self.real = read("student_club/metrics.json")
+        self.real = read("real_questions.json") or read("student_club/metrics.json")      # questions that people wrote: all sets, or the first one
         self.second = read("test_second/metrics.json")
         self.audit = read("audit/agreement.json")
         # two people who judged the same questions: {"questions", "best answer": {"agree", "kappa"}, ...}, or None
@@ -78,6 +78,12 @@ class Numbers:
         self.rounds = read("rounds.json")     # the words; the numbers come from the stored measurement of each round
         for r in self.rounds["rounds"]:
             r["first_right"] = read(r["file"])["val"]["judges_and_panels"][r["row"]]["first_right"]
+        self.left_out = left = self.rounds.get("left_out")
+        if left:
+            counts = read(left["decision"])["first answers right"]["real_val"]
+            left["changed"] = left["changed"].format(more=self.training["round_4"]["written_by_people"], of=counts["questions"],
+                                                     now=counts["with the new writer"], before=counts["before"])
+            left["first_right"] = read(left["file"])["val"]["judges_and_panels"][left["row"]]["first_right"]
 
     def pct(self, system, kind, field, rule="strict"):
         return f"{self.m[rule][system][kind][field]:.0f}%"
@@ -240,7 +246,10 @@ def cycles(n):
     s = kit.Slide("We improved it step by step")
     rows = [["", "What we saw", "What we changed", "First answer right"]]
     rows += [[r["name"], r["saw"], r["changed"], f"{r['first_right']:.0f}%"] for r in n.rounds["rounds"]]
-    s.table(0.9, 1.5, 11.55, rows, [1.7, 4.0, 4.15, 1.7], 17, highlight=[len(rows) - 1], row_h=0.82)
+    final, left = len(rows) - 1, n.left_out
+    if left:      # after the test: it is better on our own questions, but not on the questions that it was made for
+        rows.append([left["name"], left["saw"], left["changed"], f"{left['first_right']:.0f}%"])
+    s.table(0.9, 1.45, 11.55, rows, [1.7, 4.0, 4.15, 1.7], 17 if not left else 16, highlight=[final], row_h=0.82 if not left else 0.76)
     total, (one, five) = n.rounds["questions"], [round(r["first_right"] * n.rounds["questions"] / 100) for r in n.rounds["rounds"][-2:]]
     source(s, f"Measured on {total} development questions, never on the test questions"
            + (f". Round 3 and Final: {one} and {five} right, too close to call. “Five judges” was decided before we saw this" if five <= one else ""))
@@ -319,7 +328,7 @@ def real_sentence(d):
 
 def real_questions(n):
     s = kit.Slide("Questions that real people wrote")
-    r, k = n.real["simple"], n.real["questions"]
+    r, k, sets = n.real["strict"], n.real["questions"], n.real.get("databases", 1)
     rows = [["", "First answer right", "Right answer shown", "Answers shown"]]
     for name, label in ((OLD, "Existing model, one answer"), (n.old3, "Existing model, up to three answers"),
                         ("big model, trained by us", "The same model after our training, alone"), (NEW, "New system")):
@@ -329,7 +338,7 @@ def real_questions(n):
     lo, hi = r["differences"]["first answer, new minus existing"]["interval_95"]
     text = real_sentence(r["differences"])
     banner(s, text, size=22 if len(text) < 78 else 20)
-    source(s, f"{k} questions of BIRD, database student_club (CC BY-SA 4.0); right = the same rows on the real database; "
+    source(s, f"{k} questions of BIRD, " + (f"{sets} real databases" if sets > 1 else "database student_club") + " (CC BY-SA 4.0); right = the same rows on the real database; "
               f"first answers, new minus existing: 95% interval {lo:+.1f} to {hi:+.1f} points")
     return s
 
@@ -386,7 +395,7 @@ def limits(n):
     s = kit.Slide("Limits, and what comes next")
     left, two = n.m["still_missing"]["first answer wrong"], n.people
     lost = left["a right query was lost when equal answers were joined"]
-    alone, before = (n.real["simple"][k]["overall"]["first_right"] if n.real else 0 for k in ("big model, trained by us", OLD))
+    alone, before = (n.real["strict"][k]["overall"]["first_right"] if n.real else 0 for k in ("big model, trained by us", OLD))
     for x, head, body in ((0.9, "Limits", [f"{left['questions']} first answers are still wrong. In {left['nobody wrote a right answer']} of them "
                                            "no model wrote the right query",
                                            "Most databases are small and written by us" + ("" if alone >= before else
@@ -398,6 +407,7 @@ def limits(n):
                                           "Train on more questions that have two meanings",
                                           *(["Compare answers on more rows before joining them"] if lost else []),
                                           "Ask the user one short question instead of showing three answers",
+                                          f"A better writer for real databases. Training on {n.training['round_4']['written_by_people']:,} real questions did not help" if n.left_out else
                                           "Train on questions that real people wrote, too" if alone < before else "More real databases"])):
         s.card(x, 1.6, 5.6, 0.85, [head], 28, color=kit.WHITE, fill=BLUE, anchor="middle", align="center", bold=True)
         s.card(x, 2.6, 5.6, 3.9, ["• " + b for b in body], 21 if sum(map(len, body)) < 240 else 20, anchor="middle")
@@ -488,6 +498,21 @@ def backup_judges_help(n):
     return s
 
 
+def backup_real_databases(n):
+    s = kit.Slide("Backup: each real database by itself")
+    first, shown = (n.real["strict"]["differences"][f"{what} by database"] for what in ("first answers right", "meaning shown"))
+    rows = [["Database", "Questions", "First right: existing", "First right: new", "Shown: existing, up to three", "Shown: new"]]
+    percent = lambda right, of: f"{100 * right / of:.0f}%"  # noqa: E731
+    for db, r in sorted(first.items(), key=lambda x: -x[1]["questions"]):
+        rows.append([db, str(r["questions"]), percent(r["existing"], r["questions"]), percent(r["new"], r["questions"]),
+                     percent(shown[db]["existing"], r["questions"]), percent(shown[db]["new"], r["questions"])])
+    s.table(0.9, 1.6, 11.55, rows, [3.35, 1.4, 1.75, 1.55, 2.1, 1.4], 18, row_h=0.72)
+    better = sum(r["new"] > r["existing"] for r in first.values())
+    banner(s, f"More right first answers in {better} of {len(first)} real databases, fewer in {sum(r['new'] < r['existing'] for r in first.values())}")
+    source(s, "Questions of BIRD (CC BY-SA 4.0). First right: the existing model with one answer. Shown: the right answer is among the answers")
+    return s
+
+
 def backup_related(n):
     s = kit.Slide("Backup: earlier work that we build on")
     rows = [["Work", "What it does", "What we use"],
@@ -551,12 +576,13 @@ def backup_models(n):
 TALK = [cover, problem, changed, existing_fails, five_steps, judges, trained_writer, cycles, measured, main_result, fixed_broken,
         the_mark, good_example, bad_example, each_part, real_questions, agreement, limits, the_end]
 SHORT = [cover, problem, existing_fails, five_steps, judges, main_result, fixed_broken, bad_example, agreement, the_end]     # six minutes
-BACKUP = [backup_table, backup_strict, backup_judges_help, backup_habit, backup_related, backup_prompts, backup_judge, backup_models]
+BACKUP = [backup_table, backup_strict, backup_real_databases, backup_judges_help, backup_habit, backup_related, backup_prompts, backup_judge, backup_models]
 
 
 def deck(n):
     """The slides of the full deck. Without the results of the two other sets, their slides stay out."""
-    needs = {real_questions: n.real, backup_habit: n.second, backup_judges_help: n.real and n.second}
+    needs = {real_questions: n.real, backup_real_databases: n.real and n.real.get("databases", 1) > 1,
+             backup_habit: n.second, backup_judges_help: n.real and n.second}
     return [make for make in TALK + BACKUP if needs.get(make, True)]
 
 

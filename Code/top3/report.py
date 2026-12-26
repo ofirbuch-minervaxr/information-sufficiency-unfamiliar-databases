@@ -72,17 +72,28 @@ def missing_block(m):
 - What still goes wrong: {first['questions']} first answers. In {first['nobody wrote a right answer']} of them no model wrote the right query, in {first['a right answer is shown lower']} a right answer is shown second or third, and in {first['a right query was lost when equal answers were joined']} a right query was written but lost when equal answers were joined: a wrong one that came before it gave the same rows on the small real database. In {two['questions']} questions with two meanings the user does not see both; in {two['nobody wrote both']} of these no model wrote the second one."""
 
 
-def real_block(m):
-    s, several = m["simple"], m["several_answers"]
+def real_block(m, sets=()):
+    """Questions that people wrote: all of them together, and each set by itself."""
+    s, several, many = m["strict"], m["several_answers"], m.get("databases", 1) > 1
     d, span = s["differences"], lambda x: f"{x[0]:+.1f} to {x[1]:+.1f}"
-    first, one, more = d["first answer, new minus existing"]["interval_95"], d["meaning shown, new minus existing one answer"], d["meaning shown, new minus existing several answers"]
+    fixed = d["first answer, new minus existing"]
+    first, one, more = fixed["interval_95"], d["meaning shown, new minus existing one answer"], d["meaning shown, new minus existing several answers"]
     out = f"""
-- On {m['questions']} questions that people wrote about a real database (BIRD `student_club`) the first answer is right in {s[OLD]['overall']['first_right']:.1f}% with the existing model and {s[NEW]['overall']['first_right']:.1f}% with the new system (95% interval of the difference {span(first)} points{": no clear difference" if first[0] <= 0 <= first[1] else ""}). The right answer is among the answers shown in {s[OLD]['overall']['found']:.1f}% with one answer, {s[several]['overall']['found']:.1f}% with up to three, and {s[NEW]['overall']['found']:.1f}% with the new system (new minus one answer: {span(one)} points; new minus up to three: {span(more)})."""
+- On {m['questions']} questions that people wrote about {f"{m['databases']} real databases (BIRD)" if many else "a real database (BIRD `student_club`)"} the first answer is right in {s[OLD]['overall']['first_right']:.1f}% with the existing model and {s[NEW]['overall']['first_right']:.1f}% with the new system ({fixed['fixed']} fixed, {fixed['broken']} broken, 95% interval of the difference {span(first)} points{": no clear difference" if first[0] <= 0 <= first[1] else ""}{f"; {span(fixed['interval_95_whole_databases'])} when whole databases are drawn" if "interval_95_whole_databases" in fixed else ""}). The right answer is among the answers shown in {s[OLD]['overall']['found']:.1f}% with one answer, {s[several]['overall']['found']:.1f}% with up to three, and {s[NEW]['overall']['found']:.1f}% with the new system (new minus one answer: {span(one)} points; new minus up to three: {span(more)})."""
+    if many:      # the set names, and the same numbers for each of them
+        part = lambda k: f"{k['strict'][OLD]['overall']['first_right']:.1f}% to {k['strict'][NEW]['overall']['first_right']:.1f}% first right, {k['strict'][several]['overall']['found']:.1f}% (up to three) to {k['strict'][NEW]['overall']['found']:.1f}% shown"  # noqa: E731
+        out += "\n- Each set by itself, existing model to new system: " + "; ".join(f"`{name}` ({k['questions']} questions) {part(k)}" for name, k in sets) + "."
     alone = s[TRAINED]["overall"]["first_right"] if TRAINED in s else None
     if alone is not None and alone < s[OLD]["overall"]["first_right"]:
         out += f"""
 - On these questions the model that we trained is weaker than before the training when it works alone: {alone:.1f}%. It learned only from questions and small databases that we made."""
     return out
+
+
+def round4_block(decision, training):
+    counts = decision["first answers right"]["real_val"]
+    return f"""
+- We tried to repair that, and it failed: the same model was trained once more, with {training['written_by_people']:,} more questions that people wrote about {training['their_databases']} other databases. On {counts['questions']} real questions the whole system was then right on {counts['with the new writer']}, before on {counts['before']}. By the rule that was written before, the new model was left out."""
 
 
 def judges_block(sets):
@@ -116,12 +127,14 @@ PAGES = (common.ROOT / "README.md", HERE / "README.md")
 
 def text():
     read = lambda name: common.read_json(core.RESULTS / name) if (core.RESULTS / name).exists() else None  # noqa: E731
-    test, second, real = read("test/metrics.json"), read("test_second/metrics.json"), read("student_club/metrics.json")
+    test, second, real = read("test/metrics.json"), read("test_second/metrics.json"), read("real_questions.json") or read("student_club/metrics.json")
+    sets, decision = [(name, read(f"{name}/metrics.json")) for name in (real or {}).get("sets", ())], read("rounds/4/decision.json")
     example = next((e for e in read("examples.json") or [] if e["use"] == "problem"), None)
     views = {v["id"]: v for v in demo.stored("test", common.read_json(HERE / "config.json"))} if example else {}
     return ((example_block(example, views[example["id"]]) if example else "")
             + test_block(test) + (parts_block(test) if TRAINED in test["strict"] else "") + missing_block(test)
-            + (second_block(test, second) if second else "") + (real_block(real) if real else "")
+            + (second_block(test, second) if second else "") + (real_block(real, sets) if real else "")
+            + (round4_block(decision, read("writer_training.json")["round_4"]) if decision and not decision["taken"] else "")
             + (judges_block([("on our test questions", test), ("on the questions that people wrote", real), ("with a note for the other meaning", second)]) if real and second else "")
             + (mark_block(read("audit/agreement.json")) if read("audit/agreement.json") else "") + people_block(read("test/agreement.json")))
 

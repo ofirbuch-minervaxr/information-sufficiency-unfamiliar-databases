@@ -589,3 +589,14 @@ def test_sample_rows_hold_no_address_or_telephone_number_of_a_person():
                                            "(2, 'name@school.org', '+1 650 555 0100', 312.745, '10-2008-0012')")
     stored = common.read_json(core.BIRD_DESCRIPTIONS)
     assert all(real_sets.no_contacts(v) == v for v in stored.values())
+
+
+def test_the_round_that_failed_is_told_with_its_numbers():
+    import build_slides
+    import report
+    n = build_slides.Numbers()
+    d = common.read_json(core.RESULTS / "rounds" / "4" / "decision.json")
+    assert not d["taken"] and n.left_out and f"{d['first answers right']['real_val']['with the new writer']} right, before {d['first answers right']['real_val']['before']}" in n.left_out["changed"]
+    assert all(r["name"] != n.left_out["name"] for r in n.rounds["rounds"])      # it is no step on the way to the system
+    text = report.round4_block(d, n.training["round_4"])
+    assert "it failed" in text and "1,025" in text and "120 real questions" in text

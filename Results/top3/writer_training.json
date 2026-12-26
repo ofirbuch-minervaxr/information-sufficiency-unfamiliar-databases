@@ -93,5 +93,58 @@
     ],
     "seconds": 3197.1,
     "peak_vram_gb": 7.22
+  },
+  "round_4": {
+    "questions": 2370,
+    "written_by_people": 1025,
+    "their_databases": 43,
+    "minutes": 102,
+    "log": {
+      "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+      "config": {
+        "model": "qwen25coder7",
+        "prompt": "trained_writer_notes",
+        "real_questions": "bird_train",
+        "four_bit": true,
+        "r": 16,
+        "alpha": 32,
+        "dropout": 0.05,
+        "target_modules": "all-linear",
+        "lr": 0.0002,
+        "warmup_frac": 0.05,
+        "epochs": 2,
+        "batch_size": 1,
+        "accum": 8,
+        "max_len": 3584,
+        "weight_decay": 0.0,
+        "clip": 1.0
+      },
+      "seed": 1,
+      "data": "Data/processed/suff_v1.jsonl",
+      "data_sha256": "ffb60b8f1f9fc31a10799d4c4ce93e1e9250dd248181d6925cebc78b98f0877c",
+      "real_questions": "Data/real/bird_questions.jsonl",
+      "real_questions_sha256": "f2b16c2a43e2c4784e195f4315090fe501110c1abc87d9c2511b69842a18295f",
+      "train_items": 2370,
+      "with_two_meanings": 288,
+      "written_by_people": 1025,
+      "val_items": 351,
+      "epochs": [
+        {
+          "epoch": 1,
+          "train_loss": 0.1248514354166372,
+          "seconds": 2975.5,
+          "val_loss": 0.18309629670140337
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.040292744046462874,
+          "seconds": 2917.2,
+          "val_loss": 0.2144459190005147
+        }
+      ],
+      "seconds": 6105.1,
+      "peak_vram_gb": 7.94
+    }
   }
 }

@@ -56,8 +56,9 @@ A real test question (`motor_insurance:a05:ambiguous`): **“Which agent brings 
 - Where the gain comes from: the same existing model after our training, alone, is right first in 86.2% and shows what the user meant in 74.9%. The whole system: 88.5% (10 fixed, 4 broken, -0.4 to +5.4 points) and 85.0% (+7.3 to +13.3 points).
 - What still goes wrong: 29 first answers. In 15 of them no model wrote the right query, in 8 a right answer is shown second or third, and in 6 a right query was written but lost when equal answers were joined: a wrong one that came before it gave the same rows on the small real database. In 41 questions with two meanings the user does not see both; in 41 of these no model wrote the second one.
 - Reading or habit? In our data the note that settles a question points to the first of its two meanings. With a note for the other meaning (72 questions) the first answer is right in 36.1% (usual note: 62.5%) with the existing model and in 72.2% (usual note: 86.1%) with the new system.
-- On 153 questions that people wrote about a real database (BIRD `student_club`) the first answer is right in 74.5% with the existing model and 75.8% with the new system (95% interval of the difference -3.3 to +5.9 points: no clear difference). The right answer is among the answers shown in 74.5% with one answer, 77.1% with up to three, and 81.0% with the new system (new minus one answer: +2.0 to +11.1 points; new minus up to three: -2.0 to +9.8).
+- On 153 questions that people wrote about a real database (BIRD `student_club`) the first answer is right in 74.5% with the existing model and 75.8% with the new system (7 fixed, 5 broken, 95% interval of the difference -3.3 to +5.9 points: no clear difference). The right answer is among the answers shown in 74.5% with one answer, 77.1% with up to three, and 81.0% with the new system (new minus one answer: +2.0 to +11.1 points; new minus up to three: -2.0 to +9.8).
 - On these questions the model that we trained is weaker than before the training when it works alone: 66.7%. It learned only from questions and small databases that we made.
+- We tried to repair that, and it failed: the same model was trained once more, with 1,025 more questions that people wrote about 43 other databases. On 120 real questions the whole system was then right on 87, before on 90. By the rule that was written before, the new model was left out.
 - What the five judges add to the first answer: on our test questions 87.4% to 88.5% (6 fixed, 3 broken, 95% interval -1.2 to +3.6 points); on the questions that people wrote 72.5% to 75.8% (8 fixed, 3 broken, 95% interval -0.7 to +7.8 points); with a note for the other meaning 56.9% to 72.2% (13 fixed, 2 broken, 95% interval +5.6 to +26.4 points).
 - The mark against one person, on 39 older questions: the same decision on 67%, kappa 0.03 (95% interval -0.25 to +0.36). That is too few questions to say how well they agree.
 - Two people have not judged the questions yet, so there is no kappa between people for this system.
@@ -86,8 +87,8 @@ Both learn from the 18 training databases only. A model that was trained on a qu
 | `label_page.py` | the page on which two people judge 50 questions, and how far they agree (kappa) |
 | `audit_kappa.py` | kappa between the system and a person's earlier labels |
 | `real_questions.py` | 153 real questions of BIRD `student_club` |
-| `real_sets.py` | the next round: 1,025 questions that people wrote for the training, 120 to choose with, 196 for a new test |
-| `round4.py`, `config_round4.json`, `train_qwen25coder7_real.json` | the next round itself; its rules were written before it ran (`Results/top3/PLAN.md`) |
+| `real_sets.py` | more questions that people wrote (BIRD): 1,025 for the training of round 4, 120 to choose with, 196 for a test on four more real databases |
+| `round4.py`, `config_round4.json`, `train_qwen25coder7_real.json` | round 4: our writer trained on real questions too. By the rule that was written before (`Results/top3/PLAN.md`) it was left out |
 | `Data/top3/second_meaning_notes.json` | notes for the control set `test_second`: the note points to the other meaning, so habit does not help |
 
 Models and exact versions: `Code/configs/models.json`. Tests: `python -m pytest Code/tests/test_top3.py`.
